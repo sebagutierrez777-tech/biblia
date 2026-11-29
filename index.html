@@ -461,7 +461,7 @@ nav button[data-tab="vRead"][aria-current="page"]{color:var(--at);border-top-col
 .mp-exp{margin:0 0 12px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}.mp-exp-t{margin:2px 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
 .mp-op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.mp-op button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-align:left}.mp-op button[aria-pressed="true"]{border-color:var(--rubric)}.mp-op b{font-size:14.5px}.mp-op small{font-size:12.5px;color:var(--muted)}
 .mp-exp-b{display:flex;gap:8px}.mp-go{flex:1;min-height:48px;border-radius:12px;background:var(--rubric);color:#fff;font-weight:700;font-size:15px}.mp-go.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.mp-off{margin:2px 0 10px;font-size:13.5px}.mp-off-ok{color:var(--muted)}.mp-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.v-tit{font-family:var(--ui,system-ui);font-size:15px;font-weight:700;color:var(--rubric);margin:20px 0 6px;line-height:1.3}.v-tit-may{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:22px}.v-tit+.v-tit{margin-top:4px}.v-rg{font-family:var(--ui,system-ui);font-size:11px;font-weight:600;color:var(--muted);background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:6px;padding:1px 5px;margin-right:4px;vertical-align:1px}.mp-off{margin:2px 0 10px;font-size:13.5px}.mp-off-ok{color:var(--muted)}.mp-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .mp-card{display:flex;flex-direction:column;gap:3px;padding:0 0 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:left;overflow:hidden;color:var(--ink)}.mp-card b,.mp-card small{padding:0 10px}.mp-card b{font-size:15px;margin-top:6px}.mp-card small{font-size:12.5px;color:var(--muted);line-height:1.35}.mp-card .mp-ref{color:var(--rubric);font-weight:600}
 .mp-thumb{display:block;aspect-ratio:320/170;overflow:hidden}.mp-thumb svg{width:100%;height:100%;display:block}
 .mp-tt{margin:12px 0 2px;font-size:21px}
@@ -1455,6 +1455,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var st = new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"));
     return new Response(st).text().then(JSON.parse);
   }
+  var TIT = {}, TIT_V = { bls: 1, rvc: 1, tla: 1 };
+  function titLoad(v){ if (!TIT_V[v] || TIT[v] !== undefined) return; TIT[v] = null; fetch("data/titulos/" + v + ".json").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ TIT[v] = j; if (cur.v === v && $("vRead").classList.contains("on")) renderReadKeep(); }, function(){ delete TIT[v]; }); }
   function load(id){
     if (DATA[id]) return Promise.resolve(DATA[id]);
     if (!PENDING[id]) PENDING[id] = (EMB(id) ? unpack(EMB(id).textContent) : fetch("data/" + id + ".json").then(function(r){
@@ -1518,11 +1520,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     }
     if (pv) pvs = (bookData(pv, cur.b) || [])[cur.c] || [];
     var vs = bookData(cur.v, cur.b)[cur.c], html = "", any = false;
+    titLoad(cur.v); var TT = TIT[cur.v] || null;
     addRecent(cur.b, cur.c);
     if (tts.on && (tts.b !== cur.b || tts.c !== cur.c)) ttsPause();
     for (var i=0;i<vs.length;i++){
       if (!vs[i]) continue; any = true;
-      html += '<p class="v' + (favs.indexOf(key(cur.b,cur.c,i)) >= 0 ? " fav" : "") + (promOn && PROM[key(cur.b,cur.c,i)] ? " prom" : "") + (HL[key(cur.b,cur.c,i)] ? " hl-" + HL[key(cur.b,cur.c,i)] : "") + '" data-i="' + i + '" tabindex="0"><sup>' + (i+1) + '</sup>' + esc(vs[i]) + '</p>' + (pv ? '<p class="vp" data-i="' + i + '"><sup>' + (i+1) + '</sup>' + (pvs[i] ? esc(pvs[i]) : (ver(pv).books[cur.b] ? (bookData(pv, cur.b) ? '<i>(no está en esta versión)</i>' : '…') : '<i>' + esc(ver(pv).code) + ' solo trae el Nuevo Testamento</i>')) + '</p>' : '') + (NOTES[key(cur.b,cur.c,i)] ? '<div class="vnote"><b>Mi nota ·</b> ' + esc(NOTES[key(cur.b,cur.c,i)]) + '</div>' : '');
+      var tt = TT && TT[cur.b + ":" + cur.c + ":" + i]; if (tt) html += tt.map(function(x){ return '<h3 class="v-tit' + (/^\(SALMO|^[A-ZÁÉÍÓÚÑ0-9 ,.:]+$/.test(x) ? " v-tit-may" : "") + '">' + esc(x) + '</h3>'; }).join("");
+      html += '<p class="v' + (favs.indexOf(key(cur.b,cur.c,i)) >= 0 ? " fav" : "") + (promOn && PROM[key(cur.b,cur.c,i)] ? " prom" : "") + (HL[key(cur.b,cur.c,i)] ? " hl-" + HL[key(cur.b,cur.c,i)] : "") + '" data-i="' + i + '" tabindex="0"><sup>' + (i+1) + '</sup>' + (cur.v === "tla" ? esc(vs[i]).replace(/^\((\d+(?:-\d+)?)\)\s*/, '<span class="v-rg">$1</span>') : esc(vs[i])) + '</p>' + (pv ? '<p class="vp" data-i="' + i + '"><sup>' + (i+1) + '</sup>' + (pvs[i] ? esc(pvs[i]) : (ver(pv).books[cur.b] ? (bookData(pv, cur.b) ? '<i>(no está en esta versión)</i>' : '…') : '<i>' + esc(ver(pv).code) + ' solo trae el Nuevo Testamento</i>')) + '</p>' : '') + (NOTES[key(cur.b,cur.c,i)] ? '<div class="vnote"><b>Mi nota ·</b> ' + esc(NOTES[key(cur.b,cur.c,i)]) + '</div>' : '');
     }
     if (!any) html = '<p class="note"><b>' + esc(v.name) + '</b> no trae este pasaje' + (v.books[cur.b] ? "." : ": esta versión solo incluye el Nuevo Testamento.") + ' Cambia de versión con el botón de arriba.</p>';
     var first = cur.b === 0 && cur.c === 0, last = cur.b === 65 && cur.c === META.books[65][1].length - 1;
