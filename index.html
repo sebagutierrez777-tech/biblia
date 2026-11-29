@@ -1017,7 +1017,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .pr-box{position:relative;width:100%;max-width:340px;padding:24px 20px 18px;border-radius:24px;background:var(--surface);color:var(--ink);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:prPop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes prPop{from{transform:scale(.6) translateY(30px);opacity:0}}
 .pr-box small{display:block;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:12px;color:#b45309}
-.pr-big{font-size:82px;line-height:1.1;margin:8px 0 6px;animation:prSpin 1s ease-out}@keyframes prSpin{from{transform:rotate(-20deg) scale(.4)}60%{transform:rotate(8deg) scale(1.15)}}
+.pr-big .alb-svg{width:120px;height:160px;display:block;margin:0 auto}.pr-big{font-size:82px;line-height:1.1;margin:8px 0 6px;animation:prSpin 1s ease-out}@keyframes prSpin{from{transform:rotate(-20deg) scale(.4)}60%{transform:rotate(8deg) scale(1.15)}}
 .pr-box>b{display:block;font-size:21px;margin-bottom:4px}.pr-box p{color:var(--muted);margin:0 0 16px}
 .pr-box .btn{width:100%;min-height:48px;margin-top:8px}
 .pr-p .pr-box{background:linear-gradient(170deg,#fff8dc,var(--surface) 60%);box-shadow:0 0 0 3px #e5b93c,0 20px 60px rgba(229,185,60,.45)}
@@ -3193,6 +3193,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     return G;
   }
   var prCola = [];
+  function prLogro(x){ var vacia = !prCola.length; prCola.push(x); if (vacia) setTimeout(prCelebrar, 700); }
   function prRevisar(){
     var G = prGanados(), vistos = store.get("prVistos", null);
     if (!vistos){ store.set("prVistos", G.map(function(x){ return x.id; })); return; }
@@ -3210,11 +3211,12 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var x = prCola[0]; if (!x) return;
     var o = document.createElement("div"); o.className = "pr-cel pr-" + x.k; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", x.t);
     var conf = ""; for (var i = 0; i < 18; i++) conf += '<i style="--x:' + (Math.random() * 100) + '%;--d:' + (Math.random() * .8) + 's;--c:' + ["#f3c84b", "#7aa2e3", "#e58aa4", "#8fd1a8", "#c9a0f0"][i % 5] + '"></i>';
-    o.innerHTML = '<div class="pr-conf" aria-hidden="true">' + conf + '</div><div class="pr-box"><small>' + (x.k === "p" ? "¡Lo lograste!" : x.k === "d" ? "¡Nivel completo!" : "¡Nuevo premio!") + '</small><div class="pr-big" aria-hidden="true">' + x.e + '</div><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p><button type="button" class="btn" data-prsh>Compartir</button><button type="button" class="btn ghost" data-prok>Seguir</button></div>';
+    o.innerHTML = '<div class="pr-conf" aria-hidden="true">' + conf + '</div><div class="pr-box"><small>' + (x.k === "p" ? "¡Lo lograste!" : x.k === "d" ? "¡Nivel completo!" : "¡Nuevo premio!") + '</small><div class="pr-big" aria-hidden="true">' + x.e + '</div><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p>' + (x.go ? '<button type="button" class="btn" data-prgo>' + esc(x.gol || "Ver ahora") + '</button>' : '<button type="button" class="btn" data-prsh>Compartir</button>') + '<button type="button" class="btn ghost" data-prok>' + (x.go ? "Más tarde" : "Seguir") + '</button></div>';
     document.body.appendChild(o);
     try{ if (navigator.vibrate) navigator.vibrate(x.k === "m" ? 40 : [60, 40, 120]); }catch(e){}
     o.addEventListener("click", function(e){
       if (e.target.closest("[data-prsh]")){ var t = x.e + " Gané «" + x.t + "» en los juegos bíblicos.\n" + x.d + (RKP ? "\n" + RKP.n + " · " + RKP.l : "") + "\n\n¿Te animas? Juega en Biblia Multiversión · IDP Chile"; if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Copiado para compartir"); }); }catch(z){} } return; }
+      if (e.target.closest("[data-prgo]")){ o.remove(); prCola.shift(); try{ x.go(); }catch(er){} setTimeout(prCelebrar, 400); return; }
       if (e.target.closest("[data-prok]") || e.target === o){ o.classList.add("out"); setTimeout(function(){ o.remove(); prCola.shift(); prCelebrar(); if (masSub === "juegos") renderJuegos(); }, 250); }
     });
   }
@@ -5366,7 +5368,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var es = ALB.filter(function(o){ return o.esp === md && A.t.indexOf(o.id) < 0; })[0];
     if (es){ A.t.push(es.id); A.nuevo = es.id; }
     store.set("album", A);
-    setTimeout(function(){ albToast(es); }, 1200);
+    if (es) prLogro({ k: "t", e: albSVG(es, false), t: "¡Regalo especial: " + es.n + "!", d: "Una estatuilla dorada que solo se entrega este día. Ya está en tu álbum.", go: albAbrir, gol: "Ver mi álbum" });
+    else setTimeout(function(){ albToast(es); }, 1200);
   }
   function albToast(es){
     var el = document.createElement("div"); el.className = "alb-toast"; el.setAttribute("role", "status");
@@ -5408,6 +5411,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var nav = pool.filter(function(o){ return o.g === "nav"; });
     var src = antes && nav.length ? nav : pool, o = src[Math.floor(Math.random() * src.length)];
     A.est--; A.t.push(o.id); store.set("album", A);
+    if (A.t.length === ALB.length) setTimeout(function(){ prLogro({ k: "p", e: "🕊️", t: "¡Álbum dorado completo!", d: "Reuniste las " + ALB.length + " estatuillas de Navidad y Año Nuevo. Que el Dios de los nuevos comienzos te acompañe este año." }); }, 1800);
     ALBV.det = o.id; ALBV.rev = 1; albPintar(); ALBV.rev = 0;
   }
   function albPintar(){
@@ -5470,7 +5474,9 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var g = Math.min(n, Math.max(0, COL_TOPE - C.dn)); if (!g) return;
     C.dn += g; C.m += g; store.set("coleccion", C);
     var met = colSig(C), puede = met && C.m >= COL_COSTO[met];
-    setTimeout(function(){ colToast(g, motivo, puede); }, 900);
+    if (puede && C.aviso !== C.t.length){ C.aviso = C.t.length; store.set("coleccion", C);
+      prLogro({ k: "t", e: albSVG({ met: met, cab: "pelo", acc: "manos" }, true), t: "¡Tienes un personaje por descubrir!", d: "Juntaste " + COL_COSTO[met] + " medallones. Un personaje de " + COL_MET[met].toLowerCase() + " te espera en tu colección.", go: function(){ colAbrir(); colRevelar(); }, gol: "Descubrirlo ahora" }); }
+    else setTimeout(function(){ colToast(g, motivo, puede); }, 900);
   }
   function colToast(g, motivo, puede){
     var el = document.createElement("div"); el.className = "alb-toast col-toast"; el.setAttribute("role", "status");
@@ -5512,6 +5518,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var C = colSt(), met = colSig(C); if (!met || C.m < COL_COSTO[met]) return;
     var pool = COL.filter(function(o){ return o.met === met && C.t.indexOf(o.id) < 0; }), o = pool[Math.floor(Math.random() * pool.length)];
     C.m -= COL_COSTO[met]; C.t.push(o.id); store.set("coleccion", C);
+    if (!COL.some(function(x){ return x.met === met && C.t.indexOf(x.id) < 0; })) setTimeout(function(){ var fin = !colSig(C); prLogro({ k: fin ? "p" : "d", e: fin ? "🕊️" : (met === "b" ? "🥉" : met === "p" ? "🥈" : "🏆"), t: fin ? "¡Colección completa!" : "¡Completaste los personajes de " + COL_MET[met].toLowerCase() + "!", d: fin ? "Reuniste los " + COL.length + " personajes bíblicos. Eres un gran conocedor de la Biblia." : "Ahora empiezan a aparecer los de " + (met === "b" ? "plata" : "oro") + "." }); }, 1800);
     COLV.det = o.id; COLV.rev = 1; colPintar(); COLV.rev = 0;
   }
   function colPintar(){
