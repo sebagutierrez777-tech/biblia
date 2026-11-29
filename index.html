@@ -476,6 +476,7 @@ html[data-tone="noche"] .alb-card,html.dark .alb-card{background:linear-gradient
 .alb-det{text-align:center;padding:4px 4px 10px}.alb-big .alb-svg{width:180px;height:240px}.alb-det h3{margin:4px 0 6px;font-size:22px}.alb-det p{color:var(--ink);line-height:1.5;margin:0 0 12px}
 .alb-det.rev .alb-big{animation:albUp 1.1s cubic-bezier(.2,.8,.2,1) both}.alb-nuevo{font-weight:800;color:#a8740d;letter-spacing:.06em;text-transform:uppercase;font-size:13px!important;animation:albFade .6s .5s both}
 @keyframes albUp{0%{transform:translateY(40px) scale(.6);opacity:0;filter:brightness(2)}60%{transform:translateY(-6px) scale(1.06);opacity:1}100%{transform:none;filter:none}}@keyframes albFade{from{opacity:0}}
+.col .col-h{background:linear-gradient(135deg,#2f3e63,#4f6aa0 55%,#9db3dc)}.col-card{background:linear-gradient(135deg,#f4f7fc,#e3eaf6);border-color:#b9c7e0;color:#1f2b45}.col-card i{color:#3b5590}.col-bar{display:block;height:5px;border-radius:5px;background:#d4dcea;margin-top:5px;overflow:hidden}.col-bar i{display:block;height:100%;background:linear-gradient(90deg,#9db3dc,#3b5590)}.col-md{background:radial-gradient(circle at 35% 30%,#fff,#9db3dc 60%,#3b5590);font-size:13px;font-weight:800}.col-reglas{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;color:var(--muted);margin:4px 0 6px}.col-reglas b{color:var(--ink);font-size:13.5px}.col-sec.m-b{color:#9a5a26}.col-sec.m-p{color:#5f6976}.col-sec.m-o{color:#a8740d}.col-it.m-b:not(.lk){background:color-mix(in srgb,#f5dcc4 50%,var(--surface));border-color:#e0b48c}.col-it.m-p:not(.lk){background:color-mix(in srgb,#e7ebf0 70%,var(--surface));border-color:#bcc5cf}.col-met{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px!important}.col-met.m-b{color:#9a5a26}.col-met.m-p{color:#5f6976}.col-met.m-o{color:#a8740d}.col-toast{background:linear-gradient(135deg,#1f2b45,#3b5590)}
 .alb-toast{position:fixed;left:12px;right:12px;bottom:calc(var(--navh,64px) + 12px);z-index:80;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#3d2c0e,#7a5410);color:#fff6dc;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:albUp .6s both;transition:opacity .4s,transform .4s}.alb-toast.off{opacity:0;transform:translateY(20px)}.alb-toast b{display:block;font-size:14.5px}.alb-toast small{font-size:12.5px;opacity:.85}
 @media (prefers-reduced-motion:reduce){.alb-det.rev .alb-big,.alb-toast,.alb-nuevo{animation:none}}
 .es-pdf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 6px}.mp-off{margin:2px 0 10px;font-size:13.5px}.mp-off-ok{color:var(--muted)}.mp-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
@@ -1953,6 +1954,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       depth = Math.max(0, depth - 1);
       if (leaving) return;
       var open = document.querySelector(".sheet.on");
+      if ($("colSh") && !$("colSh").hidden){ if (COLV.det != null){ COLV.det = null; colPintar(); arm(); return; } colCerrar(); arm(); return; }
       if ($("albSh") && !$("albSh").hidden){ if (ALBV.det != null){ ALBV.det = null; albPintar(); arm(); return; } albCerrar(); arm(); return; }
       if ($("predSh") && !$("predSh").hidden){ predCerrar(); arm(); return; }
       if (!$("exitAsk").hidden){ $("exitAsk").hidden = true; arm(); return; }
@@ -2593,7 +2595,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (pool.length < n){ seen = []; pool = ids.slice(); }
     var pick = shuffle(pool).slice(0, n); V[key] = seen.concat(pick); try{ store.set("jVisto", V); }catch(e){} return pick; }
   function jIdx(L){ return L.map(function(x, i){ return i; }); }
-  function jSave(k, v, menor){ try{ if (!menor) rkTouch(k, v); prActividad(); }catch(e){} setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 400); var b = JSCORE[k]; if (b == null || (menor ? v < b : v > b)){ JSCORE[k] = v; store.set("juegos", JSCORE); return true; } return false; }
+  function jSave(k, v, menor){ try{ if (!menor) rkTouch(k, v); prActividad(); }catch(e){} try{ colTrasJuego(k, v, menor); }catch(e){} setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 400); var b = JSCORE[k]; if (b == null || (menor ? v < b : v > b)){ JSCORE[k] = v; store.set("juegos", JSCORE); return true; } return false; }
   function loadJuegos(){ return JUEGOS ? Promise.resolve(JUEGOS) : getJSON("juegos.json").then(function(j){ return JUEGOS = j; }); }
   function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
   var JLVL = store.get("jNivel", "a") === "e" ? "e" : "a";
@@ -2618,7 +2620,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function setNivel(l){ if (l === JLVL) return; JLVL = l; store.set("jNivel", l); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = null; renderJuegos(); }
   function renderJuegos(){
     var h = masHead("Juegos") + '<div class="seg jg-niv" role="group" aria-label="Nivel"><button type="button" data-jn="a" aria-pressed="' + (JLVL === "a") + '">Aprendices</button><button type="button" data-jn="e" aria-pressed="' + (JLVL === "e") + '">Experimentados</button></div>';
-    h += jgTop();
+    h += jgTop() + colCard();
     h += '<p class="sv-in">' + (JLVL === "a" ? "Para quienes recién comienzan a leer la Biblia. Juegos cortos, con personajes e historias conocidas." : "Para quienes ya conocen la Biblia. Más preguntas, más detalle y menos ayudas.") + '</p><div class="jg-l">';
     JORD[JLVL].forEach(function(id){ var g = GAMES.filter(function(x){ return x[0] === id; })[0], k = JK(id), v = JSCORE[k];
       var sc = id === "memo" ? (MEMO.filter(function(m){ return m.n >= 4; }).length + " memorizados") : JSCORE[RK(id)] != null ? "Récord: " + JSCORE[RK(id)] + " puntos" : "Sin récord todavía";
@@ -3358,6 +3360,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var riv = duRival(), gane = DU.abandono || DU.pts > riv.p, emp = !DU.abandono && DU.pts === riv.p;
     DU.gane = gane; DU.emp = emp;
     prStat("duelos", 1); if (gane) prStat("duelosGan", 1);
+    try{ colGanar(gane ? 3 : 1, gane ? "¡Ganaste el duelo!" : "Duelo terminado"); }catch(e){}
     jSave("duelo_" + DU.j, DU.pts);
     setTimeout(prRevisar, 600);
     if (duSoyH()) setTimeout(function(){ fsReq("DELETE", duPath(DU && DU.c || "")).catch(function(){}); }, 90000);
@@ -5295,9 +5298,10 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   ];
   var ALB_N = 0;
   function albSVG(o, locked, big){
-    var u = "al" + (++ALB_N), F = locked ? "url(#" + u + "l)" : "url(#" + u + "g)", K = locked ? "#9aa1ad" : "#7a4f0e", P = locked ? "url(#" + u + "p)" : "url(#" + u + "b)";
+    var MT = { p: ["#ffffff", "#dfe4ea", "#a9b2bd", "#5f6976", "#4b5561"], b: ["#ffe2c4", "#e0a06a", "#b06a34", "#6e3a14", "#5e3210"] }[o.met] || ["#fff4c9", "#f3cd57", "#cf9a2c", "#8f5d12", "#7a4f0e"];
+    var u = "al" + (++ALB_N), F = locked ? "url(#" + u + "l)" : "url(#" + u + "g)", K = locked ? "#9aa1ad" : MT[4], P = locked ? "url(#" + u + "p)" : "url(#" + u + "b)";
     var h = '<svg viewBox="0 0 120 160" class="alb-svg" aria-hidden="true"><defs>'
-      + '<linearGradient id="' + u + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset=".35" stop-color="#f3cd57"/><stop offset=".7" stop-color="#cf9a2c"/><stop offset="1" stop-color="#8f5d12"/></linearGradient>'
+      + '<linearGradient id="' + u + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + MT[0] + '"/><stop offset=".35" stop-color="' + MT[1] + '"/><stop offset=".7" stop-color="' + MT[2] + '"/><stop offset="1" stop-color="' + MT[3] + '"/></linearGradient>'
       + '<linearGradient id="' + u + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a35"/><stop offset="1" stop-color="#2e2418"/></linearGradient>'
       + '<linearGradient id="' + u + 'l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset="1" stop-color="#c6cbd3"/></linearGradient>'
       + '<linearGradient id="' + u + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dde3"/><stop offset="1" stop-color="#b8bec8"/></linearGradient>'
@@ -5324,6 +5328,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       if (o.cab === "capucha") h += '<path d="M48 39c1-13 23-13 24 0c-4-4-8-6-12-6s-8 2-12 6z"' + S + '/>';
       if (o.cab === "turbante") h += '<path d="M48 34c0-12 24-12 24 0c-4 2-8 3-12 3s-8-1-12-3z"' + S + '/><path d="M49 33c7 3 15 3 22 0" fill="none" stroke="' + K + '" stroke-width="1"/>';
       if (o.cab === "pelo") h += '<path d="M49 36c0-10 22-10 22 0c-3-3-7-5-11-5s-8 2-11 5z"' + S + '/>';
+      if (o.cab === "corona") h += '<path d="M49 32l3-9 4 6 4-8 4 8 4-6 3 9z"' + S + '/>';
       if (o.cab === "casco") h += '<path d="M48 36c0-14 24-14 24 0z"' + S + '/><path d="M60 22v-6" stroke="' + K + '" stroke-width="3" stroke-linecap="round"/>';
       if (o.barba) h += '<path d="M52 42c2 ' + (o.barba === 2 ? 16 : 10) + ' 14 ' + (o.barba === 2 ? 16 : 10) + ' 16 0c-4 3-12 3-16 0z"' + S + '/>';
       var A = o.acc;
@@ -5340,6 +5345,11 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       if (A === "estrellas") h += '<g' + S + '><path d="M22 22l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path d="M96 14l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path d="M100 46l1.5 4 4 .5-3 2.5 1 4-3.5-2-3.5 2 1-4-3-2.5 4-.5z"/></g><path d="M90 44v86" stroke="' + K + '" stroke-width="4.5" stroke-linecap="round"/><path d="M90 44v86" stroke="' + (locked ? "#e3e6ea" : "#f3cd57") + '" stroke-width="2.4" stroke-linecap="round"/>';
       if (A === "espiga") h += '<path d="M60 96V70" stroke="' + K + '" stroke-width="1.6"/><g' + S + '><ellipse cx="56" cy="68" rx="3" ry="6" transform="rotate(-20 56 68)"/><ellipse cx="64" cy="68" rx="3" ry="6" transform="rotate(20 64 68)"/><ellipse cx="60" cy="62" rx="3" ry="6"/><ellipse cx="55" cy="76" rx="3" ry="6" transform="rotate(-25 55 76)"/><ellipse cx="65" cy="76" rx="3" ry="6" transform="rotate(25 65 76)"/></g>';
       if (A === "muro") h += '<g' + S + '><rect x="14" y="112" width="12" height="8"/><rect x="26" y="112" width="12" height="8"/><rect x="20" y="104" width="12" height="8"/><rect x="14" y="120" width="12" height="10"/><rect x="26" y="120" width="12" height="10"/></g><path d="M80 82l12 8-4 4-10-8z"' + S + '/>';
+      if (A === "arpa") h += '<path d="M72 64c14 4 18 22 10 40H70z"' + S + '/><path d="M74 70v30M78 72v28M82 78v20" stroke="' + K + '" stroke-width=".9"/>';
+      if (A === "leon") h += '<g' + S + '><ellipse cx="34" cy="118" rx="16" ry="9"/><circle cx="20" cy="110" r="9"/><circle cx="20" cy="110" r="5.5"/><path d="M26 126v5M42 126v5"/></g><path d="M50 118c4-2 6-6 4-10" fill="none" stroke="' + K + '" stroke-width="1.4"/>';
+      if (A === "fuego") h += '<path d="M84 96c-8-6-6-18 2-26c0 8 6 8 6 2c6 8 6 18-2 24z"' + S + '/><path d="M86 92c-3-3-2-8 1-11c1 4 4 5 4 1c2 5 1 8-2 10z" fill="' + (locked ? "#e3e6ea" : "#fff1b8") + '"/>';
+      if (A === "frasco") h += '<path d="M54 82h12v4l3 4v10H51V90l3-4z"' + S + '/><path d="M56 78h8v4h-8z"' + S + '/>';
+      if (A === "piedras") h += '<g' + S + '><ellipse cx="26" cy="124" rx="7" ry="5"/><ellipse cx="38" cy="126" rx="6" ry="4"/><ellipse cx="88" cy="125" rx="7" ry="5"/></g><path d="M56 86l4-14 4 14z"' + S + '/>';
       if (A === "pez") h += '<path d="M74 90c8-8 18-8 22 0c-4 8-14 8-22 0z"' + S + '/><path d="M74 90l-6-6v12z"' + S + '/><path d="M40 98c4 10 8 20 8 30M48 98c2 10 4 20 4 30M36 108h16M38 118h14" fill="none" stroke="' + K + '" stroke-width="1" opacity=".7"/>';
     }
     if (locked) h += '<text x="60" y="' + (o.obj ? 80 : 94) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#8d94a0">?</text>';
@@ -5388,6 +5398,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     albPintar();
   }
   var ALBV = { det: null };
+  document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-colopen]")) colAbrir(); });
   function albCerrar(){ var el = $("albSh"); if (el) el.hidden = true; document.body.classList.remove("pred-on"); if ($("vFavs").classList.contains("on")) renderFavs(); }
   function albCofre(){
     var A = albSt(); if (!A.est) return;
@@ -5420,6 +5431,110 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         h += '</div>';
       });
       h += '<p class="alb-pie">Hay ' + ALB.length + ' estatuillas. Las de los días 24, 25 y 31 de diciembre y 1 de enero son regalos especiales de ese día.</p>';
+    }
+    el.innerHTML = h + '</div>';
+  }
+  /* ---------- Colección de personajes (juegos) ---------- */
+  var COL = [
+    { id: "rahab", n: "Rahab", met: "b", r: [5, 2, 11], d: "Escondió a los espías y confió en el Dios de Israel. Su fe la salvó a ella y a su familia.", cab: "velo", acc: "manos" },
+    { id: "eliseo", n: "Eliseo", met: "b", r: [11, 2, 9], d: "Pidió una doble porción del espíritu de Elías y Dios hizo muchos milagros por medio de él.", cab: "calvo", barba: 1, acc: "vara" },
+    { id: "booz", n: "Booz", met: "b", r: [7, 2, 12], d: "Hombre generoso de Belén que cuidó a Rut y la redimió. Bisabuelo del rey David.", cab: "turbante", barba: 1, acc: "espiga" },
+    { id: "bernabe", n: "Bernabé", met: "b", r: [43, 4, 36], d: "Hijo de consolación. Vendió su campo para ayudar a la iglesia y animó a Pablo cuando nadie confiaba en él.", cab: "turbante", barba: 1, acc: "regalo" },
+    { id: "felipe", n: "Felipe", met: "b", r: [43, 8, 35], d: "Evangelista guiado por el Espíritu que le explicó Isaías al etíope y lo bautizó.", cab: "pelo", barba: 1, acc: "rollo" },
+    { id: "priscila", n: "Priscila", met: "b", r: [43, 18, 26], d: "Junto a su esposo Aquila enseñó con paciencia a Apolos el camino de Dios.", cab: "velo", acc: "manos" },
+    { id: "timoteo", n: "Timoteo", met: "b", r: [54, 1, 5], d: "Joven pastor formado por la fe de su abuela Loida y su madre Eunice, y discipulado por Pablo.", cab: "pelo", acc: "rollo" },
+    { id: "lucas", n: "Lucas", met: "b", r: [41, 1, 3], d: "El médico amado. Investigó todo con cuidado y escribió un evangelio y el libro de Hechos.", cab: "capucha", barba: 1, acc: "pluma" },
+    { id: "jonas", n: "Jonás", met: "p", r: [31, 2, 10], d: "Huyó de Dios y terminó en el vientre de un gran pez. Dios le dio otra oportunidad.", cab: "capucha", barba: 1, acc: "pez" },
+    { id: "gedeon", n: "Gedeón", met: "p", r: [6, 7, 20], d: "El más pequeño de su familia. Con trescientos hombres, trompetas y antorchas, Dios dio la victoria.", cab: "casco", barba: 1, acc: "trompeta" },
+    { id: "sanson", n: "Sansón", met: "p", r: [6, 16, 28], d: "Su fuerza venía de Dios. En su última oración, Dios le dio fuerza una vez más.", cab: "pelo", barba: 1, acc: "muro" },
+    { id: "salomon", n: "Salomón", met: "p", r: [10, 3, 9], d: "No pidió riquezas sino sabiduría para gobernar, y Dios le dio ambas cosas.", cab: "corona", barba: 1, acc: "rollo" },
+    { id: "jeremias", n: "Jeremías", met: "p", r: [23, 1, 5], d: "El profeta llamado desde antes de nacer. Lloró por su pueblo y anunció un nuevo pacto.", cab: "turbante", barba: 1, acc: "rollo" },
+    { id: "bautista", n: "Juan el Bautista", met: "p", r: [42, 1, 29], d: "Preparó el camino del Señor y señaló a Jesús: «He aquí el Cordero de Dios».", cab: "pelo", barba: 1, acc: "cordero" },
+    { id: "lidia", n: "Lidia", met: "p", r: [43, 16, 14], d: "Vendedora de púrpura en Filipos. El Señor abrió su corazón y abrió su casa a los apóstoles.", cab: "velo", acc: "regalo" },
+    { id: "debora", n: "Débora", met: "p", r: [6, 4, 14], d: "Jueza y profetisa que animó a Barac: «Levántate, porque este es el día».", cab: "velo", acc: "vara" },
+    { id: "david", n: "David", met: "o", r: [8, 17, 45], d: "Pastor, músico y rey. Venció a Goliat en el nombre de Jehová y escribió muchos salmos.", cab: "corona", barba: 1, acc: "arpa" },
+    { id: "daniel", n: "Daniel", met: "o", r: [26, 6, 22], d: "Oraba tres veces al día aunque estaba prohibido. Dios cerró la boca de los leones.", cab: "turbante", barba: 1, acc: "leon" },
+    { id: "elias", n: "Elías", met: "o", r: [10, 18, 38], d: "Oró en el monte Carmelo y cayó fuego del cielo. Fue llevado al cielo en un torbellino.", cab: "capucha", barba: 2, acc: "fuego" },
+    { id: "ester", n: "Ester", met: "o", r: [16, 4, 14], d: "Reina valiente que arriesgó su vida por su pueblo. ¿Quién sabe si para esta hora has llegado al reino?", cab: "corona", acc: "manos" },
+    { id: "samuel", n: "Samuel", met: "o", r: [8, 3, 10], d: "Desde niño escuchó la voz de Dios: «Habla, porque tu siervo oye».", cab: "pelo", acc: "lampara" },
+    { id: "magdalena", n: "María Magdalena", met: "o", r: [42, 20, 16], d: "Jesús la liberó y ella lo siguió. Fue la primera en ver a Jesús resucitado.", cab: "velo", acc: "frasco" },
+    { id: "esteban", n: "Esteban", met: "o", r: [43, 7, 59], d: "Lleno del Espíritu Santo, fue el primer mártir y perdonó a los que lo apedreaban.", cab: "pelo", acc: "piedras" },
+    { id: "juanap", n: "Juan, el apóstol", met: "o", r: [61, 4, 8], d: "El discípulo amado. Escribió un evangelio, tres cartas y el Apocalipsis: «Dios es amor».", cab: "pelo", acc: "pluma" }
+  ];
+  var COL_COSTO = { b: 4, p: 6, o: 8 }, COL_TOPE = 12, COL_MET = { b: "Bronce", p: "Plata", o: "Oro" };
+  function colSt(){ var C = store.get("coleccion", null); if (!C || typeof C !== "object") C = {}; C.t = C.t || []; C.m = C.m || 0; C.dn = C.dn || 0; return C; }
+  function colSig(C){ C = C || colSt(); var fal = COL.filter(function(o){ return C.t.indexOf(o.id) < 0; }); if (!fal.length) return null; var met = ["b", "p", "o"].filter(function(m){ return fal.some(function(o){ return o.met === m; }); })[0]; return met; }
+  function colGanar(n, motivo){
+    if (!n) return; var C = colSt(), h = hoyStr();
+    if (C.dh !== h){ C.dh = h; C.dn = 0; }
+    var g = Math.min(n, Math.max(0, COL_TOPE - C.dn)); if (!g) return;
+    C.dn += g; C.m += g; store.set("coleccion", C);
+    var met = colSig(C), puede = met && C.m >= COL_COSTO[met];
+    setTimeout(function(){ colToast(g, motivo, puede); }, 900);
+  }
+  function colToast(g, motivo, puede){
+    var el = document.createElement("div"); el.className = "alb-toast col-toast"; el.setAttribute("role", "status");
+    el.innerHTML = '<span class="alb-st col-md">' + g + '</span><div><b>' + (puede ? "¡Tienes un personaje por descubrir!" : "+" + g + (g === 1 ? " medallón" : " medallones")) + '</b><small>' + esc(motivo) + ' · Toca para ver tu colección.</small></div>';
+    el.onclick = function(){ el.remove(); colAbrir(); };
+    document.body.appendChild(el); setTimeout(function(){ el.classList.add("off"); setTimeout(function(){ el.remove(); }, 500); }, 4500);
+  }
+  function colTrasJuego(k, v, menor){
+    var id = String(k).replace(/_p$/, "").replace(/_e$/, ""), n = 1, mot = "Partida terminada";
+    if (id.indexOf("duelo_") === 0) return;
+    var U = PR_UM[JLVL] && PR_UM[JLVL][id];
+    if (U && !menor){ if (v >= U[0]) { n++; mot = "Buen puntaje"; } if (v >= U[2]) { n++; mot = "¡Puntaje de oro!"; } }
+    colGanar(n, mot);
+  }
+  function colCard(){
+    var C = colSt(), n = C.t.length, met = colSig(C), cos = met ? COL_COSTO[met] : 0, pct = met ? Math.min(100, Math.round(C.m / cos * 100)) : 100;
+    var mini = COL.filter(function(o){ return C.t.indexOf(o.id) >= 0; }).slice(-3); while (mini.length < 3) mini.push(null);
+    return '<button type="button" class="alb-card col-card" data-colopen><span class="alb-mini">' + mini.map(function(o){ return o ? albSVG(o, false) : albSVG(COL[0], true); }).join("") + '</span><span class="alb-ct"><small>Gana medallones jugando</small><b>Mi colección de personajes</b><em>' + n + ' de ' + COL.length + (met ? ' · ' + Math.min(C.m, cos) + '/' + cos + ' para el próximo' : ' · ¡completa!') + '</em><span class="col-bar"><i style="width:' + pct + '%"></i></span></span><i aria-hidden="true">›</i></button>';
+  }
+  var COLV = { det: null, rev: 0 };
+  function colAbrir(){
+    var el = $("colSh");
+    if (!el){
+      el = document.createElement("div"); el.id = "colSh"; el.className = "pred alb col"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Mi colección de personajes");
+      document.body.appendChild(el);
+      el.addEventListener("click", function(e){
+        var t;
+        if (e.target.closest("[data-cocl]")){ if (COLV.det != null){ COLV.det = null; colPintar(); return; } colCerrar(); return; }
+        if (e.target.closest("[data-coab]")){ colRevelar(); return; }
+        if ((t = e.target.closest("[data-coi]"))){ COLV.det = t.dataset.coi; colPintar(); return; }
+        if ((t = e.target.closest("[data-cor]"))){ var r = t.dataset.cor.split(",").map(Number); colCerrar(); go(r[0], r[1] - 1, r[2] - 1); return; }
+      });
+    }
+    COLV.det = null; el.hidden = false; document.body.classList.add("pred-on"); try{ history.pushState({ col: 1 }, ""); }catch(e){}
+    colPintar();
+  }
+  function colCerrar(){ var el = $("colSh"); if (el) el.hidden = true; document.body.classList.remove("pred-on"); if (document.querySelector("[data-colopen]")) try{ renderJuegos(); }catch(e){} }
+  function colRevelar(){
+    var C = colSt(), met = colSig(C); if (!met || C.m < COL_COSTO[met]) return;
+    var pool = COL.filter(function(o){ return o.met === met && C.t.indexOf(o.id) < 0; }), o = pool[Math.floor(Math.random() * pool.length)];
+    C.m -= COL_COSTO[met]; C.t.push(o.id); store.set("coleccion", C);
+    COLV.det = o.id; COLV.rev = 1; colPintar(); COLV.rev = 0;
+  }
+  function colPintar(){
+    var el = $("colSh"); if (!el) return;
+    var C = colSt(), n = C.t.length, met = colSig(C), cos = met ? COL_COSTO[met] : 0, h = '';
+    h += '<div class="pred-h alb-h col-h"><div class="pred-r"><button type="button" class="pred-x" data-cocl aria-label="Volver">‹</button><span class="pred-t"><small>Juegos bíblicos</small><b>Mi colección de personajes</b></span></div></div><div class="pred-b alb-b">';
+    if (COLV.det != null){
+      var o = COL.filter(function(x){ return x.id === COLV.det; })[0];
+      h += '<div class="alb-det' + (COLV.rev ? ' rev' : '') + '">' + (COLV.rev ? '<p class="alb-nuevo">¡Nuevo personaje de ' + COL_MET[o.met].toLowerCase() + '!</p>' : '<p class="col-met m-' + o.met + '">' + COL_MET[o.met] + '</p>') + '<div class="alb-big">' + albSVG(o, false, 1) + '</div><h3>' + esc(o.n) + '</h3><p>' + esc(o.d) + '</p><button type="button" class="chip" data-cor="' + o.r.join(",") + '">Leer ' + esc(refText(o.r[0], o.r[1] - 1, o.r[2] - 1)) + '</button>'
+        + (met && C.m >= cos ? '<button type="button" class="btn alb-btn" data-coab>Descubrir otro personaje</button>' : '') + '<button type="button" class="btn ghost" data-cocl style="width:100%;margin-top:8px">Ver mi colección</button></div>';
+    } else {
+      h += '<div class="alb-hero"><b>' + n + ' / ' + COL.length + '</b><span>personajes coleccionados</span><div class="alb-bar"><i style="width:' + Math.round(n / COL.length * 100) + '%"></i></div></div>';
+      if (met && C.m >= cos) h += '<button type="button" class="btn alb-btn" data-coab><span class="alb-st col-md">★</span> Descubrir personaje de ' + COL_MET[met].toLowerCase() + '</button>';
+      else if (met) h += '<p class="alb-info">Tienes <b>' + C.m + ' de ' + cos + '</b> medallones para el próximo personaje de <b>' + COL_MET[met].toLowerCase() + '</b>.</p>';
+      else h += '<p class="alb-full">🕊️ ¡Completaste la colección! Eres un gran conocedor de la Biblia.</p>';
+      h += '<div class="col-reglas"><b>Cómo ganar medallones</b><span>Terminar una partida: 1 · Llegar al puntaje de medalla 🥉: +1 · Llegar al puntaje de 🥇: +1 · Hasta ' + COL_TOPE + ' medallones por día.</span><span>Primero se descubren los de bronce (' + COL_COSTO.b + ' medallones cada uno), luego los de plata (' + COL_COSTO.p + ') y al final los de oro (' + COL_COSTO.o + ').</span></div>';
+      ["b", "p", "o"].forEach(function(m){
+        var tot = COL.filter(function(o){ return o.met === m; }), ten = tot.filter(function(o){ return C.t.indexOf(o.id) >= 0; }).length;
+        h += '<p class="alb-sec col-sec m-' + m + '">' + COL_MET[m] + ' · ' + ten + '/' + tot.length + '</p><div class="alb-grid">';
+        tot.forEach(function(o){ var t = C.t.indexOf(o.id) >= 0;
+          h += '<button type="button" class="alb-it col-it m-' + m + (t ? "" : " lk") + '"' + (t ? ' data-coi="' + o.id + '"' : ' disabled') + '>' + albSVG(o, !t) + '<span>' + (t ? esc(o.n) : "Por descubrir") + '</span></button>'; });
+        h += '</div>';
+      });
     }
     el.innerHTML = h + '</div>';
   }
