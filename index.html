@@ -398,6 +398,7 @@ nav button[data-tab="vRead"][aria-current="page"]{color:var(--at);border-top-col
 .sheet-head h2{flex:1;margin:0;font-size:18px;font-weight:700}
 .sheet-body{flex:1;overflow-y:auto;padding:14px 16px 28px}
 .grp{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.bk-q{position:sticky;top:-1px;z-index:2;display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);box-shadow:0 2px 8px rgba(0,0,0,.04)}.bk-q input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:8px 0;outline:none}.bk-mic{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:color-mix(in srgb,var(--rubric) 10%,transparent);color:var(--rubric);display:flex;align-items:center;justify-content:center}.bk-mic.on{background:var(--rubric);color:#fff;animation:bkPulse 1.2s ease-in-out infinite}@keyframes bkPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--rubric) 18%,transparent)}}.bk-nada{color:var(--muted);text-align:center;margin:18px 6px}
 .bk-seguir{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;font:inherit}.bk-seguir svg{color:var(--rubric);flex:none}.bk-seguir span{flex:1;display:flex;flex-direction:column}.bk-seguir small{font-size:12.5px;color:var(--muted)}.bk-seguir b{font-size:16px}.bk-seguir i{font-style:normal;font-size:22px;color:var(--rubric)}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .books button{min-height:44px;padding:6px 12px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:500;font-size:15px}
@@ -1679,7 +1680,44 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       h += '</div>';
     });
     h = '<button type="button" class="bk-seguir" data-close><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M9 8l3 3 3-3"/></svg><span><small>Seguir leyendo</small><b>' + esc(refText(cur.b, cur.c)) + '</b></span><i aria-hidden="true">›</i></button>' + h;
+    var SRb = window.SpeechRecognition || window.webkitSpeechRecognition;
+    h = '<div class="bk-q" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bkQ" type="search" placeholder="Buscar un libro…" aria-label="Buscar un libro" autocomplete="off" enterkeyhint="go">' + (SRb ? '<button type="button" class="bk-mic" id="bkMic" aria-label="Buscar libro por voz"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '</div><p class="bk-nada" id="bkNada" hidden>No encontré ese libro. Prueba con otra parte del nombre.</p>' + h;
     $("bkTitle").textContent = "Libros"; $("bkBack").hidden = true; $("bkBody").innerHTML = h; $("bkBody").scrollTop = 0;
+    var q = $("bkQ"); q.addEventListener("input", function(){ bkFiltrar(q.value); });
+    q.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); bkIr(q.value); } });
+    if ($("bkMic")) $("bkMic").onclick = bkVoz;
+  }
+  var BK_ORD = { "1": "primera primero primer uno i", "2": "segunda segundo dos ii", "3": "tercera tercero tres iii" };
+  function bkClave(b){ var n = norm(bname(b)), m = n.match(/^([123])\s*(.*)$/); return n + " " + (m ? BK_ORD[m[1]] + " " + m[2] + " " + m[1] + m[2] : "") + " " + norm(META.books[b][0] || ""); }
+  function bkCoinciden(t){
+    t = norm(t || "").replace(/\b(libro|de|del|el|la|los|las|san|carta|epistola|a|evangelio|segun|buscar|abrir|ir)\b/g, " ").replace(/\s+/g, " ").trim();
+    if (!t) return null;
+    var ps = t.split(" "), r = [];
+    for (var b = 0; b < 66; b++){ var kw = bkClave(b).split(" "); if (ps.every(function(p){ return kw.some(function(w){ return w.indexOf(p) === 0; }); })) r.push(b); }
+    if (!r.length){ try{ var x = parseRef(t + " 1"); if (x) r.push(x.b); }catch(e){} }
+    return r;
+  }
+  function bkFiltrar(t){
+    var r = bkCoinciden(t), body = $("bkBody"), vis = 0;
+    body.querySelectorAll(".books button[data-b]").forEach(function(bt){ var ok = !r || r.indexOf(+bt.dataset.b) >= 0; bt.hidden = !ok; if (ok) vis++; });
+    body.querySelectorAll(".grp").forEach(function(g){ var bx = g.nextElementSibling, any = bx && bx.querySelector("button[data-b]:not([hidden])"); g.hidden = !any; if (bx) bx.hidden = !any; });
+    var bs = body.querySelector(".bk-seguir"); if (bs) bs.hidden = !!r;
+    $("bkNada").hidden = !(r && !vis);
+    return r;
+  }
+  function bkIr(t){
+    try{ var ref = (typeof spokenRef === "function" && spokenRef(t)) || null; if (!ref){ var pr = parseRef(t); if (pr && /\d/.test(t)) ref = pr; } if (ref && ref.c != null){ closeSheets(); go(ref.b, ref.c, ref.v != null ? ref.v : null); return; } }catch(e){}
+    var r = bkFiltrar(t); if (r && r.length === 1){ var bt = $("bkBody").querySelector('button[data-b="' + r[0] + '"]'); if (bt) bt.click(); }
+  }
+  function bkVoz(){
+    var SRb = window.SpeechRecognition || window.webkitSpeechRecognition, btn = $("bkMic"), q = $("bkQ"); if (!SRb || !q) return;
+    if (bkVoz.r){ try{ bkVoz.r.stop(); }catch(e){} return; }
+    var r = new SRb(); r.lang = "es-CL"; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false; bkVoz.r = r; var fin = "";
+    btn.classList.add("on"); q.placeholder = "Te escucho… di el nombre del libro";
+    r.onresult = function(e){ var t = ""; for (var i = e.resultIndex; i < e.results.length; i++){ t += e.results[i][0].transcript; if (e.results[i].isFinal) fin = t; } q.value = t; bkFiltrar(t); };
+    r.onerror = function(e){ if (e.error === "not-allowed") toast("Permite el micrófono para buscar por voz"); };
+    r.onend = function(){ bkVoz.r = null; btn.classList.remove("on"); q.placeholder = "Buscar un libro…"; if (fin) bkIr(fin); };
+    try{ r.start(); }catch(e){ bkVoz.r = null; btn.classList.remove("on"); }
   }
 
   /* Invitación a instalar la app cuando se abre desde el link */
