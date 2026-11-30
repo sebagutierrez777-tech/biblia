@@ -2394,6 +2394,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function svgI(p){ return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
   var MAS = [
     ["salv", "Plan de salvación", "Cómo empezar una vida con Jesús", svgI('<path d="M12 3v18M7 8h10"/>'), "nt"],
+    ["creemos", "Lo que creemos", "Declaración de fe de la IDP y su historia", svgI('<path d="M12 3v18M7 8h10"/><circle cx="12" cy="12" r="9"/>'), "nt"],
     ["juegos", "Juegos", "Memorizar, sopa de letras, trivia y más", svgI('<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/>'), "at"],
     ["resumen", "Resumen de la Biblia", "Mini estudio de los 66 libros", svgI('<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6M8 15h3"/>'), "at"],
     ["historia", "Historia y arqueología", "Línea de tiempo, judaísmo y hallazgos", svgI('<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>'), "nt"],
@@ -2482,6 +2483,42 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       var t = "Plan de salvación\n\n" + SALV.map(function(s, i){ var x = versoTxt(s[2]); return (i+1) + ". " + s[0] + ": " + s[1] + (x ? "\n“" + x.t + "” (" + refText(s[2][0], s[2][1]-1, s[2][2]-1) + ")" : ""); }).join("\n\n") + "\n\nBiblia Multiversión: " + APP_URL;
       if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Copiado. Pégalo en WhatsApp."); }); }catch(e){} }
     };
+  }
+
+  /* Lo que creemos (IDP) */
+  var CREE = [
+    ["Un solo Dios en tres personas", "Creemos en la Santísima Trinidad: un solo Dios que existe desde siempre como Padre, Hijo y Espíritu Santo. El Padre es el Creador del cielo y de la tierra, de todo lo que se ve y lo que no se ve.", [[39,28,19],[4,6,4],[46,13,14]]],
+    ["Jesucristo, Dios y hombre", "Jesús es el Hijo unigénito de Dios, engendrado por el Padre desde la eternidad. Todo fue creado por medio de él y para él. Es Dios verdadero y hombre verdadero: nació de la virgen María por obra del Espíritu Santo, murió, fue sepultado y resucitó al tercer día. Subió a la diestra del Padre, volverá a juzgar a vivos y muertos, y su reino no tendrá fin.", [[42,1,1],[42,1,14],[49,2,6],[50,1,16]]],
+    ["El Espíritu Santo", "Es el Señor y Dador de la vida, y procede del Padre. Enseña, consuela, ayuda y reparte los dones espirituales. Por él se aplica a la vida del creyente la obra de Cristo que salva y santifica, y es la presencia que da poder a la iglesia.", [[42,14,26],[42,15,26],[43,1,8]]],
+    ["Bautismo en el Espíritu Santo", "El Padre envió a su Hijo a bautizar con el Espíritu Santo. Hablar en lenguas y dar el fruto del Espíritu son las señales del Nuevo Testamento de haber sido llenos de él.", [[43,1,5],[43,2,4],[47,5,22]]],
+    ["Salvación por gracia", "Nos salvamos por gracia, mediante la fe en la muerte de Jesús en la cruz, que murió en nuestro lugar. Los pecados del creyente se perdonan por la sangre que Cristo derramó.", [[48,2,8],[44,5,9],[59,2,24]]],
+    ["Sanidad divina", "Creemos que hay sanidad para la mente, el cuerpo, el alma y el espíritu del creyente, por la sangre de Jesucristo y el poder del Espíritu Santo.", [[22,53,5],[58,5,14],[40,16,18]]],
+    ["Un solo bautismo", "Hay un solo bautismo, en el nombre del Padre, del Hijo y del Espíritu Santo.", [[39,28,19],[43,2,38],[48,4,5]]],
+    ["Santificación", "La gracia de Dios perdona y reconcilia a quien se arrepiente, y además santifica: lo capacita para vivir como Cristo. La santificación es una obra definitiva de la gracia y también un proceso que sigue toda la vida, por la sangre de Jesús, la Palabra y el poder del Espíritu.", [[51,5,23],[57,12,14],[42,17,17]]],
+    ["Una iglesia, unida", "Creemos en una iglesia santa y universal, formada por todos los que de verdad creen en Jesucristo. En ella caben hombres y mujeres de toda raza, nación, cultura y lengua, y buscamos que su unidad se vea.", [[48,4,4],[42,17,21],[65,7,9]]],
+    ["La Biblia", "El Antiguo y el Nuevo Testamento son la Palabra inspirada de Dios. Nos muestran su carácter y su voluntad, alcanzan para saber cómo se salva uno y cómo vivir cada día, y son la regla de fe y conducta del cristiano. Para la iglesia, la Biblia es la máxima autoridad en doctrina, práctica y disciplina.", [[54,3,16],[60,1,21]]],
+    ["Cielo nuevo y tierra nueva", "Dios reconciliará en Cristo todas las cosas, las del cielo y las de la tierra. Esperamos un cielo nuevo y una tierra nueva donde more la justicia.", [[50,1,20],[60,3,13],[65,21,1]]]
+  ];
+  var CREE_H = [
+    ["1886", "Richard Spurling y su hijo R.G. Spurling, con otras seis personas, dejan sus iglesias bautistas en Tennessee y Carolina del Norte. Quieren volver a la iglesia apostólica y usar solo el Nuevo Testamento como regla, sin credos hechos por hombres. La llaman «Unión Cristiana»."],
+    ["1896", "En el condado de Cherokee, Carolina del Norte, unas 130 personas son bautizadas con el Espíritu Santo y hablan en lenguas durante un avivamiento."],
+    ["1903", "A.J. Tomlinson se une al grupo de Camp Creek y pasa a ser su pastor. Bajo su liderazgo nacen nuevas congregaciones."],
+    ["1906–1909", "Se hace la primera asamblea anual (1906), se adopta el nombre «Iglesia de Dios» (1907) y Tomlinson es elegido supervisor general (1909). En 1908 recibe el bautismo del Espíritu Santo y la iglesia abraza el movimiento pentecostal."],
+    ["Hoy", "La Iglesia de Dios de la Profecía está en más de 130 naciones."]
+  ];
+  var CREE_V = [["Nuestra visión", "Reconciliar al mundo con Cristo por el poder del Espíritu Santo."], ["Nuestra misión", "Ser un movimiento que exalta a Cristo, busca la santidad, está lleno del Espíritu, se abre a todas las naciones, hace discípulos, planta iglesias y siente pasión por la unión cristiana."], ["Valores centrales", "La oración, la cosecha, el desarrollo del liderazgo, la mayordomía bíblica y el servicio."]];
+  function renderCree(){
+    var el = $("vMore"); el.dataset.sec = "biblio";
+    var h = masHead("Lo que creemos") + '<p class="sv-in">La declaración de fe de la Iglesia de Dios de la Profecía, explicada con palabras sencillas y con los versículos donde se apoya.</p>';
+    CREE.forEach(function(s, i){ h += '<details class="dic tc" style="--c:' + HUES[i % HUES.length] + '"' + (i === 0 ? " open" : "") + '><summary><i class="tn">' + (i + 1) + '</i>' + esc(s[0]) + '</summary><p>' + esc(s[1]) + '</p>' + refChips(s[2]) + '</details>'; });
+    h += '<div class="grp" style="margin-top:22px">Visión y misión</div>';
+    CREE_V.forEach(function(s){ h += '<details class="dic tc"><summary>' + esc(s[0]) + '</summary><p>' + esc(s[1]) + '</p></details>'; });
+    h += '<div class="grp" style="margin-top:22px">Verdades bíblicas importantes</div><div id="creeVB"><p class="note">Cargando…</p></div>';
+    h += '<div class="grp" style="margin-top:22px">Nuestra historia</div>';
+    CREE_H.forEach(function(s){ h += '<details class="dic tc"><summary>' + esc(s[0]) + '</summary><p>' + esc(s[1]) + '</p></details>'; });
+    h += '<p class="note" style="margin-top:18px">Fuente: Iglesia de Dios de la Profecía, «Somos la Iglesia de Dios de la Profecía» y «Principios Bíblicos». Resumido con otras palabras.</p>';
+    el.innerHTML = h;
+    predDocCargar().then(function(j){ var t = $("creeVB"); if (!t || masSub !== "creemos") return; if (!j){ t.innerHTML = ""; return; } var o = "", ks = Object.keys(j.v).sort(function(a, b){ return a - b; }); ks.forEach(function(k){ o += '<details class="dic tc"><summary>' + esc(j.v[k][0]) + '</summary><p>' + esc(j.v[k][1]) + '</p></details>'; }); t.innerHTML = o; });
   }
 
   /* Bibliología */
@@ -4668,7 +4705,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (mapObj){ try{ mapObj.remove(); }catch(e){} mapObj = null; mapLayer = null; }
     if (DN && DN.map){ try{ DN.map.remove(); }catch(e){} DN.map = null; }
     if (!masSub){
-      var GR = [["Estudiar la Biblia", ["salv", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Herramientas", ["cmp", "sinred", "resp"]]];
+      var GR = [["Estudiar la Biblia", ["salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Herramientas", ["cmp", "sinred", "resp"]]];
       var h = '<h2 class="sec">Más</h2>';
       GR.forEach(function(g){ h += '<div class="mas-gt">' + esc(g[0]) + '</div><div class="mas-grid">';
         g[1].forEach(function(id){ var m = MAS.filter(function(x){ return x[0] === id; })[0]; if (m) h += '<button type="button" class="mas-it ' + m[4] + '" data-mas="' + m[0] + '"><span class="ic">' + m[3] + '</span><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></button>'; });
@@ -4683,6 +4720,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (sub === "az") return renderAZ();
     if (sub === "resp") return renderResp();
     if (sub === "salv") return renderSalv();
+    if (sub === "creemos") return renderCree();
     if (sub === "memo") return renderMemo();
     if (sub === "juegos") return renderJuegos();
     if (sub === "ranking") return renderRanking();
