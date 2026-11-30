@@ -1074,6 +1074,36 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .rt-sq{font-size:30px;letter-spacing:4px;margin:6px 0}
 .rt-next{text-align:center;color:var(--muted);margin:10px 0 16px}
 .rt-r{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rt-r>span{font-size:18px}.rt-r b{display:block;font-size:15px}.rt-r small{display:block;color:var(--muted);margin:2px 0 4px}
+.dua-st{position:relative;height:340px;margin-top:10px;border-radius:18px;overflow:hidden;background:linear-gradient(#10224f,#34479a);touch-action:manipulation;user-select:none}
+.dua-o{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;font-size:38px;line-height:1;border:0;background:transparent;cursor:pointer;animation:duaPop .25s ease-out;padding:0}.dua-o.g{font-size:46px}.dua-o[hidden]{display:none}
+@keyframes duaPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.dua-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.18)}.dua-bar b{display:block;height:100%;width:100%;background:#f3c84b}
+.dua-fin{position:absolute;inset:0;background:rgba(10,12,30,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:prIn .25s}.dua-fin b{font-size:46px}.dua-fin small{font-size:15px;opacity:.9}
+.dua-simon{background:linear-gradient(#16335c,#2c5a8a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.dua-msg{color:#fff;margin:0;font-size:16px;font-weight:600}
+.dua-pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(300px,86%)}
+.dua-pad{height:112px;font-size:54px;border:0;border-radius:20px;background:#e8eefc;opacity:.78;cursor:pointer;transition:transform .12s,opacity .12s,box-shadow .12s}.dua-pad.p0{background:#f2c9a0}.dua-pad.p1{background:#f3d77a}.dua-pad.p2{background:#d7e6d3}.dua-pad.p3{background:#b9d3f5}
+.dua-pad.on{opacity:1;transform:scale(1.07);box-shadow:0 0 28px 6px rgba(255,255,255,.85)}
+@media (prefers-reduced-motion:reduce){.dua-o,.dua-fin{animation:none}}
+.dos-p{position:relative;height:min(74vh,620px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;touch-action:manipulation;user-select:none;margin-top:8px}
+.dos-s{flex:1;border:0;font:700 22px inherit;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:filter .06s}.dos-s small{font-size:14px;opacity:.85;font-weight:500}
+.dos-s.top{background:#c2410c;transform:rotate(180deg)}.dos-s.bot{background:#1d4ed8}.dos-s.hit{filter:brightness(1.35)}
+.dos-mid{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}.dos-mid::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:rgba(255,255,255,.55);margin-top:-2px}
+.dos-mid i{position:absolute;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#f3c84b;box-shadow:0 0 22px rgba(243,200,75,.9);top:50%;transition:top .08s}.dos-mid b{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-size:12px;opacity:.7;display:none}
+.dos-cnt{text-align:center;padding:40px 0}.dos-cnt b{display:block;font-size:96px;color:#0f766e;line-height:1.1}.dos-cnt small{font-size:15px;color:#555}
+.dos-pasa{text-align:center;padding:26px 6px}.dos-pasa h3{font-size:26px;margin:6px 0 4px}.dos-pasa .btn{margin:14px auto;min-width:220px}.dos-sc{display:flex;justify-content:center;gap:18px;font-weight:700;color:#0f766e}
+.reg{position:fixed;inset:0;z-index:10000;background:rgba(10,12,30,.72);display:flex;align-items:center;justify-content:center;padding:18px;animation:prIn .25s ease-out}
+.reg-box{width:100%;max-width:380px;background:linear-gradient(160deg,#1f3a73,#4b2a7a);color:#fff;border-radius:22px;padding:20px 16px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.reg-box small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.reg-box h3{margin:4px 0 6px;font-size:23px;font-family:Georgia,serif}.reg-box p{margin:0 0 12px;font-size:14px;line-height:1.45;opacity:.92}
+.reg-win{position:relative;height:150px;margin:6px -16px 14px;background:rgba(255,255,255,.1);border-block:1px solid rgba(255,255,255,.25);overflow:hidden}
+.reg-win::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:104px;margin-left:-52px;border:3px solid #f3c84b;border-radius:14px;box-shadow:0 0 22px rgba(243,200,75,.7);z-index:2;pointer-events:none}
+.reg-in{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;will-change:transform}
+.reg-it{flex:none;width:96px;height:132px;margin:0 4px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);border-radius:12px;overflow:hidden}
+.reg-it svg{width:84px;height:auto;max-height:120px}
+.reg-b{width:100%;min-height:50px;border:0;border-radius:14px;background:#f3c84b;color:#3a2a00;font:700 17px inherit;cursor:pointer}.reg-b:disabled{opacity:.6}
+.reg-res{animation:prIn .4s ease-out}.reg-res .reg-big{width:120px;margin:4px auto 8px;background:#fff;border-radius:16px;padding:6px}.reg-res .reg-big svg{width:100%;height:auto}
+.reg-res a,.reg-b2{display:block;margin-top:8px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;min-height:44px;font:600 15px inherit;width:100%;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.reg,.reg-res{animation:none}}
 .pr-cel{position:fixed;inset:0;z-index:9999;background:rgba(10,12,30,.62);display:flex;align-items:center;justify-content:center;padding:24px;animation:prIn .25s ease-out}
 .pr-cel.out{animation:prOut .25s ease-in forwards}@keyframes prIn{from{opacity:0}}@keyframes prOut{to{opacity:0}}
 .pr-box{position:relative;width:100%;max-width:340px;padding:24px 20px 18px;border-radius:24px;background:var(--surface);color:var(--ink);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:prPop .45s cubic-bezier(.2,1.4,.4,1)}
@@ -2775,9 +2805,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     ["misiones", "Misiones", "Un camino de aventuras con minijuegos y estrellas", '<path d="M5 20V4M5 5h11l-2 4 2 4H5"/>', "#a0623f", "p"],
     ["torre", "Torre de Babel", "Apila los pisos lo más alto que puedas", '<path d="M7 21V9h10v12M9 9V5h6v4M4 21h16M10 13h4M10 17h4"/>', "#b45f2f", "p"],
     ["jonas", "Jonás y la tormenta", "Navega entre olas y rocas atrapando peces", '<path d="M3 15c3-3 5 3 9 0s6-3 9 0M12 3v8M12 3l5 6h-5M5 19l2 2h10l2-2"/>', "#2f7fa8", "p"],
-    ["muros", "Los muros de Jericó", "Derriba el muro con la piedra y tu plataforma", '<path d="M3 5h8v4H3zM13 5h8v4h-8zM3 11h5v4H3zM10 11h8v4h-8zM3 17h8v4H3z"/>', "#9b5a2f", "p"]
+    ["muros", "Los muros de Jericó", "Derriba el muro con la piedra y tu plataforma", '<path d="M3 5h8v4H3zM13 5h8v4h-8zM3 11h5v4H3zM10 11h8v4h-8zM3 17h8v4H3z"/>', "#9b5a2f", "p"],
+    ["pesca", "Pesca milagrosa", "Mueve la barca y atrapa peces sin pescar botas", '<path d="M3 15h18l-3 5H6zM12 15V4l6 8h-6M7 9c2-2 5-2 7 0"/>', "#1f7a8c", "p"],
+    ["rebano", "Cuida el rebaño", "Toca a los lobos y cuida a las ovejas", '<circle cx="12" cy="13" r="6"/><path d="M9 9L7 4M15 9l2-5M10 13h.01M14 13h.01M10 16c1 1 3 1 4 0"/>', "#4d8f3a", "p"],
+    ["cedro", "Corta el cedro", "Toca a un lado y otro: esquiva las ramas", '<path d="M10 3h4v18h-4zM14 7h5M5 12h5M14 16h5"/>', "#8a5a2b", "p"],
+    ["arpa", "El arpa de David", "Toca las notas justo cuando llegan a la línea", '<path d="M6 3c8 0 12 4 12 12v6H9V9M9 9c0-3 3-3 3-6M12 7v14M15 9v12"/>', "#7c4dbd", "p"]
   ];
-  var JORD = { a: ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia", "memo"], e: ["trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas", "memo"], p: ["pares", "arca", "misiones", "torre", "jonas", "muros"] };
+  var JORD = { a: ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia", "memo"], e: ["trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas", "memo"], p: ["pares", "arca", "misiones", "torre", "jonas", "muros", "pesca", "rebano", "cedro", "arpa"] };
   var GAME_IDS = GAMES.map(function(g){ return g[0]; });
   function JK(id){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return JLVL === "e" && g && g[5] === "ae" ? id + "_e" : id; }
   function gHead(t){ return masHead(t, "juegos").replace("</h2>", ' <small class="jg-lv ' + JLVL + '">' + (JLVL === "e" ? "Experimentados" : JLVL === "p" ? "Principiantes" : "Aprendices") + '</small></h2>'); }
@@ -3129,7 +3163,11 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   var GM = { run: 0 }, GMI = {
     torre: { t: "Torre de Babel", d: "Toca para soltar cada piso justo encima del anterior. Si caes perfecto, la torre no se achica.", th: [8, 15, 25], u: "pisos" },
     jonas: { t: "Jonás y la tormenta", d: "Toca a la izquierda o a la derecha para cambiar de carril. Atrapa peces y esquiva olas y rocas.", th: [40, 90, 150], u: "puntos" },
-    muros: { t: "Los muros de Jericó", d: "Arrastra el dedo para mover la plataforma. Que la piedra no caiga y derriba todos los muros.", th: [20, 50, 90], u: "ladrillos" }
+    muros: { t: "Los muros de Jericó", d: "Arrastra el dedo para mover la plataforma. Que la piedra no caiga y derriba todos los muros.", th: [20, 50, 90], u: "ladrillos" },
+    pesca: { t: "Pesca milagrosa", d: "Arrastra el dedo para mover la barca. Atrapa peces (el dorado vale triple) y esquiva las botas. Tienes 45 segundos.", th: [60, 140, 240], u: "puntos" },
+    rebano: { t: "Cuida el rebaño", d: "Los lobos se asoman de sus madrigueras: tócalos antes de que se escondan. Si tocas una oveja, pierdes puntos. 30 segundos.", th: [100, 200, 300], u: "puntos" },
+    cedro: { t: "Corta el cedro", d: "Toca a la izquierda o a la derecha para cortar el tronco. Si una rama te alcanza, se acabó. El tiempo corre: sigue cortando.", th: [25, 60, 110], u: "cortes" },
+    arpa: { t: "El arpa de David", d: "Caen notas por cuatro cuerdas. Toca la cuerda justo cuando la nota llega a la línea dorada. Cuantas más seguidas, más puntos.", th: [250, 500, 750], u: "puntos" }
   };
   function gmAct(run, id){ return GM.run === run && masSub === id; }
   function gmIntro(id){
@@ -3264,8 +3302,109 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     }
     requestAnimationFrame(frame);
   }
+  /* ----- Cuatro juegos más para Principiantes ----- */
+  function gmEmo(cx, e, x, y, sz, rot){ cx.save(); cx.translate(x, y); if (rot) cx.rotate(rot); cx.font = sz + "px serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(e, 0, 0); cx.restore(); }
+  function gmPesca(){
+    var S = gmShell("pesca"), cx = S.cx, W = 360, H = 520, bx = 180, tx = 180, sc = 0, t = 45, obj = [], P = [], sp = .5, vidas = 3, last = performance.now(), over = false, msg = 0;
+    function hearts(){ return "❤️".repeat(vidas) + "🖤".repeat(3 - vidas); }
+    gmHud(0, hearts() + " · 45 s");
+    function mover(e){ tx = Math.max(34, Math.min(W - 34, S.pos(e)[0])); }
+    S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); mover(e); }); S.cv.addEventListener("pointermove", mover);
+    function frame(now){
+      if (!gmAct(S.run, "pesca")) return; var dt = Math.min(.04, (now - last) / 1000); last = now; t -= dt; sp -= dt; bx += (tx - bx) * Math.min(1, dt * 12);
+      if (sp <= 0){ sp = .62 - .3 * (1 - t / 45); var u = Math.random(); obj.push({ x: 30 + Math.random() * 300, y: -24, k: u < .11 ? "g" : u < .26 ? "b" : "f", v: 130 + Math.random() * 70 + (45 - t) * 3, r: Math.random() * 6 }); }
+      for (var i = obj.length - 1; i >= 0; i--){ var o = obj[i]; o.y += o.v * dt; o.r += dt * 2;
+        if (o.y > H - 98 && o.y < H - 52 && Math.abs(o.x - bx) < 42){ obj.splice(i, 1);
+          if (o.k === "b"){ vidas--; sfx("no"); buzz(50); gmParts(P, bx, H - 80, 10, "#7c5a3a", 120); } else { sc += o.k === "g" ? 30 : 10; sfx(o.k === "g" ? "star" : "n" + (sc / 10 % 8 | 0)); buzz(10); gmParts(P, bx, H - 84, o.k === "g" ? 16 : 8, o.k === "g" ? "#fde047" : "#7dd3fc", 110); } continue; }
+        if (o.y > H + 30) obj.splice(i, 1); }
+      gmHud(sc, hearts() + " · " + Math.max(0, Math.ceil(t)) + " s");
+      var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#9fd3ee"); g.addColorStop(.55, "#4aa3c9"); g.addColorStop(1, "#1e5f86"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      cx.fillStyle = "rgba(255,255,255,.18)"; for (var w = 0; w < 9; w++){ cx.fillRect((w * 53 + now * .02) % (W + 40) - 20, 300 + (w * 37) % 200, 26, 3); }
+      obj.forEach(function(o){ gmEmo(cx, o.k === "b" ? "🥾" : o.k === "g" ? "🐠" : "🐟", o.x, o.y, o.k === "g" ? 38 : 32, Math.sin(o.r) * .3); });
+      cx.fillStyle = "rgba(255,255,255,.35)"; cx.beginPath(); cx.ellipse(bx, H - 52, 44, 6, 0, 0, 6.3); cx.fill(); gmEmo(cx, "🛶", bx, H - 72, 58);
+      gmDrawParts(cx, P, dt);
+      if (t <= 0 || vidas <= 0){ over = true; sfx(vidas <= 0 ? "no" : "win"); setTimeout(function(){ gmEnd(S, sc, sc); }, 500); }
+      if (!over) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function gmRebano(){
+    var S = gmShell("rebano"), cx = S.cx, W = 360, H = 520, sc = 0, t = 30, sp = .5, hole = [], P = [], last = performance.now(), over = false, flash = 0, combo = 0;
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 2; c++) hole.push({ x: 100 + c * 160, y: 150 + r * 130, k: null, age: 0, life: 0 });
+    gmHud(0, "30 s");
+    S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); var p = S.pos(e), best = null, bd = 9e9;
+      hole.forEach(function(h){ var d = Math.hypot(p[0] - h.x, p[1] - h.y + 18); if (h.k && d < 58 && d < bd){ best = h; bd = d; } });
+      if (!best) return;
+      if (best.k === "w"){ combo++; sc += 10 + Math.min(5, combo - 1) * 2; sfx("pop"); buzz(15); gmParts(P, best.x, best.y - 20, 10, "#fde047", 110); }
+      else { sc = Math.max(0, sc - 15); combo = 0; flash = .5; sfx("no"); buzz(60); gmParts(P, best.x, best.y - 20, 8, "#ffffff", 100); }
+      best.k = null; });
+    function frame(now){
+      if (!gmAct(S.run, "rebano")) return; var dt = Math.min(.04, (now - last) / 1000); last = now; t -= dt; sp -= dt; flash = Math.max(0, flash - dt);
+      if (sp <= 0){ sp = Math.max(.32, .75 - (30 - t) * .014); var libres = hole.filter(function(h){ return !h.k; }); if (libres.length){ var h = libres[Math.floor(Math.random() * libres.length)]; h.k = Math.random() < .72 ? "w" : "o"; h.age = 0; h.life = Math.max(.7, 1.25 - (30 - t) * .02); } }
+      hole.forEach(function(h){ if (h.k){ h.age += dt; if (h.age > h.life){ if (h.k === "w") combo = 0; h.k = null; } } });
+      gmHud(sc, Math.max(0, Math.ceil(t)) + " s");
+      cx.fillStyle = "#6fb04a"; cx.fillRect(0, 0, W, H); cx.fillStyle = "#5c9a3d"; for (var i = 0; i < 16; i++) cx.fillRect((i * 67) % W, (i * 91) % H, 30, 5);
+      hole.forEach(function(h){ cx.fillStyle = "#4a3320"; cx.beginPath(); cx.ellipse(h.x, h.y + 22, 46, 15, 0, 0, 6.3); cx.fill();
+        if (h.k){ var pop = Math.min(1, h.age * 7), out = h.life - h.age < .18 ? (h.life - h.age) / .18 : 1, sz = 62 * Math.min(pop, out); cx.save(); cx.beginPath(); cx.rect(h.x - 60, h.y - 80, 120, 112); cx.clip(); gmEmo(cx, h.k === "w" ? "🐺" : "🐑", h.x, h.y + 22 - sz * .55 * Math.min(pop, out), Math.max(4, sz)); cx.restore(); }
+        cx.fillStyle = "#6a4a2c"; cx.beginPath(); cx.ellipse(h.x, h.y + 28, 46, 11, 0, 0, Math.PI); cx.fill(); });
+      gmDrawParts(cx, P, dt); if (flash > 0){ cx.fillStyle = "rgba(255,255,255," + flash * .4 + ")"; cx.fillRect(0, 0, W, H); }
+      if (t <= 0){ over = true; sfx("win"); setTimeout(function(){ gmEnd(S, sc, sc); }, 400); }
+      if (!over) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function gmCedro(){
+    var S = gmShell("cedro"), cx = S.cx, W = 360, H = 520, seg = [], side = 0, sc = 0, tm = 1, over = false, P = [], last = performance.now(), chop = 0, started = false;
+    function nuevo(ult){ var r = Math.random(); return ult && ult !== 0 && r < .5 ? 0 : r < .4 ? 0 : r < .7 ? 1 : 2; }
+    for (var i = 0; i < 9; i++) seg.push(i < 3 ? 0 : nuevo(seg[i - 1]));
+    gmHud(0, "");
+    function fin(){ over = true; sfx("no"); buzz(80); gmParts(P, side ? 250 : 110, H - 120, 14, "#8a5a2b", 130); setTimeout(function(){ gmEnd(S, sc, sc * 4); }, 650); }
+    S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); if (over) return; started = true; side = S.pos(e)[0] < W / 2 ? 1 : 2; chop = .12;
+      if (seg[0] === side){ fin(); return; }
+      seg.shift(); seg.push(nuevo(seg[seg.length - 1])); sc++; tm = Math.min(1, tm + .055); sfx("n" + (sc % 8)); buzz(8); gmParts(P, W / 2, H - 120, 5, "#c8955a", 90);
+      if (seg[0] === side){ fin(); return; } });
+    function frame(now){
+      if (!gmAct(S.run, "cedro")) return; var dt = Math.min(.04, (now - last) / 1000); last = now; chop = Math.max(0, chop - dt);
+      if (started && !over){ tm -= dt * (.3 + sc * .004); if (tm <= 0){ tm = 0; over = true; sfx("no"); setTimeout(function(){ gmEnd(S, sc, sc * 4); }, 500); } }
+      gmHud(sc, "");
+      var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#cfe8f5"); g.addColorStop(1, "#8fc48a"); cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.fillStyle = "#6a9a4a"; cx.fillRect(0, H - 70, W, 70);
+      for (var i = 0; i < seg.length; i++){ var y = H - 70 - (i + 1) * 46; cx.fillStyle = i % 2 ? "#a8743c" : "#b9824a"; cx.fillRect(W / 2 - 34, y, 68, 47); cx.fillStyle = "rgba(0,0,0,.12)"; cx.fillRect(W / 2 - 34, y + 22, 68, 2);
+        if (seg[i]){ cx.fillStyle = "#3f7a3a"; var bx = seg[i] === 1 ? W / 2 - 34 - 84 : W / 2 + 34; cx.fillRect(bx, y + 10, 84, 22); cx.fillStyle = "#4f9348"; cx.beginPath(); cx.arc(seg[i] === 1 ? bx + 6 : bx + 78, y + 21, 18, 0, 6.3); cx.fill(); } }
+      if (side) gmEmo(cx, "🪓", side === 1 ? W / 2 - 64 : W / 2 + 64, H - 100, 34, (side === 1 ? 1 : -1) * (chop > 0 ? -.8 : .2));
+      gmEmo(cx, "🧔", side === 2 ? W / 2 + 118 : W / 2 - 118, H - 96, 46);
+      cx.fillStyle = "rgba(0,0,0,.25)"; cx.fillRect(30, 18, W - 60, 12); cx.fillStyle = tm < .3 ? "#ef4444" : "#f3c84b"; cx.fillRect(30, 18, (W - 60) * tm, 12);
+      if (!started) { cx.fillStyle = "rgba(0,0,0,.45)"; cx.font = "bold 17px sans-serif"; cx.textAlign = "center"; cx.fillText("Toca a un lado para empezar", W / 2, 70); }
+      gmDrawParts(cx, P, dt);
+      if (!over || chop > 0) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function gmArpa(){
+    var S = gmShell("arpa"), cx = S.cx, W = 360, H = 520, LX = [58, 140, 220, 302], LY = H - 96, N = [], P = [], sc = 0, combo = 0, nota = 0, perf = 0, buenas = 0, fall = 0, last = performance.now(), over = false, t = 0, fb = "", fbT = 0, v = 230;
+    var total = 40, tt = 1.1;
+    for (var i = 0; i < total; i++){ var ln = Math.floor(Math.random() * 4); if (i > 0 && Math.random() < .35) ln = N[i - 1].l; N.push({ l: ln, t: tt, st: 0, y: -40 }); tt += .46 + (Math.random() < .25 ? .22 : 0); }
+    gmHud(0, "");
+    S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); if (over) return; var x = S.pos(e)[0], ln = Math.max(0, Math.min(3, Math.floor((x - 14) / 83))), best = null, bd = 9e9;
+      N.forEach(function(n){ if (n.l === ln && !n.st){ var d = Math.abs(n.y - LY); if (d < bd){ bd = d; best = n; } } });
+      if (best && bd < 46){ best.st = bd < 16 ? 2 : 1; combo++; var g = (best.st === 2 ? 15 : 10) + Math.min(10, Math.floor(combo / 5) * 2); sc += g; fb = best.st === 2 ? "¡Perfecto!" : "¡Bien!"; fbT = .5; sfx("n" + (ln * 3 + (best.st === 2 ? 2 : 0))); buzz(10); gmParts(P, LX[ln], LY, best.st === 2 ? 14 : 7, best.st === 2 ? "#fde047" : "#c4b5fd", 120); }
+      else { combo = 0; sfx("flip"); fb = ""; } });
+    function frame(now){
+      if (!gmAct(S.run, "arpa")) return; var dt = Math.min(.04, (now - last) / 1000); last = now; t += dt; fbT = Math.max(0, fbT - dt);
+      N.forEach(function(n){ n.y = LY - (n.t - t) * v; if (!n.st && n.y > LY + 52){ n.st = -1; combo = 0; } });
+      gmHud(sc, combo >= 3 ? "🔥 x" + combo : "");
+      var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#241a4a"); g.addColorStop(1, "#4a2f7a"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      for (var i = 0; i < 4; i++){ cx.fillStyle = "rgba(255,255,255,.06)"; cx.fillRect(LX[i] - 36, 0, 72, H); cx.strokeStyle = "rgba(255,255,255,.35)"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(LX[i], 0); cx.lineTo(LX[i], H); cx.stroke(); }
+      cx.fillStyle = "#f3c84b"; cx.fillRect(10, LY - 3, W - 20, 6); cx.fillStyle = "rgba(243,200,75,.2)"; cx.fillRect(10, LY - 24, W - 20, 48);
+      N.forEach(function(n){ if (n.st > 0 || n.y < -50 || n.y > H + 40) return; var c = ["#f472b6", "#60a5fa", "#34d399", "#fbbf24"][n.l]; cx.fillStyle = c; cx.beginPath(); cx.arc(LX[n.l], n.y, 22, 0, 6.3); cx.fill(); cx.fillStyle = "rgba(255,255,255,.55)"; cx.beginPath(); cx.arc(LX[n.l] - 6, n.y - 7, 6, 0, 6.3); cx.fill(); });
+      if (fbT > 0){ cx.fillStyle = "rgba(255,255,255," + Math.min(1, fbT * 3) + ")"; cx.font = "bold 22px sans-serif"; cx.textAlign = "center"; cx.fillText(fb, W / 2, LY - 70); }
+      gmDrawParts(cx, P, dt);
+      if (!over && t > N[N.length - 1].t + 1.6){ over = true; sfx("win"); setTimeout(function(){ gmEnd(S, sc, sc); }, 500); }
+      if (!over) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
   $("vMore").addEventListener("click", function(e){ var id = GMI[masSub] ? masSub : null; if (!id) return; var b;
-    if ((b = e.target.closest("[data-gmgo]"))){ sfx("pop"); ({ torre: gmTorre, jonas: gmJonas, muros: gmMuros })[b.dataset.gmgo](); return; }
+    if ((b = e.target.closest("[data-gmgo]"))){ sfx("pop"); ({ torre: gmTorre, jonas: gmJonas, muros: gmMuros, pesca: gmPesca, rebano: gmRebano, cedro: gmCedro, arpa: gmArpa })[b.dataset.gmgo](); return; }
     if (e.target.closest("[data-gmback]")){ GM.run++; renderMore("juegos"); } });
 
   /* ---------- Escuchar: lectura en voz alta de estudios, arqueología y más ---------- */
@@ -3808,18 +3947,29 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     store.set("jStats", S);
   }
   function racha(){ var S = prS(); if (!S.rd) return 0; var d = diasEntre(S.rd, hoyStr()); return d <= 1 ? (S.rn || 0) : 0; }
-  var PR_JA = ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia"], PR_JE = ["trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas"];
+  var PR_JP = ["pares", "arca", "misiones", "torre", "jonas", "muros", "pesca", "rebano", "cedro", "arpa"], PR_JA = ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia"], PR_JE = ["trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas"];
+  function prLista(l){ return l === "p" ? PR_JP : l === "a" ? PR_JA : PR_JE; }
+  function prNom(l){ return l === "p" ? "Principiantes" : l === "a" ? "Aprendices" : "Experimentados"; }
   var PR_UM = {
+    p: { pares: [150, 400, 700, "puntos"], arca: [100, 200, 270, "puntos"], misiones: [60, 120, 170, "puntos"], torre: [80, 150, 250, "puntos"], jonas: [40, 90, 150, "puntos"], muros: [200, 500, 900, "puntos"], pesca: [60, 140, 240, "puntos"], rebano: [100, 200, 300, "puntos"], cedro: [100, 240, 440, "puntos"], arpa: [250, 500, 750, "puntos"] },
     a: { trio: [8, 12, 15, "de 16"], hecho: [30, 40, 50, "puntos"], sopa: [60, 75, 85, "puntos"], parejas: [40, 70, 90, "puntos"], quien: [10, 25, 45, "puntos"], puzzle: [30, 60, 100, "puntos"], trivia: [5, 7, 8, "de 10"] },
     e: { trivia: [6, 8, 10, "de 10"], crono: [30, 40, 50, "puntos"], donde: [40, 60, 72, "de 80"], genea: [4, 6, 8, "de 8"], libros: [40, 60, 80, "puntos"], sopa: [90, 105, 112, "puntos"], puzzle: [40, 80, 150, "puntos"], quien: [15, 35, 60, "puntos"], parejas: [40, 65, 85, "puntos"] }
   };
   function prKey(id, l){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return (l === "e" && g && g[5] === "ae" ? id + "_e" : id) + (JCHG.indexOf(id) >= 0 ? "_p" : ""); }
   function prNivelMed(id, l){ var U = PR_UM[l] && PR_UM[l][id]; if (!U) return 0; var v = JSCORE[prKey(id, l)]; if (v == null) return 0; return v >= U[2] ? 3 : v >= U[1] ? 2 : v >= U[0] ? 1 : 0; }
   function prMedallaDe(id, l){ return ["", "🥉", "🥈", "🥇"][prNivelMed(id, l)]; }
-  function prOros(l){ return (l === "a" ? PR_JA : PR_JE).filter(function(id){ return prNivelMed(id, l) === 3; }).length; }
-  function prJugados(l){ return (l === "a" ? PR_JA : PR_JE).filter(function(id){ return JSCORE[prKey(id, l)] != null; }).length; }
+  function prOros(l){ return prLista(l).filter(function(id){ return prNivelMed(id, l) === 3; }).length; }
+  function prJugados(l){ return prLista(l).filter(function(id){ return JSCORE[prKey(id, l)] != null; }).length; }
   function prMemo(){ return MEMO.filter(function(m){ return m.n >= 4; }).length; }
+  function msEst(){ var S = store.get("misiones", {}), t = 0; for (var k in S) t += S[k] || 0; return t; }
   var PR_TROF = {
+    p: [
+      ["p1", "Primer juego", "Juega cualquier juego de Principiantes", function(){ return prJugados("p") >= 1; }],
+      ["p2", "Constructor de torres", "Llega a 150 puntos en Torre de Babel", function(){ return prNivelMed("torre", "p") >= 2; }],
+      ["p3", "Cazador de estrellas", "Junta 12 estrellas en Misiones", function(){ return msEst() >= 12; }],
+      ["p4", "Tres de oro", "Gana 3 medallas de oro en Principiantes", function(){ return prOros("p") >= 3; }],
+      ["p5", "Una semana jugando", "Juega 7 días seguidos", function(S){ return (S.rmax || 0) >= 7; }]
+    ],
     a: [
       ["a1", "Primer paso", "Termina tu primer juego", function(S){ return (S.partidas || 0) >= 1 || Object.keys(JSCORE).length > 0; }],
       ["a2", "Una semana fiel", "Juega 7 días seguidos", function(S){ return (S.rmax || 0) >= 7; }],
@@ -3843,13 +3993,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   };
   var PR_EMO = { m: "🏅", t: "🏆", d: "💎", p: "🕊️" }, PR_NOM = { m: "Medallista", t: "Con trofeo", d: "Diamante", p: "Paloma dorada" };
   function prTrofeos(l){ var S = prS(); return PR_TROF[l].filter(function(t){ try{ return t[3](S); }catch(e){ return false; } }).map(function(t){ return t[0]; }); }
-  function prDiam(l){ return l === "a" ? prOros("a") === PR_JA.length : prOros("e") === PR_JE.length && prTrofeos("e").length === PR_TROF.e.length; }
+  function prDiam(l){ return l === "p" ? prOros("p") === PR_JP.length && prTrofeos("p").length === PR_TROF.p.length : l === "a" ? prOros("a") === PR_JA.length : prOros("e") === PR_JE.length && prTrofeos("e").length === PR_TROF.e.length; }
   function prPaloma(){ var S = prS(); return prDiam("a") && prDiam("e") && (S.rmax || 0) >= 100 && (S.retoPerf || 0) >= 30; }
-  function prTop(){ if (prPaloma()) return "p"; if (prDiam("a") || prDiam("e")) return "d"; if (prTrofeos("a").length || prTrofeos("e").length) return "t"; if (["a", "e"].some(function(l){ return (l === "a" ? PR_JA : PR_JE).some(function(id){ return prNivelMed(id, l) > 0; }); })) return "m"; return ""; }
+  function prTop(){ if (prPaloma()) return "p"; if (prDiam("a") || prDiam("e") || prDiam("p")) return "d"; if (prTrofeos("a").length || prTrofeos("e").length || prTrofeos("p").length) return "t"; if (["p", "a", "e"].some(function(l){ return prLista(l).some(function(id){ return prNivelMed(id, l) > 0; }); })) return "m"; return ""; }
   function prGanados(){
     var G = [];
-    ["a", "e"].forEach(function(l){ var N = l === "a" ? "Aprendices" : "Experimentados";
-      (l === "a" ? PR_JA : PR_JE).forEach(function(id){ var n = prNivelMed(id, l), g = GAMES.filter(function(x){ return x[0] === id; })[0]; for (var i = 1; i <= n; i++) G.push({ id: "m" + l + id + i, e: ["", "🥉", "🥈", "🥇"][i], t: "Medalla de " + ["", "bronce", "plata", "oro"][i], d: g[1] + " · " + N, k: "m" }); });
+    ["p", "a", "e"].forEach(function(l){ var N = prNom(l);
+      prLista(l).forEach(function(id){ var n = prNivelMed(id, l), g = GAMES.filter(function(x){ return x[0] === id; })[0]; for (var i = 1; i <= n; i++) G.push({ id: "m" + l + id + i, e: ["", "🥉", "🥈", "🥇"][i], t: "Medalla de " + ["", "bronce", "plata", "oro"][i], d: g[1] + " · " + N, k: "m" }); });
       prTrofeos(l).forEach(function(tid){ var t = PR_TROF[l].filter(function(x){ return x[0] === tid; })[0]; G.push({ id: "t" + tid, e: "🏆", t: "Trofeo: " + t[1], d: t[2], k: "t" }); });
       if (prDiam(l)) G.push({ id: "d" + l, e: "💎", t: "Diamante " + N, d: "Completaste el nivel " + N + " con oro en todo.", k: "d" });
     });
@@ -3932,6 +4082,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var R = store.get("reto", null), hecho = R && R.d === hoyStr() && R.res && R.res.length >= 5, n = prGanados().length, top = prTop(), rr = racha();
     var h = '<button type="button" class="rt-card' + (hecho ? " ok" : "") + '" data-mas="reto"><span class="rt-fire" aria-hidden="true">🔥<b>' + rr + '</b></span><span><b>Reto del día</b><small>' + (hecho ? "¡Listo por hoy! " + R.res.filter(Boolean).length + " de 5. Vuelve mañana." : "5 preguntas nuevas, las mismas para todos. Mantén tu racha.") + '</small></span><i aria-hidden="true">›</i></button>';
     h += '<button type="button" class="du-card" data-mas="duelo"><span class="rt-fire" aria-hidden="true">⚡</span><span><b>Duelo en vivo</b><small>Juega contra un amigo al mismo tiempo, con un código.</small></span><i aria-hidden="true">›</i></button>';
+    h += '<button type="button" class="du-card du-dos" data-mas="dos"><span class="rt-fire" aria-hidden="true">🤝</span><span><b>Dos jugadores, un solo celular</b><small>Compite cara a cara con quien tengas cerca. Sin internet.</small></span><i aria-hidden="true">›</i></button>';
     h += '<div class="jg-dos"><button type="button" class="jg-mini" data-mas="ranking"><span aria-hidden="true">📊</span><b>Ranking</b><small>' + (RKP ? rkSemPts() + " pts esta semana" : "Compite con otros") + '</small></button>';
     h += '<button type="button" class="jg-mini" data-mas="premios"><span aria-hidden="true">' + (PR_EMO[top] || "🏅") + '</span><b>Mis premios</b><small>' + (n ? n + (n === 1 ? " ganado" : " ganados") : "Gana tu primera medalla") + '</small></button></div>';
     return h;
@@ -3939,12 +4090,12 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   var PRTAB = "a";
   function renderPremios(){
     var el = $("vMore"); el.dataset.sec = "juego"; el.style.setProperty("--sc", "#a16207");
-    var S = prS(), l = PRTAB, N = l === "a" ? "Aprendices" : "Experimentados", L = l === "a" ? PR_JA : PR_JE, h = masHead("Mis premios", "juegos");
+    var S = prS(), l = PRTAB, N = prNom(l), L = prLista(l), h = masHead("Mis premios", "juegos");
     var pal = prPaloma();
     h += '<div class="pv-pal' + (pal ? " on" : "") + '"><span class="pv-pe" aria-hidden="true">🕊️</span><div><b>Paloma dorada</b><small>' + (pal ? "¡La tienes! El premio máximo de la app." : "El premio máximo. Necesitas los dos diamantes, 100 días de racha y 30 retos perfectos.") + '</small>' + (pal ? '' : '<div class="pv-req"><span class="' + (prDiam("a") ? "ok" : "") + '">💎 Aprendices</span><span class="' + (prDiam("e") ? "ok" : "") + '">💎 Experimentados</span><span class="' + ((S.rmax || 0) >= 100 ? "ok" : "") + '">🔥 ' + Math.min(100, S.rmax || 0) + '/100</span><span class="' + ((S.retoPerf || 0) >= 30 ? "ok" : "") + '">🟩 ' + Math.min(30, S.retoPerf || 0) + '/30</span></div>') + '</div></div>';
-    h += '<div class="seg jg-niv hs-seg" role="group" aria-label="Nivel"><button type="button" data-pv="a" aria-pressed="' + (l === "a") + '">Aprendices</button><button type="button" data-pv="e" aria-pressed="' + (l === "e") + '">Experimentados</button></div>';
+    h += '<div class="seg jg-niv hs-seg" role="group" aria-label="Nivel"><button type="button" data-pv="p" aria-pressed="' + (l === "p") + '">Principiantes</button><button type="button" data-pv="a" aria-pressed="' + (l === "a") + '">Aprendices</button><button type="button" data-pv="e" aria-pressed="' + (l === "e") + '">Experimentados</button></div>';
     var dia = prDiam(l), oros = prOros(l);
-    h += '<div class="pv-dia' + (dia ? " on" : "") + '"><span aria-hidden="true">💎</span><div><b>Diamante ' + N + '</b><small>' + (dia ? "¡Nivel completo!" : "Oro en los " + L.length + " juegos" + (l === "e" ? " y todos los trofeos" : "") + ". Llevas " + oros + " de " + L.length + " oros.") + '</small><div class="pv-bar"><i style="width:' + Math.round(oros / L.length * 100) + '%"></i></div></div></div>';
+    h += '<div class="pv-dia' + (dia ? " on" : "") + '"><span aria-hidden="true">💎</span><div><b>Diamante ' + N + '</b><small>' + (dia ? "¡Nivel completo!" : "Oro en los " + L.length + " juegos" + (l !== "a" ? " y todos los trofeos" : "") + ". Llevas " + oros + " de " + L.length + " oros.") + '</small><div class="pv-bar"><i style="width:' + Math.round(oros / L.length * 100) + '%"></i></div></div></div>';
     var tg = prTrofeos(l);
     h += '<h3 class="pv-h">Trofeos <small>' + tg.length + ' de ' + PR_TROF[l].length + '</small></h3><div class="pv-g">';
     PR_TROF[l].forEach(function(t){ var on = tg.indexOf(t[0]) >= 0; h += '<div class="pv-t' + (on ? " on" : "") + '"><span aria-hidden="true">' + (on ? "🏆" : "🔒") + '</span><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small></div>'; });
@@ -3961,8 +4112,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   }, true);
   setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 2500);
   /* ---------- Duelo en vivo (Firebase, sondeo cada 1,5 s) ---------- */
-  var DU = null, DU_PEND = null, DU_N = { trivia: 7, quien: 5, libros: 3, memoria: 8 }, DU_T = { trivia: 15, quien: 25 };
-  var DU_JN = { trivia: "Trivia", quien: "¿Quién soy?", libros: "Ordena los libros", memoria: "Memoria por turnos" };
+  var DU = null, DU_PEND = null, DU_N = { trivia: 7, quien: 5, libros: 3, memoria: 8, hecho: 6, crono: 6, trio: 6, estrellas: 3, simon: 3 }, DU_T = { trivia: 15, quien: 25, hecho: 15, crono: 12, trio: 15 }, DU_ACC = { estrellas: 1, simon: 1 };
+  var DU_JN = { trivia: "Trivia", quien: "¿Quién soy?", libros: "Ordena los libros", memoria: "Memoria por turnos", hecho: "Personaje y hecho", crono: "¿Qué pasó primero?", trio: "Objeto y personaje", estrellas: "Atrapa las estrellas", simon: "Repite la señal" };
   var DU_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function duNombre(){ return RKP ? RKP.n : store.get("duNombre", "") || (nombre && rkValido(nombre, 16) ? nombre : ""); }
   function duCodigo(){ var c = ""; for (var i = 0; i < 4; i++) c += DU_ABC[Math.floor(Math.random() * DU_ABC.length)]; return c; }
@@ -3971,6 +4122,10 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var r = seedRnd("duelo" + cod + j);
     if (j === "libros"){ var R = []; for (var k = 0; k < 3; k++){ var st = Math.floor(r() * 61), ids = []; for (var m = 0; m < 6; m++) ids.push(st + m); R.push({ ids: ids, pool: duShuffle(ids, r) }); } return R; }
     if (j === "memoria"){ var PJ = duShuffle(JUEGOS.parejas.map(function(x, i){ return i; }), r).slice(0, 8), C = []; PJ.forEach(function(pi, k){ C.push({ p: k, t: JUEGOS.parejas[pi][0], k: "n" }); C.push({ p: k, t: JUEGOS.parejas[pi][1], k: "h" }); }); return duShuffle(C, r); }
+    if (DU_ACC[j]) return [0, 1, 2];
+    if (j === "hecho"){ var Hh = JUEGOS.hechos; return duShuffle(Hh, r).slice(0, DU_N.hecho).map(function(x){ var nm = [], q = duShuffle(Hh, r); q.forEach(function(y){ if (y[0] !== x[0] && nm.indexOf(y[0]) < 0 && nm.length < 3) nm.push(y[0]); }); return { q: "«" + x[1] + "». ¿De quién se trata?", o: duShuffle([x[0]].concat(nm), r), a: x[0], r: x[2] }; }); }
+    if (j === "trio"){ var Tt = JUEGOS.trio; return duShuffle(Tt, r).slice(0, DU_N.trio).map(function(x){ var nm = [], q = duShuffle(Tt, r); q.forEach(function(y){ if (y[1] !== x[1] && nm.indexOf(y[1]) < 0 && nm.length < 3) nm.push(y[1]); }); return { q: "«" + x[0] + "» y «" + x[2] + "». ¿Qué personaje es?", o: duShuffle([x[1]].concat(nm), r), a: x[1], r: x[3] }; }); }
+    if (j === "crono"){ var Cr = JUEGOS.crono, out = []; for (var g = 0; g < 40 && out.length < DU_N.crono; g++){ var a = Math.floor(r() * Cr.length), b = Math.floor(r() * Cr.length); if (Math.abs(a - b) < 6) continue; var dup = out.some(function(z){ return z.a === Cr[Math.min(a, b)][0]; }); if (dup) continue; out.push({ q: "¿Qué ocurrió primero en la historia bíblica?", o: duShuffle([Cr[a][0], Cr[b][0]], r), a: Cr[Math.min(a, b)][0], r: Cr[Math.min(a, b)][1] }); } return out; }
     if (j === "trivia"){
       var T = JUEGOS.trivia, fac = [], dif = []; T.forEach(function(q, i){ (q.e ? dif : fac).push(i); });
       return duShuffle(fac, r).slice(0, 4).concat(duShuffle(dif, r).slice(0, 3)).map(function(i){ var q = T[i]; return { q: q.q, o: duShuffle(q.o, r), a: q.o[0], r: q.r }; });
@@ -4032,6 +4187,114 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (duSoyH()) setTimeout(function(){ fsReq("DELETE", duPath(DU && DU.c || "")).catch(function(){}); }, 90000);
   }
   function duEnviar(){ var f = duSoyH() ? { ph: DU.pts, ih: DU.i } : { pg: DU.pts, ig: DU.i }; return fsSet(duPath(DU.c), f, false).catch(function(){}); }
+  /* ---------- Dos jugadores en el mismo celular: Pulso y Trivia cara a cara ---------- */
+  var DOS = { f: "menu" };
+  function dosNom(){ var n = store.get("dosNom", ["Jugador 1", "Jugador 2"]); return [n[0] || "Jugador 1", n[1] || "Jugador 2"]; }
+  function dosLeer(){ var a = $("dosN1"), b = $("dosN2"); if (a && b){ var x = [rkLimpio(a.value).slice(0, 12) || "Jugador 1", rkLimpio(b.value).slice(0, 12) || "Jugador 2"]; store.set("dosNom", x); } return dosNom(); }
+  function renderDos(){
+    var el = $("vMore"); el.dataset.sec = "juego"; el.style.setProperty("--sc", "#0f766e"); clearInterval(DOS.tm); clearTimeout(DOS.to);
+    if (DOS.f === "menu" || !DOS.f){ DOS = { f: "menu" }; dosMenu(); return; }
+    if (DOS.f.indexOf("t") === 0 && !JUEGOS){ loadJuegos().then(function(){ if (masSub === "dos") renderDos(); }); el.innerHTML = masHead("Dos jugadores", "juegos") + '<p class="note">Cargando…</p>'; return; }
+    dosPaint();
+  }
+  function dosMenu(){
+    var N = dosNom(), el = $("vMore");
+    el.innerHTML = masHead("Dos jugadores", "juegos") + '<p class="sv-in">Dos personas, un solo celular o tablet. Compitan cara a cara: no necesitan internet ni códigos.</p>'
+      + '<div class="du-box"><label for="dosN1">Jugador 1</label><input id="dosN1" maxlength="12" autocomplete="off" value="' + esc(N[0]) + '"><label for="dosN2" style="margin-top:8px">Jugador 2</label><input id="dosN2" maxlength="12" autocomplete="off" value="' + esc(N[1]) + '"></div>'
+      + '<div class="du-jg"><button type="button" class="du-j" data-dosg="pulso"><span aria-hidden="true">💪</span><b>Pulso de dedos</b><small>Tira de la cuerda tocando tu lado lo más rápido que puedas. Pon el celular en la mesa, uno a cada lado.</small></button>'
+      + '<button type="button" class="du-j" data-dosg="trivia"><span aria-hidden="true">❓</span><b>Trivia cara a cara</b><small>5 preguntas para cada uno, por turnos. Se pasan el celular. Gana quien acierte más.</small></button></div>';
+  }
+  function dosGana(txt){ prStat("dos", 1); try{ colGanar(1, "Competencia en pareja"); }catch(e){} setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 800); }
+  function dosPaint(){
+    var el = $("vMore"), N = DOS.n || dosNom(), h = masHead("Dos jugadores", "juegos");
+    if (DOS.f === "pc"){ h += '<div class="dos-cnt"><small>' + esc(N[0]) + ' abajo · ' + esc(N[1]) + ' arriba</small><b id="dosC">3</b><p>¡Prepárense!</p></div>'; el.innerHTML = h; var c = 3; DOS.tm = setInterval(function(){ c--; var x = $("dosC"); if (c > 0){ if (x) x.textContent = c; try{ sfx("flip"); }catch(e){} } else { clearInterval(DOS.tm); DOS.f = "p"; DOS.d = 0; dosPaint(); } }, 800); return; }
+    if (DOS.f === "p"){
+      el.innerHTML = '<div class="dos-p" id="dosP"><button type="button" class="dos-s top" data-dp="2"><span>' + esc(N[1]) + '</span><small>¡Toca rápido!</small></button><div class="dos-mid"><i id="dosM"></i><b>👆 Llega al borde de tu lado</b></div><button type="button" class="dos-s bot" data-dp="1"><span>' + esc(N[0]) + '</span><small>¡Toca rápido!</small></button></div>'; dosPos(); return;
+    }
+    if (DOS.f === "pf"){
+      var w = DOS.d > 0 ? N[0] : N[1];
+      h += '<div class="du-res win"><div class="du-big" aria-hidden="true">🏆</div><h3>¡Ganó ' + esc(w) + '!</h3><p>Ganó el pulso de dedos.</p></div><button type="button" class="btn du-share" data-dosg="pulso">🔁 Revancha</button><button type="button" class="btn du-share alt" data-dosmenu>Elegir otro juego</button>';
+      el.innerHTML = h; return;
+    }
+    if (DOS.f === "tp"){ var q = DOS.Q[DOS.i], j = DOS.i % 2; h += '<div class="dos-pasa"><small>Pregunta ' + (Math.floor(DOS.i / 2) + 1) + ' de 5</small><h3>Turno de ' + esc(N[j]) + '</h3><p>Toma el celular. ' + esc(N[1 - j]) + ', no mires 🙈</p><button type="button" class="btn" data-dosver>Ver mi pregunta</button><div class="dos-sc"><span>' + esc(N[0]) + ' ' + DOS.s[0] + '</span><span>' + esc(N[1]) + ' ' + DOS.s[1] + '</span></div></div>'; el.innerHTML = h; return; }
+    if (DOS.f === "tq"){ var q2 = DOS.Q[DOS.i], j2 = DOS.i % 2, sel = DOS.sel;
+      h += '<div class="pz-top"><b>' + esc(N[j2]) + '</b><span>Pregunta ' + (Math.floor(DOS.i / 2) + 1) + ' de 5</span></div><p class="tv-q">' + esc(q2.q) + '</p><div class="tv-o">';
+      q2.o.forEach(function(o, k){ var c = sel != null ? (o === q2.a ? " good" : k === sel ? " bad" : "") : ""; h += '<button type="button" class="tv-b' + c + '" data-dot="' + k + '"' + (sel != null ? " disabled" : "") + '>' + esc(o) + '</button>'; });
+      h += '</div>' + (sel != null ? '<p class="tv-f">' + (q2.o[sel] === q2.a ? "¡Correcto!" : "La respuesta es: " + esc(q2.a)) + '</p>' : ''); el.innerHTML = h; return; }
+    if (DOS.f === "tf"){
+      var emp = DOS.s[0] === DOS.s[1], w2 = DOS.s[0] > DOS.s[1] ? N[0] : N[1];
+      h += '<div class="du-res ' + (emp ? "emp" : "win") + '"><div class="du-big" aria-hidden="true">' + (emp ? "🤝" : "🏆") + '</div><h3>' + (emp ? "¡Empate!" : "¡Ganó " + esc(w2) + "!") + '</h3><p>' + esc(N[0]) + ': ' + DOS.s[0] + ' de 5 · ' + esc(N[1]) + ': ' + DOS.s[1] + ' de 5</p></div><button type="button" class="btn du-share" data-dosg="trivia">🔁 Revancha</button><button type="button" class="btn du-share alt" data-dosmenu>Elegir otro juego</button>'; el.innerHTML = h; return;
+    }
+  }
+  function dosPos(){ var m = $("dosM"); if (!m) return; m.style.top = (50 + DOS.d / 24 * 46) + "%"; }
+  function dosIniciar(g){
+    DOS.n = dosLeer();
+    if (g === "pulso"){ DOS.f = "pc"; DOS.d = 0; dosPaint(); return; }
+    var T = JUEGOS.trivia, fac = [], dif = []; T.forEach(function(q, i){ (q.e ? dif : fac).push(i); });
+    function sh(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
+    var F = sh(fac), D = sh(dif), ids = [F[0], F[1], F[2], F[3], F[4], F[5], D[0], D[1], D[2], D[3]];
+    DOS.Q = ids.map(function(i){ var q = T[i]; return { q: q.q, o: sh(q.o), a: q.o[0], r: q.r }; });
+    DOS.i = 0; DOS.s = [0, 0]; DOS.sel = null; DOS.f = "tp"; dosPaint();
+  }
+  $("vMore").addEventListener("pointerdown", function(e){
+    if (masSub !== "dos" || DOS.f !== "p") return; var b = e.target.closest("[data-dp]"); if (!b) return; e.preventDefault();
+    DOS.d += b.dataset.dp === "1" ? 1 : -1; try{ sfx("pop"); }catch(x){} dosPos(); b.classList.add("hit"); setTimeout(function(){ b.classList.remove("hit"); }, 60);
+    if (Math.abs(DOS.d) >= 24){ DOS.f = "pf"; try{ sfx("win"); buzz(80); }catch(x){} dosGana(); dosPaint(); }
+  });
+  $("vMore").addEventListener("click", function(e){
+    if (masSub !== "dos") return; var b;
+    if ((b = e.target.closest("[data-dosg]"))){ e.stopPropagation(); if (b.dataset.dosg === "trivia" && !JUEGOS){ DOS.n = dosLeer(); loadJuegos().then(function(){ dosIniciar("trivia"); }); return; } dosIniciar(b.dataset.dosg); return; }
+    if (e.target.closest("[data-dosmenu]")){ e.stopPropagation(); DOS = { f: "menu" }; dosMenu(); return; }
+    if (e.target.closest("[data-dosver]")){ e.stopPropagation(); DOS.f = "tq"; DOS.sel = null; dosPaint(); return; }
+    if ((b = e.target.closest("[data-dot]")) && DOS.sel == null){ e.stopPropagation(); var q = DOS.Q[DOS.i], k = +b.dataset.dot, ok = q.o[k] === q.a; DOS.sel = k; if (ok) DOS.s[DOS.i % 2]++; try{ sfx(ok ? "ok" : "no"); buzz(ok ? 25 : 50); }catch(x){} dosPaint();
+      DOS.to = setTimeout(function(){ if (masSub !== "dos") return; DOS.i++; DOS.sel = null; if (DOS.i >= DOS.Q.length){ DOS.f = "tf"; if (DOS.s[0] !== DOS.s[1]) try{ sfx("win"); }catch(x){} dosGana(); } else DOS.f = "tp"; dosPaint(); }, 1500); }
+  }, true);
+  /* ---- Duelos de acción para Principiantes: Atrapa las estrellas y Repite la señal ---- */
+  function duAccion(){
+    var el = $("vMore"); if (masSub !== "duelo" || !DU) return;
+    var A = DU.A = DU.A || { r: 0, run: 0 }; A.run++; var run = A.run; clearInterval(A.tm); clearTimeout(A.to);
+    el.innerHTML = masHead("Duelo en vivo", "juegos") + '<div class="du-marc" id="duMarc"></div><div class="pz-top"><b>Ronda ' + (A.r + 1) + ' de 3 · ' + esc(DU_JN[DU.j]) + '</b><span id="duAs">0 pts</span></div><div class="dua-st dua-' + DU.j + '" id="duaSt"></div>';
+    duMarcador();
+    if (DU.j === "estrellas") duEstrellas(run); else duSimon(run);
+  }
+  function duAccVivo(run){ return DU && DU.A && DU.A.run === run && masSub === "duelo" && DU.fase === "juego"; }
+  function duAccFin(run, sc){
+    if (!duAccVivo(run)) return; var A = DU.A; clearInterval(A.tm); clearTimeout(A.to); sc = Math.max(0, Math.round(sc));
+    DU.pts += sc; DU.i++; A.r++; duEnviar(); duMarcador();
+    var st = $("duaSt"); if (st) st.insertAdjacentHTML("beforeend", '<div class="dua-fin"><b>+' + sc + '</b><small>' + (DU.i >= 3 ? "¡Terminaste!" : "Ronda lista") + '</small></div>');
+    try{ sfx(sc > 0 ? "ok" : "no"); }catch(e){}
+    A.to = setTimeout(function(){ if (!DU || DU.fase !== "juego" || masSub !== "duelo") return; if (DU.i >= 3){ DU.fase = "fin1"; DU.fin1T = Date.now(); duRevFin(); duRender(); } else duAccion(); }, 1500);
+  }
+  function duEstrellas(run){
+    var st = $("duaSt"), A = DU.A, r = seedRnd("duest" + DU.c + A.r), it = [], sc = 0, T = 10000, t0 = Date.now(), h = "";
+    for (var i = 0; i < 16; i++){ var u = r(); it.push({ t: 350 + i * 560 + Math.floor(r() * 180), x: 10 + r() * 78, y: 8 + r() * 76, k: u < .13 ? "g" : u < .32 ? "n" : "s", on: 0, done: 0 }); }
+    it.forEach(function(o, k){ h += '<button type="button" class="dua-o ' + o.k + '" data-k="' + k + '" style="left:' + o.x + '%;top:' + o.y + '%" hidden aria-label="' + (o.k === "n" ? "Nube" : "Estrella") + '">' + (o.k === "n" ? "☁️" : o.k === "g" ? "🌟" : "⭐") + '</button>'; });
+    st.innerHTML = h + '<i class="dua-bar"><b id="duaB"></b></i>';
+    st.addEventListener("pointerdown", function(e){
+      var b = e.target.closest(".dua-o"); if (!b || !duAccVivo(run)) return; var o = it[+b.dataset.k]; if (o.done) return; o.done = 1; b.hidden = true;
+      sc += o.k === "g" ? 30 : o.k === "n" ? -15 : 10; var s0 = Math.max(0, sc), as = $("duAs"); if (as) as.textContent = s0 + " pts";
+      try{ if (o.k === "n"){ sfx("no"); buzz(50); } else { sfx(o.k === "g" ? "star" : "pop"); } }catch(x){}
+    });
+    A.tm = setInterval(function(){
+      if (!duAccVivo(run)) return clearInterval(A.tm); var el = Date.now() - t0, bar = $("duaB"); if (bar) bar.style.width = Math.max(0, 100 - el / T * 100) + "%";
+      var bs = st.querySelectorAll(".dua-o"); it.forEach(function(o, k){ var v = !o.done && el >= o.t && el < o.t + 1500; if (bs[k] && bs[k].hidden === v) bs[k].hidden = !v; });
+      if (el >= T){ clearInterval(A.tm); duAccFin(run, sc); }
+    }, 50);
+  }
+  function duSimon(run){
+    var st = $("duaSt"), A = DU.A, r = seedRnd("dusim" + DU.c + A.r), n = 4 + A.r, seq = [], AN = ["🐘", "🦁", "🐑", "🐦"], pos = 0, sc = 0, ok = 0;
+    for (var i = 0; i < n; i++) seq.push(Math.floor(r() * 4));
+    st.innerHTML = '<p class="dua-msg" id="duaM">Mira con atención…</p><div class="dua-pads">' + AN.map(function(a, k){ return '<button type="button" class="dua-pad p' + k + '" data-p="' + k + '" aria-label="' + a + '">' + a + '</button>'; }).join("") + '</div>';
+    var pads = st.querySelectorAll(".dua-pad"), M = $("duaM");
+    function luz(k){ pads[k].classList.add("on"); try{ sfx("p" + k); }catch(e){} setTimeout(function(){ pads[k].classList.remove("on"); }, 380); }
+    seq.forEach(function(k, j){ setTimeout(function(){ if (duAccVivo(run)) luz(k); }, 700 + j * 720); });
+    setTimeout(function(){ if (!duAccVivo(run)) return; ok = 1; if (M) M.textContent = "¡Tu turno! Repite la secuencia"; A.to = setTimeout(function(){ duAccFin(run, sc); }, 20000); }, 700 + n * 720 + 200);
+    st.addEventListener("pointerdown", function(e){
+      var b = e.target.closest(".dua-pad"); if (!b || !ok || !duAccVivo(run)) return; var k = +b.dataset.p; luz(k);
+      if (k === seq[pos]){ pos++; sc += 10; var as = $("duAs"); if (as) as.textContent = sc + " pts"; if (pos === n){ ok = 0; sc += 20; duAccFin(run, sc); } }
+      else { ok = 0; try{ sfx("no"); buzz(60); }catch(x){} duAccFin(run, sc); }
+    });
+  }
   function duCrear(j, rvDe){
     var n = duNombre(); if (!n){ toast("Escribe tu nombre primero"); return; }
     var intento = 0;
@@ -4076,6 +4339,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     DU.Q = duPreguntas(DU.c, DU.j); DU.i = 0; DU.pts = 0; DU.rivT = Date.now(); DU.fase = "juego";
     if (DU.j === "libros"){ DU.L = { r: 0, next: 0, err: 0, t0: Date.now(), bad: null }; duRender(); return; }
     if (DU.j === "memoria"){ DU.mmLoc = null; DU.mmBusy = false; DU.firma = ""; duRender(); return; }
+    if (DU_ACC[DU.j]){ DU.A = { r: 0, run: 0 }; duAccion(); return; }
     duPregunta();
   }
   function duLibro(bk){
@@ -4151,6 +4415,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       h += '<button type="button" class="du-j" data-ducrear="quien"><span aria-hidden="true">🕵️</span><b>¿Quién soy?</b><small>5 personajes · las pistas aparecen solas · menos pistas, más puntos</small></button>';
       h += '<button type="button" class="du-j" data-ducrear="libros"><span aria-hidden="true">📚</span><b>Ordena los libros</b><small>3 rondas de carrera · gana el más rápido y sin errores</small></button>';
       h += '<button type="button" class="du-j" data-ducrear="memoria"><span aria-hidden="true">🃏</span><b>Memoria por turnos</b><small>8 parejas en el mismo tablero · si aciertas, sigues</small></button></div>';
+      h += '<h3 class="pv-h">Más juegos de duelo</h3><div class="du-jg">';
+      h += '<button type="button" class="du-j" data-ducrear="hecho"><span aria-hidden="true">🧩</span><b>Personaje y hecho</b><small>6 preguntas · ¿de quién se trata? · bono por rapidez</small></button>';
+      h += '<button type="button" class="du-j" data-ducrear="trio"><span aria-hidden="true">🔗</span><b>Objeto y personaje</b><small>6 preguntas · une cada objeto con su personaje</small></button>';
+      h += '<button type="button" class="du-j" data-ducrear="crono"><span aria-hidden="true">⏳</span><b>¿Qué pasó primero?</b><small>6 preguntas · elige el hecho más antiguo</small></button></div>';
+      h += '<h3 class="pv-h">Duelos para Principiantes <small>sin saber de Biblia</small></h3><div class="du-jg">';
+      h += '<button type="button" class="du-j" data-ducrear="estrellas"><span aria-hidden="true">⭐</span><b>Atrapa las estrellas</b><small>3 rondas de 10 s · toca estrellas, evita las nubes</small></button>';
+      h += '<button type="button" class="du-j" data-ducrear="simon"><span aria-hidden="true">🐘</span><b>Repite la señal</b><small>3 rondas · mira la secuencia de animales y repítela</small></button></div>';
       h += '<h3 class="pv-h">Unirme a un duelo</h3><div class="du-box du-row"><input id="duCod" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código del duelo"><button type="button" class="btn" data-duunir>Unirme</button></div>';
       h += '<p class="du-msg" id="duMsg" hidden></p><p class="note">Solo puedes jugar con quien tenga tu código. No hay chat ni se empareja con desconocidos.</p>';
       el.innerHTML = h; return;
@@ -4166,6 +4437,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       clearInterval(DU.tick); DU.tick = setInterval(function(){ n--; var c = $("duCnt"); if (n > 0){ if (c) c.textContent = n; } else { clearInterval(DU.tick); if (DU && masSub === "duelo") duEmpezar(); } }, 900);
       return;
     }
+    if (DU.fase === "juego" && DU_ACC[DU.j]){ duAccion(); return; }
     if (DU.fase !== "res") h += '<div class="du-marc" id="duMarc"></div>';
     if (DU.fase === "juego" && DU.j === "libros"){
       var L = DU.L, R = DU.Q[L.r];
@@ -4761,6 +5033,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (sub === "reto") return renderReto();
     if (sub === "premios") return renderPremios();
     if (sub === "duelo") return renderDuelo();
+    if (sub === "dos") return renderDos();
     if (sub === "historia") return renderHistoria();
     if (sub === "sopa") return renderSopa();
     if (sub === "puzzle") return renderPuzzle();
@@ -4773,7 +5046,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (sub === "crono") return renderCrono();
     if (sub === "donde") return renderDonde();
     if (sub === "genea") return renderGenea();
-    if (sub === "torre" || sub === "jonas" || sub === "muros") return gmIntro(sub);
+    if (GMI[sub]) return gmIntro(sub);
     if (sub === "pares") return renderPares();
     if (sub === "arca") return renderArca();
     if (sub === "misiones") return renderMisiones();
@@ -6237,6 +6510,53 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     return '<button type="button" class="alb-card col-card" data-colopen><span class="alb-mini">' + mini.map(function(o){ return o ? albSVG(o, false) : albSVG(COL[0], true); }).join("") + '</span><span class="alb-ct"><small>Gana medallones jugando</small><b>Mi colección de personajes</b><em>' + n + ' de ' + COL.length + (met ? ' · ' + Math.min(C.m, cos) + ' de ' + cos + ' medallones' : ' · ¡completa!') + '</em><span class="col-bar"><i style="width:' + pct + '%"></i></span></span><i aria-hidden="true">›</i></button>';
   }
   var COLV = { det: null, rev: 0 };
+  /* ---------- Regalo de Navidad y Año Nuevo: ruleta con un personaje al azar ---------- */
+  var REG = [
+    { id: "nav", m: 11, a: 25, b: 26, t: "¡Regalo de Navidad!", s: "Feliz Navidad", p: "Hoy nació el Salvador y tenemos un regalo para ti: un personaje de la Biblia para tu colección. Gira la ruleta y descubre cuál te toca." },
+    { id: "ny", m: 0, a: 1, b: 2, t: "¡Regalo de Año Nuevo!", s: "Feliz Año Nuevo", p: "Empiezas el año con Dios, y con un regalo: un personaje para tu colección. Gira la ruleta y mira quién te acompaña este año." }
+  ];
+  function regEvento(){ var n = new Date(); return REG.filter(function(r){ return n.getMonth() === r.m && n.getDate() >= r.a && n.getDate() <= r.b; })[0]; }
+  function regIni(){ var x = $("iniSplash"), y = $("iniBien"); return (x && x.offsetParent !== null && getComputedStyle(x).visibility !== "hidden" && getComputedStyle(x).opacity > 0) || (y && !y.hidden && getComputedStyle(y).display !== "none"); }
+  function regRevisar(){
+    try{
+      var ev = regEvento(); if (!ev || document.querySelector(".reg") || regIni()) return;
+      var key = ev.id + new Date().getFullYear(), R = store.get("regalos", {}); if (R[key]) return;
+      regAbrir(ev, key);
+    }catch(e){}
+  }
+  function regAbrir(ev, key){
+    var C = colSt(), pool = COL.filter(function(o){ return C.t.indexOf(o.id) < 0; });
+    var o = document.createElement("div"); o.className = "reg"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", ev.t);
+    o.innerHTML = '<div class="reg-box"><small>' + esc(ev.s) + '</small><h3>' + esc(ev.t) + '</h3><p>' + esc(ev.p) + '</p><div class="reg-win"><div class="reg-in" id="regIn"></div></div><button type="button" class="reg-b" id="regGo">🎁 ¡Girar la ruleta!</button></div>';
+    document.body.appendChild(o);
+    var box = o.querySelector(".reg-box"), inn = $("regIn"), win = o.querySelector(".reg-win"), prize, W = 104, N = 34, PI = 26, giro = false;
+    var peso = { b: 50, p: 30, o: 15, pt: 5 };
+    if (pool.length){ var tot = 0; pool.forEach(function(x){ tot += peso[x.met]; }); var r = Math.random() * tot; for (var i = 0; i < pool.length; i++){ r -= peso[pool[i].met]; if (r <= 0){ prize = pool[i]; break; } } prize = prize || pool[0]; }
+    var strip = []; for (var k = 0; k < N; k++) strip.push(COL[Math.floor(Math.random() * COL.length)]); if (prize) strip[PI] = prize;
+    inn.innerHTML = strip.map(function(x){ return '<div class="reg-it">' + albSVG(x, false) + '</div>'; }).join("");
+    function centro(i){ return -(i * W + W / 2 - win.clientWidth / 2 + 4); }
+    inn.style.transform = "translateX(" + centro(3) + "px)";
+    function cerrar(){ o.classList.add("out"); o.remove(); }
+    function fin(){
+      var Rg = store.get("regalos", {}); Rg[key] = 1; store.set("regalos", Rg);
+      var C2 = colSt();
+      if (prize){ if (C2.t.indexOf(prize.id) < 0) C2.t.push(prize.id); store.set("coleccion", C2); } else { C2.m += 5; store.set("coleccion", C2); }
+      try{ sfx("win"); buzz(80); }catch(e){}
+      box.innerHTML = '<div class="reg-res"><small>' + esc(ev.s) + '</small><h3>' + (prize ? "¡Te tocó " + esc(prize.n) + "!" : "¡Tu colección está completa!") + '</h3>' + (prize ? '<div class="reg-big">' + albSVG(prize, false) + '</div><p>' + esc(prize.d) + '</p>' : '<p>Ya tienes a todos los personajes. Te regalamos 5 medallones.</p>') + '<button type="button" class="reg-b" data-regver>Ver mi colección</button><button type="button" class="reg-b2" data-regok>Gracias, cerrar</button></div>';
+    }
+    $("regGo").onclick = function(){
+      if (giro) return; giro = true; this.disabled = true; this.textContent = "Girando…";
+      var fin0 = PI, dur = 4800, t0 = performance.now(), ult = -1;
+      inn.style.transition = "transform " + dur + "ms cubic-bezier(.12,.6,.1,1)"; inn.style.transform = "translateX(" + centro(fin0) + "px)";
+      var tk = setInterval(function(){ var p = Math.min(1, (performance.now() - t0) / dur), idx = Math.floor(3 + (fin0 - 3) * (1 - Math.pow(1 - p, 3.2))); if (idx !== ult){ ult = idx; try{ sfx("flip"); }catch(e){} } if (p >= 1) clearInterval(tk); }, 60);
+      setTimeout(fin, dur + 250);
+    };
+    o.addEventListener("click", function(e){
+      if (e.target.closest("[data-regver]")){ cerrar(); colAbrir(); return; }
+      if (e.target.closest("[data-regok]")){ cerrar(); }
+    });
+  }
+  setTimeout(regRevisar, 5200); document.addEventListener("visibilitychange", function(){ if (!document.hidden) setTimeout(regRevisar, 800); });
   function colAbrir(){
     var el = $("colSh");
     if (!el){
