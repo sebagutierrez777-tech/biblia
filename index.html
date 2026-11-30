@@ -3179,6 +3179,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     $("vMore").innerHTML = gHead(GMI[id].t) + '<div class="ms-hud"><span id="gmSc">0</span><span class="gm-mid" id="gmMid"></span><span id="gmBest"></span></div><div class="gm-stage" id="gmSt"><canvas id="gmCv"></canvas></div><button type="button" class="chip" data-gmback style="margin-top:12px">Salir</button>';
     var cv = $("gmCv"), r = Math.min(2, window.devicePixelRatio || 1); cv.width = W * r; cv.height = H * r; var cx = cv.getContext("2d"); cx.scale(r, r);
     var b = JSCORE[RK(id)]; if ($("gmBest")) $("gmBest").textContent = b != null ? "Récord " + b : "";
+    cv.addEventListener("pointerdown", function(e){ try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
     return { run: run, id: id, cv: cv, cx: cx, W: W, H: H, st: $("gmSt"), pos: function(e){ var q = cv.getBoundingClientRect(); return [(e.clientX - q.left) * W / q.width, (e.clientY - q.top) * H / q.height]; } };
   }
   function gmEnd(S, score, pts){
@@ -3231,7 +3232,12 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var S = gmShell("jonas"), cx = S.cx, W = 360, H = 520, LX = [90, 180, 270], lane = 1, px = LX[1], vidas = 3, dist = 0, peces = 0, obj = [], nextRow = 0, inv = 0, shake = 0, P = [], t = 0, last = performance.now(), over = false, flash = 0;
     function hearts(){ return "❤️".repeat(vidas) + "🖤".repeat(3 - vidas); }
     gmHud("0", hearts());
-    S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); var x = S.pos(e)[0]; if (x < W / 2) lane = Math.max(0, lane - 1); else lane = Math.min(2, lane + 1); sfx("flip"); });
+    var drag = false, moved = false, sx = 0, tx = LX[1];
+    function nl(x){ return x < 135 ? 0 : x < 225 ? 1 : 2; }
+    S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); drag = true; moved = false; sx = S.pos(e)[0]; });
+    S.cv.addEventListener("pointermove", function(e){ if (!drag) return; e.preventDefault(); var x = S.pos(e)[0]; if (!moved && Math.abs(x - sx) > 10) moved = true; if (moved){ tx = Math.max(LX[0], Math.min(LX[2], x)); var n = nl(tx); if (n !== lane){ lane = n; sfx("flip"); } } });
+    function soltarJ(e){ if (!drag) return; drag = false; if (!moved){ var x = S.pos(e)[0]; if (x < W / 2) lane = Math.max(0, lane - 1); else lane = Math.min(2, lane + 1); sfx("flip"); } tx = LX[lane]; moved = false; }
+    S.cv.addEventListener("pointerup", soltarJ); S.cv.addEventListener("pointercancel", function(){ drag = false; moved = false; tx = LX[lane]; });
     function fila(){
       var r = Math.random(), L = [0, 1, 2], libre = Math.floor(Math.random() * 3);
       L.forEach(function(l){ if (l === libre){ if (Math.random() < .7) obj.push({ l: l, y: -40, k: "pez" }); } else if (Math.random() < .62) obj.push({ l: l, y: -40, k: Math.random() < .5 ? "ola" : "roca" }); });
@@ -3239,7 +3245,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     function frame(now){
       if (!gmAct(S.run, "jonas")) return; var dt = Math.min(.04, (now - last) / 1000); last = now; t += dt;
       var v = Math.min(430, 190 + t * 5.5); dist += v * dt; nextRow -= v * dt; if (nextRow <= 0){ fila(); nextRow = 150 + Math.random() * 60 - Math.min(40, t); }
-      px += (LX[lane] - px) * Math.min(1, dt * 14); inv = Math.max(0, inv - dt); shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt * 2);
+      px += ((drag && moved ? tx : LX[lane]) - px) * Math.min(1, dt * 14); inv = Math.max(0, inv - dt); shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt * 2);
       var py = H - 110;
       for (var i = obj.length - 1; i >= 0; i--){ var o = obj[i]; o.y += v * dt; if (o.y > H + 50){ obj.splice(i, 1); continue; }
         if (!o.hit && Math.abs(o.y - py) < 34 && o.l === lane){ o.hit = true;
@@ -3270,11 +3276,12 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     function vel(){ return 250 + nivel * 28; }
     function corazones(){ return "❤️".repeat(vidas) + "🖤".repeat(3 - vidas); }
     muro(); gmHud("0", corazones());
-    function mover(e){ var x = S.pos(e)[0]; px = Math.max(0, Math.min(W - pw, x - pw / 2)); if (ball.on) ball.x = px + pw / 2; }
+    var tgt = px; function mover(e){ var x = S.pos(e)[0]; tgt = Math.max(0, Math.min(W - pw, x - pw / 2)); }
     S.cv.addEventListener("pointermove", function(e){ e.preventDefault(); mover(e); });
     S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); mover(e); if (ball.on){ ball.on = false; var v = vel(); ball.vx = v * .35 * (Math.random() < .5 ? -1 : 1); ball.vy = -Math.sqrt(v * v - ball.vx * ball.vx); sfx("pop"); } });
     function perder(){ vidas--; sfx("no"); buzz(60); shake = .3; gmHud(rotos, corazones()); if (vidas <= 0){ over = true; setTimeout(function(){ gmEnd(S, rotos, rotos * 10); }, 700); return; } ball.on = true; ball.vx = ball.vy = 0; ball.y = py - 8; ball.x = px + pw / 2; }
     function paso(dt){
+      px += (tgt - px) * Math.min(1, dt * 22);
       if (ball.on){ ball.x = px + pw / 2; ball.y = py - 8; return; }
       ball.x += ball.vx * dt; ball.y += ball.vy * dt; var r = ball.r;
       if (ball.x < r){ ball.x = r; ball.vx = Math.abs(ball.vx); } if (ball.x > W - r){ ball.x = W - r; ball.vx = -Math.abs(ball.vx); } if (ball.y < r){ ball.y = r; ball.vy = Math.abs(ball.vy); }
