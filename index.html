@@ -3174,9 +3174,44 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     GM.run++; var r = JSCORE[RK(id)];
     $("vMore").innerHTML = gHead(GMI[id].t) + '<div class="ms-in"><h3>' + esc(GMI[id].t) + '</h3><p>' + esc(GMI[id].d) + '</p><p class="ms-b">' + (r != null ? "Récord: " + r + " puntos" : "Sin récord todavía") + '</p><button type="button" class="btn" data-gmgo="' + id + '">¡Jugar!</button></div>';
   }
+  /* ---------- Música de fondo de los juegos (generada en el teléfono, sin archivos) ---------- */
+  var MU = { tm: null, key: "" }, MU_ST = {
+    arcade:  { bpm: 128, root: [60, 67, 57, 65], base: 72, w: "square",   v: .018, h1: [4,-1,5,4,6,-1,5,-1,4,-1,3,4,2,-1,3,-1], h2: [4,-1,5,6,7,-1,6,-1,5,-1,4,3,2,-1,1,-1], hat: 1, kick: 1 },
+    mar:     { bpm: 104, root: [57, 53, 60, 55], base: 69, w: "triangle", v: .04,  h1: [2,-1,4,-1,5,-1,4,2,3,-1,2,-1,0,-1,-1,-1], h2: [4,-1,5,-1,7,-1,5,4,3,-1,2,3,4,-1,-1,-1], hat: 1, kick: 0 },
+    marcha:  { bpm: 116, root: [60, 65, 67, 60], base: 72, w: "square",   v: .016, h1: [4,-1,4,-1,5,4,2,-1,0,-1,2,-1,4,-1,-1,-1], h2: [5,-1,5,-1,6,5,4,-1,2,-1,4,-1,5,-1,-1,-1], hat: 1, kick: 1 },
+    campo:   { bpm: 88,  root: [60, 65, 55, 60], base: 72, w: "triangle", v: .045, h1: [0,-1,2,-1,4,-1,2,-1,3,-1,2,-1,0,-1,-1,-1], h2: [4,-1,5,-1,4,-1,3,-1,2,-1,3,-1,4,-1,-1,-1], hat: 0, kick: 0 },
+    fiesta:  { bpm: 136, root: [60, 67, 57, 65], base: 72, w: "sawtooth", v: .012, h1: [7,-1,5,7,4,-1,5,-1,7,-1,5,4,2,4,5,-1], h2: [6,-1,4,6,7,-1,5,-1,4,-1,2,3,4,-1,2,-1], hat: 1, kick: 1 },
+    calma:   { bpm: 80,  root: [60, 65, 57, 67], base: 72, w: "sine",     v: .05,  h1: [0,-1,-1,2,-1,-1,4,-1,2,-1,-1,0,-1,-1,-1,-1], h2: [4,-1,-1,5,-1,-1,4,-1,2,-1,-1,3,-1,-1,-1,-1], hat: 0, kick: 0 }
+  }, MU_G = { torre: "arcade", jonas: "mar", muros: "marcha", pesca: "mar", rebano: "campo", cedro: "fiesta", pares: "campo", arca: "campo", misiones: "arcade" };
+  function muStop(){ if (MU.tm){ clearInterval(MU.tm); MU.tm = null; } MU.key = ""; }
+  function muIni(id, alive, estilo){
+    var st = MU_ST[estilo || MU_G[id] || "calma"]; muStop(); MU.key = id; var PENT = [0, 2, 4, 7, 9, 12, 14, 16], t0 = 0, step = 0, nx = 0, nb = null;
+    function ruido(){ if (!nb){ nb = AC.createBuffer(1, AC.sampleRate * .1, AC.sampleRate); var d = nb.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return nb; }
+    function nota(m, t, dur, w, v){ var o = AC.createOscillator(), g = AC.createGain(); o.type = w; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + .03); }
+    MU.tm = setInterval(function(){
+      if (!alive() || document.hidden){ if (!alive()) muStop(); return; }
+      if (!store.get("sonidoJ", true)) return;
+      try{
+        AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+        if (!nx || nx < AC.currentTime - .3) nx = AC.currentTime + .05;
+        var sp = 60 / (st.bpm * (1 + Math.min(.12, (step / 16) * .0035))) / 2;
+        while (nx < AC.currentTime + .14){
+          var k = step % 16, bar = Math.floor(step / 16), r = st.root[bar % 4], h = (Math.floor(bar / 4) % 2 ? st.h2 : st.h1)[k], t = nx;
+          if (h >= 0) nota(st.base + (r - 60) + PENT[h] - 12 * (r > 62 ? 1 : 0) * 0, t, sp * 1.6, st.w, st.v);
+          if (k % 4 === 0) nota(r - 12, t, sp * 3, "triangle", .075);
+          else if (st.kick && k % 8 === 6) nota(r - 5, t, sp * 1.2, "triangle", .05);
+          if (st.kick && k % 8 === 0){ var o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.0001, t + .16); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .2); }
+          if (st.hat && k % 2){ var n = AC.createBufferSource(), g2 = AC.createGain(), f = AC.createBiquadFilter(); n.buffer = ruido(); f.type = "highpass"; f.frequency.value = 6500; g2.gain.setValueAtTime(.022, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .05); n.connect(f); f.connect(g2); g2.connect(AC.destination); n.start(t); n.stop(t + .06); }
+          if (k === 0 && !(bar % 2)) nota(r + 7, t, sp * 14, "sine", .018);
+          nx += sp; step++;
+        }
+      }catch(e){}
+    }, 40);
+  }
   function gmShell(id){
     GM.run++; var run = GM.run, W = 360, H = 520;
     $("vMore").innerHTML = gHead(GMI[id].t) + '<div class="ms-hud"><span id="gmSc">0</span><span class="gm-mid" id="gmMid"></span><span id="gmBest"></span></div><div class="gm-stage" id="gmSt"><canvas id="gmCv"></canvas></div><button type="button" class="chip" data-gmback style="margin-top:12px">Salir</button>';
+    if (id !== "arpa") muIni(id, function(){ return gmAct(run, id) && !!$("gmCv"); });
     var cv = $("gmCv"), r = Math.min(2, window.devicePixelRatio || 1); cv.width = W * r; cv.height = H * r; var cx = cv.getContext("2d"); cx.scale(r, r);
     var b = JSCORE[RK(id)]; if ($("gmBest")) $("gmBest").textContent = b != null ? "Récord " + b : "";
     cv.addEventListener("pointerdown", function(e){ try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -3386,11 +3421,25 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     }
     requestAnimationFrame(frame);
   }
+  /* Acompañamiento suave de arpa: acordes Do-Sol-Lam-Fa en arpegio, mientras dura el juego */
+  function arpaMus(run, fin){
+    if (!store.get("sonidoJ", true)) return;
+    var CH = [[130.8, 196, 261.6, 329.6, 392], [98, 196, 246.9, 293.7, 392], [110, 220, 261.6, 329.6, 440], [87.3, 174.6, 261.6, 349.2, 440]], k = 0, tmr = setInterval(function(){
+      if (!gmAct(run, "arpa") || fin()){ clearInterval(tmr); return; }
+      try{
+        AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+        var c = CH[Math.floor(k / 8) % 4], f = [c[0], c[1], c[2], c[3], c[4], c[3], c[2], c[1]][k % 8], t0 = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, t0); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(k % 8 === 0 ? .045 : .026, t0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + .55);
+        o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + .6); k++;
+      }catch(e){}
+    }, 230);
+  }
   function gmArpa(){
     var S = gmShell("arpa"), cx = S.cx, W = 360, H = 520, LX = [58, 140, 220, 302], LY = H - 96, N = [], P = [], sc = 0, combo = 0, nota = 0, perf = 0, buenas = 0, fall = 0, last = performance.now(), over = false, t = 0, fb = "", fbT = 0, v = 230;
     var total = 40, tt = 1.1;
     for (var i = 0; i < total; i++){ var ln = Math.floor(Math.random() * 4); if (i > 0 && Math.random() < .35) ln = N[i - 1].l; N.push({ l: ln, t: tt, st: 0, y: -40 }); tt += .46 + (Math.random() < .25 ? .22 : 0); }
     gmHud(0, "");
+    muStop(); arpaMus(S.run, function(){ return over; });
     S.cv.addEventListener("pointerdown", function(e){ e.preventDefault(); if (over) return; var x = S.pos(e)[0], ln = Math.max(0, Math.min(3, Math.floor((x - 14) / 83))), best = null, bd = 9e9;
       N.forEach(function(n){ if (n.l === ln && !n.st){ var d = Math.abs(n.y - LY); if (d < bd){ bd = d; best = n; } } });
       if (best && bd < 46){ best.st = bd < 16 ? 2 : 1; combo++; var g = (best.st === 2 ? 15 : 10) + Math.min(10, Math.floor(combo / 5) * 2); sc += g; fb = best.st === 2 ? "¡Perfecto!" : "¡Bien!"; fbT = .5; sfx("n" + (ln * 3 + (best.st === 2 ? 2 : 0))); buzz(10); gmParts(P, LX[ln], LY, best.st === 2 ? 14 : 7, best.st === 2 ? "#fde047" : "#c4b5fd", 120); }
@@ -3410,6 +3459,29 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     }
     requestAnimationFrame(frame);
   }
+
+  /* Sonido y vibración en los juegos de nivel Aprendices/Experimentados: aciertos, errores y victoria */
+  (function(){
+    var VIEJOS = { memo: 1, sopa: 1, puzzle: 1, quien: 1, trivia: 1, libros: 1, parejas: 1, trio: 1, hecho: 1, crono: 1, donde: 1, genea: 1 }, prev = { g: 0, b: 0, w: 0, s: 0 }, sub = null, tm = 0, mo = null;
+    function cuenta(){ var m = $("vMore"); return { g: m.querySelectorAll(".good, .sp-c.f, .ok:not(.sr-ic), .found").length, b: m.querySelectorAll(".bad, .err, .error").length, w: m.querySelectorAll(".g-win").length, s: m.querySelectorAll(".sp-c.s, .pz-w.on, .sel").length }; }
+    function rev(){ tm = 0; if (!VIEJOS[masSub]) { sub = null; return; } var c = cuenta();
+      if (sub !== masSub){ sub = masSub; prev = c; return; }
+      if (c.w > prev.w){ sfx("win"); buzz([40, 50, 90]); }
+      else if (c.b > prev.b){ sfx("no"); buzz(60); }
+      else if (c.g > prev.g){ sfx("ok"); buzz(25); }
+      else if (c.s !== prev.s && c.s > 0){ sfx("flip"); buzz(8); }
+      prev = c; }
+    mo = new MutationObserver(function(){ if (!tm) tm = setTimeout(rev, 30); });
+    mo.observe($("vMore"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  })();
+  (function(){
+    var OLD = { memo: "calma", sopa: "calma", puzzle: "calma", quien: "calma", trivia: "calma", libros: "calma", parejas: "campo", trio: "calma", hecho: "calma", crono: "calma", donde: "calma", genea: "calma", pares: "campo", arca: "campo", misiones: "arcade" };
+    var tm = 0, mo = new MutationObserver(function(){ if (tm) return; tm = setTimeout(function(){ tm = 0;
+      var id = masSub, es = OLD[id];
+      if (es){ if (MU.key !== id && !GMI[id]) muIni(id, function(){ return masSub === id; }, es); }
+      else if (MU.key && !GMI[masSub]) muStop(); }, 60); });
+    mo.observe($("vMore"), { childList: true });
+  })();
   $("vMore").addEventListener("click", function(e){ var id = GMI[masSub] ? masSub : null; if (!id) return; var b;
     if ((b = e.target.closest("[data-gmgo]"))){ sfx("pop"); ({ torre: gmTorre, jonas: gmJonas, muros: gmMuros, pesca: gmPesca, rebano: gmRebano, cedro: gmCedro, arpa: gmArpa })[b.dataset.gmgo](); return; }
     if (e.target.closest("[data-gmback]")){ GM.run++; renderMore("juegos"); } });
