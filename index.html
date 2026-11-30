@@ -1215,6 +1215,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .leer-b.on,.leer-big.on{background:var(--rubric);border-color:var(--rubric);color:#fff}
 .leer-big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15px}
 .hz-w .leer-b{margin:0 14px 12px}
+.pr-gu summary{cursor:pointer;padding:2px 0}.pr-gu .pr-ol{margin:8px 0 0;padding-left:20px}.pr-gu li{margin:6px 0}
 </style>
 <style>
 /* Presentación y bienvenida */
@@ -3801,6 +3802,24 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + esc(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span>. ' + esc(p[2]) + (p[3] && p[3].length ? ' <span class="pr-ap">Apoyo: ' + predRefs(p[3]) + '.</span>' : "") + '</p>'; });
     h += '<p><b>Ilustración.</b> ' + esc(s.ilus) + '</p><p><b>Aplicación.</b> ' + esc(s.apl) + '</p><p><b>Llamado.</b> ' + esc(s.llamado) + '</p></div>';
     h += predDocHtml(s);
+    h += predGuia();
+    return h;
+  }
+  /* Guía de homilética: ideas del manual "La Biblia para la predicación" (SBU), redactadas con palabras propias */
+  function predGuia(){
+    var h = '<details class="pr-card pr-gu"><summary><b>Cómo trabajar este sermón en 6 pasos</b></summary><ol class="pr-ol">'
+      + '<li><b>Reconoce el tipo.</b> Si todo sale de un solo pasaje, es expositivo; si reúne textos de varios lugares sobre un tema, es temático-bíblico.</li>'
+      + '<li><b>Aclara el tema.</b> El título puede ser vago o enganchar con otra cosa; pregúntate de qué trata de verdad el mensaje.</li>'
+      + '<li><b>Define un solo objetivo.</b> Escríbelo así: «Después de oír esto, mis oyentes comprenderán… y serán desafiados a…». Es un clavo; los puntos son los martillazos sobre ese mismo clavo (Ec 12.11).</li>'
+      + '<li><b>Ponle carne al esqueleto.</b> Recuerda lo vivido sobre el tema, lee los versículos sin cargarte de textos, consulta comentarios y ensaya el mensaje en voz baja. Anota cada idea al instante.</li>'
+      + '<li><b>Armoniza.</b> Que ningún punto devore a los demás. Corta lo que sobra: no hace falta decir todo lo que sabes.</li>'
+      + '<li><b>Cierra con un desafío</b> ligado a tu objetivo y ora para que el Espíritu le dé vida (Ez 37.1-10).</li></ol></details>';
+    if (PR && PR.b >= 44 && PR.b <= 64) h += '<details class="pr-card pr-gu"><summary><b>Cómo predicar una carta del Nuevo Testamento</b></summary><ol class="pr-ol">'
+      + '<li><b>Mira la estructura:</b> saludo, acción de gracias, cuerpo doctrinal, exhortación práctica y despedida. Lo que falta también enseña (Gálatas no da gracias porque corrige).</li>'
+      + '<li><b>La enseñanza sostiene el mandato.</b> Primero la situación, luego la mirada desde la cruz y al final lo que toca hacer.</li>'
+      + '<li><b>Busca la analogía:</b> ¿qué situación de hoy se parece a la de aquella iglesia? Sin forzarla ni exagerarla.</li>'
+      + '<li><b>Sé concreto:</b> apunta a lo que dice el texto, no a generalidades, y mantén un tono pastoral con el evangelio claro.</li>'
+      + '<li><b>Pistas del texto:</b> repeticiones («por la fe…»), paralelismos, himnos y confesiones breves ayudan a ordenar el mensaje.</li></ol></details>';
     return h;
   }
   function predEns(s){
@@ -3872,7 +3891,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     h += '<div class="chap-nav pr-nav"><button type="button" data-ppas="-1"' + (ant ? "" : " disabled") + '><small>Pasaje anterior</small>' + (ant ? "‹ " + esc(META.books[b][0] + " " + ant.d[0] + ":" + ant.d[1]) : "") + '</button><button type="button" data-ppas="1"' + (sig ? "" : " disabled") + '><small>Siguiente pasaje</small>' + (sig ? esc(META.books[b][0] + " " + sig.d[0] + ":" + sig.d[1]) + " ›" : "") + '</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de pasaje.</p>';
     var mn = predMisNotas(b, P.d);
     if (mn.length && PR.tab !== "exe") h = '<div class="pr-mn"><b>Tus notas de este pasaje (' + mn.length + ')</b>' + mn.map(function(x){ return '<p><em>' + esc(refText(b, x[0], x[1])) + '</em> ' + esc(x[2]) + '</p>'; }).join("") + '<label class="pr-nt"><input type="checkbox" data-pnt' + (store.get("pdfNotas", true) ? " checked" : "") + '> Incluir mis notas en el PDF</label></div>' + h;
-    $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke. Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
+    $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke y en el manual de homilética de «La Biblia para la predicación» (SBU). Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
   }
 
   /* PDF de varias páginas a partir de HTML (sermón, clase, exégesis y otros estudios) */
