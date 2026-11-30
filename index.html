@@ -477,6 +477,7 @@ html[data-tone="noche"] .alb-card,html.dark .alb-card{background:linear-gradient
 .alb-det{text-align:center;padding:4px 4px 10px}.alb-big .alb-svg{width:180px;height:240px}.alb-det h3{margin:4px 0 6px;font-size:22px}.alb-det p{color:var(--ink);line-height:1.5;margin:0 0 12px}
 .alb-det.rev .alb-big{animation:albUp 1.1s cubic-bezier(.2,.8,.2,1) both}.alb-nuevo{font-weight:800;color:#a8740d;letter-spacing:.06em;text-transform:uppercase;font-size:13px!important;animation:albFade .6s .5s both}
 @keyframes albUp{0%{transform:translateY(40px) scale(.6);opacity:0;filter:brightness(2)}60%{transform:translateY(-6px) scale(1.06);opacity:1}100%{transform:none;filter:none}}@keyframes albFade{from{opacity:0}}
+.rg-sh{position:fixed;inset:0;z-index:99;background:rgba(20,24,40,.72);display:flex;align-items:center;justify-content:center;padding:18px}.rg-box{background:var(--bg,#fff);color:var(--tx,#222);border-radius:20px;padding:20px 18px;width:100%;max-width:340px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}.rg-box small{display:block;font-weight:700;opacity:.75}.rg-box b{display:block;font-size:19px;margin:4px 0}.rg-box p{margin:0 0 10px;font-size:14px;opacity:.85}.rg-w{position:relative;width:220px;height:232px;margin:6px auto 12px}.rg-p{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:26px;color:#c0392b;z-index:2;line-height:1}.rg-r{position:absolute;left:0;bottom:0;width:220px;height:220px;border-radius:50%;border:5px solid #3d2c0e;box-shadow:inset 0 0 0 3px #fff8}.rg-r i{position:absolute;left:50%;top:50%;margin:-14px 0 0 -14px;width:28px;height:28px;font-style:normal;font-size:22px;line-height:28px}.rg-card{background:linear-gradient(135deg,#fff3d6,#ffe0a3);border-color:#e9c766;color:#3d2c0e}.rg-ic{display:flex;align-items:center;justify-content:center;font-size:34px}
 .col .col-h{background:linear-gradient(135deg,#2f3e63,#4f6aa0 55%,#9db3dc)}.col-card{background:linear-gradient(135deg,#f4f7fc,#e3eaf6);border-color:#b9c7e0;color:#1f2b45}.col-card i{color:#3b5590}.col-bar{display:block;height:5px;border-radius:5px;background:#d4dcea;margin-top:5px;overflow:hidden}.col-bar i{display:block;height:100%;background:linear-gradient(90deg,#9db3dc,#3b5590)}.col-md{background:radial-gradient(circle at 35% 30%,#fff,#9db3dc 60%,#3b5590);font-size:13px;font-weight:800}.col-reglas{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;color:var(--muted);margin:4px 0 6px}.col-reglas b{color:var(--ink);font-size:13.5px}.col-sec.m-b{color:#9a5a26}.col-sec.m-p{color:#5f6976}.col-sec.m-o{color:#a8740d}.col-it.m-b:not(.lk){background:color-mix(in srgb,#f5dcc4 50%,var(--surface));border-color:#e0b48c}.col-it.m-p:not(.lk){background:color-mix(in srgb,#e7ebf0 70%,var(--surface));border-color:#bcc5cf}.col-met{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px!important}.col-met.m-b{color:#9a5a26}.col-met.m-p{color:#5f6976}.col-met.m-o{color:#a8740d}.col-toast{background:linear-gradient(135deg,#1f2b45,#3b5590)}.col-sec.m-pt{color:#44587d}.col-met.m-pt{color:#44587d}.col-it.m-pt:not(.lk){background:linear-gradient(135deg,#f3f7ff,#dfe9fb);border-color:#9fb4dc;box-shadow:0 0 0 1px #fff inset,0 2px 10px rgba(99,121,163,.25)}.col-mon{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin:8px 0}.col-sil{flex:0 0 52px;width:52px}.col-sil svg{width:100%;height:auto;display:block;opacity:.9}.col-mon b{display:block;font-size:14.5px;color:var(--ink)}.col-mon small{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}.col-coins{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.col-coins i{width:24px;height:24px;border-radius:50%;border:2px dashed #b9c7e0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}.col-coins i.on{border:2px solid #3b5590;background:radial-gradient(circle at 35% 30%,#fff,#9db3dc 55%,#3b5590);box-shadow:0 1px 3px rgba(31,43,69,.35)}
 .alb-toast{position:fixed;left:12px;right:12px;bottom:calc(var(--navh,64px) + 12px);z-index:80;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#3d2c0e,#7a5410);color:#fff6dc;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:albUp .6s both;transition:opacity .4s,transform .4s}.alb-toast.off{opacity:0;transform:translateY(20px)}.alb-toast b{display:block;font-size:14.5px}.alb-toast small{font-size:12.5px;opacity:.85}
 @media (prefers-reduced-motion:reduce){.alb-det.rev .alb-big,.alb-toast,.alb-nuevo{animation:none}}
@@ -2658,7 +2659,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function setNivel(l){ if (l === JLVL) return; JLVL = l; store.set("jNivel", l); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = null; renderJuegos(); }
   function renderJuegos(){
     var h = masHead("Juegos") + '<div class="seg jg-niv" role="group" aria-label="Nivel"><button type="button" data-jn="a" aria-pressed="' + (JLVL === "a") + '">Aprendices</button><button type="button" data-jn="e" aria-pressed="' + (JLVL === "e") + '">Experimentados</button></div>';
-    h += jgTop() + colCard();
+    h += jgTop() + regaloCard() + colCard();
     h += '<p class="sv-in">' + (JLVL === "a" ? "Para quienes recién comienzan a leer la Biblia. Juegos cortos, con personajes e historias conocidas." : "Para quienes ya conocen la Biblia. Más preguntas, más detalle y menos ayudas.") + '</p><div class="jg-l">';
     JORD[JLVL].forEach(function(id){ var g = GAMES.filter(function(x){ return x[0] === id; })[0], k = JK(id), v = JSCORE[k];
       var sc = id === "memo" ? (MEMO.filter(function(m){ return m.n >= 4; }).length + " memorizados") : JSCORE[RK(id)] != null ? "Récord: " + JSCORE[RK(id)] + " puntos" : "Sin récord todavía";
@@ -5441,6 +5442,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   }
   var ALBV = { det: null };
   document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-colopen]")) colAbrir(); });
+  document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-rgopen]")) regaloAbrir(); });
   function albCerrar(){ var el = $("albSh"); if (el) el.hidden = true; document.body.classList.remove("pred-on"); if ($("vFavs").classList.contains("on")) renderFavs(); }
   function albCofre(){
     var A = albSt(); if (!A.est) return;
@@ -5536,6 +5538,66 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (U && !menor){ if (v >= U[0]) { n++; mot = "Buen puntaje"; } if (v >= U[2]) { n++; mot = "¡Puntaje de oro!"; } }
     colGanar(n, mot);
   }
+
+  /* ---------- Regalo de Navidad y Año Nuevo: ruleta ---------- */
+  var RG_EV = [{ m: 11, d: 25, k: "nav", t: "Navidad", e: "🎄" }, { m: 0, d: 1, k: "an", t: "Año Nuevo", e: "🎆" }];
+  function regaloActivo(){
+    var n = new Date(), i, ev, f, dias;
+    for (i = 0; i < RG_EV.length; i++){
+      ev = RG_EV[i];
+      for (var y = n.getFullYear() - 1; y <= n.getFullYear(); y++){
+        f = new Date(y, ev.m, ev.d); dias = Math.floor((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - f) / 864e5);
+        if (dias >= 0 && dias <= 1){ var key = ev.k + y; if ((colSt().rg || []).indexOf(key) < 0) return { key: key, t: ev.t, e: ev.e }; }
+      }
+    }
+    return null;
+  }
+  function regaloPremio(){
+    var C = colSt(), fal = COL.filter(function(o){ return C.t.indexOf(o.id) < 0; });
+    if (!fal.length) return null;
+    var pesos = { b: 60, p: 28, o: 10, pt: 2 }, tiers = COL_ORD.filter(function(m){ return fal.some(function(o){ return o.met === m; }); }), tot = 0, r, met = tiers[0];
+    tiers.forEach(function(m){ tot += pesos[m]; }); r = Math.random() * tot;
+    for (var i = 0; i < tiers.length; i++){ r -= pesos[tiers[i]]; if (r <= 0){ met = tiers[i]; break; } }
+    var pool = fal.filter(function(o){ return o.met === met; }); return pool[Math.floor(Math.random() * pool.length)];
+  }
+  var RG_SEC = ["b", "p", "b", "o", "b", "p", "b", "pt"], RG_COL = { b: "#c98a52", p: "#b8c2d0", o: "#e9c94a", pt: "#8fd1e8" };
+  function regaloAbrir(){
+    var g = regaloActivo(); if (!g) return;
+    var el = $("rgSh"); if (el) el.remove();
+    el = document.createElement("div"); el.id = "rgSh"; el.className = "rg-sh"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Regalo de " + g.t);
+    var seg = RG_SEC.map(function(m, i){ return RG_COL[m] + " " + (i * 45) + "deg " + ((i + 1) * 45) + "deg"; }).join(",");
+    var ic = RG_SEC.map(function(m, i){ return '<i style="transform:rotate(' + (i * 45 + 22.5) + 'deg) translateY(-84px) rotate(' + (-(i * 45 + 22.5)) + 'deg)">' + (m === "pt" ? "💠" : "🎁") + '</i>'; }).join("");
+    el.innerHTML = '<div class="rg-box"><small>' + g.e + ' ¡Feliz ' + esc(g.t) + '!</small><b>Un regalo para tu colección</b><p>Gira la ruleta y recibe un personaje bíblico gratis.</p><div class="rg-w"><span class="rg-p" aria-hidden="true">▼</span><div class="rg-r" id="rgR" style="background:conic-gradient(' + seg + ')">' + ic + '</div></div><button type="button" class="btn alb-btn" id="rgGo">Girar la ruleta</button><button type="button" class="btn ghost" id="rgNo" style="width:100%">Ahora no</button></div>';
+    document.body.appendChild(el);
+    $("rgNo").onclick = function(){ el.remove(); };
+    $("rgGo").onclick = function(){
+      var b = this; b.disabled = true; $("rgNo").hidden = true;
+      var C = colSt(), o = regaloPremio(), r = $("rgR");
+      C.rg = (C.rg || []).concat([g.key]);
+      var met = o ? o.met : "b", idx = []; RG_SEC.forEach(function(m, i){ if (m === met) idx.push(i); });
+      var sec = idx[Math.floor(Math.random() * idx.length)] || 0, ang = 360 * 6 - (sec * 45 + 22.5 + (Math.random() * 24 - 12));
+      if (o) C.t.push(o.id); else C.m += 5;
+      store.set("coleccion", C);
+      void r.offsetWidth; r.style.transition = "transform 4.6s cubic-bezier(.12,.6,.1,1)"; r.style.transform = "rotate(" + ang + "deg)";
+      try{ if (navigator.vibrate) navigator.vibrate(30); }catch(e){}
+      setTimeout(function(){
+        el.remove();
+        if (o){ colAbrir(); COLV.det = o.id; COLV.rev = 1; colPintar(); COLV.rev = 0;
+          if (o.met === "pt") setTimeout(function(){ prLogro({ k: "t", e: "💠", t: "¡Te tocó " + o.n + " en platino!", d: "Uno de los personajes más importantes de toda la Biblia ya es parte de tu colección." }); }, 900); }
+        else prLogro({ k: "t", e: "🕊️", t: "¡Ya tienes todos los personajes!", d: "Como regalo te dimos 5 medallones." });
+        if (masSub === "juegos") try{ renderJuegos(); }catch(e){}
+      }, 4900);
+    };
+  }
+  function regaloAvisar(){
+    var g = regaloActivo(); if (!g || $("rgSh")) return;
+    if (document.querySelector(".pr-cel") || prCola.length){ if ((regaloAvisar.n = (regaloAvisar.n || 0) + 1) < 12) setTimeout(regaloAvisar, 4000); return; }
+    var K = "rgAv" + g.key; if (sessionStorage.getItem(K)) return; try{ sessionStorage.setItem(K, "1"); }catch(e){}
+    prLogro({ k: "t", e: "🎁", t: "¡Tienes un regalo de " + g.t + "!", d: "Gira la ruleta y recibe un personaje bíblico gratis para tu colección.", go: regaloAbrir, gol: "Abrir mi regalo" });
+  }
+  setTimeout(regaloAvisar, 5000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) setTimeout(regaloAvisar, 1200); });
+  function regaloCard(){ var g = regaloActivo(); return g ? '<button type="button" class="alb-card rg-card" data-rgopen><span class="alb-mini rg-ic">🎁</span><span class="alb-ct"><small>' + esc(g.t) + '</small><b>Tienes un regalo</b><em>Toca para girar la ruleta</em></span></button>' : ""; }
   function colCard(){
     var C = colSt(), n = C.t.length, met = colSig(C), cos = met ? COL_COSTO[met] : 0, pct = met ? Math.min(100, Math.round(C.m / cos * 100)) : 100;
     var mini = COL.filter(function(o){ return C.t.indexOf(o.id) >= 0; }).slice(-3); while (mini.length < 3) mini.push(null);
