@@ -4464,7 +4464,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     $("vMore").querySelectorAll("[data-mmodo]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.mmodo === "gal")); });
     var h = '<button type="button" class="chip" data-mmodo="gal">‹ Todos los mapas</button><h3 class="mp-tt">' + esc(t.t) + '</h3><p class="note" style="padding:0 0 8px">' + esc(t.s) + ' · ' + esc(t.r) + '</p>' + mapEstHtml() + '<div id="mapa" role="region" aria-label="' + esc(t.t) + '"></div><div id="mpSel"></div><ol class="mp-ol' + (t.tribus ? " tri" : "") + '">';
     t.p.forEach(function(p, i){ h += '<li><button type="button" data-tp="' + i + '"' + (t.tribus ? ' style="--tc:' + MTRIBU[i % MTRIBU.length] + '"' : "") + '><span class="mp-n">' + (t.tribus ? "" : i + 1) + '</span><b>' + esc(p[0]) + '</b><small>' + esc(refText(p[3], p[4] - 1, p[5] - 1)) + '</small></button></li>'; });
-    h += '</ol>' + (t.nota ? '<p class="note">' + esc(t.nota) + '</p>' : "") + '<p class="note" style="padding-top:0">Ubicaciones aproximadas. Costas y ríos: Natural Earth.</p>';
+    h += '</ol>' + (t.nota ? '<p class="note">' + esc(t.nota) + '</p>' : "") + (t.fuente ? '<p class="note" style="padding-top:0">' + esc(t.fuente) + '</p>' : "") + '<p class="note" style="padding-top:0">Ubicaciones aproximadas. Costas y ríos: Natural Earth.</p>';
     $("mpMain").innerHTML = h;
     mapGestos($("mapa")); mapDraw();
   }
