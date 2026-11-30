@@ -3642,6 +3642,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   var PDF_CSS = ".doc,.doc *{all:revert;box-sizing:border-box}*{box-sizing:border-box}.doc{width:816px;padding:0 64px;font-family:Georgia,'Times New Roman',serif;color:#1f2633;font-size:15px;line-height:1.55;background:#fff}.doc p{margin:0}"
     + ".banda{margin:0 -64px 0;padding:30px 64px 26px;background:#24407a;color:#fff}.banda .k{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.16em;font-weight:700;color:#c9d6f2}.banda h1{font-size:31px;line-height:1.15;margin:10px 0 14px;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff}"
     + ".cita{margin:22px 0 0;padding:16px 26px;text-align:center;font-size:17px;font-style:italic;line-height:1.55;color:#24407a;border-top:1px solid #d8deea;border-bottom:1px solid #d8deea}.cita small{display:block;margin-top:6px;font-style:normal;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;letter-spacing:.08em;color:#6a7386}"
+    + ".apo{margin:18px 0 0;padding:14px 18px;border-left:4px solid #8a6d1f;background:#fbf8ef;border-radius:0 10px 10px 0}.apo .lab{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#8a6d1f;margin-bottom:8px}.apo .it{margin-top:10px;overflow:hidden}.apo .it img{float:right;width:190px;margin:0 0 6px 14px;border-radius:6px}.apo .it b{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5c4713}.apo .it small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;color:#7a6a3a}.apo .it p{margin:2px 0 0;font-size:13px;line-height:1.5}.apo .cr{font-family:Arial,Helvetica,sans-serif;font-size:9.5px;color:#7a6a3a}"
     + ".dctr{margin:18px 0 0;padding:14px 18px;border-left:4px solid #24407a;background:#f7f8fb;border-radius:0 10px 10px 0}.dctr .it{margin-top:8px}.dctr .it b{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#24407a}.dctr .fu{margin-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;color:#6b7383}.idea{margin:18px 0 0;padding:14px 18px;background:#f1f4fa;border-radius:10px}.lab{display:block;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#24407a;margin-bottom:4px}"
     + ".sec{display:flex;align-items:center;gap:12px;margin:28px 0 12px;font-family:Arial,Helvetica,sans-serif}.sec b{width:30px;height:30px;border-radius:50%;background:#24407a;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}.sec span{font-size:17px;font-weight:700;color:#1f2633;letter-spacing:.02em}.sec i{flex:1;height:1px;background:#cfd6e4}"
     + ".par{margin:0 0 12px}.pt{display:grid;grid-template-columns:34px 1fr;gap:12px;margin:0 0 12px;padding:12px 14px;border:1px solid #dfe4ee;border-radius:10px}.pt .n{width:30px;height:30px;border-radius:8px;background:#e7ecf7;color:#24407a;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}.pt h3{margin:0 0 4px;font-size:16px;line-height:1.3}.pt h3 em{font-style:normal;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:600;color:#6a7386;margin-left:6px}.ap{margin-top:6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#55607a}"
@@ -3744,7 +3745,29 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     h += '<div class="cierre">Exportado desde la Biblia Multiversión. El texto de cada versículo está en ' + esc(ver(cur.v).name) + '.</div>';
     docPDF(h, "mis-notas-" + new Date().toISOString().slice(0, 10), btn, { cab: ["Mis notas y resaltados", hoy], pie: "Biblia Multiversión · Mi Biblia" });
   }
+  function predFotoURL(src, cb){ if (!src) return cb(""); var im = new Image(); im.onload = function(){ try{ var c = document.createElement("canvas"), w = Math.min(im.naturalWidth, 480); c.width = w; c.height = Math.round(im.naturalHeight * w / im.naturalWidth); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", .8)); }catch(e){ cb(""); } }; im.onerror = function(){ cb(""); }; im.src = src; }
+  function predApoyo(b, P, cb){
+    function armar(){
+      var it = [], d = P.d, i0 = d[0] * 1000 + d[1], i1 = d[2] * 1000 + d[3];
+      (HIST ? HIST.hallazgos : []).forEach(function(x){ var ok = (x.r || []).some(function(r){ var k = r[1] * 1000 + r[2]; return r[0] === b && k >= i0 && k <= i1; }); if (ok) it.push({ t: x.t, w: x.w, d: x.d, f: x.img || "", cr: x.cred || "", r: x.r.filter(function(r){ return r[0] === b; }) }); });
+      if (P.l && P.l.f) it.unshift({ t: P.l.t, w: "Lugar y contexto", d: P.l.d, f: P.l.f, cr: P.l.cr || "", r: [] });
+      if (!it.length) return cb("");
+      var k = 0, H = '<div class="apo"><span class="lab">REFERENCIAS BÍBLICAS Y APOYO · ARQUEOLOGÍA Y CONTEXTO</span>';
+      (function sig(){
+        if (k >= it.length) return cb(H + '</div>');
+        var x = it[k++];
+        predFotoURL(x.f, function(u){
+          H += '<div class="it">' + (u ? '<img src="' + u + '" alt="">' : '') + '<b>' + esc(x.t) + '</b><small>' + esc(x.w) + '</small><p>' + esc(x.d) + '</p>' + (x.r.length ? '<small>Pasajes: ' + x.r.map(function(r){ return esc(refText(r[0], r[1] - 1, r[2] - 1)); }).join(" · ") + '</small>' : '') + (u && x.cr ? '<span class="cr">Foto: ' + esc(x.cr) + '</span>' : '') + '</div>';
+          sig();
+        });
+      })();
+    }
+    if (HIST) armar(); else getJSON("historia.json").then(function(j){ HIST = j; armar(); }, function(){ armar(); });
+  }
   function predPDF(btn){
+    var b0 = PR.b, P0 = PR.P; if (btn){ btn.disabled = true; btn.textContent = "Preparando…"; } predApoyo(b0, P0, function(apoyo){ predPDF2(btn, apoyo); });
+  }
+  function predPDF2(btn, apoyo){
     var b = PR.b, P = PR.P, s = PR.s, ref = META.books[b][0] + " " + predRango(P), e = s.ens, h = "";
     var cita = (s.cita || "").replace(/\s*[^»]*$/, ""), citaRef = s.clave || "";
     h += '<div class="banda"><div class="k">PREPARA TU PRÉDICA · SERMÓN, CLASE Y EXÉGESIS</div><h1>' + esc(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span></div></div>';
@@ -3756,7 +3779,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     h += '<div class="fila"><span class="lab">ILUSTRACIÓN</span><p>' + esc(s.ilus) + '</p></div>';
     h += '<div class="fila"><span class="lab">APLICACIÓN</span><p>' + esc(s.apl) + '</p></div>';
     h += '<div class="fila ult"><span class="lab">LLAMADO</span><p>' + esc(s.llamado) + '</p></div>';
-    h += predDocPDF(s);
+    h += predDocPDF(s) + (apoyo || "");
     var mnp = store.get("pdfNotas", true) ? predMisNotas(b, P.d) : [];
     if (mnp.length) h += notasHTML(b, mnp);
     h += '<div class="notas"><span class="lab">MIS NOTAS</span><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
