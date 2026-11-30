@@ -1216,6 +1216,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .leer-big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15px}
 .hz-w .leer-b{margin:0 14px 12px}
 .pr-gu summary{cursor:pointer;padding:2px 0}.pr-gu .pr-ol{margin:8px 0 0;padding-left:20px}.pr-gu li{margin:6px 0}
+#vMore:has(.jg-niv){touch-action:pan-y}
 </style>
 <style>
 /* Presentación y bienvenida */
@@ -2817,6 +2818,25 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function JK(id){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return JLVL === "e" && g && g[5] === "ae" ? id + "_e" : id; }
   function gHead(t){ return masHead(t, "juegos").replace("</h2>", ' <small class="jg-lv ' + JLVL + '">' + (JLVL === "e" ? "Experimentados" : JLVL === "p" ? "Principiantes" : "Aprendices") + '</small></h2>'); }
   function setNivel(l){ if (l === JLVL) return; JLVL = l; store.set("jNivel", l); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = null; renderJuegos(); }
+
+  /* Deslizar con el dedo entre Principiantes, Aprendices y Experimentados */
+  (function(){
+    var ORD = ["p", "a", "e"], x0 = 0, y0 = 0, dx = 0, modo = 0, kids = [], t0 = 0;
+    function hijos(){ return [].slice.call($("vMore").children).filter(function(c){ return !c.classList.contains("mas-h") && !c.classList.contains("jg-niv"); }); }
+    function ok(){ return masSub === "juegos" && $("vMore").querySelector(".jg-niv"); }
+    function pon(v, op, tr){ kids.forEach(function(c){ c.style.transition = tr || "none"; c.style.transform = v ? "translateX(" + v + "px)" : ""; c.style.opacity = op == null ? "" : op; }); }
+    var vm = $("vMore");
+    vm.addEventListener("touchstart", function(e){ if (!ok() || e.touches.length !== 1) { modo = -1; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; modo = 0; kids = hijos(); t0 = Date.now(); }, { passive: true });
+    vm.addEventListener("touchmove", function(e){ if (modo < 0 || !ok()) return; var t = e.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
+      if (!modo){ if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.4) modo = 1; else if (Math.abs(my) > 12) { modo = -1; return; } else return; }
+      var i = ORD.indexOf(JLVL), lim = (mx < 0 && i === ORD.length - 1) || (mx > 0 && i === 0); dx = mx; pon(mx * (lim ? .18 : .55), 1 - Math.min(.5, Math.abs(mx) / 500)); }, { passive: true });
+    function fin(){ if (modo !== 1){ modo = 0; return; } modo = 0; var i = ORD.indexOf(JLVL), rap = Math.abs(dx) / Math.max(1, Date.now() - t0) > .35, ir = (Math.abs(dx) > 70 || (rap && Math.abs(dx) > 30)) ? (dx < 0 ? 1 : -1) : 0, n = ORD[i + ir];
+      if (!ir || !n){ pon(0, 1, "transform .22s ease, opacity .22s ease"); setTimeout(function(){ kids.forEach(function(c){ c.style.transition = ""; c.style.transform = ""; c.style.opacity = ""; }); }, 240); return; }
+      pon(ir > 0 ? -60 : 60, 0, "transform .14s ease-in, opacity .14s ease-in"); try{ buzz(8); sfx("flip"); }catch(e){}
+      setTimeout(function(){ setNivel(n); var nk = hijos(); nk.forEach(function(c){ c.style.transition = "none"; c.style.transform = "translateX(" + (ir > 0 ? 60 : -60) + "px)"; c.style.opacity = "0"; });
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ nk.forEach(function(c){ c.style.transition = "transform .24s cubic-bezier(.2,.8,.2,1), opacity .24s ease"; c.style.transform = ""; c.style.opacity = ""; }); setTimeout(function(){ nk.forEach(function(c){ c.style.transition = ""; }); }, 280); }); }); }, 150); }
+    vm.addEventListener("touchend", fin, { passive: true }); vm.addEventListener("touchcancel", fin, { passive: true });
+  })();
   function renderJuegos(){
     var h = masHead("Juegos") + '<div class="seg jg-niv" role="group" aria-label="Nivel"><button type="button" data-jn="p" aria-pressed="' + (JLVL === "p") + '">Principiantes</button><button type="button" data-jn="a" aria-pressed="' + (JLVL === "a") + '">Aprendices</button><button type="button" data-jn="e" aria-pressed="' + (JLVL === "e") + '">Experimentados</button></div>';
     h += jgTop() + regaloCard() + colCard();
