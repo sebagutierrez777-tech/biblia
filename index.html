@@ -446,6 +446,7 @@ nav button[data-tab="vRead"][aria-current="page"]{color:var(--at);border-top-col
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
 @media (max-width:420px){.chap-head h1{font-size:25px}.books{grid-template-columns:repeat(2,1fr)}}
 .mas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 20px}
+.cree-t{display:flex;align-items:center;gap:8px}.cree-t img{width:26px;height:26px;object-fit:contain;flex:none}
 .mas-it{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:left}
 .mas-it .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--at-soft,var(--rubric-soft));color:var(--at,var(--rubric))}
 .mas-it.nt .ic{background:var(--nt-soft,var(--rubric-soft));color:var(--nt,var(--rubric))}
@@ -2517,7 +2518,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   var CREE_V = [["Nuestra visión", "Reconciliar al mundo con Cristo por el poder del Espíritu Santo."], ["Nuestra misión", "Ser un movimiento que exalta a Cristo, busca la santidad, está lleno del Espíritu, se abre a todas las naciones, hace discípulos, planta iglesias y siente pasión por la unión cristiana."], ["Valores centrales", "La oración, la cosecha, el desarrollo del liderazgo, la mayordomía bíblica y el servicio."]];
   function renderCree(){
     var el = $("vMore"); el.dataset.sec = "biblio";
-    var h = masHead("Lo que creemos") + '<p class="sv-in">La declaración de fe de la Iglesia de Dios de la Profecía, explicada con palabras sencillas y con los versículos donde se apoya.</p>';
+    var h = masHead("Lo que creemos").replace("<h2>", '<h2 class="cree-t"><img src="logo-emblema.png" alt="" width="26" height="26">') + '<p class="sv-in">La declaración de fe de la Iglesia de Dios de la Profecía, explicada con palabras sencillas y con los versículos donde se apoya.</p>';
     CREE.forEach(function(s, i){ h += '<details class="dic tc" style="--c:' + HUES[i % HUES.length] + '"' + (i === 0 ? " open" : "") + '><summary><i class="tn">' + (i + 1) + '</i>' + esc(s[0]) + '</summary><p>' + esc(s[1]) + '</p>' + refChips(s[2]) + '</details>'; });
     h += '<div class="grp" style="margin-top:22px">Estudio: la Trinidad</div><p class="sv-in">La iglesia cree en un solo Dios en tres personas. Aquí está explicado paso a paso.</p>';
     CREE_T.forEach(function(s, i){ h += '<details class="dic tc" style="--c:' + HUES[(i + 4) % HUES.length] + '"><summary><i class="tn">' + (i + 1) + '</i>' + esc(s[0]) + '</summary><p>' + esc(s[1]) + '</p>' + refChips(s[2]) + '</details>'; });
