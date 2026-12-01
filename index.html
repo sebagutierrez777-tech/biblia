@@ -5128,6 +5128,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     } else {
       h += '<p class="sv-in">Descubrimientos que muestran que la Biblia habla de lugares, pueblos y personas reales. La arqueología no es la base de nuestra fe, pero la confirma.</p>';
       h += '<div class="hz-g">';
+      hzBajar();
       HIST.hallazgos.forEach(function(x, i){ h += '<div class="hz-w">' + (x.img ? '<figure class="hz-f" style="--c:' + HUES[(i * 5 + 2) % HUES.length] + '"><img src="' + x.img + '" alt="' + esc(x.t) + '" loading="lazy" decoding="async"><figcaption>' + (x.src ? 'Foto: <a href="' + x.src + '" target="_blank" rel="noopener">' + esc(x.cred) + '</a>' : esc(x.cred)) + '</figcaption></figure>' : '') + '<div class="cu hs-h' + (x.img ? " con-f" : "") + '" id="hz-' + i + '" style="--c:' + HUES[(i * 5 + 2) % HUES.length] + '"><span class="cu-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M3 21h18"/></svg></span><div><b>' + esc(x.t) + '</b><small class="hs-w">' + esc(x.w) + '</small><p>' + esc(x.d) + '</p>' + (x.r.length ? refChips(x.r) : "") + '</div></div>' + '</div>'; });
       h += '</div>';
       if (HIST.fuenteHallazgos) h += '<p class="note" style="margin-top:14px">' + esc(HIST.fuenteHallazgos) + '</p>';
@@ -5137,6 +5138,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 
   // Visor de fotos a pantalla completa (hallazgos)
   var lbI = 0, lbX = null;
+  var hzBajando = false;
+  function hzBajar(){
+    if (hzBajando || !navigator.onLine || !HIST) return; hzBajando = true;
+    var u = (HIST.hallazgos || []).map(function(x){ return x.img; }).filter(function(x){ return x && x.indexOf("http") === 0; }), k = 0;
+    function sig(){ if (k >= u.length) return; var w = u[k++]; fetch(w, { mode: "no-cors" }).then(sig, sig); }
+    sig(); sig();
+  }
   function lbList(){ return (HIST && HIST.hallazgos || []).map(function(x, i){ return { x: x, i: i }; }).filter(function(o){ return o.x.img; }); }
   function lbShow(){ var L = lbList(), o = L[lbI], el = $("lb"); if (!o || !el) return;
     el.querySelector(".lb-img").src = o.x.img; el.querySelector(".lb-img").alt = o.x.t;
