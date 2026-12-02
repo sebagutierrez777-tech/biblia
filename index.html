@@ -4461,7 +4461,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         if (rvDe) fsSet(duPath(rvDe), duSoyH() ? { rv: c } : { rv: c }, false).catch(function(){});
         duStop(); DU = { c: c, j: j, fase: "espera", doc: { h: duYo(), hn: n, g: "", j: j, ih: 0, ig: 0, ph: 0, pg: 0 } };
         renderMore("duelo"); duPoll();
-      }, function(e){ if (++intento < 3) go(); else toast("No se pudo crear el duelo. Revisa tu conexión."); });
+      }, function(e){ var st = e && e.error && e.error.status; if (st === "PERMISSION_DENIED"){ toast("El servidor no aceptó este duelo (permiso). Avisa a Sebastián."); return; } if (++intento < 3) go(); else toast("No se pudo crear el duelo" + (st ? " (" + st + ")" : ". Revisa tu conexión.")); });
     })();
   }
   function duUnir(c){
