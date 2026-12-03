@@ -766,6 +766,7 @@ html.simple .act-r2{display:flex!important}
 .cq-p.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 6px),-50%)}
 .cq-p.on{z-index:3}.cq-p.on i{width:16px;height:16px;background:var(--head,var(--rubric));box-shadow:0 0 0 3px color-mix(in srgb,var(--rubric) 35%,transparent)}.cq-p.on b{font-size:13px;font-weight:800}
 .cq-x{display:flex;justify-content:space-between;align-items:center;margin:6px 0 0 20px;font-size:12px;color:var(--muted)}.cq-x b{font-weight:800;color:var(--muted)}
+.cq-ex{display:block;width:100%;margin:12px 0 0;min-height:44px;border-radius:12px;background:var(--sc);color:#fff;font-weight:800;font-size:14.5px}
 .cq-h{text-align:center;color:var(--muted);font-size:13.5px;margin:12px 0}
 .cq-d{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--sc) 9%,var(--surface));border-left:5px solid var(--sc)}
 .cq-d small{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.cq-d b{display:block;font-size:17px;margin:2px 0 4px}.cq-d p{margin:0 0 6px;font-size:15px;line-height:1.5}
@@ -5254,12 +5255,42 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     h += '<i class="cq-ax ah"></i><i class="cq-ax av"></i>';
     c.p.forEach(function(p, k){ h += '<button type="button" class="cq-p' + (p.x > 70 ? " izq" : "") + (k === CQ.s ? " on" : "") + '" data-cqp="' + k + '" style="left:' + p.x + '%;top:' + (100 - p.y) + '%"><i></i><b>' + esc(p.n) + '</b></button>'; });
     h += '</div></div><div class="cq-x"><span>' + esc(c.x0) + '</span><b>' + esc(c.ejex) + ' →</b><span>' + esc(c.x1) + '</span></div>';
+    h += '<button type="button" class="cq-ex" data-cqex="1">Exportar como imagen</button>';
     var p = CQ.s >= 0 ? c.p[CQ.s] : null;
     if (p){ var qi = (p.x >= 50 ? 1 : 0) + (p.y < 50 ? 2 : 0);
       h += '<div class="cq-d"><small>' + esc(c.q[qi]) + '</small><b>' + esc(p.n) + '</b><p>' + esc(p.d) + '</p>' + refChips(p.r) + '</div>'; }
     else h += '<p class="cq-h">Toca un punto del cuadro.</p>';
     return h;
   }
+  function cqPng(){
+    var c = HIST.cuadros[CQ.i], W = 1080, H = 1400, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var g = cv.getContext("2d"), X = 110, Y = 250, BW = 900, BH = 1000, K = BW / 340;
+    function txt(t, x, y, f, col, al){ g.font = f; g.fillStyle = col; g.textAlign = al || "left"; g.textBaseline = "middle"; g.fillText(t, x, y); }
+    function wrap(t, x, y, mw, f, col, al, lh){ g.font = f; var w = t.split(" "), l = ""; w.forEach(function(q){ var m = l ? l + " " + q : q; if (g.measureText(m).width > mw && l){ txt(l, x, y, f, col, al); y += lh; l = q; } else l = m; }); txt(l, x, y, f, col, al); }
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+    txt(c.t, W / 2, 90, "800 56px sans-serif", "#1b1b1f", "center");
+    wrap(c.s, W / 2, 160, 920, "30px sans-serif", "#666", "center", 38);
+    var col = ["rgba(66,133,244,.16)", "rgba(46,160,90,.18)", "rgba(220,70,70,.16)", "rgba(240,150,40,.18)"], tc = ["#2b64c4", "#237a46", "#b83535", "#b4690e"];
+    [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function(o, i){ g.fillStyle = col[i]; g.fillRect(X + o[0] * BW / 2, Y + o[1] * BH / 2, BW / 2, BH / 2); });
+    g.fillStyle = "#333"; g.fillRect(X, Y + BH / 2 - 2, BW, 4); g.fillRect(X + BW / 2 - 2, Y, 4, BH);
+    g.strokeStyle = "#ccc"; g.lineWidth = 2; g.strokeRect(X, Y, BW, BH);
+    var qp = [[X + 20, Y + 40, "left"], [X + BW - 20, Y + 40, "right"], [X + 20, Y + BH - 60, "left"], [X + BW - 20, Y + BH - 60, "right"]];
+    c.q.forEach(function(q, i){ var l = q.toUpperCase().split(", "); l.forEach(function(z, k){ txt(z + (k < l.length - 1 ? "," : ""), qp[i][0], qp[i][1] + k * 30, "800 26px sans-serif", tc[i], qp[i][2]); }); });
+    c.p.forEach(function(p){ var px = X + p.x / 100 * BW, py = Y + (100 - p.y) / 100 * BH, izq = p.x > 70;
+      g.beginPath(); g.arc(px, py, 14, 0, 7); g.fillStyle = "#1f3a8a"; g.fill(); g.lineWidth = 4; g.strokeStyle = "#fff"; g.stroke();
+      g.lineJoin = "round"; g.lineWidth = 6; g.strokeStyle = "rgba(255,255,255,.85)"; g.font = "700 30px sans-serif"; g.textAlign = izq ? "right" : "left"; g.textBaseline = "middle";
+      var tx = px + (izq ? -26 : 26); g.strokeText(p.n, tx, py); g.fillStyle = "#1b1b1f"; g.fillText(p.n, tx, py); });
+    txt(c.x0, X, Y + BH + 40, "26px sans-serif", "#666"); txt(c.ejex + " →", X + BW / 2, Y + BH + 40, "800 28px sans-serif", "#444", "center"); txt(c.x1, X + BW, Y + BH + 40, "26px sans-serif", "#666", "right");
+    g.save(); g.translate(60, Y + BH / 2); g.rotate(-Math.PI / 2); txt(c.y0 + "   ←   " + c.ejey + "   →   " + c.y1, 0, 0, "800 28px sans-serif", "#444", "center"); g.restore();
+    txt("Biblia Multiversión · DIRCOM Chile", W / 2, H - 50, "600 26px sans-serif", "#888", "center");
+    return new Promise(function(ok){ cv.toBlob(ok, "image/png"); });
+  }
+  $("vMore").addEventListener("click", function(e){
+    if (!e.target.closest("[data-cqex]")) return; e.stopPropagation();
+    cqPng().then(function(bl){ var f = new File([bl], "cuadro-" + HIST.cuadros[CQ.i].id + ".png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: HIST.cuadros[CQ.i].t }).catch(function(){});
+      else { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast("Imagen guardada"); } });
+  }, true);
   $("vMore").addEventListener("click", function(e){
     var b = e.target.closest("[data-cq],[data-cqp]"); if (!b) return;
     e.stopPropagation(); var el = $("cq-body"); if (!el) return;
