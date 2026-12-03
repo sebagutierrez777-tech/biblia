@@ -4315,6 +4315,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         if (!DU) return;
         if (!d){ if (DU.fase !== "res") { DU.fase = "borrado"; duRender(); } return; }
         var antes = DU.doc, riv0 = antes ? (duSoyH() ? antes.ig : antes.ih) : 0;
+        if (DU.pend && (DU.fase === "juego" || DU.fase === "fin1")) duEnviar();
         DU.doc = d; var riv = duRival();
         if (riv.i !== riv0) DU.rivT = Date.now();
         if (DU.fase === "espera" && d.est === "jugando"){ DU.fase = "cuenta"; duRender(); }
@@ -4330,7 +4331,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (DU.fase !== "fin1") return;
     var riv = duRival(), N = DU.Q.length;
     if (riv.i >= N){ DU.fase = "res"; duFinal(); duRender(); return; }
-    if (Date.now() - (DU.rivT || DU.fin1T) > 60000){ DU.fase = "res"; DU.abandono = 1; duFinal(); duRender(); }
+    if (Date.now() - (DU.rivT || DU.fin1T) > (DU.j === "libros" ? 180000 : 120000)){ DU.fase = "res"; DU.abandono = 1; duFinal(); duRender(); }
   }
   function duFinal(){
     if (DU.guardado) return; DU.guardado = 1;
@@ -4342,7 +4343,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     setTimeout(prRevisar, 600);
     if (duSoyH()) setTimeout(function(){ fsReq("DELETE", duPath(DU && DU.c || "")).catch(function(){}); }, 90000);
   }
-  function duEnviar(){ var f = duSoyH() ? { ph: DU.pts, ih: DU.i } : { pg: DU.pts, ig: DU.i }; return fsSet(duPath(DU.c), f, false).catch(function(){}); }
+  function duEnviar(){ if (!DU) return; var f = duSoyH() ? { ph: DU.pts, ih: DU.i } : { pg: DU.pts, ig: DU.i }; DU.pend = 1; return fsSet(duPath(DU.c), f, false).then(function(){ if (DU) DU.pend = 0; }, function(){}); }
   /* ---------- Dos jugadores en el mismo celular: Pulso y Trivia cara a cara ---------- */
   var DOS = { f: "menu" };
   function dosNom(){ var n = store.get("dosNom", ["Jugador 1", "Jugador 2"]); return [n[0] || "Jugador 1", n[1] || "Jugador 2"]; }
