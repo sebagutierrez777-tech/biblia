@@ -4268,8 +4268,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   }, true);
   setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 2500);
   /* ---------- Duelo en vivo (Firebase, sondeo cada 1,5 s) ---------- */
-  var DU = null, DU_PEND = null, DU_N = { trivia: 7, quien: 5, libros: 3, memoria: 8, hecho: 6, crono: 6, trio: 6, estrellas: 3, simon: 3 }, DU_T = { trivia: 15, quien: 25, hecho: 15, crono: 12, trio: 15 }, DU_ACC = { estrellas: 1, simon: 1 };
-  var DU_JN = { trivia: "Trivia", quien: "¿Quién soy?", libros: "Ordena los libros", memoria: "Memoria por turnos", hecho: "Personaje y hecho", crono: "¿Qué pasó primero?", trio: "Objeto y personaje", estrellas: "Atrapa las estrellas", simon: "Repite la señal" };
+  var DU = null, DU_PEND = null, DU_N = { trivia: 7, quien: 5, libros: 3, memoria: 8, hecho: 6, crono: 6, trio: 6, estrellas: 3, simon: 3, pista: 6 }, DU_T = { trivia: 15, quien: 25, hecho: 15, crono: 12, trio: 15 }, DU_ACC = { estrellas: 1, simon: 1 };
+  var DU_JN = { trivia: "Trivia", quien: "¿Quién soy?", pista: "¿Qué soy?", libros: "Ordena los libros", memoria: "Memoria por turnos", hecho: "Personaje y hecho", crono: "¿Qué pasó primero?", trio: "Objeto y personaje", estrellas: "Atrapa las estrellas", simon: "Repite la señal" };
   var DU_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function duNombre(){ return RKP ? RKP.n : store.get("duNombre", "") || (nombre && rkValido(nombre, 16) ? nombre : ""); }
   function duCodigo(){ var c = ""; for (var i = 0; i < 4; i++) c += DU_ABC[Math.floor(Math.random() * DU_ABC.length)]; return c; }
@@ -4285,6 +4285,16 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (j === "trivia"){
       var T = JUEGOS.trivia, fac = [], dif = []; T.forEach(function(q, i){ (q.e ? dif : fac).push(i); });
       return duShuffle(fac, r).slice(0, 4).concat(duShuffle(dif, r).slice(0, 3)).map(function(i){ var q = T[i]; return { q: q.q, o: duShuffle(q.o, r), a: q.o[0], r: q.r }; });
+    }
+    if (j === "pista"){
+      var FM = ["noe","abraham","moises","david","jose","daniel","jonas","pedro","pablo","maria","elias","salomon","sanson","ester","rut","josue","goliat","juan el bautista","adan","eva","sara","isaac","jacob","gedeon","samuel","zaqueo","lazaro","marta","nicodemo","tomas"];
+      var PP = FICHAS.filter(function(f){ return f.t === "p" && f.d && f.d.length > 60 && FM.indexOf(norm(f.n.split(",")[0])) >= 0; }).map(function(f){
+        var nm = f.n.split(",")[0], oc = f.d;
+        [nm].concat(f.a || []).filter(function(x){ return x && x.length > 2; }).forEach(function(n){ oc = oc.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "___"); });
+        return { n: nm, p: (oc.match(/[^.!?]+[.!?]+/g) || [oc]).map(function(s){ return s.trim(); }).slice(0, 4) };
+      }).filter(function(x){ return x.p.length >= 3; });
+      var sh = duShuffle(PP, r), R6 = []; for (var z = 0; z < 6; z++) R6.push({ c: [0, 1, 2, 3].map(function(k){ return sh[(z * 4 + k) % sh.length]; }) });
+      return R6;
     }
     var FAM = ["noe","abraham","moises","david","jose","daniel","jonas","pedro","pablo","maria","elias","salomon","sanson","ester","rut","josue","goliat","juan el bautista","adan","eva","sara","isaac","jacob","gedeon","samuel","zaqueo","lazaro","marta","nicodemo","tomas"];
     var P = FICHAS.filter(function(f){ return f.t === "p" && f.d && f.d.length > 60 && FAM.indexOf(norm(f.n.split(",")[0])) >= 0; });
@@ -4321,11 +4331,12 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         if (DU.fase === "espera" && d.est === "jugando"){ DU.fase = "cuenta"; duRender(); }
         else if (d.est === "cancelado" && DU.fase !== "res"){ DU.fase = "cancelado"; duRender(); return; }
         else if (DU.j === "memoria" && DU.fase === "juego"){ DU.pts = duSoyH() ? d.ph || 0 : d.pg || 0; var firma = d.tu + "|" + d.fl + "|" + d.ok; if (firma !== DU.firma){ DU.firma = firma; DU.rivT = Date.now(); if (!DU.mmBusy) duRender(); } duMmFin(); }
+        else if (DU.j === "pista" && DU.fase === "juego"){ DU.pts = duSoyH() ? d.ph || 0 : d.pg || 0; var fi = d.tu + "|" + d.fl + "|" + d.ok; if (fi !== DU.firma){ DU.firma = fi; DU.rivT = Date.now(); duRender(); } piFin(); }
         else if (DU.fase === "juego" || DU.fase === "fin1"){ duMarcador(); duRevFin(); }
         else if (DU.fase === "res"){ if (d.rv && d.rv !== DU.c && !DU.rvVisto){ DU.rvVisto = 1; duRender(); } }
         duPoll();
       }, function(){ duPoll(); });
-    }, DU.fase === "res" ? 3000 : DU.j === "memoria" && DU.fase === "juego" ? 1000 : 1500);
+    }, DU.fase === "res" ? 3000 : (DU.j === "memoria" || DU.j === "pista") && DU.fase === "juego" ? 1000 : 1500);
   }
   function duRevFin(){
     if (DU.fase !== "fin1") return;
@@ -4485,7 +4496,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Invitación copiada"); }); }catch(e){} }
   }
   function duMarcador(){
-    var m = $("duMarc"); if (!m || !DU) return; var riv = duRival(), N = DU_N[DU.j]; if (DU.j === "memoria") DU.i = Math.round(DU.pts / 100);
+    var m = $("duMarc"); if (!m || !DU) return; var riv = duRival(), N = DU_N[DU.j]; if (DU.j === "memoria") DU.i = Math.round(DU.pts / 100); if (DU.j === "pista"){ DU.i = piEst().r; riv.i = DU.i; }
     m.innerHTML = '<div class="du-p yo"><b>Tú</b><span>' + DU.pts + '</span><div class="du-pb"><i style="width:' + Math.round(DU.i / N * 100) + '%"></i></div></div><div class="du-vs">VS</div><div class="du-p"><b>' + esc(riv.n) + '</b><span>' + riv.p + '</span><div class="du-pb"><i style="width:' + Math.round(riv.i / N * 100) + '%"></i></div></div>';
   }
   function duMmFin(){
@@ -4497,6 +4508,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     DU.Q = duPreguntas(DU.c, DU.j); DU.i = 0; DU.pts = 0; DU.rivT = Date.now(); DU.fase = "juego";
     if (DU.j === "libros"){ DU.L = { r: 0, next: 0, err: 0, t0: Date.now(), bad: null }; duRender(); return; }
     if (DU.j === "memoria"){ DU.mmLoc = null; DU.mmBusy = false; DU.firma = ""; duRender(); return; }
+    if (DU.j === "pista"){ DU.firma = ""; duRender(); return; }
     if (DU_ACC[DU.j]){ DU.A = { r: 0, run: 0 }; duAccion(); return; }
     duPregunta();
   }
@@ -4507,6 +4519,42 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         DU.adv = setTimeout(function(){ if (!DU || DU.fase !== "juego") return; if (DU.i >= DU.Q.length){ DU.fase = "fin1"; DU.fin1T = Date.now(); duRevFin(); duRender(); } else { DU.L = { r: L.r + 1, next: 0, err: 0, t0: Date.now(), bad: null }; duRender(); } }, 1600); return; }
     } else { L.err++; L.bad = bk; try{ if (navigator.vibrate) navigator.vibrate(60); }catch(e){} }
     duRender();
+  }
+  /* ¿Qué soy?: uno elige en secreto, el otro adivina con pistas. Estado en ok = ronda.elegido.pistas.intento y fl = etapa (p, g, c, r, e) */
+  function piEst(){
+    var d = DU.doc || {}, s = (d.ok || "").split("."), fl = d.fl || "p";
+    var r = +s[0] || 0, c = s[1] === "x" || s[1] == null || s[1] === "" ? -1 : +s[1], n = +s[2] || 0, g = s[3] === "x" || s[3] == null || s[3] === "" ? -1 : +s[3];
+    return { r: r, c: c, n: n, g: g, e: fl, mio: d.tu === (duSoyH() ? "h" : "g"), eleg: (r % 2 === 0) === duSoyH() };
+  }
+  function piSet(d){
+    Object.keys(d).forEach(function(k){ DU.doc[k] = d[k]; });
+    DU.firma = DU.doc.tu + "|" + DU.doc.fl + "|" + DU.doc.ok; DU.rivT = Date.now();
+    fsSet(duPath(DU.c), d, false).catch(function(){}); duRender(); piFin();
+  }
+  function piFin(){
+    if (!DU || DU.fase !== "juego" || DU.j !== "pista") return;
+    var s = piEst();
+    if (s.e === "e"){ DU.pts = duSoyH() ? DU.doc.ph || 0 : DU.doc.pg || 0; DU.i = 6; DU.fase = "res"; duFinal(); duRender(); return; }
+    if (!s.mio && Date.now() - (DU.rivT || Date.now()) > 120000){ DU.fase = "res"; DU.abandono = 1; duFinal(); duRender(); }
+  }
+  function piAcc(k, v){
+    if (!DU || DU.j !== "pista" || DU.fase !== "juego") return; var s = piEst(); if (!s.mio) return;
+    var yo = duSoyH() ? "h" : "g", otro = duSoyH() ? "g" : "h", R = DU.Q[s.r];
+    if (k === "pick" && s.e === "p" && s.eleg){ try{ if (navigator.vibrate) navigator.vibrate(25); }catch(e){} piSet({ ok: s.r + "." + v + ".1.x", fl: "g", tu: otro }); return; }
+    if (k === "mas" && s.e === "g" && !s.eleg && s.n < 4){ piSet({ fl: "c", tu: otro }); return; }
+    if (k === "dar" && s.e === "c" && s.eleg && s.n < 4){ try{ if (navigator.vibrate) navigator.vibrate(25); }catch(e){} piSet({ ok: s.r + "." + s.c + "." + (s.n + 1) + ".x", fl: "g", tu: otro }); return; }
+    if (k === "adiv" && s.e === "g" && !s.eleg){
+      var ok = v === s.c, gan = ok ? 150 - 30 * (s.n - 1) : 0, ele = ok ? 15 * (s.n - 1) : 60;
+      var ph = DU.doc.ph || 0, pg = DU.doc.pg || 0;
+      if (duSoyH()){ ph += gan; pg += ele; } else { pg += gan; ph += ele; }
+      try{ if (navigator.vibrate) navigator.vibrate(ok ? 30 : [20, 40, 20]); }catch(e){}
+      piSet({ ok: s.r + "." + s.c + "." + s.n + "." + v, fl: "r", ph: ph, pg: pg });
+      DU.adv = setTimeout(function(){
+        if (!DU || DU.fase !== "juego") return;
+        if (s.r >= 5) piSet({ fl: "e", ok: "6.x.0.x" });
+        else piSet({ ok: (s.r + 1) + ".x.0.x", fl: "p", tu: yo });
+      }, 3200);
+    }
   }
   function duCarta(i){
     if (DU.mmBusy || !mmMiTurno()) return;
@@ -4570,7 +4618,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       h += '<div class="du-box"><label for="duNom">Tu nombre en el duelo</label><input id="duNom" maxlength="16" autocomplete="off" value="' + esc(nm) + '" placeholder="María G."></div>';
       h += '<h3 class="pv-h">Crear un duelo</h3><div class="du-jg">';
       h += '<button type="button" class="du-j" data-ducrear="trivia"><span aria-hidden="true">❓</span><b>Trivia</b><small>7 preguntas · 15 s cada una · bono por rapidez</small></button>';
-      h += '<button type="button" class="du-j" data-ducrear="quien"><span aria-hidden="true">🕵️</span><b>¿Quién soy?</b><small>5 personajes · las pistas aparecen solas · menos pistas, más puntos</small></button>';
+      h += '<button type="button" class="du-j" data-ducrear="pista"><span aria-hidden="true">🕵️</span><b>¿Qué soy?</b><small>Uno elige un personaje en secreto y el otro lo adivina con pistas · se cambian los roles</small></button>';
       h += '<button type="button" class="du-j" data-ducrear="libros"><span aria-hidden="true">📚</span><b>Ordena los libros</b><small>3 rondas de carrera · gana el más rápido y sin errores</small></button>';
       h += '<button type="button" class="du-j" data-ducrear="memoria"><span aria-hidden="true">🃏</span><b>Memoria por turnos</b><small>8 parejas en el mismo tablero · si aciertas, sigues</small></button></div>';
       h += '<h3 class="pv-h">Más juegos de duelo</h3><div class="du-jg">';
@@ -4603,6 +4651,39 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       R.ids.slice(0, L.next).forEach(function(b, k){ h += '<span class="ol-ok">' + (k + 1) + '. ' + esc(bname(b)) + '</span>'; });
       h += '</div><div class="tv-o">'; R.pool.forEach(function(b){ if (R.ids.indexOf(b) >= L.next) h += '<button type="button" class="tv-b' + (L.bad === b ? " bad" : "") + '" data-dul="' + b + '">' + esc(bname(b)) + '</button>'; }); h += '</div>';
       if (L.listo) h += '<p class="du-fb ok">¡Ronda lista! +' + DU.ult.gan + ' · ' + DU.ult.seg + ' s' + (DU.ult.err ? ', ' + DU.ult.err + (DU.ult.err === 1 ? " error" : " errores") : ", sin errores") + '</p>';
+      el.innerHTML = h; duMarcador(); return;
+    }
+    if (DU.fase === "juego" && DU.j === "pista"){
+      var s = piEst(), R = DU.Q[Math.min(s.r, 5)], C = R.c, pis = s.c >= 0 ? C[s.c].p : [], np = Math.min(s.n, pis.length);
+      h += '<div class="pz-top"><b>Ronda ' + (Math.min(s.r, 5) + 1) + ' de 6</b><span>' + (s.eleg ? "Tú eliges" : "Tú adivinas") + '</span></div>';
+      if (s.e === "e"){ el.innerHTML = h; return; }
+      if (s.e === "r"){
+        var ok = s.g === s.c, nmC = C[s.c] ? C[s.c].n : "";
+        h += '<p class="du-fb ' + (ok ? "ok" : "") + '">' + (ok ? (s.eleg ? esc(riv.n) + " lo adivinó con " + s.n + (s.n === 1 ? " pista" : " pistas") + "." : "¡Correcto! Era " + esc(nmC) + ".") : (s.eleg ? esc(riv.n) + " no lo adivinó. Era " + esc(nmC) + "." : "No era. Era " + esc(nmC) + ".")) + '</p>';
+        h += '<p class="note">Siguiente ronda en un momento…</p>';
+      } else if (s.eleg){
+        if (s.e === "p"){
+          h += '<p class="du-qs">Elige un personaje en secreto</p><p class="note">Tu rival intentará adivinarlo con las pistas que le des. Elige con calma.</p><div class="tv-o">';
+          C.forEach(function(c, k){ h += '<button type="button" class="tv-b" data-pi="pick" data-v="' + k + '"' + (s.mio ? "" : " disabled") + '>' + esc(c.n) + '</button>'; });
+          h += '</div>';
+        } else {
+          h += '<p class="du-qs">Elegiste: <b>' + esc(C[s.c].n) + '</b></p><ol class="du-pis">' + pis.slice(0, np).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ol>';
+          if (s.e === "c") h += '<p class="du-turno yo">' + esc(riv.n) + ' pidió otra pista</p><button type="button" class="btn du-sig" data-pi="dar">Dar la pista ' + (s.n + 1) + ' ›</button>';
+          else h += '<p class="du-turno">Esperando que ' + esc(riv.n) + ' adivine…</p>';
+        }
+      } else {
+        if (s.e === "p") h += '<p class="du-turno">' + esc(riv.n) + ' está eligiendo un personaje…</p><div class="du-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
+        else {
+          h += '<p class="du-qs">¿Qué personaje es? Pista ' + s.n + ' de ' + pis.length + '</p><ol class="du-pis">' + pis.slice(0, np).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ol>';
+          if (s.e === "g"){
+            h += '<p class="du-turno yo">Tu turno · vale ' + (150 - 30 * (s.n - 1)) + ' pts</p><div class="tv-o">';
+            C.forEach(function(c, k){ h += '<button type="button" class="tv-b" data-pi="adiv" data-v="' + k + '">' + esc(c.n) + '</button>'; });
+            h += '</div>';
+            if (s.n < pis.length) h += '<button type="button" class="btn ghost" data-pi="mas">Pedir otra pista (vale menos)</button>';
+          } else h += '<p class="du-turno">Pediste otra pista. Esperando a ' + esc(riv.n) + '…</p><div class="du-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
+        }
+      }
+      h += '<p class="note">' + (s.eleg ? "Tú eliges" : "Tú adivinas") + ': en la siguiente ronda se cambian los roles. Menos pistas usadas, más puntos.</p>';
       el.innerHTML = h; duMarcador(); return;
     }
     if (DU.fase === "juego" && DU.j === "memoria"){
@@ -4646,6 +4727,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (t.closest("[data-ducancel]")){ e.stopPropagation(); var c = DU.c; duStop(); DU = null; fsReq("DELETE", duPath(c)).catch(function(){}); duRender(); return; }
     if ((b = t.closest("[data-duo]"))){ e.stopPropagation(); duResponder(+b.dataset.duo); return; }
     if ((b = t.closest("[data-dul]"))){ e.stopPropagation(); duLibro(+b.dataset.dul); return; }
+    if ((b = t.closest("[data-pi]"))){ e.stopPropagation(); piAcc(b.dataset.pi, +b.dataset.v); return; }
     if ((b = t.closest("[data-dum]"))){ e.stopPropagation(); duCarta(+b.dataset.dum); return; }
     if (t.closest("[data-dusig]")){ e.stopPropagation(); if (DU && DU.fase === "juego") duPregunta(); return; }
     if (t.closest("[data-dunuevo]")){ e.stopPropagation(); duStop(); DU = null; duRender(); try{ window.scrollTo(0, 0); }catch(x){} return; }
