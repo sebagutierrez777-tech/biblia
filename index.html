@@ -747,7 +747,28 @@ html.simple .act-r2{display:flex!important}
 .ol-ok{padding:8px 12px;border-radius:10px;background:#dcfce7;color:#14532d;font-weight:700}
 :root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .ol-ok,:root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .tv-b.good{background:#14532d;color:#dcfce7}
 :root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .tv-b.bad{background:#7f1d1d;color:#fee2e2}
-.hs-seg button{font-size:14px}
+.hs-seg button{font-size:13px;padding:0 2px}
+.cq-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px}.cq-tabs button{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:700}
+.cq-tabs button[aria-pressed="true"]{background:var(--sc);border-color:var(--sc);color:#fff}
+.cq-s{margin:2px 2px 10px;font-size:14px;color:var(--muted)}
+.cq-wrap{display:flex;gap:4px;align-items:stretch}
+.cq-y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted);flex:none;width:16px}
+.cq-box{position:relative;flex:1;aspect-ratio:1/1.12;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);touch-action:pan-y}
+.cq-q{position:absolute;width:50%;height:50%;display:flex;font-style:normal}.cq-q span{margin:6px 8px;font-size:10.5px;font-weight:800;line-height:1.15;text-transform:uppercase;letter-spacing:.02em;opacity:.75;max-width:64%}
+.cq-q.q1{left:0;top:0;background:rgba(66,133,244,.14)}.cq-q.q1 span{color:#2b64c4}
+.cq-q.q2{left:50%;top:0;background:rgba(46,160,90,.16)}.cq-q.q2 span{color:#237a46;margin-left:auto;text-align:right}
+.cq-q.q3{left:0;top:50%;background:rgba(220,70,70,.14);align-items:flex-end}.cq-q.q3 span{color:#b83535}
+.cq-q.q4{left:50%;top:50%;background:rgba(240,150,40,.16);align-items:flex-end;justify-content:flex-end}.cq-q.q4 span{color:#b4690e;text-align:right}
+.cq-ax{position:absolute;background:var(--ink);opacity:.45}.cq-ax.ah{left:0;right:0;top:50%;height:2px;margin-top:-1px}.cq-ax.av{top:0;bottom:0;left:50%;width:2px;margin-left:-1px}
+.cq-p{position:absolute;transform:translate(-6px,-50%);display:flex;align-items:center;gap:4px;padding:3px 2px;color:var(--ink);font-size:11.5px;font-weight:700;white-space:nowrap;z-index:2}
+.cq-p i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--rubric);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--rubric)}
+.cq-p b{font-weight:700;text-shadow:0 0 3px var(--surface),0 0 3px var(--surface)}
+.cq-p.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 6px),-50%)}
+.cq-p.on{z-index:3}.cq-p.on i{width:16px;height:16px;background:var(--head,var(--rubric));box-shadow:0 0 0 3px color-mix(in srgb,var(--rubric) 35%,transparent)}.cq-p.on b{font-size:13px;font-weight:800}
+.cq-x{display:flex;justify-content:space-between;align-items:center;margin:6px 0 0 20px;font-size:12px;color:var(--muted)}.cq-x b{font-weight:800;color:var(--muted)}
+.cq-h{text-align:center;color:var(--muted);font-size:13.5px;margin:12px 0}
+.cq-d{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--sc) 9%,var(--surface));border-left:5px solid var(--sc)}
+.cq-d small{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.cq-d b{display:block;font-size:17px;margin:2px 0 4px}.cq-d p{margin:0 0 6px;font-size:15px;line-height:1.5}
 /* ---- v1.10: secciones con color propio ---- */
 #vMore[data-sec=resumen]{--sc:#4a6a96}#vMore[data-sec=historia]{--sc:#9a6b3f}#vMore[data-sec=gen]{--sc:#5f7a45}#vMore[data-sec=dic]{--sc:#625c8f}#vMore[data-sec=biblio]{--sc:#8c5050}
 #vMore[data-sec] .mas-h{--scx:color-mix(in srgb,var(--sc) 78%,var(--ink));padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--sc) 13%,var(--surface));border:1px solid color-mix(in srgb,var(--sc) 30%,transparent)}
@@ -2638,7 +2659,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   }
   (function(){ var x0 = null, y0 = 0, t0 = 0, V = $("vMore");
     function hScroll(el){ for (; el && el !== V; el = el.parentElement){ if (el.scrollWidth > el.clientWidth + 4){ var o = getComputedStyle(el).overflowX; if (o === "auto" || o === "scroll") return true; } } return false; }
-    V.addEventListener("touchstart", function(e){ x0 = null; if (e.touches.length > 1 || !V.querySelector(".hs-seg") || e.target.closest(".leaflet-container,input,textarea,select,.hs-seg") || hScroll(e.target)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+    V.addEventListener("touchstart", function(e){ x0 = null; if (e.touches.length > 1 || !V.querySelector(".hs-seg") || e.target.closest(".leaflet-container,input,textarea,select,.hs-seg,.cq-box,.cq-tabs") || hScroll(e.target)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
     V.addEventListener("touchend", function(e){ if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
       var sg = V.querySelector(".hs-seg"); if (!sg) return;
@@ -5197,7 +5218,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var el = $("vMore");
     if (!HIST){ el.innerHTML = masHead("Historia y arqueología") + '<p class="note">Cargando…</p>'; getJSON("historia.json").then(function(j){ HIST = j; if (masSub === "historia") renderHistoria(tabh); }, function(){ el.innerHTML = masHead("Historia y arqueología") + '<p class="note">No se pudo cargar. Revisa tu conexión.</p>'; }); return; }
     el.dataset.sec = "historia"; tabh = tabh || renderHistoria.tab || "tiempo"; renderHistoria.tab = tabh;
-    var h = masHead("Historia y arqueología") + '<div class="seg hs-seg" role="group" aria-label="Sección"><button type="button" data-hs="tiempo" aria-pressed="' + (tabh === "tiempo") + '">Historia</button><button type="button" data-hs="judaismo" aria-pressed="' + (tabh === "judaismo") + '">Judaísmo</button><button type="button" data-hs="hallazgos" aria-pressed="' + (tabh === "hallazgos") + '">Hallazgos</button><button type="button" data-hs="evidencias" aria-pressed="' + (tabh === "evidencias") + '">Evidencias</button></div>';
+    var h = masHead("Historia y arqueología") + '<div class="seg hs-seg" role="group" aria-label="Sección"><button type="button" data-hs="tiempo" aria-pressed="' + (tabh === "tiempo") + '">Historia</button><button type="button" data-hs="judaismo" aria-pressed="' + (tabh === "judaismo") + '">Judaísmo</button><button type="button" data-hs="hallazgos" aria-pressed="' + (tabh === "hallazgos") + '">Hallazgos</button><button type="button" data-hs="cuadros" aria-pressed="' + (tabh === "cuadros") + '">Cuadros</button><button type="button" data-hs="evidencias" aria-pressed="' + (tabh === "evidencias") + '">Evidencias</button></div>';
     if (tabh === "tiempo"){
       h += '<p class="sv-in">La historia de la Biblia en doce etapas. Las fechas son aproximadas.</p><ol class="hs-t">';
       HIST.tiempo.forEach(function(x, i){ h += '<li class="' + (i >= 10 ? "nt" : "") + '" style="--e:' + HUES[i % HUES.length] + '"><span class="hs-f">' + esc(x.f) + '</span><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p>' + (x.r.length ? refChips(x.r) : "") + '</li>'; });
@@ -5205,6 +5226,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     } else if (tabh === "judaismo"){
       h += '<p class="sv-in">Cómo era el mundo judío cuando llegó Jesús: lo que pasó en los 400 años entre los Testamentos, los grupos religiosos y la vida del templo.</p>';
       HIST.judaismo.forEach(function(x, i){ h += '<details class="dic tc" style="--c:' + HUES[(i + 3) % HUES.length] + '"><summary><i class="tn">' + (i + 1) + '</i>' + esc(x.t) + '</summary><p>' + esc(x.d) + '</p>' + (x.r.length ? refChips(x.r) : '<div class="fi-r"></div>') + '</details>'; });
+    } else if (tabh === "cuadros"){
+      h += '<p class="sv-in">Personajes de la Biblia puestos en un cuadro para compararlos de un vistazo. Toca un punto para ver su historia.</p><div id="cq-body">' + cqHtml() + '</div>';
     } else if (tabh === "evidencias"){
       h += '<p class="sv-in">Por qué podemos confiar en la Biblia: manuscritos, historiadores antiguos, arqueología y profecía, con su contexto cultural.</p>';
       (HIST.evidencias || []).forEach(function(x, i){ h += '<details class="dic tc" style="--c:' + HUES[(i + 5) % HUES.length] + '"' + (i === 0 ? " open" : "") + '><summary><i class="tn">' + (i + 1) + '</i>' + esc(x.t) + '</summary><p>' + esc(x.d) + '</p>' + (x.r.length ? refChips(x.r) : '<div class="fi-r"></div>') + '</details>'; });
@@ -5218,6 +5241,32 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     }
     el.innerHTML = h + '<p class="note">Historia de apoyo de la Biblia Multiversión. Fechas aproximadas.</p>';
   }
+
+  /* ---- Cuadros de 4 cuadrantes ---- */
+  var CQ = { i: 0, s: -1 };
+  function cqHtml(){
+    var L = (HIST && HIST.cuadros) || []; if (!L.length) return '<p class="note">Sin cuadros.</p>';
+    var c = L[CQ.i] || L[0], h = '<div class="cq-tabs" role="group" aria-label="Cuadro">';
+    L.forEach(function(x, i){ h += '<button type="button" data-cq="' + i + '" aria-pressed="' + (i === CQ.i) + '">' + esc(x.t) + '</button>'; });
+    h += '</div><p class="cq-s">' + esc(c.s) + '</p>';
+    h += '<div class="cq-wrap"><div class="cq-y">' + esc(c.ejey) + '</div><div class="cq-box" role="group" aria-label="' + esc(c.t) + '">';
+    h += '<i class="cq-q q1"><span>' + esc(c.q[0]) + '</span></i><i class="cq-q q2"><span>' + esc(c.q[1]) + '</span></i><i class="cq-q q3"><span>' + esc(c.q[2]) + '</span></i><i class="cq-q q4"><span>' + esc(c.q[3]) + '</span></i>';
+    h += '<i class="cq-ax ah"></i><i class="cq-ax av"></i>';
+    c.p.forEach(function(p, k){ h += '<button type="button" class="cq-p' + (p.x > 70 ? " izq" : "") + (k === CQ.s ? " on" : "") + '" data-cqp="' + k + '" style="left:' + p.x + '%;top:' + (100 - p.y) + '%"><i></i><b>' + esc(p.n) + '</b></button>'; });
+    h += '</div></div><div class="cq-x"><span>' + esc(c.x0) + '</span><b>' + esc(c.ejex) + ' →</b><span>' + esc(c.x1) + '</span></div>';
+    var p = CQ.s >= 0 ? c.p[CQ.s] : null;
+    if (p){ var qi = (p.x >= 50 ? 1 : 0) + (p.y < 50 ? 2 : 0);
+      h += '<div class="cq-d"><small>' + esc(c.q[qi]) + '</small><b>' + esc(p.n) + '</b><p>' + esc(p.d) + '</p>' + refChips(p.r) + '</div>'; }
+    else h += '<p class="cq-h">Toca un punto del cuadro.</p>';
+    return h;
+  }
+  $("vMore").addEventListener("click", function(e){
+    var b = e.target.closest("[data-cq],[data-cqp]"); if (!b) return;
+    e.stopPropagation(); var el = $("cq-body"); if (!el) return;
+    if (b.dataset.cq != null){ CQ.i = +b.dataset.cq; CQ.s = -1; } else { var k = +b.dataset.cqp; CQ.s = (CQ.s === k) ? -1 : k; }
+    var y = $("main").scrollTop; el.innerHTML = cqHtml(); $("main").scrollTop = y;
+    if (CQ.s >= 0){ var d = el.querySelector(".cq-d"); if (d){ var r = d.getBoundingClientRect(), m = $("main").getBoundingClientRect(); if (r.bottom > m.bottom - 8) $("main").scrollTop += r.bottom - m.bottom + 80; } }
+  }, true);
 
   // Visor de fotos a pantalla completa (hallazgos)
   var lbI = 0, lbX = null;
