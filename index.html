@@ -748,6 +748,12 @@ html.simple .act-r2{display:flex!important}
 :root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .ol-ok,:root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .tv-b.good{background:#14532d;color:#dcfce7}
 :root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .tv-b.bad{background:#7f1d1d;color:#fee2e2}
 .hs-seg button{font-size:13px;padding:0 2px}
+#vMore[data-sec=nec]{--sc:#2e7d73}
+.nv{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:12px;border-left:4px solid var(--sc,var(--rubric));background:color-mix(in srgb,var(--sc,var(--rubric)) 8%,var(--surface));color:var(--ink)}
+.nv b{display:block;font-size:12.5px;font-weight:800;color:var(--sc,var(--rubric));margin-bottom:2px}.nv span{font-size:15px;line-height:1.5}
+.tm.nc{margin-bottom:12px}
+.or-p{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--sc) 8%,var(--surface));border-left:5px solid var(--sc)}.or-p b{font-size:16px}.or-p p{margin:2px 0 8px;font-size:14.5px;line-height:1.45}
+.or-p .tn{background:var(--sc)}
 .cq-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px}.cq-tabs button{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:700}
 .cq-tabs button[aria-pressed="true"]{background:var(--sc);border-color:var(--sc);color:#fff}
 .cq-s{margin:2px 2px 10px;font-size:14px;color:var(--muted)}
@@ -2192,6 +2198,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     return h + '</section>';
   }
   $("results").addEventListener("click", function(e){ var t = e.target, x;
+    if ((x = t.closest("[data-nv]"))){ e.stopPropagation(); var q3 = x.dataset.nv.split("."); go(+q3[0], +q3[1], +q3[2]); return; }
+    if ((x = t.closest("[data-nec]"))){ e.stopPropagation(); tab("vMore"); renderMore("nec", x.dataset.nec); return; }
     if ((x = t.closest("[data-fi]"))){ e.stopPropagation(); openFicha(+x.dataset.fi); return; }
     if ((x = t.closest("[data-tmr]"))){ e.stopPropagation(); var p = x.dataset.tmr.split("."); go(+p[0], +p[1], 0); return; }
     if ((x = t.closest("[data-tms]"))){ e.stopPropagation(); tab("vMore"); renderMore("resumen", +x.dataset.tms); return; }
@@ -2204,7 +2212,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (r){ go(r.b, r.c, r.v); return; }
     if (norm(q).replace(/[^a-z0-9]/g,"").length < 2){ box.innerHTML = '<p class="note">Escribe al menos dos letras.</p>'; return; }
     box.innerHTML = '<p class="note">Buscando en ' + esc(ver(cur.v).name) + '…</p>';
-    Promise.all([load(cur.v), loadTemas().catch(function(){}), loadFichas().catch(function(){}), HIST ? 0 : getJSON("historia.json").then(function(j){ HIST = j; }, function(){}), DIC ? 0 : getJSON("diccionario.json").then(function(j){ DIC = j.terminos; }, function(){})]).then(function(){
+    Promise.all([load(cur.v), loadTemas().catch(function(){}), loadNec().catch(function(){}), loadFichas().catch(function(){}), HIST ? 0 : getJSON("historia.json").then(function(j){ HIST = j; }, function(){}), DIC ? 0 : getJSON("diccionario.json").then(function(j){ DIC = j.terminos; }, function(){})]).then(function(){
       var phrase = /^".+"$/.test(q) || /^«.+»$/.test(q);
       var nq = norm(q.replace(/["«»]/g,"")).replace(/\s+/g," ").trim();
       var terms = phrase ? [nq] : nq.split(" ").filter(Boolean);
@@ -2218,7 +2226,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         var ok = true; for (var t=0;t<terms.length;t++){ if (!res[t].test(a[3])){ ok = false; break; } }
         if (ok) hits.push(a);
       }
-      lastHits = hits; lastTerms = terms; shown = 0; lastDef = defPanel(q); box.innerHTML = temaPanel(q);
+      lastHits = hits; lastTerms = terms; shown = 0; lastDef = defPanel(q); box.innerHTML = needPanel(q) + temaPanel(q);
       var c = document.createElement("p"); c.className = "count";
       c.textContent = hits.length ? hits.length.toLocaleString("es-CL") + (hits.length === 1 ? " versículo" : " versículos") + " en " + ver(cur.v).code : "Sin resultados en " + ver(cur.v).code + ". Prueba con otra palabra o con otra versión.";
       box.appendChild(c); moreResults();
@@ -2449,6 +2457,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function svgI(p){ return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
   var MAS = [
     ["salv", "Plan de salvación", "Cómo empezar una vida con Jesús", svgI('<path d="M12 3v18M7 8h10"/>'), "nt"],
+    ["nec", "Palabra para cada necesidad", "Versículos y oración para tu momento", svgI('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'), "nt"],
     ["creemos", "Lo que creemos", "Declaración de fe de la IDP y su historia", '<img src="logo-emblema.png" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:contain">', "nt"],
     ["juegos", "Juegos", "Memorizar, sopa de letras, trivia y más", svgI('<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/>'), "at"],
     ["resumen", "Resumen de la Biblia", "Mini estudio de los 66 libros", svgI('<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6M8 15h3"/>'), "at"],
@@ -5243,6 +5252,52 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     el.innerHTML = h + '<p class="note">Historia de apoyo de la Biblia Multiversión. Fechas aproximadas.</p>';
   }
 
+  /* ---------- Palabra para cada necesidad y oración ---------- */
+  var NEC = null;
+  function loadNec(){ return NEC ? Promise.resolve(NEC) : getJSON("necesidades.json").then(function(j){ return NEC = j; }); }
+  function vtxt(b, c, v){ var d = DATA[cur.v]; return (d && d[b] && d[b][c - 1] && d[b][c - 1][v - 1]) || ""; }
+  function necV(r){ var t = vtxt(r[0], r[1], r[2]); if (!t) return ""; return '<button type="button" class="nv" data-nv="' + r[0] + "." + (r[1] - 1) + "." + (r[2] - 1) + '"><b>' + esc(refText(r[0], r[1] - 1, r[2] - 1)) + '</b><span>' + esc(t) + '</span></button>'; }
+  function needPanel(q){
+    if (!NEC) return "";
+    var nq = " " + norm(q).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim() + " ", core = nq.trim(), best = null, bs = 0;
+    if (core.length < 3) return "";
+    NEC.n.forEach(function(t){ t.k.forEach(function(k){ var sc = k === core ? 3 : (k.length >= 4 && nq.indexOf(" " + k + " ") >= 0) ? 2 + k.length / 100 : (core.length >= 4 && k.indexOf(core) === 0) ? 1 : 0; if (sc > bs){ bs = sc; best = t; } }); });
+    if (!best) return "";
+    var vs = best.v.map(necV).filter(Boolean).slice(0, 4); if (!vs.length) return "";
+    var h = '<section class="tm nc"><div class="tm-h"><small>Palabra para ti</small><b>' + best.i + " " + esc(best.t) + '</b></div><p class="tm-d">' + esc(best.d) + '</p>' + vs.join("");
+    h += '<div class="tm-btns"><button type="button" class="btn" data-nec="' + best.id + '">Ver todos los versículos</button>' + (best.id === "oracion" ? '<button type="button" class="chip" data-nec="orar">Aprender a orar</button>' : "") + '</div>';
+    return h + '</section>';
+  }
+  function renderNec(opt){
+    var el = $("vMore");
+    el.innerHTML = masHead("Palabra para cada necesidad") + '<p class="note">Cargando…</p>';
+    Promise.all([loadNec(), load(cur.v)]).then(function(){
+      if (masSub !== "nec") return;
+      var tabn = (opt === "orar") ? "orar" : (opt ? "nec" : (renderNec.tab || "nec")); renderNec.tab = tabn;
+      el.dataset.sec = "nec";
+      var h = masHead("Palabra para cada necesidad") + '<div class="seg hs-seg" role="group" aria-label="Sección"><button type="button" data-nc="nec" aria-pressed="' + (tabn === "nec") + '">Necesidades</button><button type="button" data-nc="orar" aria-pressed="' + (tabn === "orar") + '">Aprender a orar</button></div>';
+      if (tabn === "nec"){
+        h += '<p class="sv-in">Elige lo que estás viviendo y encuentra la Palabra para ese momento. También puedes escribirlo en el buscador.</p>';
+        NEC.n.forEach(function(x, i){ var vs = x.v.map(necV).filter(Boolean);
+          h += '<details class="dic tc" id="nec-' + x.id + '" style="--c:' + HUES[(i * 3 + 1) % HUES.length] + '"' + (opt === x.id ? " open" : "") + '><summary><i class="tn">' + x.i + '</i>' + esc(x.t) + '</summary><p>' + esc(x.d) + '</p>' + vs.join("") + (x.id === "oracion" ? '<div class="tm-btns"><button type="button" class="btn" data-nc="orar">Aprender a orar</button></div>' : "") + '</details>'; });
+      } else {
+        var O = NEC.o;
+        h += '<p class="sv-in">' + esc(O.i) + '</p><div class="tm-l">Un camino sencillo para orar</div>';
+        O.pasos.forEach(function(p, i){ h += '<div class="or-p"><i class="tn">' + (i + 1) + '</i><div><b>' + esc(p.t) + '</b><p>' + esc(p.d) + '</p><button type="button" class="chip" data-nv="' + p.r[0] + "." + (p.r[1] - 1) + "." + (p.r[2] - 1) + '">' + esc(refText(p.r[0], p.r[1] - 1, p.r[2] - 1)) + '</button></div></div>'; });
+        h += '<div class="tm-l">Oraciones de la Biblia para aprender de ellas</div>';
+        O.modelos.forEach(function(m){ h += '<button type="button" class="tm-hz" data-nv="' + m.r[0] + "." + (m.r[1] - 1) + "." + (m.r[2] - 1) + '"><b>' + esc(m.t) + '</b><small>' + esc(m.d) + " · " + esc(refText(m.r[0], m.r[1] - 1, m.r[2] - 1)) + '</small></button>'; });
+        var po = NEC.n.filter(function(x){ return x.id === "oracion"; })[0];
+        if (po){ h += '<div class="tm-l">Versículos sobre la oración</div>' + po.v.map(necV).filter(Boolean).join(""); }
+      }
+      el.innerHTML = h + '<p class="note">Versículos en la versión que estás leyendo.</p>';
+      if (opt && opt !== "orar" && tabn === "nec"){ setTimeout(function(){ var d = $("nec-" + opt); if (d) d.scrollIntoView({ block: "start" }); }, 60); }
+    }, function(){ el.innerHTML = masHead("Palabra para cada necesidad") + '<p class="note">No se pudo cargar. Revisa tu conexión.</p>'; });
+  }
+  $("vMore").addEventListener("click", function(e){
+    var b = e.target.closest("[data-nc]"); if (b){ e.stopPropagation(); renderNec(b.dataset.nc === "orar" ? "orar" : null); renderNec.tab = b.dataset.nc; $("main").scrollTop = 0; return; }
+    b = e.target.closest("[data-nv]"); if (b && masSub === "nec"){ e.stopPropagation(); var q3 = b.dataset.nv.split("."); go(+q3[0], +q3[1], +q3[2]); }
+  }, true);
+
   /* ---- Cuadros de 4 cuadrantes ---- */
   var CQ = { i: 0, s: -1 };
   function cqHtml(){
@@ -5340,7 +5395,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (mapObj){ try{ mapObj.remove(); }catch(e){} mapObj = null; mapLayer = null; }
     if (DN && DN.map){ try{ DN.map.remove(); }catch(e){} DN.map = null; }
     if (!masSub){
-      var GR = [["Estudiar la Biblia", ["salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Herramientas", ["cmp", "sinred", "resp"]]];
+      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Herramientas", ["cmp", "sinred", "resp"]]];
       var h = '<h2 class="sec">Más</h2>';
       GR.forEach(function(g){ h += '<div class="mas-gt">' + esc(g[0]) + '</div><div class="mas-grid">';
         g[1].forEach(function(id){ var m = MAS.filter(function(x){ return x[0] === id; })[0]; if (m) h += '<button type="button" class="mas-it ' + m[4] + '" data-mas="' + m[0] + '"><span class="ic">' + m[3] + '</span><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></button>'; });
@@ -5364,6 +5419,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (sub === "duelo") return renderDuelo();
     if (sub === "dos") return renderDos();
     if (sub === "historia") return renderHistoria();
+    if (sub === "nec") return renderNec(opt);
     if (sub === "sopa") return renderSopa();
     if (sub === "puzzle") return renderPuzzle();
     if (sub === "quien") return renderQuien();
