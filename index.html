@@ -1080,6 +1080,24 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .rk-yo span{color:var(--muted);font-size:14px;text-align:right}
 .rk-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .rk-l li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.rk-l li[data-rki]{cursor:pointer}
+.pf-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:95;display:flex;align-items:flex-end;justify-content:center}
+.pf-box{background:var(--surface);color:var(--ink);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;text-align:center}
+.pf-av{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;overflow:hidden}
+.pf-av img{width:100%;height:100%;object-fit:cover}
+.pf-box h3{margin:0;font-size:20px}.pf-box .pf-l{margin:2px 0 14px;color:var(--muted,#6b6b6b);font-size:14px}
+.pf-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.pf-st div{background:var(--bg,#f4f1ea);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.pf-st b{display:block;font-size:20px}.pf-st small{font-size:12px;color:var(--muted,#6b6b6b)}
+.pf-bd{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:var(--prom,#f3e3b0);font-weight:700;font-size:14px}
+.pf-btns{display:flex;gap:8px;margin-top:6px}.pf-btns .btn{flex:1;min-height:46px}
+.hi-bg{position:fixed;inset:0;z-index:96;background:linear-gradient(160deg,#2b3a67,#5b3f8c);color:#fff;display:flex;flex-direction:column;user-select:none}
+.hi-bars{display:flex;gap:4px;padding:calc(12px + env(safe-area-inset-top)) 12px 0}
+.hi-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.hi-bars i b{display:block;height:100%;width:0;background:#fff}
+.hi-x{position:absolute;right:10px;top:calc(22px + env(safe-area-inset-top));width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px;z-index:2}
+.hi-s{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 28px;gap:10px}
+.hi-s .big{font-size:56px;font-weight:800;line-height:1}.hi-s p{margin:0;font-size:18px;line-height:1.4;max-width:340px}.hi-s .em{font-size:30px;letter-spacing:4px;line-height:1.5}
+.hi-s .pf-av{width:96px;height:96px;font-size:40px}
 .rk-l li.yo{border-color:var(--rubric);box-shadow:0 0 0 1px var(--rubric) inset}
 .rk-n{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--paper);color:var(--muted);font-size:14px}
 .rk-l li.top1 .rk-n{background:#f3d27a;color:#5a4206}.rk-l li.top2 .rk-n{background:#d9dde4;color:#3b4250}.rk-l li.top3 .rk-n{background:#e3b48c;color:#5a3313}
@@ -4813,6 +4831,54 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       return g("/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, t: t }).then(function(){ return sp > 0 ? g("/semanas/" + w + "/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, s: sp }) : 0; });
     }).then(function(){ store.set("rkLast", { t: t, w: w, s: sp, n: RKP.n, l: RKP.l, b: bb }); RKC = {}; });
   }
+
+  /* Perfiles: ver a otra persona desde el ranking y la historia propia */
+  var PF_COL = ["#2f6f8f", "#7a4f9a", "#b0613a", "#3d7a4f", "#a04464", "#5b6aa8", "#8a7a2f"];
+  function pfAv(n, foto){ var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return '<div class="pf-av" style="background:' + PF_COL[h % PF_COL.length] + '">' + (foto ? '<img src="' + foto + '" alt="">' : esc(n.charAt(0).toUpperCase())) + '</div>'; }
+  function pfCerrar(){ var e = $("pfBg"); if (e) e.remove(); }
+  function pfAbrir(p, pos, tab){
+    pfCerrar(); var yo = RKA && p.uid === RKA.uid, bd = PR_EMO[p.b] ? '<span class="pf-bd">' + PR_EMO[p.b] + ' ' + PR_NOM[p.b] + '</span><br>' : "";
+    var w = document.createElement("div"); w.id = "pfBg"; w.className = "pf-bg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Perfil de " + p.n);
+    var sem = tab === "sem" ? p.p : (p.s != null ? p.s : "…"), tot = tab === "sem" ? (p.t != null ? p.t : "…") : p.p;
+    function pinta(){ var t2 = tab === "sem" ? (p.t != null ? p.t : "…") : p.p, s2 = tab === "sem" ? p.p : (p.s != null ? p.s : "–");
+      w.innerHTML = '<div class="pf-box">' + pfAv(p.n, yo ? foto : "") + '<h3>' + esc(p.n) + '</h3><p class="pf-l">' + esc(p.l || "") + '</p>' + bd +
+        '<div class="pf-st"><div><b>' + pos + '</b><small>Lugar ' + (tab === "sem" ? "de la semana" : "total") + '</small></div><div><b>' + t2 + '</b><small>Puntos en total</small></div><div><b>' + s2 + '</b><small>Esta semana</small></div><div><b>' + (PR_EMO[p.b] || "–") + '</b><small>Mejor premio</small></div></div>' +
+        '<div class="pf-btns">' + (yo ? '<button type="button" class="btn" id="pfHis">Ver mi historia</button>' : '') + '<button type="button" class="btn ghost" id="pfX">Cerrar</button></div></div>'; }
+    pinta(); document.body.appendChild(w);
+    w.onclick = function(e){ if (e.target === w || e.target.closest("#pfX")) pfCerrar(); else if (e.target.closest("#pfHis")){ pfCerrar(); hisAbrir(); } };
+    if (!yo && p.uid){ var need = tab === "sem" ? "/jugadores/" + p.uid : null;
+      if (need) fsReq("GET", need).then(function(r){ var d = fsOut(r.fields); if (d.t != null) p.t = d.t; if (d.b) { p.b = d.b; bd = PR_EMO[p.b] ? '<span class="pf-bd">' + PR_EMO[p.b] + ' ' + PR_NOM[p.b] + '</span><br>' : ""; } if ($("pfBg")) pinta(); }).catch(function(){ p.t = "–"; if ($("pfBg")) pinta(); });
+      else fsReq("GET", "/semanas/" + semId() + "/jugadores/" + p.uid).then(function(r){ var d = fsOut(r.fields); p.s = d.s != null ? d.s : 0; if ($("pfBg")) pinta(); }).catch(function(){ p.s = 0; if ($("pfBg")) pinta(); }); }
+    else if (yo){ p.t = rkTotal(); p.s = rkSemPts(); pinta(); }
+  }
+  var HIS = null;
+  function hisCerrar(){ if (HIS){ clearTimeout(HIS.t); HIS = null; } var e = $("hiBg"); if (e) e.remove(); }
+  function hisSlides(){
+    var nom = (RKP && RKP.n) || nombre || "amigo", lug = RKP && RKP.l ? RKP.l : "", G = prGanados(), rr = racha(), S = [];
+    S.push('<div class="hi-s">' + pfAv(nom, foto) + '<p>Esta es tu historia en la Biblia</p><div class="big" style="font-size:34px">' + esc(nom) + '</div>' + (lug ? '<p>' + esc(lug) + '</p>' : '') + '</div>');
+    S.push('<div class="hi-s"><p>Tus puntos en los juegos</p><div class="big">' + rkTotal() + '</div><p>' + (rkSemPts() ? 'y ' + rkSemPts() + ' esta semana' : 'Juega esta semana para sumar más') + '</p></div>');
+    if (G.length) S.push('<div class="hi-s"><p>Premios que has ganado</p><div class="big">' + G.length + '</div><div class="em">' + G.slice(-10).map(function(x){ return x.e; }).join(" ") + '</div></div>');
+    else S.push('<div class="hi-s"><p>Tu primer premio está cerca</p><div class="em">🥉 🥈 🥇</div><p>Juega en Aprendices o Principiantes y gana tu primera medalla.</p></div>');
+    S.push('<div class="hi-s"><p>Tu constancia</p><div class="big">🔥 ' + rr + '</div><p>' + (rr > 1 ? 'días seguidos con el reto bíblico' : rr === 1 ? 'día con el reto bíblico. ¡Vuelve mañana!' : 'Haz hoy el reto bíblico y empieza tu racha') + '</p></div>');
+    S.push('<div class="hi-s"><div class="em">📖</div><p>«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p><p style="font-size:15px;opacity:.85">Salmo 119:105</p></div>');
+    return S;
+  }
+  function hisAbrir(){
+    hisCerrar(); var S = hisSlides(), w = document.createElement("div"); w.id = "hiBg"; w.className = "hi-bg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Tu historia");
+    w.innerHTML = '<div class="hi-bars">' + S.map(function(){ return '<i><b></b></i>'; }).join("") + '</div><button type="button" class="hi-x" aria-label="Cerrar">✕</button><div id="hiC" style="flex:1;display:flex;flex-direction:column"></div>';
+    document.body.appendChild(w); HIS = { i: -1, t: 0 };
+    function ir(n){ if (!HIS) return; clearTimeout(HIS.t); if (n >= S.length){ hisCerrar(); return; } if (n < 0) n = 0; HIS.i = n;
+      $("hiC").innerHTML = S[n]; var bs = w.querySelectorAll(".hi-bars b"); bs.forEach(function(b, k){ b.style.transition = "none"; b.style.width = k < n ? "100%" : "0"; });
+      var b = bs[n]; void b.offsetWidth; b.style.transition = "width 5s linear"; b.style.width = "100%"; HIS.t = setTimeout(function(){ ir(n + 1); }, 5000); }
+    w.onclick = function(e){ if (e.target.closest(".hi-x")){ hisCerrar(); return; } var r = w.getBoundingClientRect(); ir(HIS.i + (e.clientX < r.left + r.width / 3 ? -1 : 1)); };
+    ir(0);
+  }
+  document.addEventListener("click", function(e){
+    var li = e.target.closest(".rk-l li[data-rki]");
+    if (li && !e.target.closest(".rk-f")){ var d = RKC[RKTAB], p = d && d.L[+li.dataset.rki]; if (p){ e.stopPropagation(); pfAbrir(Object.assign({}, p), +li.dataset.rki + 1, RKTAB); } return; }
+    if (e.target.closest("img.ft-mini")){ e.stopPropagation(); hisAbrir(); }
+  }, true);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ pfCerrar(); hisCerrar(); } else if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".rk-l li[data-rki]")){ e.preventDefault(); e.target.click(); } });
   function rkTop(tipo){
     var c = RKC[tipo]; if (c && Date.now() - c.at < 180000) return Promise.resolve(c);
     var w = semId(), campo = tipo === "sem" ? "s" : "t", parent = tipo === "sem" ? "/semanas/" + w : "";
@@ -4881,7 +4947,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       if (masSub !== "ranking" || RKTAB !== tipo || !$("rkList")) return;
       if (!d.L.length){ $("rkList").innerHTML = '<p class="note">Todavía no hay puntajes ' + (tipo === "sem" ? "esta semana" : "") + '. ¡Juega y sé el primero!</p>'; return; }
       var me = RKA && RKA.uid, x = '<ol class="rk-l">';
-      d.L.forEach(function(p, i){ var yo = p.uid === me; x += '<li class="' + (yo ? "yo" : "") + (i < 3 ? " top" + (i + 1) : "") + '"><span class="rk-n">' + (i + 1) + '</span><span class="rk-p"><b>' + esc(p.n) + (PR_EMO[p.b] ? ' <i class="rk-bd" title="' + PR_NOM[p.b] + '">' + PR_EMO[p.b] + '</i>' : '') + '</b><small>' + esc(p.l || "") + '</small></span><span class="rk-s">' + p.p + '</span>' + (yo ? '<span class="rk-f"></span>' : '<button type="button" class="rk-f" data-rkrep="' + esc(p.uid) + '" aria-label="Reportar a ' + esc(p.n) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>') + '</li>'; });
+      d.L.forEach(function(p, i){ var yo = p.uid === me; x += '<li data-rki="' + i + '" tabindex="0" class="' + (yo ? "yo" : "") + (i < 3 ? " top" + (i + 1) : "") + '"><span class="rk-n">' + (i + 1) + '</span><span class="rk-p"><b>' + esc(p.n) + (PR_EMO[p.b] ? ' <i class="rk-bd" title="' + PR_NOM[p.b] + '">' + PR_EMO[p.b] + '</i>' : '') + '</b><small>' + esc(p.l || "") + '</small></span><span class="rk-s">' + p.p + '</span>' + (yo ? '<span class="rk-f"></span>' : '<button type="button" class="rk-f" data-rkrep="' + esc(p.uid) + '" aria-label="Reportar a ' + esc(p.n) + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>') + '</li>'; });
       x += '</ol>';
       var miPos = null; d.L.forEach(function(p, i){ if (p.uid === me) miPos = i + 1; }); if (!miPos && d.pos) miPos = d.pos;
       if (d.pos && d.pos > d.L.length) x += '<p class="rk-pos">Vas en el lugar <b>' + d.pos + '</b>.</p>';
