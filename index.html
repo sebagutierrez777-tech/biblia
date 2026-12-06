@@ -1125,6 +1125,19 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 @keyframes duaPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .dua-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.18)}.dua-bar b{display:block;height:100%;width:100%;background:#f3c84b}
 .dua-fin{position:absolute;inset:0;background:rgba(10,12,30,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:prIn .25s}.dua-fin b{font-size:46px}.dua-fin small{font-size:15px;opacity:.9}
+.dua-estrellas{background:linear-gradient(#0b1640,#2a3a8c 70%,#4a5ab0)}.dua-estrellas.dua-e1{background:linear-gradient(#1b1446,#4c3a8c 65%,#8a5aa0)}.dua-estrellas.dua-e2{background:linear-gradient(#1c1038,#6a3f7a 55%,#d98a4a)}
+.dua-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}.dua-tw{position:absolute;border-radius:50%;background:#fff;opacity:.3;animation:duaTw 2.4s ease-in-out infinite}
+.dua-bel{position:absolute;left:50%;top:6px;width:74px;height:74px;margin-left:-37px;filter:drop-shadow(0 0 14px rgba(255,220,100,.9));animation:duaBel 3.2s ease-in-out infinite}
+.dua-hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:22%}
+.dua-tt{position:absolute;left:0;right:0;top:46%;text-align:center;color:#fff;font-size:20px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.6);animation:duaTt 1.9s ease-out forwards}
+.dua-cb{position:absolute;right:10px;top:8px;background:rgba(255,213,74,.95);color:#4a3200;font-weight:800;font-size:14px;font-style:normal;border-radius:14px;padding:3px 10px;pointer-events:none}.dua-cb.up{animation:duaCb .35s ease-out}
+.dua-fl{position:absolute;margin-left:-14px;color:#ffe27a;font-weight:800;font-size:20px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;animation:duaFl .8s ease-out forwards}.dua-fl.mal{color:#ff9aa8}.dua-fl.gr{color:#ffb25a;font-size:26px}
+.dua-o.s,.dua-o.g,.dua-o.c{filter:drop-shadow(0 0 8px rgba(255,226,122,.9));animation:duaPop .25s ease-out,duaTw2 1s ease-in-out .25s infinite}.dua-o.c{font-size:52px;animation:duaPop .25s ease-out,duaFly 1.3s linear forwards}
+.dua-estrellas.shk{animation:duaShk .3s}
+@keyframes duaTw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.95;transform:scale(1.4)}}@keyframes duaTw2{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(8deg)}}
+@keyframes duaBel{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(6deg)}}@keyframes duaTt{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+@keyframes duaCb{from{transform:scale(1.5)}to{transform:scale(1)}}@keyframes duaFl{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-38px)}}@keyframes duaFly{from{transform:translate(-50px,-24px)}to{transform:translate(120px,46px)}}@keyframes duaShk{20%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.dua-tw,.dua-bel,.dua-tt,.dua-o.s,.dua-o.g,.dua-o.c,.dua-cb.up,.dua-fl{animation:none}.dua-tt{opacity:1}}
 .dua-simon{background:linear-gradient(#16335c,#2c5a8a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.dua-msg{color:#fff;margin:0;font-size:16px;font-weight:600}
 .dua-pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(300px,86%)}
 .dua-pad{height:112px;font-size:54px;border:0;border-radius:20px;background:#e8eefc;opacity:.78;cursor:pointer;transition:transform .12s,opacity .12s,box-shadow .12s}.dua-pad.p0{background:#f2c9a0}.dua-pad.p1{background:#f3d77a}.dua-pad.p2{background:#d7e6d3}.dua-pad.p3{background:#b9d3f5}
@@ -3106,7 +3119,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (e.target.closest("[data-arnew]")){ arNuevo(0, 0); renderArca(); } });
 
   /* ----- 3. Misiones ----- */
-  var MS_M = [
+  var MS_B = [
     { id: "mana", t: "Maná del desierto", d: "Toca el pan que cae del cielo. Esquiva las piedras.", k: "catch", good: "mana", bad: "piedra", dur: 30, gap: 620, v: 110, th: [10, 16, 22], bg: "mana", u: "panes" },
     { id: "oveja", t: "La oveja perdida", d: "Entre muchas ovejas, encuentra la que es distinta.", k: "odd", dur: 40, th: [5, 8, 11], bg: "pasto", u: "ovejas" },
     { id: "jordan", t: "Cruza el Jordán", d: "Toca las piedras en orden, del 1 al 9, lo más rápido que puedas.", k: "num", n: 9, th: [40, 28, 20], bg: "rio", u: "seg" },
@@ -3114,6 +3127,21 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     { id: "pesca", t: "Pesca milagrosa", d: "Atrapa los peces. Las botas no cuentan.", k: "catch", good: "pez", bad: "bota", dur: 30, gap: 520, v: 135, th: [12, 18, 24], bg: "mar", u: "peces" },
     { id: "gedeon", t: "La luz de Gedeón", d: "Las lámparas se encienden en orden. Repite la secuencia.", k: "seq", th: [5, 7, 9], bg: "noche", pads: ["#f59e0b", "#f97316", "#facc15", "#fb7185"], u: "luces" }
   ];
+  /* Tres tierras: la misma aventura, cada vez más difícil (cambian velocidad, tamaño y ritmo) */
+  var MS_T = [["Desierto", "Nivel 1"], ["Tierra prometida", "Nivel 2"], ["Jerusalén", "Nivel 3"]];
+  var MS_V = {
+    mana:   [null, { t: "Maná: lluvia fuerte", d: "Cae más pan y también más piedras. Toca solo el pan.", dur: 35, gap: 470, v: 150, bp: .34, th: [14, 22, 30] }, { t: "Maná: tormenta del desierto", d: "Todo cae muy rápido y hay muchas piedras. Atento.", dur: 40, gap: 380, v: 185, bp: .4, th: [18, 28, 38] }],
+    oveja:  [null, { t: "La oveja perdida II", d: "Ahora son más ovejas y la diferente se nota menos.", dur: 40, g0: 4, gm: 5, b0: .74, bm: .93, th: [7, 10, 13] }, { t: "La oveja perdida III", d: "Rebaño grande y muy parecidas. Mira bien.", dur: 45, g0: 5, gm: 6, b0: .82, bm: .95, th: [8, 12, 15] }],
+    jordan: [null, { t: "Cruza el Jordán II", d: "Esta vez son 12 piedras, del 1 al 12.", n: 12, th: [52, 38, 28] }, { t: "Cruza el Jordán III", d: "El río crece: 16 piedras, del 1 al 16.", n: 16, th: [66, 48, 36] }],
+    jerico: [null, { t: "Trompetas de Jericó II", d: "Las melodías parten más largas y suenan más rápido.", l0: 3, cap: 12, sp: 540, th: [6, 9, 12] }, { t: "Trompetas de Jericó III", d: "Melodías largas y rápidas. Solo para oídos atentos.", l0: 4, cap: 14, sp: 430, th: [8, 11, 14] }],
+    pesca:  [null, { t: "Pesca milagrosa II", d: "Más peces, más botas y el agua corre más rápido.", dur: 35, gap: 440, v: 165, bp: .34, th: [16, 24, 32] }, { t: "Pesca milagrosa III", d: "Una red enorme de peces y botas. Rápido.", dur: 40, gap: 350, v: 200, bp: .4, th: [22, 32, 42] }],
+    gedeon: [null, { t: "La luz de Gedeón II", d: "Las lámparas parten con más luces y brillan más rápido.", l0: 3, cap: 12, sp: 540, th: [7, 10, 12] }, { t: "La luz de Gedeón III", d: "Secuencias largas y veloces. Concentración total.", l0: 4, cap: 14, sp: 430, th: [9, 12, 14] }]
+  };
+  var MS_M = [];
+  MS_T.forEach(function(tr, ti){ MS_B.forEach(function(b){
+    var o = {}, k; for (k in b) o[k] = b[k]; if (ti){ var v = MS_V[b.id][ti]; for (k in v) o[k] = v[k]; o.id = b.id + (ti + 1); }
+    o.ti = ti; MS_M.push(o); }); });
+  function msY(k){ return 92 + k * 112 + Math.floor(k / MS_B.length) * 46; }
   function msSt(){ var s = store.get("misiones", null); return s && typeof s === "object" ? s : {}; }
   function msIco(t){
     return { mana: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#fff8e1" stroke="#e8c97a" stroke-width="2"/><circle cx="15" cy="16" r="2" fill="#f1dca0"/><circle cx="24" cy="22" r="2.4" fill="#f1dca0"/><circle cx="18" cy="26" r="1.6" fill="#f1dca0"/></svg>',
@@ -3124,12 +3152,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function renderMisiones(){
     var S = msSt(), tot = 0, i; MS.run++; MS.cur = null;
     MS_M.forEach(function(m){ tot += S[m.id] || 0; });
-    var h = gHead("Misiones") + gRec("misiones", tot * 10) + '<p class="note" style="padding:0 2px 6px">Un camino de aventuras. Cada misión dura menos de un minuto. Gana estrellas para avanzar.</p>';
-    h += '<svg viewBox="0 0 360 ' + (MS_M.length * 112 + 30) + '" class="ms-map" role="group" aria-label="Mapa de misiones"><path d="';
-    MS_M.forEach(function(m, k){ var x = k % 2 ? 270 : 90, y = k * 112 + 56, px = (k - 1) % 2 ? 270 : 90; h += (k ? "Q" + (180) + " " + (y - 56) + " " + x + " " + y : "M" + x + " " + y); });
+    var h = gHead("Misiones") + gRec("misiones", tot * 10) + '<p class="note" style="padding:0 2px 6px">Un camino de aventuras en tres tierras. Cada misión dura menos de un minuto, y cada tierra es más difícil que la anterior. Gana estrellas para avanzar.</p>';
+    h += '<svg viewBox="0 0 360 ' + (msY(MS_M.length - 1) + 84) + '" class="ms-map" role="group" aria-label="Mapa de misiones"><path d="';
+    MS_M.forEach(function(m, k){ var x = k % 2 ? 270 : 90, y = msY(k); h += (k ? "Q" + (180) + " " + (y - 56) + " " + x + " " + y : "M" + x + " " + y); });
     h += '" fill="none" stroke="#c9a24a" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" opacity=".85"/>';
     var sig = -1; MS_M.forEach(function(m, k){ if (sig < 0 && !(S[m.id] > 0)) sig = k; });
-    MS_M.forEach(function(m, k){ var x = k % 2 ? 270 : 90, y = k * 112 + 56, lock = k > 0 && !(S[MS_M[k - 1].id] > 0), st = S[m.id] || 0;
+    MS_M.forEach(function(m, k){ var x = k % 2 ? 270 : 90, y = msY(k), lock = k > 0 && !(S[MS_M[k - 1].id] > 0), st = S[m.id] || 0;
+      if (k % MS_B.length === 0){ var tn = MS_T[m.ti]; h += '<g transform="translate(180 ' + (y - 74) + ')"><rect x="-96" y="-15" width="192" height="30" rx="15" fill="' + (lock ? "#d5d9df" : "#f4d27a") + '" stroke="' + (lock ? "#aab1bc" : "#c58a12") + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="' + (lock ? "#6b7280" : "#6b4600") + '" font-family="system-ui,sans-serif">' + esc(tn[0]) + ' · ' + esc(tn[1]) + '</text></g>'; }
       h += '<g class="ms-n' + (lock ? " lk" : "") + (k === sig ? " cur" : "") + '" data-ms="' + k + '" transform="translate(' + x + " " + y + ')"><circle r="34" fill="' + (lock ? "#c9ced6" : st ? "#fcd34d" : "#fff") + '" stroke="' + (lock ? "#9aa1ad" : "#c58a12") + '" stroke-width="3.5"/>'
         + (lock ? '<path d="M-8-3h16v13h-16zM-5-3v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/>' : '<text y="9" text-anchor="middle" font-size="28" font-weight="800" fill="#8a5a10" font-family="system-ui,sans-serif">' + (k + 1) + '</text>')
         + '<text y="54" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--ink)" font-family="system-ui,sans-serif">' + esc(m.t) + '</text><text y="-42" text-anchor="middle" font-size="17" fill="#e0a512" letter-spacing="2">' + (lock ? "" : estrellas(st)) + '</text></g>'; });
@@ -3138,7 +3167,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   }
   function msIntro(k){
     var m = MS_M[k], S = msSt(); MS.run++; MS.cur = k;
-    var h = gHead("Misión " + (k + 1)) + '<div class="ms-in"><h3>' + esc(m.t) + '</h3><p>' + esc(m.d) + '</p><p class="ms-b">Mejor resultado: ' + estrellas(S[m.id] || 0) + '</p><button type="button" class="btn" data-msgo>¡Empezar!</button><button type="button" class="btn ghost" data-msmap style="width:100%;margin-top:8px">Volver al mapa</button></div>';
+    var h = gHead("Misión " + (k + 1)) + '<div class="ms-in"><p class="ms-b" style="margin:0 0 4px">' + esc(MS_T[m.ti][0]) + " · " + esc(MS_T[m.ti][1]) + '</p><h3>' + esc(m.t) + '</h3><p>' + esc(m.d) + '</p><p class="ms-b">Mejor resultado: ' + estrellas(S[m.id] || 0) + '</p><button type="button" class="btn" data-msgo>¡Empezar!</button><button type="button" class="btn ghost" data-msmap style="width:100%;margin-top:8px">Volver al mapa</button></div>';
     $("vMore").innerHTML = h;
   }
   function msStage(k){
@@ -3166,7 +3195,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function msCatch(m, st, run, k){
     var W = st.clientWidth, H = st.clientHeight, items = [], t0 = performance.now(), last = t0, nextSp = t0 + 500, sc = 0;
     function spawn(){
-      var bad = Math.random() < .28, el = document.createElement("button"), it = { x: 6 + Math.random() * (W - 58), y: -50, v: m.v * (.8 + Math.random() * .5), bad: bad, el: el, rot: (Math.random() - .5) * 30 };
+      var bad = Math.random() < (m.bp || .28), el = document.createElement("button"), it = { x: 6 + Math.random() * (W - 58), y: -50, v: m.v * (.8 + Math.random() * .5), bad: bad, el: el, rot: (Math.random() - .5) * 30 };
       el.type = "button"; el.className = "ms-it"; el.setAttribute("aria-label", bad ? "Obstáculo" : "Tocar"); el.innerHTML = msIco(bad ? m.bad : m.good); st.appendChild(el); items.push(it);
       el.addEventListener("pointerdown", function(e){ e.preventDefault(); if (it.gone) return; it.gone = true;
         var r = st.getBoundingClientRect();
@@ -3189,7 +3218,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function msOdd(m, st, run, k){
     var sc = 0, t0 = Date.now(), pen = 0, lock = false;
     function ronda(){
-      if (!msAct(run)) return; var n = sc < 2 ? 3 : sc < 5 ? 4 : 5, odd = Math.floor(Math.random() * n * n), br = Math.min(.92, .6 + sc * .035);
+      if (!msAct(run)) return; var n = m.g0 ? Math.min(m.gm, m.g0 + Math.floor(sc / 4)) : sc < 2 ? 3 : sc < 5 ? 4 : 5, odd = Math.floor(Math.random() * n * n), br = m.g0 ? Math.min(m.bm, m.b0 + sc * .02) : Math.min(.92, .6 + sc * .035);
       var h = '<div class="ms-og" style="grid-template-columns:repeat(' + n + ',1fr)">'; for (var i = 0; i < n * n; i++) h += '<button type="button" class="ms-o' + (i === odd ? " odd" : "") + '" data-i="' + i + '" style="' + (i === odd ? "filter:brightness(" + br + ")" : "") + '" aria-label="Oveja">' + aniSVG("oveja", 52) + '</button>'; h += '</div>';
       st.innerHTML = h; lock = false;
     }
@@ -3200,8 +3229,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     msHud(0, 1, m.dur + " s"); ronda(); tick();
   }
   function msNum(m, st, run, k){
-    var n = m.n, next = 1, t0 = Date.now(), pos = [], cells = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]), h = "";
-    for (var i = 0; i < n; i++){ var c = cells[i], x = (c % 3) * 33.3 + 6 + Math.random() * 10, y = Math.floor(c / 3) * 33 + 5 + Math.random() * 8; h += '<button type="button" class="ms-s" data-n="' + (i + 1) + '" style="left:' + x + '%;top:' + y + '%">' + (i + 1) + '</button>'; }
+    var n = m.n, g = n > 9 ? 4 : 3, pc = 100 / g, next = 1, t0 = Date.now(), pos = [], ca = [], h = "", q; for (q = 0; q < g * g; q++) ca.push(q); var cells = shuffle(ca);
+    for (var i = 0; i < n; i++){ var c = cells[i], x = g === 3 ? (c % 3) * 33.3 + 6 + Math.random() * 10 : (c % g) * pc + .5 + Math.random() * 3.5, y = g === 3 ? Math.floor(c / 3) * 33 + 5 + Math.random() * 8 : Math.floor(c / g) * pc + 1 + Math.random() * 6; h += '<button type="button" class="ms-s" data-n="' + (i + 1) + '" style="left:' + x + '%;top:' + y + '%">' + (i + 1) + '</button>'; }
     st.innerHTML = h;
     st.addEventListener("pointerdown", function(e){ var b = e.target.closest(".ms-s"); if (!b || !msAct(run) || b.classList.contains("ok")) return; e.preventDefault();
       if (+b.dataset.n === next){ b.classList.add("ok"); sfx("n" + (next - 1)); buzz(15); burst(st, b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2, 7, "#fde047"); next++; msHud(next - 1, null);
@@ -3211,14 +3240,14 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     msHud(0, 1, "0 s"); tick();
   }
   function msSeq(m, st, run, k){
-    var seq = [], len = 2, idx = 0, turno = false, best = 0, h = '<div class="ms-sg">' + m.pads.map(function(c, i){ return '<button type="button" class="ms-pad" data-p="' + i + '" style="background:' + c + ';color:' + c + '" aria-label="Botón ' + (i + 1) + '"></button>'; }).join("") + '</div><p class="ms-msg" id="msMsg">Escucha…</p>';
+    var seq = [], cap = m.cap || 10, sp = m.sp || 640, len = m.l0 || 2, idx = 0, turno = false, best = 0, h = '<div class="ms-sg">' + m.pads.map(function(c, i){ return '<button type="button" class="ms-pad" data-p="' + i + '" style="background:' + c + ';color:' + c + '" aria-label="Botón ' + (i + 1) + '"></button>'; }).join("") + '</div><p class="ms-msg" id="msMsg">Escucha…</p>';
     st.innerHTML = h;
     function luz(i, ms){ var b = st.querySelector('[data-p="' + i + '"]'); if (!b) return; b.classList.add("lit"); sfx("p" + i); setTimeout(function(){ b.classList.remove("lit"); }, ms || 320); }
-    function nueva(){ seq = []; for (var i = 0; i < len; i++) seq.push(Math.floor(Math.random() * 4)); idx = 0; turno = false; if ($("msMsg")) $("msMsg").textContent = "Escucha…"; msHud(best, len / 10, "Largo " + len);
-      seq.forEach(function(p, i){ setTimeout(function(){ if (msAct(run)) luz(p, 360); }, 700 + i * 640); });
-      setTimeout(function(){ if (!msAct(run)) return; turno = true; if ($("msMsg")) $("msMsg").textContent = "Tu turno"; }, 700 + seq.length * 640); }
+    function nueva(){ seq = []; for (var i = 0; i < len; i++) seq.push(Math.floor(Math.random() * 4)); idx = 0; turno = false; if ($("msMsg")) $("msMsg").textContent = "Escucha…"; msHud(best, len / cap, "Largo " + len);
+      seq.forEach(function(p, i){ setTimeout(function(){ if (msAct(run)) luz(p, Math.min(360, sp - 120)); }, 700 + i * sp); });
+      setTimeout(function(){ if (!msAct(run)) return; turno = true; if ($("msMsg")) $("msMsg").textContent = "Tu turno"; }, 700 + seq.length * sp); }
     st.addEventListener("pointerdown", function(e){ var b = e.target.closest(".ms-pad"); if (!b || !turno || !msAct(run)) return; e.preventDefault(); var p = +b.dataset.p; luz(p, 200); buzz(10);
-      if (p === seq[idx]){ idx++; if (idx === seq.length){ turno = false; best = len; if (len >= 10){ setTimeout(function(){ msFin(k, best, run); }, 600); return; } len++; sfx("ok"); if ($("msMsg")) $("msMsg").textContent = "¡Bien!"; msHud(best, len / 10, null); setTimeout(function(){ if (msAct(run)) nueva(); }, 900); } }
+      if (p === seq[idx]){ idx++; if (idx === seq.length){ turno = false; best = len; if (len >= cap){ setTimeout(function(){ msFin(k, best, run); }, 600); return; } len++; sfx("ok"); if ($("msMsg")) $("msMsg").textContent = "¡Bien!"; msHud(best, len / cap, null); setTimeout(function(){ if (msAct(run)) nueva(); }, 900); } }
       else { turno = false; sfx("no"); buzz(40); if ($("msMsg")) $("msMsg").textContent = "Ups, se acabó"; setTimeout(function(){ msFin(k, best, run); }, 900); } });
     setTimeout(function(){ if (msAct(run)) nueva(); }, 500);
   }
@@ -4157,7 +4186,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function prLista(l){ return l === "p" ? PR_JP : l === "a" ? PR_JA : PR_JE; }
   function prNom(l){ return l === "p" ? "Principiantes" : l === "a" ? "Aprendices" : "Experimentados"; }
   var PR_UM = {
-    p: { pares: [150, 400, 700, "puntos"], arca: [100, 200, 270, "puntos"], misiones: [60, 120, 170, "puntos"], torre: [80, 150, 250, "puntos"], jonas: [40, 90, 150, "puntos"], muros: [200, 500, 900, "puntos"], pesca: [60, 140, 240, "puntos"], rebano: [100, 200, 300, "puntos"], cedro: [100, 240, 440, "puntos"], arpa: [250, 500, 750, "puntos"] },
+    p: { pares: [150, 400, 700, "puntos"], arca: [100, 200, 270, "puntos"], misiones: [60, 180, 360, "puntos"], torre: [80, 150, 250, "puntos"], jonas: [40, 90, 150, "puntos"], muros: [200, 500, 900, "puntos"], pesca: [60, 140, 240, "puntos"], rebano: [100, 200, 300, "puntos"], cedro: [100, 240, 440, "puntos"], arpa: [250, 500, 750, "puntos"] },
     a: { trio: [8, 12, 15, "de 16"], hecho: [30, 40, 50, "puntos"], sopa: [60, 75, 85, "puntos"], parejas: [40, 70, 90, "puntos"], quien: [10, 25, 45, "puntos"], puzzle: [30, 60, 100, "puntos"], trivia: [5, 7, 8, "de 10"] },
     e: { trivia: [6, 8, 10, "de 10"], crono: [30, 40, 50, "puntos"], donde: [40, 60, 72, "de 80"], genea: [4, 6, 8, "de 8"], libros: [40, 60, 80, "puntos"], sopa: [90, 105, 112, "puntos"], puzzle: [40, 80, 150, "puntos"], quien: [15, 35, 60, "puntos"], parejas: [40, 65, 85, "puntos"] }
   };
@@ -4487,20 +4516,37 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     try{ sfx(sc > 0 ? "ok" : "no"); }catch(e){}
     A.to = setTimeout(function(){ if (!DU || DU.fase !== "juego" || masSub !== "duelo") return; if (DU.i >= 3){ DU.fase = "fin1"; DU.fin1T = Date.now(); duRevFin(); duRender(); } else duAccion(); }, 1500);
   }
+  var DUE_R = [
+    { t: "Noche en Belén", n: 16, vis: 1500, pn: .19, g: .13, bg: "dua-e0" },
+    { t: "El camino de los sabios", n: 20, vis: 1300, pn: .24, g: .12, bg: "dua-e1" },
+    { t: "Sobre el pesebre", n: 24, vis: 1100, pn: .28, g: .11, bg: "dua-e2" }
+  ];
   function duEstrellas(run){
-    var st = $("duaSt"), A = DU.A, r = seedRnd("duest" + DU.c + A.r), it = [], sc = 0, T = 10000, t0 = Date.now(), h = "";
-    for (var i = 0; i < 16; i++){ var u = r(); it.push({ t: 350 + i * 560 + Math.floor(r() * 180), x: 10 + r() * 78, y: 8 + r() * 76, k: u < .13 ? "g" : u < .32 ? "n" : "s", on: 0, done: 0 }); }
-    it.forEach(function(o, k){ h += '<button type="button" class="dua-o ' + o.k + '" data-k="' + k + '" style="left:' + o.x + '%;top:' + o.y + '%" hidden aria-label="' + (o.k === "n" ? "Nube" : "Estrella") + '">' + (o.k === "n" ? "☁️" : o.k === "g" ? "🌟" : "⭐") + '</button>'; });
-    st.innerHTML = h + '<i class="dua-bar"><b id="duaB"></b></i>';
+    var st = $("duaSt"), A = DU.A, R = DUE_R[Math.min(2, A.r)], r = seedRnd("duest" + DU.c + A.r), it = [], sc = 0, T = 10000, t0 = Date.now(), h = "", combo = 0, mejor = 0, gap = 8800 / R.n, calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var com = A.r === 0 ? [] : A.r === 1 ? [Math.floor(R.n * .6)] : [Math.floor(R.n * .35), Math.floor(R.n * .8)];
+    for (var i = 0; i < R.n; i++){ var u = r(), k = com.indexOf(i) >= 0 ? "c" : u < R.g ? "g" : u < R.g + R.pn ? "n" : "s";
+      it.push({ t: 350 + Math.floor(i * gap) + Math.floor(r() * 180), x: 10 + r() * 78, y: 12 + r() * 70, k: k, done: 0 }); }
+    var sky = ""; for (i = 0; i < 26; i++) sky += '<i class="dua-tw" style="left:' + Math.floor(Math.random() * 98) + '%;top:' + Math.floor(Math.random() * 62) + '%;animation-delay:' + (Math.random() * 3).toFixed(1) + 's;width:' + (2 + Math.floor(Math.random() * 3)) + 'px;height:' + (2 + Math.floor(Math.random() * 3)) + 'px"></i>';
+    h = '<div class="dua-sky" aria-hidden="true">' + sky + '<svg class="dua-bel" viewBox="0 0 60 60"><path d="M30 2l5 20 20 5-20 5-5 20-5-20-20-5 20-5z" fill="#fff6c8"/><path d="M30 14l2.6 11.4L44 28l-11.4 2.6L30 42l-2.6-11.4L16 28l11.4-2.6z" fill="#ffd54a"/></svg>'
+      + '<svg class="dua-hill" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 60V36c40-14 80-18 120-8 40 10 80 8 180-12v44z" fill="#14122e"/><path d="M0 60V46c60-10 110-8 160 0s90 6 140-4v18z" fill="#0b0a1f"/><g transform="translate(206 20)"><path d="M0 18l14-12l14 12z" fill="#3b2a1a"/><path d="M4 18h20v10H4z" fill="#5a3d22"/><rect x="11" y="20" width="6" height="8" fill="#ffc94d"/></g></svg>'
+      + '<b class="dua-tt">' + esc(R.t) + '</b></div><i class="dua-cb" id="duaCb" hidden></i>';
+    it.forEach(function(o, q){ h += '<button type="button" class="dua-o ' + o.k + '" data-k="' + q + '" style="left:' + o.x + '%;top:' + o.y + '%" hidden aria-label="' + (o.k === "n" ? "Nube" : o.k === "c" ? "Cometa" : "Estrella") + '">' + (o.k === "n" ? "☁️" : o.k === "g" ? "🌟" : o.k === "c" ? "☄️" : "⭐") + '</button>'; });
+    st.classList.add(R.bg); st.innerHTML = h + '<i class="dua-bar"><b id="duaB"></b></i>';
+    function flota(x, y, txt, cls){ var f = document.createElement("span"); f.className = "dua-fl " + (cls || ""); f.textContent = txt; f.style.left = x + "px"; f.style.top = y + "px"; st.appendChild(f); setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 800); }
+    function cb(){ var c = $("duaCb"); if (!c) return; if (combo >= 3){ c.hidden = false; c.textContent = "Racha ×" + (combo >= 9 ? 3 : combo >= 5 ? 2 : 1.5); c.classList.remove("up"); void c.offsetWidth; c.classList.add("up"); } else c.hidden = true; }
     st.addEventListener("pointerdown", function(e){
       var b = e.target.closest(".dua-o"); if (!b || !duAccVivo(run)) return; var o = it[+b.dataset.k]; if (o.done) return; o.done = 1; b.hidden = true;
-      sc += o.k === "g" ? 30 : o.k === "n" ? -15 : 10; var s0 = Math.max(0, sc), as = $("duAs"); if (as) as.textContent = s0 + " pts";
-      try{ if (o.k === "n"){ sfx("no"); buzz(50); } else { sfx(o.k === "g" ? "star" : "pop"); } }catch(x){}
+      var cx = b.offsetLeft, cy = b.offsetTop, pts;
+      if (o.k === "n"){ pts = -15; combo = 0; if (!calma){ st.classList.remove("shk"); void st.offsetWidth; st.classList.add("shk"); } burst(st, cx, cy, 6, "#9aa6c8"); }
+      else { combo++; if (combo > mejor) mejor = combo; var m = combo >= 9 ? 3 : combo >= 5 ? 2 : combo >= 3 ? 1.5 : 1; pts = Math.round((o.k === "c" ? 50 : o.k === "g" ? 30 : 10) * m); burst(st, cx, cy, o.k === "c" ? 16 : o.k === "g" ? 12 : 8, o.k === "c" ? "#ff9d3c" : "#ffe27a"); }
+      sc += pts; flota(cx, cy - 26, (pts > 0 ? "+" : "") + pts, pts < 0 ? "mal" : o.k === "c" ? "gr" : ""); cb();
+      var s0 = Math.max(0, sc), as = $("duAs"); if (as) as.textContent = s0 + " pts";
+      try{ if (o.k === "n"){ sfx("no"); buzz(50); } else { sfx(o.k === "g" || o.k === "c" ? "star" : "pop"); if (combo === 5 || combo === 9) sfx("ok"); } }catch(x){}
     });
     A.tm = setInterval(function(){
       if (!duAccVivo(run)) return clearInterval(A.tm); var el = Date.now() - t0, bar = $("duaB"); if (bar) bar.style.width = Math.max(0, 100 - el / T * 100) + "%";
-      var bs = st.querySelectorAll(".dua-o"); it.forEach(function(o, k){ var v = !o.done && el >= o.t && el < o.t + 1500; if (bs[k] && bs[k].hidden === v) bs[k].hidden = !v; });
-      if (el >= T){ clearInterval(A.tm); duAccFin(run, sc); }
+      var bs = st.querySelectorAll(".dua-o"); it.forEach(function(o, q){ var v = !o.done && el >= o.t && el < o.t + R.vis; if (bs[q] && bs[q].hidden === v) bs[q].hidden = !v; if (!v && !o.done && el >= o.t + R.vis && !o.mis){ o.mis = 1; if (o.k !== "n"){ combo = 0; cb(); } } });
+      if (el >= T){ clearInterval(A.tm); duAccFin(run, sc + (mejor >= 6 ? 20 : 0)); }
     }, 50);
   }
   function duSimon(run){
@@ -4679,7 +4725,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       h += '<button type="button" class="du-j" data-ducrear="trio"><span aria-hidden="true">🔗</span><b>Objeto y personaje</b><small>6 preguntas · une cada objeto con su personaje</small></button>';
       h += '<button type="button" class="du-j" data-ducrear="crono"><span aria-hidden="true">⏳</span><b>¿Qué pasó primero?</b><small>6 preguntas · elige el hecho más antiguo</small></button></div>';
       h += '<h3 class="pv-h">Duelos para Principiantes <small>sin saber de Biblia</small></h3><div class="du-jg">';
-      h += '<button type="button" class="du-j" data-ducrear="estrellas"><span aria-hidden="true">⭐</span><b>Atrapa las estrellas</b><small>3 rondas de 10 s · toca estrellas, evita las nubes</small></button>';
+      h += '<button type="button" class="du-j" data-ducrear="estrellas"><span aria-hidden="true">⭐</span><b>Atrapa las estrellas</b><small>3 rondas de 10 s · sigue la estrella de Belén, junta rachas y evita las nubes</small></button>';
       h += '<button type="button" class="du-j" data-ducrear="simon"><span aria-hidden="true">🐘</span><b>Repite la señal</b><small>3 rondas · mira la secuencia de animales y repítela</small></button></div>';
       h += '<h3 class="pv-h">Unirme a un duelo</h3><div class="du-box du-row"><input id="duCod" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código del duelo"><button type="button" class="btn" data-duunir>Unirme</button></div>';
       h += '<p class="du-msg" id="duMsg" hidden></p><p class="note">Solo puedes jugar con quien tenga tu código. No hay chat ni se empareja con desconocidos.</p>';
