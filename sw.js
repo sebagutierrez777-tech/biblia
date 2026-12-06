@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v176";
+var SHELL = "biblia-shell-v177";
 var DATA = "biblia-data-v1";
 var FONTS = "biblia-fonts-v1";
 var FOTOS = "biblia-fotos-v1";
@@ -41,6 +41,15 @@ function fotoFirst(req) {
   });
 }
 
+// Sirve lo guardado al instante y lo renueva en segundo plano, para que las correcciones lleguen sin volver a descargar todo.
+function frescoDespues(req, name) {
+  return caches.open(name).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      var red = fetch(req).then(function (res) { if (res && res.ok) c.put(req, res.clone()); return res; });
+      return hit || red;
+    });
+  });
+}
 function networkFirst(req, name) {
   return caches.open(name).then(function (c) {
     return fetch(req).then(function (res) {
@@ -82,6 +91,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  if (/\/data\/rvr1960(\/|\.json)/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
   if (url.pathname.indexOf("/img/") >= 0 || url.pathname.indexOf("/data/") >= 0) {
     e.respondWith(cacheFirst(req, DATA));
     return;
