@@ -5503,7 +5503,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function loadBase(){ return MBASE ? Promise.resolve(MBASE) : getJSON("mapabase.json").then(function(j){
     function bb(p){ var a = [99, -99, 999, -999]; p.forEach(function(q){ if (q[1] < a[0]) a[0] = q[1]; if (q[1] > a[1]) a[1] = q[1]; if (q[0] < a[2]) a[2] = q[0]; if (q[0] > a[3]) a[3] = q[0]; }); return a; }
     j.landB = j.land.map(bb); j.lakesB = j.lakes.map(bb); j.rivB = j.rivers.map(function(r){ return bb(r[1]); });
-    return MBASE = j; }); }
+    return getJSON("mapas_detalle.json").then(function(d){ j.det = d; }, function(){ j.det = null; }).then(function(){ return MBASE = j; }); }); }
   function loadTemas(){ return MTEMA ? Promise.resolve(MTEMA) : getJSON("mapas_tema.json").then(function(j){ return MTEMA = j; }); }
   var MEST = {
     mod: { sea: "#cfe3f2", land: "#fbf8f1", lake: "#a9cdea", river: "#7fb1d9", coast: "#b5cbe0", txt: "#1c1a2b", reg: "#8a7f6a", seaTxt: "#3f6f99", pt: "#e0245e", sel: "#d4a72c", route: "#e0245e", font: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif", halo: "#ffffff", bg: "#ffffff", head: "#1c1a2b", sub: "#625f78", acc: "#b0174a", line: "#ddd7ee" },
@@ -5543,6 +5543,10 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     if (d) h += '<path d="' + d + '" fill="' + S.lake + '" stroke="' + S.coast + '" stroke-width="' + r1(0.8 * fs) + '"/>';
     d = ""; MBASE.rivers.forEach(function(rv, i){ if (!vis(MBASE.rivB[i])) return; rv[1].forEach(function(q, j){ d += (j ? "L" : "M") + r1(P.x(q[0])) + " " + r1(P.y(q[1])); }); });
     if (d) h += '<path d="' + d + '" fill="none" stroke="' + S.river + '" stroke-width="' + r1(1.6 * fs) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (o.det && MBASE.det){ var dd = "", ds = "";
+      MBASE.det.rios.forEach(function(rv){ var t = ""; rv[1].forEach(function(q, j){ t += (j ? "L" : "M") + r1(P.x(q[1])) + " " + r1(P.y(q[0])); }); if (rv[2]) ds += t; else dd += t; });
+      if (dd) h += '<path d="' + dd + '" fill="none" stroke="' + S.river + '" stroke-width="' + r1(1.1 * fs) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      if (ds) h += '<path d="' + ds + '" fill="none" stroke="' + S.river + '" stroke-width="' + r1(1.1 * fs) + '" stroke-dasharray="' + r1(4 * fs) + " " + r1(3 * fs) + '" stroke-linecap="round"/>'; }
     var boxes = [], span = v.n - v.s;
     function hit(bx){ for (var i = 0; i < boxes.length; i++){ var c = boxes[i]; if (bx[0] < c[2] && bx[2] > c[0] && bx[1] < c[3] && bx[3] > c[1]) return true; } return false; }
     function inside(bx){ return bx[0] > 2 && bx[1] > 2 && bx[2] < W - 2 && bx[3] < H - 2; }
@@ -5602,6 +5606,16 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       var gap = rr + 4 * fs, s = q.p.sel ? lfs * 1.12 : lfs;
       etiqueta(q.p.n, q.x, q.y, s, { halo: true, force: q.p.sel, attr: ' font-weight="' + (q.p.sel ? 700 : 600) + '"', pos: [[gap, s * 0.35, "start"], [-gap, s * 0.35, "end"], [0, -gap], [0, gap + s * 0.8], [gap * 0.7, -gap * 0.7, "start"], [-gap * 0.7, gap + s * 0.5, "end"]] });
     });
+    if (o.det && span < 9){
+      var cy0 = (v.n + v.s) / 2, cx0 = (v.w + v.e) / 2, usados = {}; pts.forEach(function(q){ usados[q.p.n] = 1; });
+      var cand = (MAPAS && MAPAS.lugares || []).filter(function(l){ return l[1] >= v.s && l[1] <= v.n && l[2] >= v.w && l[2] <= v.e && !usados[l[0]]; })
+        .sort(function(a, b){ return Math.hypot(a[1] - cy0, a[2] - cx0) - Math.hypot(b[1] - cy0, b[2] - cx0); });
+      var dots = "", cnt = 0, tfs = 10.2 * fs;
+      for (var ci = 0; ci < cand.length && cnt < 70; ci++){ var l = cand[ci], x = P.x(l[2]), y = P.y(l[1]), gp = 5 * fs;
+        if (hit([x - 3 * fs, y - 3 * fs, x + 3 * fs, y + 3 * fs])) continue;
+        if (etiqueta(l[0], x, y, tfs, { halo: true, fill: S.reg, pos: [[gp, tfs * 0.35, "start"], [-gp, tfs * 0.35, "end"], [0, -gp], [0, gp + tfs * 0.7]] })){ dots += '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(2.6 * fs) + '" fill="' + S.reg + '" stroke="' + S.halo + '" stroke-width="' + r1(1 * fs) + '"/>'; boxes.push([x - 3 * fs, y - 3 * fs, x + 3 * fs, y + 3 * fs]); cnt++; } }
+      pl += dots;
+    }
     // Mares y regiones, después, solo donde quepan
     var regs = o.reg || (span < 5 ? MREG_S : span < 30 ? MREG_L : []);
     if (o.reg == null && span < 5 && o.pts && o.pts.some(function(p){ return p.lo < 34.2 || p.la < 29.5; })) regs = regs.concat(MREG_L);
@@ -5613,6 +5627,10 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         var x = P.x(c[1]), y = P.y(c[0]);
         if (small) x += (sm[0] === "Mar Muerto" ? 0.14 : 0.12) * P.k * P.lc + 4 * fs;
         if (etiqueta(sm[0], x, y, (small ? 10.5 : 13) * fs, { under: 1, fill: S.seaTxt, attr: ' font-style="italic"', pos: small ? [[0, 0, "start"]] : [[0, 0]] })) break; } });
+    if (o.det && MBASE.det){ var hecho = {};
+      MBASE.det.rios.map(function(r){ return [r[0], r[1], 0]; }).concat(MBASE.rivers.filter(function(r){ return r[0]; }).map(function(r){ return [r[0], r[1], 1]; })).forEach(function(rv){
+        if (hecho[rv[0]]) return; var m = rv[1][Math.floor(rv[1].length / 2)], la = rv[2] ? m[1] : m[0], lo = rv[2] ? m[0] : m[1]; if (la < v.s || la > v.n || lo < v.w || lo > v.e) return;
+        if (etiqueta(rv[0], P.x(lo), P.y(la), 9.6 * fs, { under: 1, fill: S.seaTxt, attr: ' font-style="italic"', pos: [[6 * fs, 0, "start"], [-6 * fs, 0, "end"]] })) hecho[rv[0]] = 1; }); }
     // Norte y escala
     var ny = 14 * fs, nx = W - 18 * fs;
     h = h.replace("@@UNDER@@", buf.under) + pl + buf.lab;
@@ -5621,7 +5639,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     return h + "</svg>";
   }
 
-  var MP = { modo: "cap", tema: null, view: null, base: null, est: "mod", fmt: "png", tam: "cel", exp: false };
+  var MP = { modo: "cap", tema: null, view: null, base: null, est: "mod", det: false, fmt: "png", tam: "cel", exp: false };
+  try{ MP.det = store.get("mapDet", "0") === "1"; }catch(e){}
   try{ MP.est = store.get("mapEst", "mod") === "cla" ? "cla" : "mod"; }catch(e){}
   function mapPts(){
     if (MP.modo === "tema" && MP.tema){
@@ -5643,7 +5662,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var W = box.clientWidth || 340, H = box.clientHeight || 340;
     if (!MP.view) mapFit();
     var t = MP.modo === "tema" ? MP.tema : null;
-    box.innerHTML = mapSVG({ w: W, h: H, b: MP.view, est: MP.est, fs: 1, ctl: 1, pts: mapPts(), ruta: mapRuta(), reg: t ? t.reg : null, tribus: t && t.tribus })
+    box.innerHTML = mapSVG({ w: W, h: H, b: MP.view, est: MP.est, det: MP.det, fs: 1, ctl: 1, pts: mapPts(), ruta: mapRuta(), reg: t ? t.reg : null, tribus: t && t.tribus })
       + '<div class="mp-ctl"><button type="button" class="map-fs-b" data-mfs aria-label="Pantalla completa">' + (box.classList.contains("map-fs") ? FS_OUT : FS_IN) + '</button><button type="button" class="mp-z" data-mz="1" aria-label="Acercar">+</button><button type="button" class="mp-z" data-mz="-1" aria-label="Alejar">−</button><button type="button" class="mp-z" data-mz="0" aria-label="Ver todo el mapa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>';
     var sv = box.querySelector("svg"); if (sv) sv.setAttribute("aria-hidden", "true");
   }
@@ -5693,13 +5712,13 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var t = MP.modo === "tema";
     return '<div class="seg mp-seg" role="group" aria-label="Tipo de mapa"><button type="button" data-mmodo="cap" aria-pressed="' + !t + '">Este capítulo</button><button type="button" data-mmodo="gal" aria-pressed="' + t + '">Mapas temáticos</button></div>';
   }
-  function mapEstHtml(){ return '<div class="mpx-bar"><div class="seg mp-est" role="group" aria-label="Estilo del mapa"><button type="button" data-mest="mod" aria-pressed="' + (MP.est === "mod") + '">Moderno</button><button type="button" data-mest="cla" aria-pressed="' + (MP.est === "cla") + '">Clásico</button></div><button type="button" class="mp-dl" data-mexp aria-expanded="' + MP.exp + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar</button></div><div id="mpExp"></div>'; }
+  function mapEstHtml(){ return '<div class="mpx-bar"><div class="seg mp-est" role="group" aria-label="Estilo del mapa"><button type="button" data-mest="mod" aria-pressed="' + (MP.est === "mod") + '">Moderno</button><button type="button" data-mest="cla" aria-pressed="' + (MP.est === "cla") + '">Clásico</button></div><div class="seg mp-est" role="group" aria-label="Nivel de detalle"><button type="button" data-mdet="0" aria-pressed="' + (!MP.det) + '">Simple</button><button type="button" data-mdet="1" aria-pressed="' + (MP.det) + '">Detallado</button></div><button type="button" class="mp-dl" data-mexp aria-expanded="' + MP.exp + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar</button></div><div id="mpExp"></div>'; }
   function mapExpHtml(){
     if (!MP.exp) return "";
     var o = function(k, v, t, d){ return '<button type="button" data-m' + k + '="' + v + '" aria-pressed="' + (MP[k] === v) + '"><b>' + t + '</b><small>' + d + '</small></button>'; };
     return '<div class="mp-exp"><p class="mp-exp-t">Formato</p><div class="mp-op">' + o("fmt", "png", "Imagen PNG", "WhatsApp y proyector") + o("fmt", "pdf", "PDF", "Para imprimir") + '</div><p class="mp-exp-t">Tamaño</p><div class="mp-op">' + o("tam", "cel", "Celular", "Vertical") + o("tam", "pro", "Proyector", "Horizontal 16:9") + o("tam", "carta", "Carta", "Hoja carta") + o("tam", "a4", "A4", "Hoja A4") + '</div><div class="mp-exp-b"><button type="button" class="mp-go" data-mgo="dl">Descargar ' + (MP.fmt === "png" ? "PNG" : "PDF") + '</button>' + (navigator.share ? '<button type="button" class="mp-go alt" data-mgo="sh">Compartir</button>' : "") + '</div><p class="note" style="padding:6px 0 0">Los nombres van en español y al pie sale la cita y la fuente de los datos.</p></div>';
   }
-  var MAP_OFF = ["mapas.json", "mapabase.json", "mapas_tema.json"];
+  var MAP_OFF = ["mapas.json", "mapabase.json", "mapas_tema.json", "mapas_detalle.json"];
   function mapOffEstado(){
     var el = $("mpOff"); if (!el) return;
     if (!("caches" in window)){ el.innerHTML = ""; return; }
@@ -5773,6 +5792,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var b; if (!$("mpMain")) return;
     if ((b = e.target.closest("[data-mmodo]"))){ if (b.dataset.mmodo === "gal"){ mapGaleria(); } else { MP.view = null; mapSelI = null; mapCap({}); } $("vMore").querySelectorAll(".mp-seg [data-mmodo]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.mmodo === b.dataset.mmodo)); }); return; }
     if ((b = e.target.closest("[data-mtema]"))){ var t = MTEMA.filter(function(x){ return x.id === b.dataset.mtema; })[0]; if (t){ mapTema(t); $("vMore").scrollTop = 0; window.scrollTo(0, 0); } return; }
+    if ((b = e.target.closest("[data-mdet]"))){ MP.det = b.dataset.mdet === "1"; store.set("mapDet", MP.det ? "1" : "0"); document.querySelectorAll("[data-mdet]").forEach(function(x){ x.setAttribute("aria-pressed", String((x.dataset.mdet === "1") === MP.det)); }); if (MP.modo === "gal") mapGaleria(); else mapDraw(); return; }
     if ((b = e.target.closest("[data-mest]"))){ MP.est = b.dataset.mest; store.set("mapEst", MP.est); document.querySelectorAll("[data-mest]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.mest === MP.est)); }); if (MP.modo === "gal") mapGaleria(); else mapDraw(); return; }
     if ((b = e.target.closest("[data-mexp]"))){ MP.exp = !MP.exp; b.setAttribute("aria-expanded", String(MP.exp)); $("mpExp").innerHTML = mapExpHtml(); return; }
     if ((b = e.target.closest("[data-mfmt]"))){ MP.fmt = b.dataset.mfmt; $("mpExp").innerHTML = mapExpHtml(); return; }
@@ -5836,7 +5856,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     // Mapa
     s += '<rect x="' + (mx - 3 * u) + '" y="' + (my - 3 * u) + '" width="' + (mw + 6 * u) + '" height="' + (mh + 6 * u) + '" fill="none" stroke="' + S.line + '" stroke-width="' + 3 * u + '" rx="' + 10 * u + '"/>';
     var t2 = MP.modo === "tema" ? MP.tema : null, vb = MP.view ? b : mBounds(pts.map(function(p){ return [p.la, p.lo]; }), t2 ? 1.4 : 1.2);
-    s += mapSVG({ x: mx, y: my, w: mw, h: mh, b: vb, est: MP.est, fs: 1.9 * u * (land ? 1.15 : 1), pts: pts.map(function(p){ var q = Object.assign({}, p); q.sel = false; return q; }), ruta: mapRuta(), reg: t2 ? t2.reg : null, tribus: t2 && t2.tribus });
+    s += mapSVG({ x: mx, y: my, w: mw, h: mh, b: vb, est: MP.est, det: MP.det, fs: 1.9 * u * (land ? 1.15 : 1), pts: pts.map(function(p){ var q = Object.assign({}, p); q.sel = false; return q; }), ruta: mapRuta(), reg: t2 ? t2.reg : null, tribus: t2 && t2.tribus });
     // Lista
     var cols = land ? (items.length > 4 ? 2 : 1) : (items.length > 6 ? 2 : 1), fsz = (land && cols > 1 ? 22 : 27) * u, cwid = lw / cols, rows = Math.ceil(items.length / cols), lh = (items[0] && items[0][1] ? (land ? 62 : 72) : 42) * u;
     var notaL = t && t.nota ? mWrap(t.nota, Math.floor((land ? lw : W - m * 2) / (11.5 * u))).slice(0, 3) : [];
