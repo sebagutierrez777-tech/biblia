@@ -2198,6 +2198,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     return h + '</section>';
   }
   $("results").addEventListener("click", function(e){ var t = e.target, x;
+    if ((x = t.closest("[data-dicgo]"))){ e.stopPropagation(); tab("vMore"); renderMore("dic", x.dataset.dicgo); return; }
     if ((x = t.closest("[data-nv]"))){ e.stopPropagation(); var q3 = x.dataset.nv.split("."); go(+q3[0], +q3[1], +q3[2]); return; }
     if ((x = t.closest("[data-nec]"))){ e.stopPropagation(); tab("vMore"); renderMore("nec", x.dataset.nec); return; }
     if ((x = t.closest("[data-fi]"))){ e.stopPropagation(); openFicha(+x.dataset.fi); return; }
@@ -2256,7 +2257,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var forms = [core, core.replace(/es$/, ""), core.replace(/s$/, "")];
     var hits = DIC.filter(function(d){ return d.t.split(/ o |\//).some(function(n){ var k = norm(n).trim(); return forms.indexOf(k) >= 0 || (core.length >= 5 && (k.split(" ")[0] === core || (k.indexOf(core) === 0 && k.split(" ").length === 1))); }); }).slice(0, 2);
     if (!hits.length) return "";
-    return '<section class="sdef">' + hits.map(function(d){ return '<small>Qué significa</small><b>' + esc(d.t) + '</b><p>' + esc(d.d) + '</p>' + (d.r && d.r.length ? refChips(d.r) : ''); }).join('<hr>') + '<span class="sdef-f">Del diccionario bíblico de la app</span></section>';
+    return '<section class="sdef">' + hits.map(function(d){ return '<small>Qué significa</small><b>' + esc(d.t) + '</b><p>' + esc(d.d) + '</p>' + (d.r && d.r.length ? refChips(d.r) : '') + '<button type="button" class="chip" data-dicgo="' + esc(d.t) + '">Abrir en el diccionario</button>'; }).join('<hr>') + '<span class="sdef-f">Del diccionario bíblico de la app</span></section>';
   }
   $("results").addEventListener("click", resClick);
 
@@ -4324,16 +4325,19 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         [nm].concat(f.a || []).filter(function(x){ return x && x.length > 2; }).forEach(function(n){ oc = oc.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "___"); });
         return { n: nm, p: (oc.match(/[^.!?]+[.!?]+/g) || [oc]).map(function(s){ return s.trim(); }).slice(0, 4) };
       }).filter(function(x){ return x.p.length >= 3; });
+      ((JUEGOS && JUEGOS.pistas) || []).forEach(function(x){ PP.push({ n: x[0], p: x[1] }); });
       var sh = duShuffle(PP, r), R6 = []; for (var z = 0; z < 6; z++) R6.push({ c: [0, 1, 2, 3].map(function(k){ return sh[(z * 4 + k) % sh.length]; }) });
       return R6;
     }
     var FAM = ["noe","abraham","moises","david","jose","daniel","jonas","pedro","pablo","maria","elias","salomon","sanson","ester","rut","josue","goliat","juan el bautista","adan","eva","sara","isaac","jacob","gedeon","samuel","zaqueo","lazaro","marta","nicodemo","tomas"];
     var P = FICHAS.filter(function(f){ return f.t === "p" && f.d && f.d.length > 60 && FAM.indexOf(norm(f.n.split(",")[0])) >= 0; });
-    return duShuffle(P, r).slice(0, DU_N.quien).map(function(f){
+    var EXQ = ((JUEGOS && JUEGOS.pistas) || []).map(function(x){ return { n: x[0], ex: x[1] }; });
+    return duShuffle(P.concat(EXQ), r).slice(0, DU_N.quien).map(function(f){
+      if (f.ex){ var oth = duShuffle(P.concat(EXQ).filter(function(x){ return x !== f; }), r).slice(0, 3).map(function(x){ return x.n.split(",")[0]; }); return { p: f.ex, o: duShuffle([f.n].concat(oth), r), a: f.n }; }
       var nm = f.n.split(",")[0], oc = f.d;
       [nm].concat(f.a || []).filter(function(x){ return x && x.length > 2; }).forEach(function(n){ oc = oc.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "___"); });
       var pis = (oc.match(/[^.!?]+[.!?]+/g) || [oc]).map(function(s){ return s.trim(); }).slice(0, 4);
-      var otros = duShuffle(P.filter(function(x){ return x !== f; }), r).slice(0, 3).map(function(x){ return x.n.split(",")[0]; });
+      var otros = duShuffle(P.concat(EXQ).filter(function(x){ return x !== f; }), r).slice(0, 3).map(function(x){ return x.n.split(",")[0]; });
       return { p: pis, o: duShuffle([nm].concat(otros), r), a: nm };
     });
   }
@@ -5406,7 +5410,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     $("main").scrollTop = 0;
     if (sub === "mapa") return renderMapa(opt || {});
     if (sub === "gen") return renderGen();
-    if (sub === "dic") return renderDic();
+    if (sub === "dic") return renderDic(opt);
     if (sub === "az") return renderAZ();
     if (sub === "resp") return renderResp();
     if (sub === "salv") return renderSalv();
@@ -5920,15 +5924,16 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 
   /* Diccionario */
   var DIC = null;
-  function renderDic(){
+  function renderDic(opt){
     var el = $("vMore"); el.dataset.sec = "dic"; el.innerHTML = masHead("Diccionario bíblico") + '<p class="note">Cargando…</p>';
     (DIC ? Promise.resolve(DIC) : getJSON("diccionario.json").then(function(j){ return DIC = j.terminos; })).then(function(){
       el.innerHTML = masHead("Diccionario bíblico") + '<input class="mas-q" id="dicQ" type="search" placeholder="Buscar una palabra, como gracia" autocomplete="off" aria-label="Buscar en el diccionario"><div id="dicL"></div><p class="note">' + DIC.length + ' términos. Diccionario de apoyo de la Biblia Multiversión, escrito con mirada evangélica pentecostal y wesleyana.</p>';
+      var fix = opt ? norm(opt) : null;
       function draw(){
         var q = norm($("dicQ").value.trim()), h = "", n = 0, last = "", letras = [];
         var L = DIC.slice().sort(function(a, b){ return a.t.localeCompare(b.t, "es"); });
         L.forEach(function(t){
-          if (q && norm(t.t).indexOf(q) < 0 && norm(t.d).indexOf(q) < 0) return; n++;
+          if (fix){ if (norm(t.t) !== fix) return; } else if (q && norm(t.t).indexOf(q) < 0 && norm(t.d).indexOf(q) < 0) return; n++;
           var l = norm(t.t).charAt(0).toUpperCase();
           if (!q && l !== last){ last = l; letras.push(l); h += '<div class="dic-l" id="dl-' + l + '" style="--c:' + HUES[(l.charCodeAt(0) - 65 + 26) % HUES.length] + '"><b>' + l + '</b><span></span></div>'; }
           h += '<details class="dic tc" style="--c:' + HUES[(norm(t.t).charCodeAt(0) - 65 + 26) % HUES.length] + '"' + (q && n <= 2 ? " open" : "") + '><summary>' + esc(t.t) + '</summary><p>' + esc(t.d) + '</p>' + refChips(t.r) + '</details>';
@@ -5937,7 +5942,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
         $("dicL").innerHTML = (q ? '<p class="note" style="padding:0 0 8px">' + n + (n === 1 ? " resultado" : " resultados") + '</p>' : bar) + (h || '<p class="note">No encontramos esa palabra. Prueba con la Concordancia para verla en toda la Biblia.</p>');
         Array.prototype.forEach.call($("dicL").querySelectorAll("[data-dl]"), function(b){ b.onclick = function(){ var t = $("dl-" + b.dataset.dl); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }; });
       }
-      $("dicQ").oninput = draw; draw();
+      if (opt) $("dicQ").value = opt;
+      $("dicQ").oninput = function(){ fix = null; draw(); }; draw();
     }, function(){ el.innerHTML = masHead("Diccionario bíblico") + '<p class="note">No se pudo cargar. Revisa tu conexión.</p>'; });
   }
 
