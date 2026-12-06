@@ -1286,6 +1286,14 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .pred-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.16)}.pred-tabs button{min-height:42px;border-radius:9px;color:#fff;font-weight:600;font-size:14.5px;background:transparent}.pred-tabs button[aria-selected="true"]{background:#fff;color:var(--rubric)}
 .pred-b{flex:1;overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .pr-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15.5px;line-height:1.6}.pr-card p{margin:0 0 10px}.pr-card p:last-child{margin-bottom:0}.pr-lab{font-size:12.5px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rubric)}.pr-h{margin:2px 0 4px;font-size:21px;line-height:1.25}.pr-sub{color:var(--muted);font-size:13.5px!important}.pr-r,.pr-ap{color:var(--muted);font-size:13.5px}.pr-doc{border-left:4px solid var(--rubric)}.pr-doc .pr-dt{font-weight:700}.pr-doc .pr-ds{color:var(--muted);font-size:13.5px}.pr-ol{margin:0;padding-left:22px}.pr-ol li{margin-bottom:8px}
+.pr-ac{display:flex;gap:8px;margin:0 0 10px}.pr-ac button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px;color:var(--ink)}.pr-ac button:first-child{background:var(--rubric);color:#fff;border-color:transparent}.pr-mine{font-size:13px;color:var(--muted);margin:-2px 0 10px}
+.ed-l{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 10px}.ed-i,.ed-t{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:15.5px;font-weight:400;color:var(--ink);background:var(--paper);line-height:1.5}.ed-t{resize:vertical}
+.ed-ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ed-ph span{display:flex;gap:6px}.ed-ph button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px;color:var(--ink)}.ed-ph button[disabled]{opacity:.35}.ed-add{width:100%;margin:10px 0}.pr-ed+.ed-p,.ed-p+.ed-p{margin-top:10px}
+body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:#0f1424;color:#f4f1e8;display:flex;flex-direction:column}.pres[hidden]{display:none}
+.pres-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px}.pres-top button{min-width:44px;min-height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:700;margin-left:6px}
+.pres-bar{height:4px;background:rgba(255,255,255,.14)}.pres-bar i{display:block;height:100%;background:#f3c84b;width:0;transition:width .25s}
+.pres-c{flex:1;overflow:auto;padding:22px 22px 12px;line-height:1.5;display:flex;flex-direction:column;justify-content:center;gap:12px}.pres-c small{font-size:.5em;letter-spacing:.1em;text-transform:uppercase;color:#f3c84b;font-weight:700}.pres-c h2{margin:0;font-size:1.35em;line-height:1.25}.pres-c p{margin:0;white-space:pre-wrap}.pres-c em{font-size:.7em;opacity:.8}
+.pres-nav{display:flex;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}.pres-nav button{flex:1;min-height:54px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:28px}
 .pr-fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:14px}.pr-fg span{display:flex;flex-direction:column}.pr-fg b{font-size:12.5px;color:var(--muted)}.pr-fg .w{grid-column:span 2}.pr-k .g{font-weight:700;font-size:17px}.pr-cred{font-size:12.5px;color:var(--muted);text-align:center;margin:4px 0 0}
 .inst{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8000;max-width:520px;margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 32px rgba(0,0,0,.22);padding:14px;animation:prIn .25s ease}
 .inst-r{display:flex;gap:12px;align-items:center}.inst img{width:48px;height:48px;border-radius:12px;flex:none}.inst-t{flex:1;display:flex;flex-direction:column;gap:2px}.inst-t b{font-size:16px}.inst-t span{font-size:13.5px;color:var(--muted);line-height:1.35}
@@ -1654,21 +1662,33 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   function savePos(){ store.set("pos", cur); }
   var refRaf = 0;
   function refUpd(){ refRaf = 0; if (!$("vRead").classList.contains("on")) return;
+    if (msel.length > 1){ $("refLabel").textContent = selTxt(msel); return; }
     var vi = sel;
     if (vi == null){ var top = $("main").getBoundingClientRect().top + 8, ns = $("vRead").querySelectorAll(".v");
       for (var k = 0; k < ns.length; k++){ if (ns[k].getBoundingClientRect().bottom > top){ vi = +ns[k].dataset.i; break; } } }
     $("refLabel").textContent = vi != null && vi > 0 ? refText(cur.b, cur.c, vi) : refText(cur.b, cur.c);
   }
   $("main").addEventListener("scroll", function(){ if (!refRaf) refRaf = requestAnimationFrame(refUpd); }, { passive: true });
-  function setSel(i){
-    sel = i; if (!refRaf) refRaf = requestAnimationFrame(refUpd);
+  var msel = [];
+  function selTxt(a){
+    var r = [], s0 = a[0], q = a[0], k;
+    for (k = 1; k <= a.length; k++){ if (k < a.length && a[k] === q + 1){ q = a[k]; continue; } r.push(s0 === q ? "" + (s0 + 1) : (s0 + 1) + "-" + (q + 1)); if (k < a.length){ s0 = q = a[k]; } }
+    return bname(cur.b) + " " + (cur.c + 1) + ":" + r.join(", ");
+  }
+  function setSel(i, mas){
+    if (i == null) msel = []; else if (mas){ var q = msel.indexOf(i); if (q >= 0) msel.splice(q, 1); else msel.push(i); msel.sort(function(x, y){ return x - y; }); } else msel = [i];
+    sel = msel.length ? (i != null && msel.indexOf(i) >= 0 ? i : msel[msel.length - 1]) : null;
+    if (!refRaf) refRaf = requestAnimationFrame(refUpd);
     var nodes = $("vRead").querySelectorAll(".v");
-    for (var k=0;k<nodes.length;k++) nodes[k].classList.toggle("sel", +nodes[k].dataset.i === i);
+    for (var k=0;k<nodes.length;k++) nodes[k].classList.toggle("sel", msel.indexOf(+nodes[k].dataset.i) >= 0);
     var bar = $("actions");
-    if (i == null){ bar.classList.remove("on"); return; }
-    bar.classList.add("on"); try{ $("actEst").hidden = !estHay(cur.b); }catch(e){}
-    $("actRef").textContent = refText(cur.b, cur.c, i) + " · " + ver(cur.v).code + (PROM[key(cur.b,cur.c,i)] ? " · Promesa" : "");
-    $("actFav").textContent = favs.indexOf(key(cur.b,cur.c,i)) >= 0 ? "♥ Quitar" : "♡ Favorito";
+    if (!msel.length){ bar.classList.remove("on"); return; }
+    var uno = msel.length === 1;
+    bar.classList.add("on"); try{ $("actEst").hidden = !uno || !estHay(cur.b); }catch(e){}
+    ["actNote", "actImg", "actCmp", "actMemo"].forEach(function(id){ $(id).hidden = !uno; });
+    $("actRef").textContent = uno ? refText(cur.b, cur.c, sel) + " · " + ver(cur.v).code + (PROM[key(cur.b,cur.c,sel)] ? " · Promesa" : "") : selTxt(msel) + " · " + msel.length + " versículos";
+    var todos = msel.every(function(x){ return favs.indexOf(key(cur.b,cur.c,x)) >= 0; });
+    $("actFav").textContent = todos ? "♥ Quitar" + (uno ? "" : " (" + msel.length + ")") : "♡ Favorito" + (uno ? "" : " (" + msel.length + ")");
   }
   function key(b,c,v){ return b + "." + c + "." + v; }
 
@@ -1767,23 +1787,26 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 
   $("vRead").addEventListener("click", function(e){
     var p = e.target.closest(".v, .vp"); if (!p) return;
-    var i = +p.dataset.i; setSel(sel === i ? null : i);
+    var i = +p.dataset.i; setSel(i, true);
   });
   $("vRead").addEventListener("keydown", function(e){
     if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("v")){ e.preventDefault(); e.target.click(); }
   });
   $("actFav").onclick = function(){
-    if (sel == null) return;
-    var k = key(cur.b,cur.c,sel), i = favs.indexOf(k);
-    if (i >= 0){ favs.splice(i,1); toast("Quitado de Favoritos"); } else { favs.push(k); toast("Guardado en Mi Biblia › Favoritos"); }
+    if (!msel.length) return;
+    var L = msel.slice(), todos = L.every(function(x){ return favs.indexOf(key(cur.b,cur.c,x)) >= 0; });
+    L.forEach(function(x){ var k = key(cur.b,cur.c,x), q = favs.indexOf(k);
+      if (todos){ if (q >= 0) favs.splice(q, 1); } else if (q < 0) favs.push(k);
+      var n = $("vRead").querySelector('.v[data-i="' + x + '"]'); if (n) n.classList.toggle("fav", !todos); });
     store.set("favs", favs);
-    var n = $("vRead").querySelector('.v[data-i="' + sel + '"]'); if (n) n.classList.toggle("fav", i < 0);
+    toast(todos ? (L.length > 1 ? "Quitados de Favoritos" : "Quitado de Favoritos") : (L.length > 1 ? L.length + " versículos guardados en Mi Biblia › Favoritos" : "Guardado en Mi Biblia › Favoritos"));
     setSel(null);
   };
   $("actCopy").onclick = function(){
-    if (sel == null) return;
-    var text = bookData(cur.v, cur.b)[cur.c][sel] + "\n" + refText(cur.b,cur.c,sel) + " (" + ver(cur.v).code + ")";
-    try{ navigator.clipboard.writeText(text).then(function(){ toast("Versículo copiado"); }, function(){ toast("No se pudo copiar aquí"); }); }
+    if (!msel.length) return;
+    var vs = bookData(cur.v, cur.b)[cur.c], text = msel.length === 1 ? vs[sel] + "\n" + refText(cur.b,cur.c,sel) + " (" + ver(cur.v).code + ")"
+      : msel.map(function(x){ return (x + 1) + " " + vs[x]; }).join("\n") + "\n" + selTxt(msel) + " (" + ver(cur.v).code + ")";
+    try{ navigator.clipboard.writeText(text).then(function(){ toast(msel.length > 1 ? "Versículos copiados" : "Versículo copiado"); }, function(){ toast("No se pudo copiar aquí"); }); }
     catch(e){ toast("No se pudo copiar aquí"); }
     setSel(null);
   };
@@ -2158,6 +2181,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       var open = document.querySelector(".sheet.on");
       if ($("colSh") && !$("colSh").hidden){ if (COLV.det != null){ COLV.det = null; colPintar(); arm(); return; } colCerrar(); arm(); return; }
       if ($("albSh") && !$("albSh").hidden){ if (ALBV.det != null){ ALBV.det = null; albPintar(); arm(); return; } albCerrar(); arm(); return; }
+      if ($("predPres") && !$("predPres").hidden){ presCerrar(); arm(); return; }
       if ($("predSh") && !$("predSh").hidden){ predCerrar(); arm(); return; }
       if (!$("exitAsk").hidden){ $("exitAsk").hidden = true; arm(); return; }
       if (open){ closeSheets(); arm(); return; }
@@ -3895,8 +3919,72 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     return '<button type="button" class="pr-open" data-pred><span class="pr-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6"/><path d="M11 7l6 6-2.5 2.5-6-6z"/><path d="M8.5 9.5L3 15v3h3l5.5-5.5"/></svg></span><span class="pr-tx"><b>Prepara tu prédica</b><small>Sermón listo, clase y exégesis de ' + esc(META.books[b][0] + " " + predRango(P)) + '</small></span><i aria-hidden="true">›</i></button>';
   }
   function predRefs(a){ return (a || []).map(function(r){ return esc(r); }).join(" · "); }
+  function predKey(){ return PR.b + ":" + PR.P.d[0] + ":" + PR.P.d[1]; }
+  function predOv(){ var M = store.get("predMis", {}); return M && M[predKey()] || null; }
+  function predEf(s){
+    var o = predOv(); if (!o) return s; var r = {}, k; for (k in s) r[k] = s[k];
+    ["t", "texto", "clave", "idea", "intro", "ilus", "apl", "llamado"].forEach(function(f){ if (o[f] != null) r[f] = o[f]; });
+    if (o.pts && o.pts.length) r.pts = o.pts; if (o.clave != null && o.clave !== s.clave) r.cita = ""; return r;
+  }
+  function edI(l, id, v, area){ return '<label class="ed-l">' + l + (area ? '<textarea class="ed-t" data-ed="' + id + '" rows="' + area + '">' + esc(v || "") + '</textarea>' : '<input class="ed-i" data-ed="' + id + '" value="' + esc(v || "") + '">') + '</label>'; }
+  function predBarra(s){
+    var ed = !!predOv();
+    return '<div class="pr-ac"><button type="button" data-pedit>✏️ ' + (ed ? "Seguir editando" : "Editar mi sermón") + '</button><button type="button" data-ppres>▶ Presentar</button></div>' + (ed ? '<p class="pr-mine">Estás viendo <b>tu versión</b>, guardada en este teléfono.</p>' : "");
+  }
+  function predSerEdit(s0){
+    var s = predEf(s0), h = '<div class="pr-card pr-ed"><p class="pr-lab">Editando tu sermón</p><p class="note">Cambia lo que quieras: se guarda solo, en este teléfono. Después puedes presentarlo o sacar el PDF con tu versión.</p>'
+      + edI("Título", "t", s.t) + edI("Texto bíblico", "texto", s.texto) + edI("Versículo clave", "clave", s.clave) + edI("Idea central", "idea", s.idea, 3) + edI("Introducción", "intro", s.intro, 5) + '</div>';
+    s.pts.forEach(function(p, i){
+      h += '<div class="pr-card ed-p" data-pi="' + i + '"><div class="ed-ph"><b>Punto ' + (i + 1) + '</b><span><button type="button" data-pup="' + i + '" aria-label="Subir"' + (i ? "" : " disabled") + '>↑</button><button type="button" data-pdn="' + i + '" aria-label="Bajar"' + (i < s.pts.length - 1 ? "" : " disabled") + '>↓</button><button type="button" data-pdel="' + i + '" aria-label="Quitar este punto">✕</button></span></div>'
+        + '<label class="ed-l">Título del punto<input class="ed-i" data-pf="0" value="' + esc(p[0]) + '"></label><label class="ed-l">Cita<input class="ed-i" data-pf="1" value="' + esc(p[1]) + '"></label>'
+        + '<label class="ed-l">Desarrollo<textarea class="ed-t" data-pf="2" rows="6">' + esc(p[2]) + '</textarea></label><label class="ed-l">Citas de apoyo (separadas por coma)<input class="ed-i" data-pf="3" value="' + esc((p[3] || []).join(", ")) + '"></label></div>';
+    });
+    h += '<button type="button" class="btn ghost ed-add" data-padd>＋ Agregar un punto</button><div class="pr-card pr-ed">' + edI("Ilustración", "ilus", s.ilus, 4) + edI("Aplicación", "apl", s.apl, 4) + edI("Llamado", "llamado", s.llamado, 3) + '</div>'
+      + '<div class="pr-ac"><button type="button" data-pedok>✔ Listo</button><button type="button" data-prest>↺ Volver al original</button></div>';
+    return h;
+  }
+  function predLeer(){
+    var o = {}, q = $("predBody"); q.querySelectorAll("[data-ed]").forEach(function(x){ o[x.dataset.ed] = x.value; });
+    o.pts = []; q.querySelectorAll(".ed-p").forEach(function(d){ var f = function(n){ return d.querySelector('[data-pf="' + n + '"]').value; }; o.pts.push([f(0), f(1), f(2), f(3).split(",").map(function(x){ return x.trim(); }).filter(Boolean)]); });
+    return o;
+  }
+  function predGuardar(o){ o = o || predLeer(); var M = store.get("predMis", {}) || {}; o.ts = Date.now(); M[predKey()] = o; store.set("predMis", M); }
+  var PRES = { i: 0, L: [], fs: 0, wl: null };
+  function presSlides(s){
+    var L = [{ k: "Sermón", t: s.t, b: "Texto: " + s.texto + (s.clave ? " · Clave: " + s.clave : "") }];
+    if (s.idea) L.push({ k: "Idea central", b: s.idea }); if (s.intro) L.push({ k: "Introducción", b: s.intro });
+    s.pts.forEach(function(p, i){ L.push({ k: "Punto " + (i + 1), t: p[0], r: p[1], b: p[2], a: p[3] && p[3].length ? "Apoyo: " + p[3].join(" · ") : "" }); });
+    if (s.ilus) L.push({ k: "Ilustración", b: s.ilus }); if (s.apl) L.push({ k: "Aplicación", b: s.apl }); if (s.llamado) L.push({ k: "Llamado", b: s.llamado });
+    return L;
+  }
+  function presPintar(){
+    var el = $("predPres"), S = PRES.L[PRES.i], fs = PRES.fs || store.get("presFs", 26);
+    el.querySelector(".pres-c").innerHTML = '<small>' + esc(S.k) + (S.r ? " · " + esc(S.r) : "") + '</small>' + (S.t ? '<h2>' + esc(S.t) + '</h2>' : "") + (S.b ? '<p>' + esc(S.b) + '</p>' : "") + (S.a ? '<em>' + esc(S.a) + '</em>' : "");
+    el.querySelector(".pres-c").style.fontSize = fs + "px"; el.querySelector(".pres-n").textContent = (PRES.i + 1) + " / " + PRES.L.length;
+    el.querySelector(".pres-bar i").style.width = ((PRES.i + 1) / PRES.L.length * 100) + "%"; el.querySelector(".pres-c").scrollTop = 0;
+  }
+  function presAbrir(){
+    PRES.L = presSlides(predEf(PR.s)); PRES.i = 0; PRES.fs = store.get("presFs", 26);
+    var el = $("predPres");
+    if (!el){
+      el = document.createElement("div"); el.id = "predPres"; el.className = "pres"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Presentar sermón");
+      el.innerHTML = '<div class="pres-top"><span class="pres-n"></span><span><button type="button" data-pfs="-2" aria-label="Letra más chica">A−</button><button type="button" data-pfs="2" aria-label="Letra más grande">A+</button><button type="button" data-pxx aria-label="Cerrar">✕</button></span></div><div class="pres-bar"><i></i></div><div class="pres-c" tabindex="0"></div><div class="pres-nav"><button type="button" data-pnv="-1" aria-label="Anterior">‹</button><button type="button" data-pnv="1" aria-label="Siguiente">›</button></div>';
+      document.body.appendChild(el);
+      el.addEventListener("click", function(e){ var t;
+        if (e.target.closest("[data-pxx]")){ presCerrar(); return; }
+        if ((t = e.target.closest("[data-pfs]"))){ PRES.fs = Math.max(16, Math.min(56, (PRES.fs || 26) + +t.dataset.pfs)); store.set("presFs", PRES.fs); presPintar(); return; }
+        if ((t = e.target.closest("[data-pnv]"))){ presIr(+t.dataset.pnv); return; }
+        if (e.target.closest(".pres-c")){ var r = el.querySelector(".pres-c").getBoundingClientRect(); presIr(e.clientX - r.left < r.width / 3 ? -1 : 1); } });
+      var x0 = null; el.addEventListener("touchstart", function(e){ x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      el.addEventListener("touchend", function(e){ if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) presIr(dx < 0 ? 1 : -1); }, { passive: true });
+    }
+    el.hidden = false; document.body.classList.add("pres-on"); presPintar();
+    try{ if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function(l){ PRES.wl = l; }, function(){}); }catch(e){}
+  }
+  function presIr(d){ var n = PRES.i + d; if (n < 0 || n >= PRES.L.length){ if (n >= PRES.L.length) toast("Fin del sermón"); return; } PRES.i = n; presPintar(); }
+  function presCerrar(){ var el = $("predPres"); if (el) el.hidden = true; document.body.classList.remove("pres-on"); try{ if (PRES.wl){ PRES.wl.release(); PRES.wl = null; } }catch(e){} }
   function predSer(s){
-    var h = '<div class="pr-card"><p class="pr-lab">Sermón listo</p><h3 class="pr-h">' + esc(s.t) + '</h3><p class="pr-sub">Texto: ' + esc(s.texto) + (s.clave ? " · Versículo clave: " + esc(s.clave) : "") + '</p><p><b>Idea central:</b> ' + esc(s.idea) + '</p></div>';
+    s = predEf(s); var h = predBarra(s) + '<div class="pr-card"><p class="pr-lab">' + (predOv() ? "Tu sermón" : "Sermón listo") + '</p><h3 class="pr-h">' + esc(s.t) + '</h3><p class="pr-sub">Texto: ' + esc(s.texto) + (s.clave ? " · Versículo clave: " + esc(s.clave) : "") + '</p><p><b>Idea central:</b> ' + esc(s.idea) + '</p></div>';
     h += '<div class="pr-card"><p><b>Introducción.</b> ' + esc(s.intro) + '</p>';
     s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + esc(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span>. ' + esc(p[2]) + (p[3] && p[3].length ? ' <span class="pr-ap">Apoyo: ' + predRefs(p[3]) + '.</span>' : "") + '</p>'; });
     h += '<p><b>Ilustración.</b> ' + esc(s.ilus) + '</p><p><b>Aplicación.</b> ' + esc(s.apl) + '</p><p><b>Llamado.</b> ' + esc(s.llamado) + '</p></div>';
@@ -3951,16 +4039,29 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       deslizar(el, predPaso);
       el.addEventListener("click", function(e){
         var t;
+        if (e.target.closest("[data-pedit]")){ PR.edit = true; predPintar(); $("predBody").scrollTop = 0; return; }
+        if (e.target.closest("[data-ppres]")){ presAbrir(); return; }
+        if (e.target.closest("[data-pedok]")){ predGuardar(); PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Tu sermón quedó guardado"); return; }
+        if (e.target.closest("[data-prest]")){ if (confirm("¿Volver al sermón original? Se borrarán tus cambios de este pasaje.")){ var M = store.get("predMis", {}) || {}; delete M[predKey()]; store.set("predMis", M); PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Volviste al sermón original"); } return; }
+        var sc0 = $("predBody").scrollTop;
+        if (e.target.closest("[data-padd]")){ var o1 = predLeer(); o1.pts.push(["", "", "", []]); predGuardar(o1); predPintar(); $("predBody").scrollTop = sc0; return; }
+        if ((t = e.target.closest("[data-pup],[data-pdn],[data-pdel]"))){
+          var o2 = predLeer(), i2 = +(t.dataset.pup != null ? t.dataset.pup : t.dataset.pdn != null ? t.dataset.pdn : t.dataset.pdel);
+          if (t.dataset.pdel != null){ if (o2.pts.length <= 1){ toast("El sermón necesita al menos un punto"); return; } o2.pts.splice(i2, 1); }
+          else { var j2 = t.dataset.pup != null ? i2 - 1 : i2 + 1; if (j2 < 0 || j2 >= o2.pts.length) return; var tm = o2.pts[i2]; o2.pts[i2] = o2.pts[j2]; o2.pts[j2] = tm; }
+          predGuardar(o2); predPintar(); $("predBody").scrollTop = sc0; return; }
         if ((t = e.target.closest("[data-ppas]"))){ predPaso(+t.dataset.ppas); return; }
         if (e.target.closest("[data-pcl]")){ predCerrar(); return; }
-        if ((t = e.target.closest("[data-ptab]"))){ PR.tab = t.dataset.ptab; predPintar(); $("predBody").scrollTop = 0; return; }
+        if ((t = e.target.closest("[data-ptab]"))){ predFlush(); PR.tab = t.dataset.ptab; predPintar(); $("predBody").scrollTop = 0; return; }
         if ((t = e.target.closest("[data-ppdf]"))){ predPDF(t); return; }
       });
+      el.addEventListener("input", function(e){ if (!PR.edit || !e.target.closest("[data-ed],[data-pf]")) return; clearTimeout(PR.sv); PR.sv = setTimeout(function(){ if (PR.edit && $("predBody").querySelector("[data-ed]")) predGuardar(); }, 500); });
       el.addEventListener("change", function(e){ if (e.target.matches && e.target.matches("[data-pnt]")) store.set("pdfNotas", e.target.checked); });
     }
     el.hidden = false; document.body.classList.add("pred-on"); predPintar(); $("predBody").scrollTop = 0;
   }
   function predPaso(d){
+    predFlush();
     var b = PR.b, per = (EST.D[b] && EST.D[b].per) || [], i = per.indexOf(PR.P), j = i + d;
     while (j >= 0 && j < per.length && !predDe(b, per[j])) j += d;
     if (j < 0 || j >= per.length){ toast(d > 0 ? "Es el último pasaje con prédica de este libro" : "Es el primer pasaje con prédica de este libro"); return; }
@@ -3968,7 +4069,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var bd = $("predBody"); bd.classList.remove("ch-l", "ch-r"); void bd.offsetWidth; bd.classList.add(d > 0 ? "ch-r" : "ch-l");
     predPintar(); bd.scrollTop = 0;
   }
-  function predCerrar(){ var el = $("predSh"); if (el) el.hidden = true; document.body.classList.remove("pred-on"); }
+  function predFlush(){ if (PR.edit && $("predBody") && $("predBody").querySelector("[data-ed]")) predGuardar(); PR.edit = false; }
+  function predCerrar(){ predFlush(); var el = $("predSh"); if (el) el.hidden = true; document.body.classList.remove("pred-on"); }
   function predMisNotas(b, d){
     var out = []; Object.keys(NOTES).forEach(function(k){ var a = k.split(".").map(Number); if (a[0] !== b || !NOTES[k]) return;
       var c = a[1] + 1, v = a[2] + 1; if (c < d[0] || c > d[2] || (c === d[0] && v < d[1]) || (c === d[2] && v > d[3])) return; out.push([a[1], a[2], NOTES[k]]); });
@@ -3983,7 +4085,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var b = PR.b, P = PR.P, s = PR.s;
     $("predRef").textContent = META.books[b][0] + " " + predRango(P);
     document.querySelectorAll("#predSh [data-ptab]").forEach(function(x){ x.setAttribute("aria-selected", String(x.dataset.ptab === PR.tab)); });
-    var h = PR.tab === "ens" ? predEns(s) : PR.tab === "exe" ? predExe(b, P, s) : predSer(s);
+    var h = PR.tab === "ens" ? predEns(s) : PR.tab === "exe" ? predExe(b, P, s) : PR.edit ? predSerEdit(s) : predSer(s);
     var per = (EST.D[b] && EST.D[b].per) || [], i = per.indexOf(P), ant = null, sig = null, k;
     for (k = i - 1; k >= 0; k--) if (predDe(b, per[k])){ ant = per[k]; break; }
     for (k = i + 1; k < per.length; k++) if (predDe(b, per[k])){ sig = per[k]; break; }
@@ -4142,7 +4244,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var b0 = PR.b, P0 = PR.P; if (btn){ btn.disabled = true; btn.textContent = "Preparando…"; } predApoyo(b0, P0, function(apoyo){ predPDF2(btn, apoyo); });
   }
   function predPDF2(btn, apoyo){
-    var b = PR.b, P = PR.P, s = PR.s, ref = META.books[b][0] + " " + predRango(P), e = s.ens, h = "";
+    var b = PR.b, P = PR.P, s = predEf(PR.s), ref = META.books[b][0] + " " + predRango(P), e = s.ens, h = "";
     var cita = (s.cita || "").replace(/\s*[^»]*$/, ""), citaRef = s.clave || "";
     h += '<div class="banda"><div class="k">PREPARA TU PRÉDICA · SERMÓN, CLASE Y EXÉGESIS</div><h1>' + esc(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span></div></div>';
     if (cita) h += '<div class="cita">' + esc(cita) + '<small>' + esc(citaRef.toUpperCase()) + '</small></div>';
@@ -6235,9 +6337,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   var HL = store.get("hl", {}), NOTES = store.get("notes", {}), RECENT = store.get("recent", []);
   var HLN = {a:"Amarillo", v:"Verde", c:"Celeste", r:"Rosado"};
   function setHl(color){
-    if (sel == null) return;
-    var k = key(cur.b,cur.c,sel);
-    if (color) HL[k] = color; else delete HL[k];
+    if (!msel.length) return;
+    msel.forEach(function(x){ var k = key(cur.b,cur.c,x); if (color) HL[k] = color; else delete HL[k]; });
     store.set("hl", HL); var i = sel; setSel(null); renderReadKeep(i);
   }
   function renderReadKeep(i){ var m = $("main"), top = m.scrollTop; renderRead(); m.scrollTop = top; }
