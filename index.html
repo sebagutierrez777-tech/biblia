@@ -458,8 +458,8 @@ nav button[data-tab="vRead"][aria-current="page"]{color:var(--at);border-top-col
 #mapa{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}#mapa svg{display:block;width:100%;height:100%;transform-origin:center}
 .mp-ctl{position:absolute;bottom:8px;right:8px;display:flex;gap:6px;z-index:2}
 .mp-ctl button{width:40px;height:40px;opacity:.92;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.mp-seg{margin-bottom:12px}.mpx-bar{display:flex;gap:8px;align-items:stretch;margin:10px 0}.mpx-bar .seg{flex:1;margin:0}.mpx-bar .seg button{min-height:40px;font-size:14.5px}
-.mp-dl{display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:14px;background:var(--rubric);color:#fff;font-weight:700;font-size:14.5px;min-height:48px}
+.mp-seg{margin-bottom:12px}.mpx-bar{display:flex;gap:8px;align-items:stretch;margin:10px 0}.mpx-bar .seg{flex:1;margin:0}.mpx-bar .seg button{min-height:40px;font-size:14px;padding:0 6px}
+.mp-dlrow{margin:10px 0}.mp-dl{width:100%;justify-content:center;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:14px;background:var(--rubric);color:#fff;font-weight:700;font-size:14.5px;min-height:48px}
 .mp-exp{margin:0 0 12px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}.mp-exp-t{margin:2px 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
 .mp-op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.mp-op button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-align:left}.mp-op button[aria-pressed="true"]{border-color:var(--rubric)}.mp-op b{font-size:14.5px}.mp-op small{font-size:12.5px;color:var(--muted)}
 .mp-exp-b{display:flex;gap:8px}.mp-go{flex:1;min-height:48px;border-radius:12px;background:var(--rubric);color:#fff;font-weight:700;font-size:15px}.mp-go.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
@@ -5610,8 +5610,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       var cy0 = (v.n + v.s) / 2, cx0 = (v.w + v.e) / 2, usados = {}; pts.forEach(function(q){ usados[q.p.n] = 1; });
       var cand = (MAPAS && MAPAS.lugares || []).filter(function(l){ return l[1] >= v.s && l[1] <= v.n && l[2] >= v.w && l[2] <= v.e && !usados[l[0]]; })
         .sort(function(a, b){ return Math.hypot(a[1] - cy0, a[2] - cx0) - Math.hypot(b[1] - cy0, b[2] - cx0); });
-      var dots = "", cnt = 0, tfs = 10.2 * fs;
-      for (var ci = 0; ci < cand.length && cnt < 70; ci++){ var l = cand[ci], x = P.x(l[2]), y = P.y(l[1]), gp = 5 * fs;
+      var dots = "", cnt = 0, tfs = 10.2 * fs, tmax = span < 1.2 ? 60 : span < 2.5 ? 34 : 18;
+      for (var ci = 0; ci < cand.length && cnt < tmax; ci++){ var l = cand[ci], x = P.x(l[2]), y = P.y(l[1]), gp = 5 * fs;
         if (hit([x - 3 * fs, y - 3 * fs, x + 3 * fs, y + 3 * fs])) continue;
         if (etiqueta(l[0], x, y, tfs, { halo: true, fill: S.reg, pos: [[gp, tfs * 0.35, "start"], [-gp, tfs * 0.35, "end"], [0, -gp], [0, gp + tfs * 0.7]] })){ dots += '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(2.6 * fs) + '" fill="' + S.reg + '" stroke="' + S.halo + '" stroke-width="' + r1(1 * fs) + '"/>'; boxes.push([x - 3 * fs, y - 3 * fs, x + 3 * fs, y + 3 * fs]); cnt++; } }
       pl += dots;
@@ -5712,7 +5712,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
     var t = MP.modo === "tema";
     return '<div class="seg mp-seg" role="group" aria-label="Tipo de mapa"><button type="button" data-mmodo="cap" aria-pressed="' + !t + '">Este capítulo</button><button type="button" data-mmodo="gal" aria-pressed="' + t + '">Mapas temáticos</button></div>';
   }
-  function mapEstHtml(){ return '<div class="mpx-bar"><div class="seg mp-est" role="group" aria-label="Estilo del mapa"><button type="button" data-mest="mod" aria-pressed="' + (MP.est === "mod") + '">Moderno</button><button type="button" data-mest="cla" aria-pressed="' + (MP.est === "cla") + '">Clásico</button></div><div class="seg mp-est" role="group" aria-label="Nivel de detalle"><button type="button" data-mdet="0" aria-pressed="' + (!MP.det) + '">Simple</button><button type="button" data-mdet="1" aria-pressed="' + (MP.det) + '">Detallado</button></div><button type="button" class="mp-dl" data-mexp aria-expanded="' + MP.exp + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar</button></div><div id="mpExp"></div>'; }
+  function mapEstHtml(){ return '<div class="mpx-bar"><div class="seg mp-est" role="group" aria-label="Estilo del mapa"><button type="button" data-mest="mod" aria-pressed="' + (MP.est === "mod") + '">Moderno</button><button type="button" data-mest="cla" aria-pressed="' + (MP.est === "cla") + '">Clásico</button></div><div class="seg mp-est" role="group" aria-label="Nivel de detalle"><button type="button" data-mdet="0" aria-pressed="' + (!MP.det) + '">Simple</button><button type="button" data-mdet="1" aria-pressed="' + (MP.det) + '">Detallado</button></div></div>'; }
+  function mapDlHtml(){ return '<div class="mp-dlrow"><button type="button" class="mp-dl" data-mexp aria-expanded="' + MP.exp + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar</button><div id="mpExp"></div></div>'; }
   function mapExpHtml(){
     if (!MP.exp) return "";
     var o = function(k, v, t, d){ return '<button type="button" data-m' + k + '="' + v + '" aria-pressed="' + (MP[k] === v) + '"><b>' + t + '</b><small>' + d + '</small></button>'; };
@@ -5749,7 +5750,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
   }
   function mapCap(opt){
     MP.modo = "cap"; MP.tema = null;
-    $("mpMain").innerHTML = '<div class="mapa-chips"><button type="button" class="chip" id="mpCap" aria-pressed="' + (opt.place == null) + '">' + esc(refText(cur.b, cur.c)) + '</button></div><input class="mas-q" id="mpQ" type="search" placeholder="Buscar un lugar, como Betel o Éfeso" autocomplete="off" aria-label="Buscar un lugar">' + mapEstHtml() + '<div id="mapa" role="region" aria-label="Mapa"></div><div id="mpSel"></div><div class="mapa-l" id="mpList"></div><p class="note" style="padding-top:4px">Ubicaciones aproximadas según OpenBible.info (CC BY). Costas y ríos: Natural Earth. Arrastra para mover y usa + y − para acercar.</p>';
+    $("mpMain").innerHTML = '<div class="mapa-chips"><button type="button" class="chip" id="mpCap" aria-pressed="' + (opt.place == null) + '">' + esc(refText(cur.b, cur.c)) + '</button></div><input class="mas-q" id="mpQ" type="search" placeholder="Buscar un lugar, como Betel o Éfeso" autocomplete="off" aria-label="Buscar un lugar">' + mapEstHtml() + '<div id="mapa" role="region" aria-label="Mapa"></div>' + mapDlHtml() + '<div id="mpSel"></div><div class="mapa-l" id="mpList"></div><p class="note" style="padding-top:4px">Ubicaciones aproximadas según OpenBible.info (CC BY). Costas y ríos: Natural Earth. Arrastra para mover y usa + y − para acercar.</p>';
     mapGestos($("mapa"));
     if (opt.place != null) mapShow([opt.place], opt.place); else mapShow(capPlaces(cur.b, cur.c));
     $("mpCap").onclick = function(){ $("mpQ").value = ""; this.setAttribute("aria-pressed", "true"); MP.view = null; mapSelI = null; mapShow(capPlaces(cur.b, cur.c)); };
@@ -5771,12 +5772,12 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
       var thumb = mapSVG({ w: 320, h: 170, b: mBounds(t.p.map(function(p){ return [p[1], p[2]]; }), 1.4), est: MP.est, fs: 0.7, pts: pts, tribus: t.tribus, ruta: t.linea ? ord.map(function(i){ return [t.p[i][1], t.p[i][2]]; }) : null, reg: [] });
       h += '<button type="button" class="mp-card" data-mtema="' + t.id + '"><span class="mp-thumb" aria-hidden="true">' + thumb + '</span><b>' + esc(t.t) + '</b><small>' + esc(t.s) + '</small><small class="mp-ref">' + esc(t.r) + '</small></button>';
     });
-    $("mpMain").innerHTML = h + '</div>' + mapEstHtml().replace('<div id="mpExp"></div>', "").replace(/<button type="button" class="mp-dl"[\s\S]*?<\/button>/, "");
+    $("mpMain").innerHTML = h + '</div>' + mapEstHtml();
   }
   function mapTema(t){
     MP.modo = "tema"; MP.tema = t; mapSelI = null; MP.view = null;
     $("vMore").querySelectorAll("[data-mmodo]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.mmodo === "gal")); });
-    var h = '<button type="button" class="chip" data-mmodo="gal">‹ Todos los mapas</button><h3 class="mp-tt">' + esc(t.t) + '</h3><p class="note" style="padding:0 0 8px">' + esc(t.s) + ' · ' + esc(t.r) + '</p>' + mapEstHtml() + '<div id="mapa" role="region" aria-label="' + esc(t.t) + '"></div><div id="mpSel"></div><ol class="mp-ol' + (t.tribus ? " tri" : "") + '">';
+    var h = '<button type="button" class="chip" data-mmodo="gal">‹ Todos los mapas</button><h3 class="mp-tt">' + esc(t.t) + '</h3><p class="note" style="padding:0 0 8px">' + esc(t.s) + ' · ' + esc(t.r) + '</p>' + mapEstHtml() + '<div id="mapa" role="region" aria-label="' + esc(t.t) + '"></div>' + mapDlHtml() + '<div id="mpSel"></div><ol class="mp-ol' + (t.tribus ? " tri" : "") + '">';
     t.p.forEach(function(p, i){ h += '<li><button type="button" data-tp="' + i + '"' + (t.tribus ? ' style="--tc:' + MTRIBU[i % MTRIBU.length] + '"' : "") + '><span class="mp-n">' + (t.tribus ? "" : i + 1) + '</span><b>' + esc(p[0]) + '</b><small>' + esc(refText(p[3], p[4] - 1, p[5] - 1)) + '</small></button></li>'; });
     h += '</ol>' + (t.nota ? '<p class="note">' + esc(t.nota) + '</p>' : "") + (t.fuente ? '<p class="note" style="padding-top:0">' + esc(t.fuente) + '</p>' : "") + '<p class="note" style="padding-top:0">Ubicaciones aproximadas. Costas y ríos: Natural Earth.</p>';
     $("mpMain").innerHTML = h;
