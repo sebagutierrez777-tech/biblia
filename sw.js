@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v177";
+var SHELL = "biblia-shell-v178";
 var DATA = "biblia-data-v1";
 var FONTS = "biblia-fonts-v1";
 var FOTOS = "biblia-fotos-v1";
@@ -91,7 +91,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  if (/\/data\/rvr1960(\/|\.json)/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
+  if (/\/data\/(rvr1960|rvg|rvc|bj|bl95|bls|dhh|lbla|nblh|ntv|pdt|tla)(\/|\.json)/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
   if (url.pathname.indexOf("/img/") >= 0 || url.pathname.indexOf("/data/") >= 0) {
     e.respondWith(cacheFirst(req, DATA));
     return;
