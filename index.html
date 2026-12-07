@@ -1729,7 +1729,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     var bar = $("actions");
     if (!msel.length){ bar.classList.remove("on"); return; }
     var uno = msel.length === 1;
-    bar.classList.add("on"); try{ $("actEst").hidden = !uno || !estHay(cur.b); }catch(e){}
+    bar.classList.add("on"); try{ $("actEst").hidden = !estHay(cur.b); $("actEst").textContent = uno ? "📖 Estudiar este versículo" : "📖 Estudiar estos " + msel.length + " versículos"; }catch(e){}
     ["actNote", "actImg", "actCmp", "actMemo"].forEach(function(id){ $(id).hidden = !uno; });
     $("actRef").textContent = uno ? refText(cur.b, cur.c, sel) + " · " + ver(cur.v).code + (PROM[key(cur.b,cur.c,sel)] ? " · Promesa" : "") : selTxt(msel) + " · " + msel.length + " versículos";
     var todos = msel.every(function(x){ return favs.indexOf(key(cur.b,cur.c,x)) >= 0; });
@@ -3900,7 +3900,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
   }
   function estPer(D, c, v){ c++; v++; return (D.per || []).filter(function(p){ var a = p.d[0] * 1000 + p.d[1], z = p.d[2] * 1000 + p.d[3], x = c * 1000 + v; return x >= a && x <= z; })[0]; }
   function openEst(b, c, v){
-    EST.b = b; EST.c = c; EST.v = v; EST.w = null;
+    EST.b = b; EST.c = c; EST.v = v; EST.w = null; EST.sel = null;
     $("estRef").textContent = refText(b, c, v);
     $("estBody").innerHTML = '<p class="note">Cargando el estudio…</p>';
     openSheet("shEst");
@@ -3929,9 +3929,12 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     var nv = META.books[b][1][c];
     $("estRef").textContent = refText(b, c, v);
     $("estPrev").disabled = b === 0 && c === 0 && v === 0; $("estNext").disabled = b === 65 && c === META.books[65][1].length - 1 && v >= nv - 1;
-    var txt = (bookData(cur.v, b) && bookData(cur.v, b)[c] ? bookData(cur.v, b)[c][v] : "") || "";
+    if (EST.sel && EST.sel.length > 1){ var qi = EST.sel.indexOf(v); $("estPrev").disabled = qi <= 0; $("estNext").disabled = qi >= EST.sel.length - 1; }
+    var BD = bookData(cur.v, b) && bookData(cur.v, b)[c], txt = (BD ? BD[v] : "") || "";
+    if (EST.sel && EST.sel.length > 1 && BD) txt = EST.sel.map(function(i){ return (i + 1) + " " + (BD[i] || ""); }).join(" ");
     var aut = EST_AUT[b] || (b >= 44 && b <= 56 ? "pablo" : "libro"), lib = META.books[b][0];
-    var h = '<div class="es-top">' + (EST_SVG[aut] || EST_SVG.libro) + '<div><small>Estudiar · ' + esc(lib) + '</small><b>' + esc(refText(b, c, v)) + '</b></div></div>';
+    var h = '<div class="es-top">' + (EST_SVG[aut] || EST_SVG.libro) + '<div><small>Estudiar · ' + esc(lib) + '</small><b>' + esc(EST.sel && EST.sel.length > 1 ? selTxt(EST.sel) : refText(b, c, v)) + '</b></div></div>';
+    if (EST.sel && EST.sel.length > 1) h += '<p class="es-ayu">Estás viendo el estudio de ' + esc(refText(b, c, v)) + '. Usa ‹ › para pasar por los demás versículos elegidos.</p>';
     h += '<p class="es-v">«' + esc(txt) + '»</p><p class="es-ver">' + esc(ver(cur.v).code) + '</p>';
     if (EST.tab !== "gr") h += '<button type="button" class="leer-big" data-leer-all="estBody" data-lt="Escuchar este estudio" aria-pressed="false"></button>';
     h += '<div class="seg jg-niv es-seg" role="group" aria-label="Sección"><button type="button" data-est="est" aria-pressed="' + (EST.tab === "est") + '">Estudio</button><button type="button" data-est="gr" aria-pressed="' + (EST.tab === "gr") + '">Texto ' + estLeng() + '</button></div>';
@@ -3968,6 +3971,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     if ((b = t.closest(".chip[data-b]"))){ closeSheets(); go(+b.dataset.b, +b.dataset.c, +b.dataset.v); return; }
   });
   function estPaso(d){
+    if (EST.sel && EST.sel.length > 1){ var q = EST.sel.indexOf(EST.v) + d; if (q >= 0 && q < EST.sel.length){ EST.v = EST.sel[q]; EST.w = null; estRender(); $("estBody").scrollTop = 0; } return; }
     var b = EST.b, c = EST.c, v = EST.v + d, n = META.books[b][1][c];
     if (v >= 0 && v < n){ EST.v = v; EST.w = null; estRender(); $("estBody").scrollTop = 0; return; }
     if (v < 0){ if (c > 0) c--; else if (b > 0){ b--; c = META.books[b][1].length - 1; } else return; v = META.books[b][1][c] - 1; }
@@ -3988,7 +3992,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     }, { passive: true });
   }
   deslizar($("estBody"), estPaso);
-  $("actEst").onclick = function(){ if (sel == null) return; var i = sel; setSel(null); openEst(cur.b, cur.c, i); };
+  $("actEst").onclick = function(){ if (sel == null) return; var L = msel.slice(), i = L.length > 1 ? L[0] : sel; setSel(null); openEst(cur.b, cur.c, i); EST.sel = L.length > 1 ? L : null; if (EST.sel) setTimeout(function(){ try{ if (EST.D && EST.D[EST.b]) estRender(); }catch(e){} }, 0); };
   /* ---------- Prepara tu prédica: sermón, enseñanza y exégesis por pasaje ---------- */
   var PRED_LIB = { 0: "genesis", 1: "exodo", 2: "levitico", 3: "numeros", 4: "deuteronomio", 5: "josue", 6: "jueces", 7: "rut", 8: "1samuel", 9: "2samuel", 10: "1reyes", 11: "2reyes", 12: "1cronicas", 13: "2cronicas", 14: "esdras", 15: "nehemias", 16: "ester", 17: "job", 19: "proverbios", 20: "eclesiastes", 21: "cantares", 22: "isaias", 23: "jeremias", 24: "lamentaciones", 25: "ezequiel", 26: "daniel", 27: "oseas", 28: "joel", 29: "amos", 30: "abdias", 31: "jonas", 32: "miqueas", 33: "nahum", 34: "habacuc", 35: "sofonias", 36: "hageo", 37: "zacarias", 38: "malaquias", 18: "salmos", 39: "mateo", 40: "marcos", 41: "lucas", 42: "juan", 43: "hechos", 44: "romanos", 45: "1corintios", 47: "galatas", 48: "efesios", 49: "filipenses", 50: "colosenses", 57: "hebreos", 58: "santiago", 59: "1pedro", 46: "2corintios", 51: "1tesalonicenses", 52: "2tesalonicenses", 53: "1timoteo", 54: "2timoteo", 55: "tito", 56: "filemon", 60: "2pedro", 61: "1juan", 62: "2juan", 63: "3juan", 64: "judas", 65: "apocalipsis" }, PRED = {}, PR = { b: null, P: null, s: null, tab: "ser" };
   var PDOC = null;
