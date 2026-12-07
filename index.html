@@ -1302,7 +1302,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .es-w .g{font-size:19px;line-height:1.3}.es-w .t{font-size:11px;color:var(--muted)}.es-w .e{font-size:13px;font-weight:600;color:var(--rubric);margin-top:2px}
 .es-w.on{border-color:var(--rubric);box-shadow:0 0 0 1px var(--rubric) inset}
 .es-det{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--rubric-soft)}.es-det .g{font-size:24px}.es-det p{margin:4px 0}.es-det small{color:var(--muted)}
-.es-cred{font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.5}
+.es-ref{font-size:10.5px;color:var(--muted);margin:16px 0 0;line-height:1.45;opacity:.85}.es-ref b{font-weight:600}.es-cred{font-size:12px;color:var(--muted);margin:18px 0 0;line-height:1.5}
 .es-foto{width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:12px;display:block;background:var(--line)}.es-cr{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 
 .leer-b{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:6px 12px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600}
@@ -3747,7 +3747,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function leerParar(){ if (TTS && LEER.btn) TTS.cancel(); if (LEER.btn) leerEtiqueta(LEER.btn, false); LEER.btn = null; LEER.partes = []; }
   function leerSacar(el, quitar){
     var c = el.cloneNode(true);
-    c.querySelectorAll(".leer-b,.leer-big,button,.fi-r,.chip,figcaption,svg,img,.es-cr,.es-il,.es-det,.es-k .g,.tn,.es-seg,.es-cred,.es-ver,.es-ayu,script,style" + (quitar ? "," + quitar : "")).forEach(function(x){ x.remove(); });
+    c.querySelectorAll(".leer-b,.leer-big,button,.fi-r,.chip,figcaption,svg,img,.es-cr,.es-ref,.es-il,.es-det,.es-k .g,.tn,.es-seg,.es-cred,.es-ver,.es-ayu,script,style" + (quitar ? "," + quitar : "")).forEach(function(x){ x.remove(); });
     c.querySelectorAll("p,b,li,blockquote,summary,h2,h3,cite,small,strong,.es-lab,.es-lt").forEach(function(x){ x.appendChild(document.createTextNode(". ")); });
     return (c.textContent || "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/[\u0370-\u03FF\u1F00-\u1FFF\u0590-\u05FF]+/g, "").replace(/[«»“”"]/g, "").replace(/\s+/g, " ").replace(/([.!?:;,])\s*\.\s/g, "$1 ").replace(/\.\s*\./g, ".").trim();
   }
@@ -3900,6 +3900,15 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     return Promise.all([p1, p2]);
   }
   function estPer(D, c, v){ c++; v++; return (D.per || []).filter(function(p){ var a = p.d[0] * 1000 + p.d[1], z = p.d[2] * 1000 + p.d[3], x = c * 1000 + v; return x >= a && x <= z; })[0]; }
+  function refsJuntar(L){
+    var ord = [], m = {};
+    L.forEach(function(r){ r.replace(/^Cf\.\s*/, "").replace(/\.$/, "").split("; ").forEach(function(e){
+      var x = /^(.*), ([A-Za-z0-9]{1,4} )(\d.*)$/.exec(e); if (!x) return;
+      if (!m[x[1]]){ m[x[1]] = { a: x[2], r: [] }; ord.push(x[1]); }
+      if (m[x[1]].r.indexOf(x[3]) < 0) m[x[1]].r.push(x[3]);
+    }); });
+    return ord.map(function(k){ return esc(k + ", " + m[k].a + m[k].r.join("; ")); }).join(" · ");
+  }
   function openEst(b, c, v){
     EST.b = b; EST.c = c; EST.v = v; EST.w = null; EST.sel = null;
     $("estRef").textContent = refText(b, c, v);
@@ -3933,6 +3942,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (EST.sel && EST.sel.length > 1){ var qi = EST.sel.indexOf(v); $("estPrev").disabled = qi <= 0; $("estNext").disabled = qi >= EST.sel.length - 1; }
     var BD = bookData(cur.v, b) && bookData(cur.v, b)[c], txt = (BD ? BD[v] : "") || "";
     if (EST.sel && EST.sel.length > 1 && BD) txt = EST.sel.map(function(i){ return (i + 1) + " " + (BD[i] || ""); }).join(" ");
+    var REFS = [];
     var aut = EST_AUT[b] || (b >= 44 && b <= 56 ? "pablo" : "libro"), lib = META.books[b][0];
     var h = '<div class="es-top">' + (EST_SVG[aut] || EST_SVG.libro) + '<div><small>Estudiar · ' + esc(lib) + '</small><b>' + esc(EST.sel && EST.sel.length > 1 ? selTxt(EST.sel) : refText(b, c, v)) + '</b></div></div>';
     if (EST.sel && EST.sel.length > 1) h += '<p class="es-ayu">Estás viendo el estudio de ' + esc(refText(b, c, v)) + '. Usa ‹ › para pasar por los demás versículos elegidos.</p>';
@@ -3946,11 +3956,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       if (EST.w != null && G[EST.w]){ var w = G[EST.w]; h += '<div class="es-det' + (estHeb() ? ' hb' : '') + '"><span class="g">' + esc(w[5] || w[0]) + '</span><p><b>' + esc(w[2] || "") + '</b> · ' + esc(estHeb() ? estMorfoH(w[4]) : estMorfo(w[4])) + '</p><small>Forma en el texto: ' + esc(w[0]) + ' (' + esc(w[1]) + ') · Strong ' + esc((w[3] || "").replace(/^([GH])0*(\d+)[A-Z]?$/, "$1$2")) + '</small></div>'; }
     } else {
       if (n){
-        h += '<div class="es-s"><p class="es-lab">📖 Este versículo</p><p>' + esc(n.c) + '</p>' + (n.f ? '<p class="es-fu">Fuente: ' + esc(n.f) + '</p>' : '') + '</div>';
+        h += '<div class="es-s"><p class="es-lab">📖 Este versículo</p><p>' + esc(n.c) + '</p></div>'; if (n.f) REFS.push(n.f);
         if (n.k && n.k.length){ h += '<div class="es-s"><p class="es-lab">🔤 Palabras en ' + estLeng() + '</p>'; n.k.forEach(function(k){ h += '<div class="es-k"><span class="g">' + esc(k[0]) + '</span><div><b>' + esc(k[1]) + '</b><p>' + esc(k[2]) + '</p></div></div>'; }); h += '</div>'; }
       }
       if (P){
-        h += '<div class="es-s"><p class="es-lab">📜 El pasaje · ' + esc(P.t) + ' <span>(' + P.d[0] + ':' + P.d[1] + '-' + (P.d[2] !== P.d[0] ? P.d[2] + ':' : '') + P.d[3] + ')</span></p><p>' + esc(P.c) + '</p>' + (P.f ? '<p class="es-fu">Fuente: ' + esc(P.f) + '</p>' : '') + '</div>';
+        h += '<div class="es-s"><p class="es-lab">📜 El pasaje · ' + esc(P.t) + ' <span>(' + P.d[0] + ':' + P.d[1] + '-' + (P.d[2] !== P.d[0] ? P.d[2] + ':' : '') + P.d[3] + ')</span></p><p>' + esc(P.c) + '</p></div>'; if (P.f) REFS.push(P.f);
         if (P.l) h += '<div class="es-s"><p class="es-lab">📍 Lugar y contexto</p><div class="es-img">' + (P.l.f ? '<img src="' + P.l.f + '" alt="' + esc(P.l.t) + '" loading="lazy" class="es-foto"><small class="es-cr">Foto: ' + esc(P.l.cr || "") + '</small>' : (EST_SVG[P.l.i] || "")) + '</div><p class="es-lt">' + esc(P.l.t) + '</p><p class="es-ld">' + esc(P.l.d) + '</p></div>';
         h += '<div class="es-s"><p class="es-lab">💡 Para meditar o predicar</p><p class="es-m">' + esc(P.m) + '</p>' + (P.x && P.x.length ? refChips(P.x) : '') + '</div>';
         h += predBoton(b, P);
@@ -3960,6 +3970,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       }
     }
     if (n || P || G.length) h += '<button type="button" class="btn ghost es-pdf" data-espdf><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Descargar este estudio en PDF</button>';
+    if (REFS.length) h += '<p class="es-ref"><b>Referencias.</b> ' + refsJuntar(REFS) + '.</p>';
     h += '<p class="es-cred">' + esc(D.credito || "") + '</p>';
     $("estBody").innerHTML = h; leerParar(); var lb = $("estBody").querySelector(".leer-big"); if (lb) leerEtiqueta(lb, false);
   }
