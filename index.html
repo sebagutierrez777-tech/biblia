@@ -105,7 +105,9 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .prom-row input{width:22px;height:22px;margin:0;accent-color:var(--rubric);flex:none}
 .prom-demo{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--prom);font-family:var(--read);font-weight:400}
 .v.fav{border-left-color:var(--rubric)}
-.v.sel,.v.prom.sel{background:color-mix(in srgb,#3b6fdc 20%,var(--surface));outline:2px solid #4a7be0;outline-offset:-1px;box-shadow:inset 5px 0 0 #3b6fdc;border-radius:6px}
+:root{--sel-bg:color-mix(in srgb,#3b6fdc 20%,var(--surface));--sel-ln:#4a7be0;--sel-bar:#3b6fdc}
+:root[data-sel="osc"]{--sel-bg:color-mix(in srgb,#fff 15%,var(--surface));--sel-ln:rgba(255,255,255,.6);--sel-bar:#eef1fa}
+.v.sel,.v.prom.sel{background:var(--sel-bg);outline:2px solid var(--sel-ln);outline-offset:-1px;box-shadow:inset 5px 0 0 var(--sel-bar);border-radius:6px}
 .v.flash{background:var(--mark)}
 .chap-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
 .chap-nav button{flex:1;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;font-size:14px}
@@ -1691,6 +1693,18 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     var todos = msel.every(function(x){ return favs.indexOf(key(cur.b,cur.c,x)) >= 0; });
     $("actFav").textContent = todos ? "♥ Quitar" + (uno ? "" : " (" + msel.length + ")") : "♡ Favorito" + (uno ? "" : " (" + msel.length + ")");
   }
+  /* Guardia de color: según lo oscuro o claro que sea el tema o tono, el versículo marcado cambia solo (azul en fondos claros, blanco suave en oscuros) */
+  (function(){
+    var rt = document.documentElement;
+    function guardia(){
+      var c = (getComputedStyle(rt).getPropertyValue("--paper") || "").trim(), m, R = 255, G = 255, B = 255;
+      if ((m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i))){ var h = m[1]; if (h.length === 3) h = h.replace(/./g, "$&$&"); R = parseInt(h.substr(0, 2), 16); G = parseInt(h.substr(2, 2), 16); B = parseInt(h.substr(4, 2), 16); }
+      else if ((m = c.match(/rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/))){ R = +m[1]; G = +m[2]; B = +m[3]; }
+      rt.setAttribute("data-sel", (0.299 * R + 0.587 * G + 0.114 * B) / 255 < .45 ? "osc" : "clar");
+    }
+    guardia(); try{ new MutationObserver(guardia).observe(rt, { attributes: true, attributeFilter: ["data-theme", "data-tone"] }); var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", guardia); }catch(e){}
+    window.addEventListener("load", guardia);
+  })();
   function key(b,c,v){ return b + "." + c + "." + v; }
 
   function renderRead(focusVerse){
