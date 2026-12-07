@@ -3027,6 +3027,11 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
         pop: [[430, .09, "sine", .05, 0, 780]],
         win: [[523, .14, "triangle", .05], [659, .14, "triangle", .05, .13], [784, .14, "triangle", .05, .26], [1047, .34, "triangle", .05, .39]],
         star: [[880, .1, "sine", .04], [1175, .2, "sine", .04, .08]],
+        tap: [[520, .04, "sine", .018]],
+        tick: [[900, .025, "sine", .014]],
+        turno: [[392, .09, "sine", .026], [494, .14, "sine", .026, .08]],
+        next: [[340, .07, "sine", .02, 0, 480]],
+        suave: [[698, .12, "sine", .022], [880, .2, "sine", .022, .1]],
         p0: [[262, .34, "triangle", .07]], p1: [[330, .34, "triangle", .07]], p2: [[392, .34, "triangle", .07]], p3: [[523, .34, "triangle", .07]]
       }[n];
       if (n.charAt(0) === "n"){ var f = 360 + (+n.slice(1)) * 55; T = [[f, .12, "sine", .05]]; }
@@ -3038,6 +3043,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
         o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + x[1] + 0.03); });
     }catch(e){}
   }
+  document.addEventListener("pointerdown", function(e){ var b = e.target.closest && e.target.closest(".tv-b:not([disabled]), .du-j, .gm-et, .pz-c, .mm-c"); if (b) sfx("tap"); }, true);
   function buzz(p){ try{ if (navigator.vibrate) navigator.vibrate(p); }catch(e){} }
   function burst(el, x, y, n, col){
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4640,12 +4646,14 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     el.innerHTML = masHead("Dos jugadores", "juegos") + '<p class="sv-in">Dos personas, un solo celular o tablet. Compitan cara a cara: no necesitan internet ni códigos.</p>'
       + '<div class="du-box"><label for="dosN1">Jugador 1</label><input id="dosN1" maxlength="12" autocomplete="off" value="' + esc(N[0]) + '"><label for="dosN2" style="margin-top:8px">Jugador 2</label><input id="dosN2" maxlength="12" autocomplete="off" value="' + esc(N[1]) + '"></div>'
       + '<div class="du-jg"><button type="button" class="du-j" data-dosg="pulso"><span aria-hidden="true">💪</span><b>Pulso de dedos</b><small>Tira de la cuerda tocando tu lado lo más rápido que puedas. Pon el celular en la mesa, uno a cada lado.</small></button>'
-      + '<button type="button" class="du-j" data-dosg="trivia"><span aria-hidden="true">❓</span><b>Trivia cara a cara</b><small>5 preguntas para cada uno, por turnos. Se pasan el celular. Gana quien acierte más.</small></button></div>';
+      + '<button type="button" class="du-j" data-dosg="trivia"><span aria-hidden="true">❓</span><b>Trivia cara a cara</b><small>5 preguntas para cada uno, por turnos. Se pasan el celular. Gana quien acierte más.</small></button>'
+      + '<button type="button" class="du-j" data-dosg="hecho"><span aria-hidden="true">🧩</span><b>Personaje y hecho</b><small>¿De quién se trata? Cada uno responde 5 por turnos.</small></button>'
+      + '<button type="button" class="du-j" data-dosg="trio"><span aria-hidden="true">🔗</span><b>Objeto y personaje</b><small>Une cada objeto o lugar con su personaje. 5 para cada uno.</small></button></div>';
   }
   function dosGana(txt){ prStat("dos", 1); try{ colGanar(1, "Competencia en pareja"); }catch(e){} setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 800); }
   function dosPaint(){
     var el = $("vMore"), N = DOS.n || dosNom(), h = masHead("Dos jugadores", "juegos");
-    if (DOS.f === "pc"){ h += '<div class="dos-cnt"><small>' + esc(N[0]) + ' abajo · ' + esc(N[1]) + ' arriba</small><b id="dosC">3</b><p>¡Prepárense!</p></div>'; el.innerHTML = h; var c = 3; DOS.tm = setInterval(function(){ c--; var x = $("dosC"); if (c > 0){ if (x) x.textContent = c; try{ sfx("flip"); }catch(e){} } else { clearInterval(DOS.tm); if (masSub !== "dos"){ DOS = { f: "menu" }; return; } DOS.f = "p"; DOS.d = 0; dosPaint(); } }, 800); return; }
+    if (DOS.f === "pc"){ h += '<div class="dos-cnt"><small>' + esc(N[0]) + ' abajo · ' + esc(N[1]) + ' arriba</small><b id="dosC">3</b><p>¡Prepárense!</p></div>'; el.innerHTML = h; var c = 3; DOS.tm = setInterval(function(){ c--; var x = $("dosC"); if (c > 0){ if (x) x.textContent = c; try{ sfx("tick"); }catch(e){} } else { clearInterval(DOS.tm); if (masSub !== "dos"){ DOS = { f: "menu" }; return; } DOS.f = "p"; DOS.d = 0; dosPaint(); } }, 800); return; }
     if (DOS.f === "p"){
       el.innerHTML = masHead("Dos jugadores", "juegos") + '<div class="dos-p" id="dosP"><button type="button" class="dos-s top" data-dp="2"><span>' + esc(N[1]) + '</span><small>¡Toca rápido!</small></button><div class="dos-mid"><i id="dosM"></i><b>👆 Llega al borde de tu lado</b></div><button type="button" class="dos-s bot" data-dp="1"><span>' + esc(N[0]) + '</span><small>¡Toca rápido!</small></button></div>'; dosPos(); return;
     }
@@ -4654,22 +4662,30 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
       h += '<div class="du-res win"><div class="du-big" aria-hidden="true">🏆</div><h3>¡Ganó ' + esc(w) + '!</h3><p>Ganó el pulso de dedos.</p></div><button type="button" class="btn du-share" data-dosg="pulso">🔁 Revancha</button><button type="button" class="btn du-share alt" data-dosmenu>Elegir otro juego</button>';
       el.innerHTML = h; return;
     }
-    if (DOS.f === "tp"){ var q = DOS.Q[DOS.i], j = DOS.i % 2; h += '<div class="dos-pasa"><small>Pregunta ' + (Math.floor(DOS.i / 2) + 1) + ' de 5</small><h3>Turno de ' + esc(N[j]) + '</h3><p>Toma el celular. ' + esc(N[1 - j]) + ', no mires 🙈</p><button type="button" class="btn" data-dosver>Ver mi pregunta</button><div class="dos-sc"><span>' + esc(N[0]) + ' ' + DOS.s[0] + '</span><span>' + esc(N[1]) + ' ' + DOS.s[1] + '</span></div></div>'; el.innerHTML = h; return; }
+    if (DOS.f === "tp"){ try{ sfx(DOS.i ? "turno" : "next"); }catch(e){} var q = DOS.Q[DOS.i], j = DOS.i % 2; h += '<div class="dos-pasa"><small>Pregunta ' + (Math.floor(DOS.i / 2) + 1) + ' de 5</small><h3>Turno de ' + esc(N[j]) + '</h3><p>Toma el celular. ' + esc(N[1 - j]) + ', no mires 🙈</p><button type="button" class="btn" data-dosver>Ver mi pregunta</button><div class="dos-sc"><span>' + esc(N[0]) + ' ' + DOS.s[0] + '</span><span>' + esc(N[1]) + ' ' + DOS.s[1] + '</span></div></div>'; el.innerHTML = h; return; }
     if (DOS.f === "tq"){ var q2 = DOS.Q[DOS.i], j2 = DOS.i % 2, sel = DOS.sel;
       h += '<div class="pz-top"><b>' + esc(N[j2]) + '</b><span>Pregunta ' + (Math.floor(DOS.i / 2) + 1) + ' de 5</span></div><p class="tv-q">' + esc(q2.q) + '</p><div class="tv-o">';
       q2.o.forEach(function(o, k){ var c = sel != null ? (o === q2.a ? " good" : k === sel ? " bad" : "") : ""; h += '<button type="button" class="tv-b' + c + '" data-dot="' + k + '"' + (sel != null ? " disabled" : "") + '>' + esc(o) + '</button>'; });
       h += '</div>' + (sel != null ? '<p class="tv-f">' + (q2.o[sel] === q2.a ? "¡Correcto!" : "La respuesta es: " + esc(q2.a)) + '</p>' : ''); el.innerHTML = h; return; }
     if (DOS.f === "tf"){
       var emp = DOS.s[0] === DOS.s[1], w2 = DOS.s[0] > DOS.s[1] ? N[0] : N[1];
-      h += '<div class="du-res ' + (emp ? "emp" : "win") + '"><div class="du-big" aria-hidden="true">' + (emp ? "🤝" : "🏆") + '</div><h3>' + (emp ? "¡Empate!" : "¡Ganó " + esc(w2) + "!") + '</h3><p>' + esc(N[0]) + ': ' + DOS.s[0] + ' de 5 · ' + esc(N[1]) + ': ' + DOS.s[1] + ' de 5</p></div><button type="button" class="btn du-share" data-dosg="trivia">🔁 Revancha</button><button type="button" class="btn du-share alt" data-dosmenu>Elegir otro juego</button>'; el.innerHTML = h; return;
+      h += '<div class="du-res ' + (emp ? "emp" : "win") + '"><div class="du-big" aria-hidden="true">' + (emp ? "🤝" : "🏆") + '</div><h3>' + (emp ? "¡Empate!" : "¡Ganó " + esc(w2) + "!") + '</h3><p>' + esc(N[0]) + ': ' + DOS.s[0] + ' de 5 · ' + esc(N[1]) + ': ' + DOS.s[1] + ' de 5</p></div><button type="button" class="btn du-share" data-dosg="' + (DOS.g || "trivia") + '">🔁 Revancha</button><button type="button" class="btn du-share alt" data-dosmenu>Elegir otro juego</button>'; el.innerHTML = h; return;
     }
   }
   function dosPos(){ var m = $("dosM"); if (!m) return; m.style.top = (50 + DOS.d / 24 * 46) + "%"; }
   function dosIniciar(g){
     DOS.n = dosLeer();
     if (g === "pulso"){ DOS.f = "pc"; DOS.d = 0; dosPaint(); return; }
-    var T = JUEGOS.trivia, fac = [], dif = []; T.forEach(function(q, i){ (q.e ? dif : fac).push(i); });
+    DOS.g = g;
     function sh(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
+    if (g === "hecho" || g === "trio"){
+      var H = g === "hecho" ? JUEGOS.hechos : JUEGOS.trio, nm = function(x){ return g === "hecho" ? x[0] : x[1]; }, tx = function(x){ return g === "hecho" ? x[1] : x[0] + " · " + x[2]; };
+      var pool = sh(H).slice(0, 10), all = H.map(nm).filter(function(v, i, a){ return a.indexOf(v) === i; });
+      DOS.Q = pool.map(function(x){ var r = nm(x), ds = sh(all.filter(function(v){ return v !== r; })).slice(0, 3);
+        return { q: (g === "hecho" ? "¿De quién se trata? " : "¿Con qué personaje se une? ") + tx(x), o: sh([r].concat(ds)), a: r }; });
+      DOS.i = 0; DOS.s = [0, 0]; DOS.sel = null; DOS.f = "tp"; dosPaint(); return;
+    }
+    var T = JUEGOS.trivia, fac = [], dif = []; T.forEach(function(q, i){ (q.e ? dif : fac).push(i); });
     var F = sh(fac), D = sh(dif), ids = [F[0], F[1], F[2], F[3], F[4], F[5], D[0], D[1], D[2], D[3]];
     DOS.Q = ids.map(function(i){ var q = T[i]; return { q: q.q, o: sh(q.o), a: q.o[0], r: q.r }; });
     DOS.i = 0; DOS.s = [0, 0]; DOS.sel = null; DOS.f = "tp"; dosPaint();
@@ -4681,7 +4697,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
   });
   $("vMore").addEventListener("click", function(e){
     if (masSub !== "dos") return; var b;
-    if ((b = e.target.closest("[data-dosg]"))){ e.stopPropagation(); if (b.dataset.dosg === "trivia" && !JUEGOS){ DOS.n = dosLeer(); loadJuegos().then(function(){ dosIniciar("trivia"); }); return; } dosIniciar(b.dataset.dosg); return; }
+    if ((b = e.target.closest("[data-dosg]"))){ e.stopPropagation(); if (b.dataset.dosg !== "pulso" && !JUEGOS){ DOS.n = dosLeer(); loadJuegos().then(function(){ dosIniciar(b.dataset.dosg); }); return; } dosIniciar(b.dataset.dosg); return; }
     if (e.target.closest("[data-dosmenu]")){ e.stopPropagation(); DOS = { f: "menu" }; dosMenu(); return; }
     if (e.target.closest("[data-dosver]")){ e.stopPropagation(); DOS.f = "tq"; DOS.sel = null; dosPaint(); return; }
     if ((b = e.target.closest("[data-dot]")) && DOS.sel == null){ e.stopPropagation(); var q = DOS.Q[DOS.i], k = +b.dataset.dot, ok = q.o[k] === q.a; DOS.sel = k; if (ok) DOS.s[DOS.i % 2]++; try{ sfx(ok ? "ok" : "no"); buzz(ok ? 25 : 50); }catch(x){} dosPaint();
