@@ -5077,7 +5077,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     if (!RKP) return Promise.reject("rk");
     var P = store.get("pfPub", null), on = store.get("pfFotoOn", 0) && foto;
     return rkPush().catch(function(){}).then(function(){ return on ? pfThumb() : ""; }).then(function(th){
-      return rkToken().then(function(a){ return rkGuardar("/jugadores/" + a.uid, { f: th, pk: P ? P.k : "", pr: P ? P.r : "", pt: P ? P.t : "" }); }); }).then(function(){ RKC = {}; });
+      return rkToken().then(function(a){ return rkGuardar("/jugadores/" + a.uid, { f: th, pk: P ? P.k : "", pr: P ? P.r : "", pt: P ? P.t : "" }); }); }).then(function(){ RKC = {}; return hcSubir(); });
   }
   function pfError(e){ var st = e && e.error && e.error.status; toast(st === "PERMISSION_DENIED" ? "Todavía no está habilitado en el servidor. Avísale a quien administra la app." : "No se pudo. Revisa tu conexión e intenta de nuevo."); }
   function pfPubHtml(p, yo){
@@ -5110,7 +5110,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
           '<label>Qué quieres mostrar</label><div class="seg" role="group" aria-label="Tipo de publicación"><button type="button" data-pk="v" aria-pressed="' + (K === "v") + '">Versículo favorito</button><button type="button" data-pk="p" aria-pressed="' + (K === "p") + '">Personaje favorito</button></div>';
         if (K === "v"){ var nv = vs(); h += '<div class="row3"><div><label for="pfB">Libro</label><select id="pfB">' + opts(66, ST.b, function(j){ return esc(bname(j)); }) + '</select></div><div><label for="pfC">Cap.</label><select id="pfC">' + opts(DATA["rvr1960"][ST.b].length, ST.c, function(j){ return j + 1; }) + '</select></div><div><label for="pfV">Vers.</label><select id="pfV">' + opts(nv, ST.v, function(j){ return j + 1; }) + '</select></div></div><p class="pf-prev" id="pfPrev"></p>'; }
         else h += '<label for="pfP">Personaje</label><select id="pfP">' + opts(pers.length, ST.pid, function(j){ return esc(pers[j].n); }) + '</select><p class="pf-prev" id="pfPrev"></p>';
-        h += '<label>Qué ver en mi historia</label>' + HIS_ORD.map(function(k){ return '<label class="pf-fo"><input type="checkbox" data-hc="' + k + '"' + (HC[k] ? " checked" : "") + '><span>' + NH[k] + '</span></label>'; }).join("");
+        h += '<label>Qué mostrar en mi historia (también lo verán los demás)</label>' + HIS_ORD.map(function(k){ return '<label class="pf-fo"><input type="checkbox" data-hc="' + k + '"' + (HC[k] ? " checked" : "") + '><span>' + NH[k] + '</span></label>'; }).join("");
         h += '<div class="pf-btns" style="margin-top:14px"><button type="button" class="btn" id="pfGo">Publicar en mi perfil</button><button type="button" class="btn ghost" id="pfBk">Volver</button></div>' + (P.k ? '<button type="button" class="pf-rep" id="pfDel">Quitar mi publicación</button>' : '') + '</div>';
         w.innerHTML = h; prev();
       }
@@ -5131,7 +5131,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
         }
       };
       w.onchange = function(e){ var t = e.target;
-        if (t.dataset && t.dataset.hc){ var c = store.get("hisCfg", {}) || {}; c[t.dataset.hc] = t.checked ? 1 : 0; store.set("hisCfg", c); toast("Tu historia se actualizó"); return; }
+        if (t.dataset && t.dataset.hc){ var c = store.get("hisCfg", {}) || {}; c[t.dataset.hc] = t.checked ? 1 : 0; store.set("hisCfg", c); hcSubir().then(function(){ toast("Tu historia se actualizó"); }); return; }
         if (t.id === "pfB"){ ST.b = +t.value; ST.c = 0; ST.v = 0; pintaSel(); }
         else if (t.id === "pfC"){ ST.c = +t.value; ST.v = 0; pintaSel(); }
         else if (t.id === "pfV"){ ST.v = +t.value; prev(); }
@@ -5171,14 +5171,20 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
   }
   function hiTienePub(p){ return (p.pk === "v" || p.pk === "p") && p.pt; }
   var HIS_ORD = ["nom", "pun", "prem", "cons", "pub"], HIS_DEF = { nom: 1, pun: 1, prem: 1, cons: 1, pub: 1 };
+  function hcParse(c){ var r = {}; HIS_ORD.forEach(function(k, i){ r[k] = typeof c === "string" && c.length === 5 ? c.charAt(i) === "1" : !!HIS_DEF[k]; }); return r; }
+  function hcStr(C){ return HIS_ORD.map(function(k){ return C[k] ? "1" : "0"; }).join(""); }
+  function hcSubir(){ if (!RKP) return Promise.resolve(); var v = hcStr(hisCfg()); return rkToken().then(function(a){ return rkGuardar("/jugadores/" + a.uid, { hc: v }); }).then(function(){ RKC = {}; }, function(){ toast("Tu elección se guardará cuando se actualicen las reglas"); }); }
   function hisCfg(){ var c = store.get("hisCfg", null) || {}, r = {}; HIS_ORD.forEach(function(k){ r[k] = c[k] == null ? HIS_DEF[k] : c[k] ? 1 : 0; }); return r; }
   function hisSlides(o){
     var S = [];
     if (o){
-      S.push('<div class="hi-s">' + pfAv(o.n, pfFotoVisible(o)) + '<p>Esta es la historia de</p><div class="big" style="font-size:34px">' + esc(o.n) + '</div>' + (o.l ? '<p>' + esc(o.l) + '</p>' : '') + '</div>');
-      if (o.t != null && o.t !== "–") S.push('<div class="hi-s"><p>Sus puntos en los juegos</p><div class="big">' + o.t + '</div></div>');
-      if (PR_EMO[o.b]) S.push('<div class="hi-s"><p>Su mejor premio</p><div class="big">' + PR_EMO[o.b] + '</div><p>' + PR_NOM[o.b] + '</p></div>');
-      if (hiTienePub(o)) S.push(hiPub(o, false)); else S.push('<div class="hi-s"><div class="em">📖</div><p>Todavía no publica su versículo o personaje favorito.</p></div>');
+      var CO = hcParse(o.hc), PO = {};
+      PO.nom = '<div class="hi-s">' + pfAv(o.n, pfFotoVisible(o)) + '<p>Esta es la historia de</p><div class="big" style="font-size:34px">' + esc(o.n) + '</div>' + (o.l ? '<p>' + esc(o.l) + '</p>' : '') + '</div>';
+      if (o.t != null && o.t !== "–") PO.pun = '<div class="hi-s"><p>Sus puntos en los juegos</p><div class="big">' + o.t + '</div></div>';
+      if (PR_EMO[o.b]) PO.prem = '<div class="hi-s"><p>Su mejor premio</p><div class="big">' + PR_EMO[o.b] + '</div><p>' + PR_NOM[o.b] + '</p></div>';
+      PO.pub = hiTienePub(o) ? hiPub(o, false) : '<div class="hi-s"><div class="em">📖</div><p>Todavía no publica su versículo o personaje favorito.</p></div>';
+      HIS_ORD.forEach(function(k){ if (CO[k] && PO[k]) S.push(PO[k]); });
+      if (!S.length) S.push('<div class="hi-s"><div class="em">📖</div><p>Esta historia está vacía por ahora.</p></div>');
       return S;
     }
     var nom = (RKP && RKP.n) || nombre || "amigo", lug = RKP && RKP.l ? RKP.l : "", G = prGanados(), rr = racha(), MP = store.get("pfPub", null), C = hisCfg(), P = {};
