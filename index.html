@@ -105,7 +105,7 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .prom-row input{width:22px;height:22px;margin:0;accent-color:var(--rubric);flex:none}
 .prom-demo{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--prom);font-family:var(--read);font-weight:400}
 .v.fav{border-left-color:var(--rubric)}
-.v.sel{background:var(--rubric-soft);outline:2px solid var(--nt-bg);outline-offset:-1px}
+.v.sel,.v.prom.sel{background:color-mix(in srgb,#3b6fdc 20%,var(--surface));outline:2px solid #4a7be0;outline-offset:-1px;box-shadow:inset 5px 0 0 #3b6fdc;border-radius:6px}
 .v.flash{background:var(--mark)}
 .chap-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
 .chap-nav button{flex:1;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;font-size:14px}
@@ -453,6 +453,7 @@ nav button[data-tab="vRead"][aria-current="page"]{color:var(--at);border-top-col
 .mas-it b{font-size:16px;color:var(--ink)}.mas-it small{font-size:13px;color:var(--muted);line-height:1.35}
 .mas-h{display:flex;align-items:center;gap:6px;margin:4px 0 12px}.mas-h h2{font-size:20px;margin:0}
 .mas-h .icon{font-size:26px;width:42px;height:42px}
+#vMore .mas-h{position:sticky;top:0;z-index:6;background:var(--paper);box-shadow:0 0 0 6px var(--paper),0 8px 14px -8px rgba(20,18,40,.28);margin:8px 0 16px}
 .mas-q{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px;margin-bottom:12px}
 #mapa{height:52vh;min-height:280px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--surface);z-index:0}
 #mapa{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}#mapa svg{display:block;width:100%;height:100%;transform-origin:center}
@@ -4221,7 +4222,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     h += '<div class="cierre">Exportado desde la Biblia Multiversión. El texto de cada versículo está en ' + esc(ver(cur.v).name) + '.</div>';
     docPDF(h, "mis-notas-" + new Date().toISOString().slice(0, 10), btn, { cab: ["Mis notas y resaltados", hoy], pie: "Biblia Multiversión · Mi Biblia" });
   }
-  function predFotoURL(src, cb){ if (!src) return cb(""); var im = new Image(); im.onload = function(){ try{ var c = document.createElement("canvas"), w = Math.min(im.naturalWidth, 480); c.width = w; c.height = Math.round(im.naturalHeight * w / im.naturalWidth); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", .8)); }catch(e){ cb(""); } }; im.onerror = function(){ cb(""); }; im.src = src; }
+  function predFotoURL(src, cb){ if (!src) return cb(""); var im = new Image(), ya = false, f0 = cb; cb = function(u){ if (ya) return; ya = true; f0(u); }; setTimeout(function(){ cb(""); }, 8000); im.onload = function(){ try{ var c = document.createElement("canvas"), w = Math.min(im.naturalWidth, 480); c.width = w; c.height = Math.round(im.naturalHeight * w / im.naturalWidth); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", .8)); }catch(e){ cb(""); } }; im.onerror = function(){ cb(""); }; im.src = src; }
   function predApoyo(b, P, cb){
     function armar(){
       var it = [], d = P.d, i0 = d[0] * 1000 + d[1], i1 = d[2] * 1000 + d[3];
@@ -4241,7 +4242,10 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     if (HIST) armar(); else getJSON("historia.json").then(function(j){ HIST = j; armar(); }, function(){ armar(); });
   }
   function predPDF(btn){
-    var b0 = PR.b, P0 = PR.P; if (btn){ btn.disabled = true; btn.textContent = "Preparando…"; } predApoyo(b0, P0, function(apoyo){ predPDF2(btn, apoyo); });
+    var b0 = PR.b, P0 = PR.P, orig = btn ? btn.innerHTML : "", hecho = false;
+    if (btn){ btn.disabled = true; btn.textContent = "Preparando…"; }
+    var wd = setTimeout(function(){ if (hecho) return; hecho = true; if (btn){ btn.disabled = false; btn.innerHTML = orig; } toast("No se pudo preparar el PDF. Revisa tu conexión e inténtalo otra vez."); }, 40000);
+    predApoyo(b0, P0, function(apoyo){ if (hecho) return; hecho = true; clearTimeout(wd); if (btn){ btn.disabled = false; btn.innerHTML = orig; } predPDF2(btn, apoyo); });
   }
   function predPDF2(btn, apoyo){
     var b = PR.b, P = PR.P, s = predEf(PR.s), ref = META.books[b][0] + " " + predRango(P), e = s.ens, h = "";
