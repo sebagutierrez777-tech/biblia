@@ -1107,6 +1107,8 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .hi-s{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 28px;gap:10px}
 .hi-s .big{font-size:56px;font-weight:800;line-height:1}.hi-s p{margin:0;font-size:18px;line-height:1.4;max-width:340px}.hi-s .em{font-size:30px;letter-spacing:4px;line-height:1.5}
 .hi-s .pf-av{width:96px;height:96px;font-size:40px}
+.hi-lk{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.hi-lk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}.hi-lk.on{background:#fff;color:#c2385a;border-color:#fff}.hi-lk.on svg{fill:#c2385a}.hi-lk:disabled{opacity:.85;cursor:default}
 .gm-et{margin:12px 0 4px}.gm-et button:disabled{opacity:.5}
 .rk-av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--line)}
 .pf-pub{text-align:left;background:var(--paper,#f4f1ea);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;position:relative}
@@ -5080,7 +5082,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
   function pfError(e){ var st = e && e.error && e.error.status; toast(st === "PERMISSION_DENIED" ? "Todavía no está habilitado en el servidor. Avísale a quien administra la app." : "No se pudo. Revisa tu conexión e intenta de nuevo."); }
   function pfPubHtml(p, yo){
     var k = p.pk, ok = (k === "v" || k === "p") && p.pt;
-    if (!ok) return yo ? '<div class="pf-pub vac"><p>Todavía no publicas nada. Elige tu versículo o personaje favorito para que otros lo vean.</p></div>' : "";
+    if (!ok) return yo ? '<div class="pf-pub vac"><p>Todavía no publicas nada. Toca «Editar mi perfil», elige tu versículo o personaje favorito y publícalo para que otros lo vean.</p></div>' : "";
     var lk = p.lk || [], me = RKA && RKA.uid, liked = lk.indexOf(me) >= 0;
     return '<div class="pf-pub"><small>' + (k === "v" ? "Versículo favorito" : "Personaje favorito") + '</small>' +
       (k === "v" ? '<p class="pf-pt">«' + esc(p.pt) + '»</p><span class="pf-pr">' + esc(p.pr || "") + '</span>' : '<b class="pf-nm">' + esc(p.pr || "") + '</b><p class="pf-pt">' + esc(p.pt) + '</p>') +
@@ -5107,7 +5109,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
           '<label>Qué quieres mostrar</label><div class="seg" role="group" aria-label="Tipo de publicación"><button type="button" data-pk="v" aria-pressed="' + (K === "v") + '">Versículo favorito</button><button type="button" data-pk="p" aria-pressed="' + (K === "p") + '">Personaje favorito</button></div>';
         if (K === "v"){ var nv = vs(); h += '<div class="row3"><div><label for="pfB">Libro</label><select id="pfB">' + opts(66, ST.b, function(j){ return esc(bname(j)); }) + '</select></div><div><label for="pfC">Cap.</label><select id="pfC">' + opts(DATA["rvr1960"][ST.b].length, ST.c, function(j){ return j + 1; }) + '</select></div><div><label for="pfV">Vers.</label><select id="pfV">' + opts(nv, ST.v, function(j){ return j + 1; }) + '</select></div></div><p class="pf-prev" id="pfPrev"></p>'; }
         else h += '<label for="pfP">Personaje</label><select id="pfP">' + opts(pers.length, ST.pid, function(j){ return esc(pers[j].n); }) + '</select><p class="pf-prev" id="pfPrev"></p>';
-        h += '<div class="pf-btns" style="margin-top:14px"><button type="button" class="btn" id="pfGo">Guardar</button><button type="button" class="btn ghost" id="pfBk">Volver</button></div>' + (P.k ? '<button type="button" class="pf-rep" id="pfDel">Quitar mi publicación</button>' : '') + '</div>';
+        h += '<div class="pf-btns" style="margin-top:14px"><button type="button" class="btn" id="pfGo">Publicar en mi perfil</button><button type="button" class="btn ghost" id="pfBk">Volver</button></div>' + (P.k ? '<button type="button" class="pf-rep" id="pfDel">Quitar mi publicación</button>' : '') + '</div>';
         w.innerHTML = h; prev();
       }
       function prev(){ var e = $("pfPrev"); if (!e) return; if (K === "v") e.textContent = corto(rvrTxt([ST.b, ST.c + 1, ST.v + 1]), 280); else e.textContent = corto(pers[ST.pid].d, 160); }
@@ -5123,7 +5125,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
           else pub = { k: "p", r: pers[ST.pid].n, t: corto(pers[ST.pid].d, 160) };
           store.set("pfPub", pub); store.set("pfFotoOn", nv); t.closest("#pfGo").disabled = true;
           if (!RKP){ toast("Primero entra al ranking"); t.closest("#pfGo").disabled = false; return; }
-          pfSubir().then(function(){ toast("Perfil actualizado"); volver(); }, function(er){ pfError(er); var g = $("pfGo"); if (g) g.disabled = false; });
+          pfSubir().then(function(){ toast("Publicado en tu perfil"); volver(); }, function(er){ pfError(er); var g = $("pfGo"); if (g) g.disabled = false; });
         }
       };
       w.onchange = function(e){ var t = e.target;
@@ -5141,11 +5143,12 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     function pinta(){ var t2 = tab === "sem" ? (p.t != null ? p.t : "…") : p.p, s2 = tab === "sem" ? p.p : (p.s != null ? p.s : "–");
       w.innerHTML = '<div class="pf-box">' + pfAv(p.n, yo ? foto : pfFotoVisible(p)) + '<h3>' + esc(p.n) + '</h3><p class="pf-l">' + esc(p.l || "") + '</p>' + bdg() + pfPubHtml(p, yo) +
         '<div class="pf-st"><div><b>' + pos + '</b><small>Lugar ' + (tab === "sem" ? "de la semana" : "total") + '</small></div><div><b>' + t2 + '</b><small>Puntos en total</small></div><div><b>' + s2 + '</b><small>Esta semana</small></div><div><b>' + (PR_EMO[p.b] || "–") + '</b><small>Mejor premio</small></div></div>' +
-        '<div class="pf-btns">' + (yo ? '<button type="button" class="btn" id="pfEd">Editar mi perfil</button><button type="button" class="btn ghost" id="pfHis">Mi historia</button>' : '') + '<button type="button" class="btn ghost" id="pfX">Cerrar</button></div>' + (yo ? '' : '<button type="button" class="pf-rep" id="pfRep">Reportar este perfil</button>') + '</div>'; }
+        '<div class="pf-btns">' + (yo ? '<button type="button" class="btn" id="pfEd">Editar mi perfil</button><button type="button" class="btn ghost" id="pfHis">Mi historia</button>' : '<button type="button" class="btn" id="pfHisO">Ver su historia</button>') + '<button type="button" class="btn ghost" id="pfX">Cerrar</button></div>' + (yo ? '' : '<button type="button" class="pf-rep" id="pfRep">Reportar este perfil</button>') + '</div>'; }
     pinta(); document.body.appendChild(w);
     w.onclick = function(e){ var t = e.target;
       if (t === w || t.closest("#pfX")) pfCerrar();
       else if (t.closest("#pfHis")){ pfCerrar(); hisAbrir(); }
+      else if (t.closest("#pfHisO")){ pfCerrar(); hisAbrir(p); }
       else if (t.closest("#pfEd")) pfEditar(w, p, function(){ pfAbrir(p, pos, tab); });
       else if (t.closest("#pfLk")) pfLike(p, pinta);
       else if (t.closest("#pfRep")){ var r = t.closest("#pfRep"); if (r.dataset.ok){ rkReportar(p.uid); r.disabled = true; r.textContent = "Reportado"; } else { r.dataset.ok = "1"; r.textContent = "Toca otra vez para reportar"; } } };
@@ -5157,25 +5160,45 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
   }
   var HIS = null;
   function hisCerrar(){ if (HIS){ clearTimeout(HIS.t); HIS = null; } var e = $("hiBg"); if (e) e.remove(); }
-  function hisSlides(){
-    var nom = (RKP && RKP.n) || nombre || "amigo", lug = RKP && RKP.l ? RKP.l : "", G = prGanados(), rr = racha(), S = [];
+  function hiPub(p, yo){
+    var k = p.pk, lk = p.lk || [], me = RKA && RKA.uid, on = lk.indexOf(me) >= 0;
+    var tit = k === "v" ? (yo ? "Mi versículo favorito" : "Su versículo favorito") : (yo ? "Mi personaje favorito" : "Su personaje favorito");
+    var cuerpo = k === "v" ? '<p>«' + esc(p.pt) + '»</p><p style="font-size:15px;opacity:.85">' + esc(p.pr || "") + '</p>' : '<div class="big" style="font-size:34px">' + esc(p.pr || "") + '</div><p>' + esc(p.pt) + '</p>';
+    return '<div class="hi-s"><p>' + tit + '</p>' + cuerpo + '<button type="button" class="hi-lk' + (on ? " on" : "") + '"' + (yo ? ' disabled' : '') + ' aria-label="Me gusta" aria-pressed="' + on + '">' + PF_HEART + '<b>' + lk.length + '</b></button></div>';
+  }
+  function hiTienePub(p){ return (p.pk === "v" || p.pk === "p") && p.pt; }
+  function hisSlides(o){
+    var S = [];
+    if (o){
+      S.push('<div class="hi-s">' + pfAv(o.n, pfFotoVisible(o)) + '<p>Esta es la historia de</p><div class="big" style="font-size:34px">' + esc(o.n) + '</div>' + (o.l ? '<p>' + esc(o.l) + '</p>' : '') + '</div>');
+      if (o.t != null && o.t !== "–") S.push('<div class="hi-s"><p>Sus puntos en los juegos</p><div class="big">' + o.t + '</div></div>');
+      if (PR_EMO[o.b]) S.push('<div class="hi-s"><p>Su mejor premio</p><div class="big">' + PR_EMO[o.b] + '</div><p>' + PR_NOM[o.b] + '</p></div>');
+      if (hiTienePub(o)) S.push(hiPub(o, false)); else S.push('<div class="hi-s"><div class="em">📖</div><p>Todavía no publica su versículo o personaje favorito.</p></div>');
+      return S;
+    }
+    var nom = (RKP && RKP.n) || nombre || "amigo", lug = RKP && RKP.l ? RKP.l : "", G = prGanados(), rr = racha(), MP = store.get("pfPub", null);
     S.push('<div class="hi-s">' + pfAv(nom, foto) + '<p>Esta es tu historia en la Biblia</p><div class="big" style="font-size:34px">' + esc(nom) + '</div>' + (lug ? '<p>' + esc(lug) + '</p>' : '') + '</div>');
     S.push('<div class="hi-s"><p>Tus puntos en los juegos</p><div class="big">' + rkTotal() + '</div><p>' + (rkSemPts() ? 'y ' + rkSemPts() + ' esta semana' : 'Juega esta semana para sumar más') + '</p></div>');
     if (G.length) S.push('<div class="hi-s"><p>Premios que has ganado</p><div class="big">' + G.length + '</div><div class="em">' + G.slice(-10).map(function(x){ return x.e; }).join(" ") + '</div></div>');
     else S.push('<div class="hi-s"><p>Tu primer premio está cerca</p><div class="em">🥉 🥈 🥇</div><p>Juega en Aprendices o Principiantes y gana tu primera medalla.</p></div>');
     S.push('<div class="hi-s"><p>Tu constancia</p><div class="big">🔥 ' + rr + '</div><p>' + (rr > 1 ? 'días seguidos con el reto bíblico' : rr === 1 ? 'día con el reto bíblico. ¡Vuelve mañana!' : 'Haz hoy el reto bíblico y empieza tu racha') + '</p></div>');
-    S.push('<div class="hi-s"><div class="em">📖</div><p>«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p><p style="font-size:15px;opacity:.85">Salmo 119:105</p></div>');
+    if (MP && hiTienePub({ pk: MP.k, pt: MP.t })) S.push(hiPub({ pk: MP.k, pr: MP.r, pt: MP.t, lk: HIS_YO.lk }, true));
+    else S.push('<div class="hi-s"><div class="em">📖</div><p>«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p><p style="font-size:15px;opacity:.85">Salmo 119:105</p><p style="font-size:14px;opacity:.8;margin-top:10px">Publica tu versículo o personaje favorito desde «Editar mi perfil» y aparecerá aquí.</p></div>');
     return S;
   }
-  function hisAbrir(){
-    hisCerrar(); var S = hisSlides(), w = document.createElement("div"); w.id = "hiBg"; w.className = "hi-bg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Tu historia");
+  var HIS_YO = { lk: [] };
+  function hisAbrir(o){
+    hisCerrar(); var S = hisSlides(o), w = document.createElement("div"); w.id = "hiBg"; w.className = "hi-bg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Tu historia");
     w.innerHTML = '<div class="hi-bars">' + S.map(function(){ return '<i><b></b></i>'; }).join("") + '</div><button type="button" class="hi-x" aria-label="Cerrar">✕</button><div id="hiC" style="flex:1;display:flex;flex-direction:column"></div>';
     document.body.appendChild(w); HIS = { i: -1, t: 0 };
     function ir(n){ if (!HIS) return; clearTimeout(HIS.t); if (n >= S.length){ hisCerrar(); return; } if (n < 0) n = 0; HIS.i = n;
       $("hiC").innerHTML = S[n]; var bs = w.querySelectorAll(".hi-bars b"); bs.forEach(function(b, k){ b.style.transition = "none"; b.style.width = k < n ? "100%" : "0"; });
       var b = bs[n]; void b.offsetWidth; b.style.transition = "width 5s linear"; b.style.width = "100%"; HIS.t = setTimeout(function(){ ir(n + 1); }, 5000); }
-    w.onclick = function(e){ if (e.target.closest(".hi-x")){ hisCerrar(); return; } var r = w.getBoundingClientRect(); ir(HIS.i + (e.clientX < r.left + r.width / 3 ? -1 : 1)); };
+    w.onclick = function(e){ if (e.target.closest(".hi-x")){ hisCerrar(); return; }
+      if (e.target.closest(".hi-lk")){ if (o && !e.target.closest(".hi-lk").disabled) pfLike(o, function(){ var q = S.length - 1; S[q] = hiPub(o, false); if (HIS && HIS.i === q) $("hiC").innerHTML = S[q]; }); return; }
+      var r = w.getBoundingClientRect(); ir(HIS.i + (e.clientX < r.left + r.width / 3 ? -1 : 1)); };
     ir(0);
+    if (!o && RKA) fsReq("GET", "/jugadores/" + RKA.uid).then(function(r){ if (!r || !HIS) return; HIS_YO.lk = fsOut(r.fields).lk || []; var N = hisSlides(), q = S.length - 1; S[q] = N[N.length - 1]; if (HIS.i === q) $("hiC").innerHTML = S[q]; }).catch(function(){});
   }
   document.addEventListener("click", function(e){
     var li = e.target.closest(".rk-l li[data-rki]");
