@@ -5104,11 +5104,13 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
       function vs(){ var b = DATA["rvr1960"][ST.b]; if (ST.c >= b.length) ST.c = b.length - 1; var n = b[ST.c].length; if (ST.v >= n) ST.v = n - 1; return n; }
       function corto(t, m){ t = t.replace(/\s+/g, " ").trim(); return t.length > m ? t.slice(0, m - 1).replace(/\s+\S*$/, "") + "…" : t; }
       function pintaSel(){
+        var HC = hisCfg(), NH = { nom: "Nombre y lugar", pun: "Puntos en los juegos", prem: "Premios", cons: "Constancia (días seguidos)", pub: "Mi versículo o personaje" };
         var h = '<div class="pf-box pf-ed"><h3>Mi perfil</h3>' +
           '<label class="pf-fo"><input type="checkbox" id="pfFo"' + (fo && foto ? " checked" : "") + (foto ? "" : " disabled") + '><span>Mostrar mi foto a la comunidad<small>' + (foto ? "Se verá una miniatura junto a tu nombre en el ranking y en tu perfil. Puedes apagarla cuando quieras." : "Primero elige tu foto en Ajustes, en «Tu perfil».") + '</small></span></label>' +
           '<label>Qué quieres mostrar</label><div class="seg" role="group" aria-label="Tipo de publicación"><button type="button" data-pk="v" aria-pressed="' + (K === "v") + '">Versículo favorito</button><button type="button" data-pk="p" aria-pressed="' + (K === "p") + '">Personaje favorito</button></div>';
         if (K === "v"){ var nv = vs(); h += '<div class="row3"><div><label for="pfB">Libro</label><select id="pfB">' + opts(66, ST.b, function(j){ return esc(bname(j)); }) + '</select></div><div><label for="pfC">Cap.</label><select id="pfC">' + opts(DATA["rvr1960"][ST.b].length, ST.c, function(j){ return j + 1; }) + '</select></div><div><label for="pfV">Vers.</label><select id="pfV">' + opts(nv, ST.v, function(j){ return j + 1; }) + '</select></div></div><p class="pf-prev" id="pfPrev"></p>'; }
         else h += '<label for="pfP">Personaje</label><select id="pfP">' + opts(pers.length, ST.pid, function(j){ return esc(pers[j].n); }) + '</select><p class="pf-prev" id="pfPrev"></p>';
+        h += '<label>Qué ver en mi historia</label>' + HIS_ORD.map(function(k){ return '<label class="pf-fo"><input type="checkbox" data-hc="' + k + '"' + (HC[k] ? " checked" : "") + '><span>' + NH[k] + '</span></label>'; }).join("");
         h += '<div class="pf-btns" style="margin-top:14px"><button type="button" class="btn" id="pfGo">Publicar en mi perfil</button><button type="button" class="btn ghost" id="pfBk">Volver</button></div>' + (P.k ? '<button type="button" class="pf-rep" id="pfDel">Quitar mi publicación</button>' : '') + '</div>';
         w.innerHTML = h; prev();
       }
@@ -5129,6 +5131,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
         }
       };
       w.onchange = function(e){ var t = e.target;
+        if (t.dataset && t.dataset.hc){ var c = store.get("hisCfg", {}) || {}; c[t.dataset.hc] = t.checked ? 1 : 0; store.set("hisCfg", c); toast("Tu historia se actualizó"); return; }
         if (t.id === "pfB"){ ST.b = +t.value; ST.c = 0; ST.v = 0; pintaSel(); }
         else if (t.id === "pfC"){ ST.c = +t.value; ST.v = 0; pintaSel(); }
         else if (t.id === "pfV"){ ST.v = +t.value; prev(); }
@@ -5167,6 +5170,8 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     return '<div class="hi-s"><p>' + tit + '</p>' + cuerpo + '<button type="button" class="hi-lk' + (on ? " on" : "") + '"' + (yo ? ' disabled' : '') + ' aria-label="Me gusta" aria-pressed="' + on + '">' + PF_HEART + '<b>' + lk.length + '</b></button></div>';
   }
   function hiTienePub(p){ return (p.pk === "v" || p.pk === "p") && p.pt; }
+  var HIS_ORD = ["nom", "pun", "prem", "cons", "pub"], HIS_DEF = { nom: 1, pun: 1, prem: 1, cons: 1, pub: 1 };
+  function hisCfg(){ var c = store.get("hisCfg", null) || {}, r = {}; HIS_ORD.forEach(function(k){ r[k] = c[k] == null ? HIS_DEF[k] : c[k] ? 1 : 0; }); return r; }
   function hisSlides(o){
     var S = [];
     if (o){
@@ -5176,14 +5181,14 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
       if (hiTienePub(o)) S.push(hiPub(o, false)); else S.push('<div class="hi-s"><div class="em">📖</div><p>Todavía no publica su versículo o personaje favorito.</p></div>');
       return S;
     }
-    var nom = (RKP && RKP.n) || nombre || "amigo", lug = RKP && RKP.l ? RKP.l : "", G = prGanados(), rr = racha(), MP = store.get("pfPub", null);
-    S.push('<div class="hi-s">' + pfAv(nom, foto) + '<p>Esta es tu historia en la Biblia</p><div class="big" style="font-size:34px">' + esc(nom) + '</div>' + (lug ? '<p>' + esc(lug) + '</p>' : '') + '</div>');
-    S.push('<div class="hi-s"><p>Tus puntos en los juegos</p><div class="big">' + rkTotal() + '</div><p>' + (rkSemPts() ? 'y ' + rkSemPts() + ' esta semana' : 'Juega esta semana para sumar más') + '</p></div>');
-    if (G.length) S.push('<div class="hi-s"><p>Premios que has ganado</p><div class="big">' + G.length + '</div><div class="em">' + G.slice(-10).map(function(x){ return x.e; }).join(" ") + '</div></div>');
-    else S.push('<div class="hi-s"><p>Tu primer premio está cerca</p><div class="em">🥉 🥈 🥇</div><p>Juega en Aprendices o Principiantes y gana tu primera medalla.</p></div>');
-    S.push('<div class="hi-s"><p>Tu constancia</p><div class="big">🔥 ' + rr + '</div><p>' + (rr > 1 ? 'días seguidos con el reto bíblico' : rr === 1 ? 'día con el reto bíblico. ¡Vuelve mañana!' : 'Haz hoy el reto bíblico y empieza tu racha') + '</p></div>');
-    if (MP && hiTienePub({ pk: MP.k, pt: MP.t })) S.push(hiPub({ pk: MP.k, pr: MP.r, pt: MP.t, lk: HIS_YO.lk }, true));
-    else S.push('<div class="hi-s"><div class="em">📖</div><p>«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p><p style="font-size:15px;opacity:.85">Salmo 119:105</p><p style="font-size:14px;opacity:.8;margin-top:10px">Publica tu versículo o personaje favorito desde «Editar mi perfil» y aparecerá aquí.</p></div>');
+    var nom = (RKP && RKP.n) || nombre || "amigo", lug = RKP && RKP.l ? RKP.l : "", G = prGanados(), rr = racha(), MP = store.get("pfPub", null), C = hisCfg(), P = {};
+    P.nom = '<div class="hi-s">' + pfAv(nom, foto) + '<p>Esta es tu historia en la Biblia</p><div class="big" style="font-size:34px">' + esc(nom) + '</div>' + (lug ? '<p>' + esc(lug) + '</p>' : '') + '</div>';
+    P.pun = '<div class="hi-s"><p>Tus puntos en los juegos</p><div class="big">' + rkTotal() + '</div><p>' + (rkSemPts() ? 'y ' + rkSemPts() + ' esta semana' : 'Juega esta semana para sumar más') + '</p></div>';
+    P.prem = G.length ? '<div class="hi-s"><p>Premios que has ganado</p><div class="big">' + G.length + '</div><div class="em">' + G.slice(-10).map(function(x){ return x.e; }).join(" ") + '</div></div>' : '<div class="hi-s"><p>Tu primer premio está cerca</p><div class="em">🥉 🥈 🥇</div><p>Juega en Aprendices o Principiantes y gana tu primera medalla.</p></div>';
+    P.cons = '<div class="hi-s"><p>Tu constancia</p><div class="big">🔥 ' + rr + '</div><p>' + (rr > 1 ? 'días seguidos con el reto bíblico' : rr === 1 ? 'día con el reto bíblico. ¡Vuelve mañana!' : 'Haz hoy el reto bíblico y empieza tu racha') + '</p></div>';
+    P.pub = (MP && hiTienePub({ pk: MP.k, pt: MP.t })) ? hiPub({ pk: MP.k, pr: MP.r, pt: MP.t, lk: HIS_YO.lk }, true) : '<div class="hi-s"><div class="em">📖</div><p>«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p><p style="font-size:15px;opacity:.85">Salmo 119:105</p><p style="font-size:14px;opacity:.8;margin-top:10px">Publica tu versículo o personaje favorito desde «Editar mi perfil» y aparecerá aquí.</p></div>';
+    HIS_ORD.forEach(function(k){ if (C[k]) S.push(P[k]); });
+    if (!S.length) S.push('<div class="hi-s"><div class="em">📖</div><p>Tu historia está vacía. Elige qué mostrar en «Editar mi perfil».</p></div>');
     return S;
   }
   var HIS_YO = { lk: [] };
