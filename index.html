@@ -3046,7 +3046,13 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     ["ester", "Ester", "La reina valiente", "corona", 0, "rollo"],
     ["rut", "Rut", "Fiel a su suegra hasta el final", "velo", 0, "espiga"],
     ["pablo", "Pablo", "Viajó por el mundo escribiendo cartas", "calvo", 1, "pluma"],
-    ["bautista", "Juan el Bautista", "Preparó el camino de Jesús", "pelo", 2, "cordero"]
+    ["bautista", "Juan el Bautista", "Preparó el camino de Jesús", "pelo", 2, "cordero"],
+    ["ezequiel", "Ezequiel", "Vio un valle lleno de huesos secos", "turbante", 1, "rollo"],
+    ["samuel", "Samuel", "Escuchó a Dios llamarlo de noche", "capucha", 0, "incienso"],
+    ["jose", "José", "Tuvo una túnica de muchos colores", "corona", 2, "espiga"],
+    ["esteban", "Esteban", "Uno de los primeros diáconos y mártir", "casco", 2, "piedras"],
+    ["andres", "Andrés", "Llevó a su hermano a conocer a Jesús", "pelo", 0, "pez"],
+    ["tomas", "Tomás", "Quería ver para creer", "calvo", 2, "tablas"]
   ], PA_LV = [4, 6, 8, 12, 16];
   function paNuevo(lv, tot){
     var K = PA_LV[lv], P = shuffle(PA_P.map(function(x, i){ return i; })).slice(0, K), cards = [];
@@ -3124,6 +3130,13 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
       fg: '<path d="M0 456q40-24 80 0t80 0 80 0 80 0 40-8v52H0z" fill="#162240"/><g fill="#1d2d52"><path d="M10 500l6-34 6 34zM30 500l4-28 4 28zM300 500l6-36 6 36zM330 500l4-26 4 26z"/></g>',
       an: [["oveja", 180, 438, 1.1, 0, 1], ["buho", 36, 238, .85, 0, 0], ["conejo", 100, 410, .9, 0, 1], ["rana", 120, 332, .75, 0, 0], ["paloma", 290, 62, .8, 0, 0], ["mariposa", 190, 270, .7, 0, 0]], night: 1 }
   ];
+  /* Escenas 4 y 5: más animales, más chicos y algunos escondidos detrás del follaje */
+  AR_SC.push({ t: "Entre el follaje", d: "Más animales, más pequeños y bien escondidos",
+    bg: AR_SC[1].bg, fg: AR_SC[1].fg,
+    an: [["jirafa", 226, 118, .62, 0, 0], ["elefante", 300, 390, .6, 0, 1], ["tortuga", 40, 330, .6, 0, 0], ["mariposa", 150, 62, .6, 14, 0], ["pez", 260, 260, .55, -10, 1], ["paloma", 330, 262, .6, 0, 0], ["buho", 110, 200, .58, 0, 1], ["oveja", 196, 404, .6, 0, 0], ["rana", 22, 440, .55, 0, 1]] });
+  AR_SC.push({ t: "La noche del arca", d: "Oscuridad y muchas estrellas: ¡atento a los detalles!",
+    bg: AR_SC[2].bg, fg: AR_SC[2].fg, night: 1,
+    an: [["buho", 64, 110, .62, 0, 0], ["paloma", 200, 80, .6, 0, 0], ["oveja", 282, 276, .58, 0, 1], ["conejo", 150, 352, .6, 0, 0], ["rana", 30, 392, .55, 0, 1], ["mono", 230, 190, .58, 0, 0], ["leon", 330, 430, .55, 0, 1], ["serpiente", 90, 290, .56, 6, 0], ["mariposa", 312, 36, .55, 10, 0]] });
   function arNuevo(sc, tot){ var S = AR_SC[sc]; AR = { sc: sc, found: {}, miss: 0, hints: 0, t0: Date.now(), tot: tot || 0, done: false, pts: 0, st: 0 }; }
   function arAn(a, i, S, fd){
     var s = a[3] * 1, x = a[1] - 20 * s, y = a[2] - 20 * s;
@@ -3132,7 +3145,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
   function renderArca(){
     if (!AR) arNuevo(0, 0);
     var S = AR_SC[AR.sc], n = Object.keys(AR.found).length;
-    var h = gHead("Busca en el arca") + '<div class="pz-top"><b>Escena ' + (AR.sc + 1) + ' de 3 · ' + esc(S.t) + '</b><span id="arN">' + n + ' de ' + S.an.length + '</span></div>';
+    var h = gHead("Busca en el arca") + '<div class="pz-top"><b>Escena ' + (AR.sc + 1) + ' de ' + AR_SC.length + ' · ' + esc(S.t) + '</b><span id="arN">' + n + ' de ' + S.an.length + '</span></div>';
     h += '<div class="ar-strip" id="arStrip">' + S.an.map(function(a, i){ return '<div class="ar-t' + (AR.found[i] ? " f" : "") + '" data-ts="' + i + '">' + aniSVG(a[0], 38) + '<small>' + AN_N[a[0]] + '</small></div>'; }).join("") + '</div>';
     h += '<div class="ar-wrap" id="arWrap"><svg id="arSvg" viewBox="0 0 360 500" class="ar-sc" role="img" aria-label="Escena con animales escondidos">' + S.bg
       + S.an.map(function(a, i){ return a[5] ? "" : arAn(a, i, S, AR.found[i]); }).join("")
