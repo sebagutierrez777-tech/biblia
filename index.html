@@ -106,6 +106,12 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .prom-demo{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--prom);font-family:var(--read);font-weight:400}
 .v.fav{border-left-color:var(--rubric)}
 :root{--sel-bg:color-mix(in srgb,#3b6fdc 20%,var(--surface));--sel-ln:#4a7be0;--sel-bar:#3b6fdc}
+:root[data-selc][data-selc="azul"]{--sel-bg:color-mix(in srgb,#3b6fdc 22%,var(--surface));--sel-ln:#4a7be0;--sel-bar:#3b6fdc}
+:root[data-selc][data-selc="neutro"]{--sel-bg:color-mix(in srgb,var(--ink) 13%,var(--surface));--sel-ln:color-mix(in srgb,var(--ink) 55%,transparent);--sel-bar:var(--ink)}
+:root[data-selc][data-selc="dorado"]{--sel-bg:color-mix(in srgb,#e8b02a 24%,var(--surface));--sel-ln:#d9a21c;--sel-bar:#e8b02a}
+:root[data-selc][data-selc="verde"]{--sel-bg:color-mix(in srgb,#2f9e5f 22%,var(--surface));--sel-ln:#3aa86b;--sel-bar:#2f9e5f}
+:root[data-selc][data-selc="rosa"]{--sel-bg:color-mix(in srgb,#d6487e 20%,var(--surface));--sel-ln:#e2588f;--sel-bar:#d6487e}
+.selc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.selc-b{display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)}.selc-b i{display:block;height:26px;border-radius:8px;border:1px solid var(--line)}.selc-b[aria-pressed="true"]{border-color:var(--rubric)}
 :root[data-sel="osc"]{--sel-bg:color-mix(in srgb,#fff 15%,var(--surface));--sel-ln:rgba(255,255,255,.6);--sel-bar:#eef1fa}
 .v.sel,.v.prom.sel{background:var(--sel-bg);outline:2px solid var(--sel-ln);outline-offset:-1px;box-shadow:inset 5px 0 0 var(--sel-bar);border-radius:6px}
 .v.flash{background:var(--mark)}
@@ -1556,6 +1562,16 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
         <button class="tone" data-tone="bosque" data-m="noche"><i style="background:linear-gradient(135deg,#111c17 55%,#86c9a2 55%)"></i>Bosque</button>
       </div>
       <p class="note">El botón de sol y luna, arriba, cambia entre día y noche. Cada modo recuerda su propio tono.</p>
+      <div class="grp" style="margin-top:20px">Color del versículo marcado</div>
+      <div class="selc" id="selcRow" role="group" aria-label="Color del versículo marcado">
+        <button type="button" class="selc-b" data-selc="auto"><i style="background:linear-gradient(135deg,#dbe5f9 50%,#4a4d5c 50%)"></i>Automático</button>
+        <button type="button" class="selc-b" data-selc="azul"><i style="background:#4f82e6"></i>Azul</button>
+        <button type="button" class="selc-b" data-selc="neutro"><i style="background:linear-gradient(135deg,#fff 50%,#6b7080 50%)"></i>Neutro</button>
+        <button type="button" class="selc-b" data-selc="dorado"><i style="background:#e8b02a"></i>Dorado</button>
+        <button type="button" class="selc-b" data-selc="verde"><i style="background:#3aa86b"></i>Verde</button>
+        <button type="button" class="selc-b" data-selc="rosa"><i style="background:#e2588f"></i>Rosa</button>
+      </div>
+      <p class="note">«Automático» elige solo: azul en fondos claros y blanco suave en oscuros. Tu elección se guarda sola.</p>
       <label class="prom-row"><input type="checkbox" id="promChk"> <span>Resaltar suavemente las <span class="prom-demo">promesas de Jesús</span> en el Nuevo Testamento</span></label>
       <div class="rem-box">
         <label class="prom-row" style="margin:0"><input type="checkbox" id="cfgSimple"> <span>Versión sencilla<small>Letra más grande, botones grandes y solo lo necesario para leer.</small></span></label>
@@ -1705,6 +1721,13 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     guardia(); try{ new MutationObserver(guardia).observe(rt, { attributes: true, attributeFilter: ["data-theme", "data-tone"] }); var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", guardia); }catch(e){}
     window.addEventListener("load", guardia);
   })();
+  function selcAplicar(){
+    var c = store.get("selColor", "auto"), rt = document.documentElement;
+    if (c && c !== "auto") rt.setAttribute("data-selc", c); else rt.removeAttribute("data-selc");
+    document.querySelectorAll("#selcRow [data-selc]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.selc === (c || "auto"))); });
+  }
+  selcAplicar();
+  $("selcRow").addEventListener("click", function(e){ var b = e.target.closest("[data-selc]"); if (!b) return; store.set("selColor", b.dataset.selc); selcAplicar(); });
   function key(b,c,v){ return b + "." + c + "." + v; }
 
   function renderRead(focusVerse){
