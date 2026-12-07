@@ -1183,7 +1183,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .dos-mid i{position:absolute;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#f3c84b;box-shadow:0 0 22px rgba(243,200,75,.9);top:50%;transition:top .08s}.dos-mid b{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-size:12px;opacity:.7;display:none}
 .dl{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:2px solid var(--line);margin-top:6px}.dl-h{position:relative;overflow:hidden;height:calc((100dvh - 350px)/2);min-height:130px;touch-action:manipulation}.dl-h.top{transform:rotate(180deg);background:linear-gradient(#fdebd9,#fff6ec)}.dl-h.bot{background:linear-gradient(#eaf2fb,#dbe9f7)}.dl-mid{display:flex;align-items:center;justify-content:center;background:#0f766e;color:#fff;font-weight:800;font-size:18px;padding:4px}.dl-sc{position:absolute;left:8px;top:6px;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.8);border-radius:12px;padding:3px 10px;font-size:14px;z-index:2}.dl-sc span{font-size:20px;font-weight:800;color:#0f766e}.dl-t{position:absolute;top:-48px;width:46px;height:46px;border:0;background:none;font-size:34px;line-height:46px;padding:0;animation:dlfall linear forwards;-webkit-tap-highlight-color:transparent}.dl-t.hit{animation:none;opacity:0;transform:scale(1.6);transition:.15s}@keyframes dlfall{to{top:100%}}@media (prefers-reduced-motion:reduce){.dl-t{animation-duration:4s!important}}
 .cs{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}.cs canvas{border-radius:14px;border:2px solid var(--line);background:#f3f7ee;touch-action:none}.cs-b{display:flex;gap:10px;width:100%;max-width:360px}.cs-b.top{transform:rotate(180deg)}.cs-b b{flex:0 0 auto;align-self:center;font-size:13px;padding:0 4px}.cs-b button{flex:1;height:54px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:26px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.cs-b button:active{background:#d9ece8}
-.dos-cnt{text-align:center;padding:40px 0}.dos-cnt b{display:block;font-size:96px;color:#0f766e;line-height:1.1}.dos-cnt small{font-size:15px;color:#555}
+.es-fu{font-size:12px;color:var(--muted);margin-top:6px;font-style:italic}.dos-cnt{text-align:center;padding:40px 0}.dos-cnt b{display:block;font-size:96px;color:#0f766e;line-height:1.1}.dos-cnt small{font-size:15px;color:#555}
 .dos-pasa{text-align:center;padding:26px 6px}.dos-pasa h3{font-size:26px;margin:6px 0 4px}.dos-pasa .btn{margin:14px auto;min-width:220px}.dos-sc{display:flex;justify-content:center;gap:18px;font-weight:700;color:#0f766e}
 .reg{position:fixed;inset:0;z-index:10000;background:rgba(10,12,30,.72);display:flex;align-items:center;justify-content:center;padding:18px;animation:prIn .25s ease-out}
 .reg-box{width:100%;max-width:380px;background:linear-gradient(160deg,#1f3a73,#4b2a7a);color:#fff;border-radius:22px;padding:20px 16px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
@@ -2175,7 +2175,7 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
     var h = '<details class="intro"' + (cur.c === 0 && !store.get("introVisto." + cur.b, false) ? " open" : "") + ' data-b="' + cur.b + '"><summary>Acerca de ' + esc(bname(cur.b)) + '</summary><div class="intro-b">';
     h += '<p>' + esc(x.resumen) + '</p><dl class="intro-dl"><dt>Autor</dt><dd>' + esc(x.autor) + '</dd><dt>Época</dt><dd>' + esc(x.fecha) + '</dd><dt>Capítulos</dt><dd>' + n + '</dd></dl>';
     if (kt) h += '<button type="button" class="intro-k" data-c="' + (k[0]-1) + '" data-v="' + (k[1]-1) + '">“' + esc(kt.replace(/\n/g, " ")) + '”<small>Versículo clave · ' + esc(refText(cur.b, k[0]-1, k[1]-1)) + '</small></button>';
-    h += '<p class="intro-note">Introducción de apoyo de la Biblia Multiversión.</p></div></details>';
+    h += (x.fuente ? '<p class="intro-note">Fuente: ' + esc(x.fuente) + '</p>' : '') + '</div></details>';
     return h;
   }
   $("vRead").addEventListener("click", function(e){
@@ -3945,11 +3945,11 @@ body.pres-on{overflow:hidden}.pres{position:fixed;inset:0;z-index:90;background:
       if (EST.w != null && G[EST.w]){ var w = G[EST.w]; h += '<div class="es-det' + (estHeb() ? ' hb' : '') + '"><span class="g">' + esc(w[5] || w[0]) + '</span><p><b>' + esc(w[2] || "") + '</b> · ' + esc(estHeb() ? estMorfoH(w[4]) : estMorfo(w[4])) + '</p><small>Forma en el texto: ' + esc(w[0]) + ' (' + esc(w[1]) + ') · Strong ' + esc((w[3] || "").replace(/^([GH])0*(\d+)[A-Z]?$/, "$1$2")) + '</small></div>'; }
     } else {
       if (n){
-        h += '<div class="es-s"><p class="es-lab">📖 Este versículo</p><p>' + esc(n.c) + '</p></div>';
+        h += '<div class="es-s"><p class="es-lab">📖 Este versículo</p><p>' + esc(n.c) + '</p>' + (n.f ? '<p class="es-fu">Fuente: ' + esc(n.f) + '</p>' : '') + '</div>';
         if (n.k && n.k.length){ h += '<div class="es-s"><p class="es-lab">🔤 Palabras en ' + estLeng() + '</p>'; n.k.forEach(function(k){ h += '<div class="es-k"><span class="g">' + esc(k[0]) + '</span><div><b>' + esc(k[1]) + '</b><p>' + esc(k[2]) + '</p></div></div>'; }); h += '</div>'; }
       }
       if (P){
-        h += '<div class="es-s"><p class="es-lab">📜 El pasaje · ' + esc(P.t) + ' <span>(' + P.d[0] + ':' + P.d[1] + '-' + (P.d[2] !== P.d[0] ? P.d[2] + ':' : '') + P.d[3] + ')</span></p><p>' + esc(P.c) + '</p></div>';
+        h += '<div class="es-s"><p class="es-lab">📜 El pasaje · ' + esc(P.t) + ' <span>(' + P.d[0] + ':' + P.d[1] + '-' + (P.d[2] !== P.d[0] ? P.d[2] + ':' : '') + P.d[3] + ')</span></p><p>' + esc(P.c) + '</p>' + (P.f ? '<p class="es-fu">Fuente: ' + esc(P.f) + '</p>' : '') + '</div>';
         if (P.l) h += '<div class="es-s"><p class="es-lab">📍 Lugar y contexto</p><div class="es-img">' + (P.l.f ? '<img src="' + P.l.f + '" alt="' + esc(P.l.t) + '" loading="lazy" class="es-foto"><small class="es-cr">Foto: ' + esc(P.l.cr || "") + '</small>' : (EST_SVG[P.l.i] || "")) + '</div><p class="es-lt">' + esc(P.l.t) + '</p><p class="es-ld">' + esc(P.l.d) + '</p></div>';
         h += '<div class="es-s"><p class="es-lab">💡 Para meditar o predicar</p><p class="es-m">' + esc(P.m) + '</p>' + (P.x && P.x.length ? refChips(P.x) : '') + '</div>';
         h += predBoton(b, P);
