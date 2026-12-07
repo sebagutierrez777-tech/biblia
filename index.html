@@ -4426,18 +4426,15 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var pts = s.pts || [], prop = s.prop, ctx = s.ctx, puente = s.pte;
     function bxs(n, t, sub, c){ return '<div class="bxs kw ' + c + '"><b>' + n + '</b><span>' + t + '</span><em>' + sub + '</em><i></i></div>'; }
     function bx(l, txt, c, x){ return txt ? '<div class="bx ' + c + '"><span class="lab">' + l + '</span><div><p>' + esc(txt) + '</p>' + (x || "") + '</div></div>' : ""; }
-    h += '<div class="banda"><div class="k">FORMATO HOMILÉTICO · IGLESIA DE DIOS DE LA PROFECÍA</div><h1>Bosquejo del sermón</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span>' + (s.autor ? '<span>Predicador: ' + esc(s.autor) + '</span>' : "") + '</div></div>';
-    h += bxs(1, "Base del bosquejo", "guía del predicador", "c1");
-    h += '<div class="bxg c1"><div><span class="lab">TEXTO BÍBLICO</span><p class="bt">' + esc(s.texto) + '</p>' + (cita ? '<p class="bq">' + esc(cita) + '<small>' + esc(citaRef.toUpperCase()) + '</small></p>' : "") + '</div>'
-      + '<div><span class="lab">TEMA O IDEA CENTRAL</span><p>' + esc(s.idea) + '</p></div>'
-      + '<div><span class="lab">PROPÓSITO</span><p>' + esc(prop) + '</p></div>'
-      + '<div><span class="lab">TÍTULO</span><p class="bt">' + esc(s.t) + '</p></div></div>';
-    h += bxs(2, "Introducción", "gancho, contexto y puente", "c2");
+    h += '<div class="banda"><div class="k">PREPARA TU PRÉDICA · SERMÓN, CLASE Y EXÉGESIS</div><h1>' + esc(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span>' + (s.autor ? '<span>Predicador: ' + esc(s.autor) + '</span>' : "") + '</div></div>';
+    if (cita) h += '<div class="cita">' + esc(cita) + '<small>' + esc(citaRef.toUpperCase()) + '</small></div>';
+    h += '<div class="idea"><span class="lab">IDEA CENTRAL</span>' + esc(s.idea) + (prop ? '<span class="lab" style="margin-top:10px">PROPÓSITO</span>' + esc(prop) : "") + '</div>';
+    h += bxs(1, "Introducción", "gancho, contexto y puente", "c2");
     h += bx("GANCHO INICIAL", s.intro, "c2") + bx("CONTEXTO DEL PASAJE", ctx, "c2") + bx("PROPOSICIÓN O PUENTE", puente, "c2");
-    h += bxs(3, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
+    h += bxs(2, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
     pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span><p>' + esc(p[2]) + '</p>' + (p[3] && p[3].length ? '<div class="ap">Apoyo: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
     h += bx("ILUSTRACIÓN", s.ilus, "c3") + bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
-    h += bxs(4, "Conclusión", "resumen y llamado", "c4");
+    h += bxs(3, "Conclusión", "resumen y llamado", "c4");
     h += bx("RESUMEN BREVE", s.res, "c4") + bx("EXHORTACIÓN Y LLAMADO", s.llamado, "c4") + bx("CERRAR CON ORACIÓN", s.orar, "c4");
     var ext = predDocPDF(s) + (apoyo || "");
     if (ext) h += bxs("+", "Para profundizar", "mirada doctrinal y apoyo", "c5") + ext;
