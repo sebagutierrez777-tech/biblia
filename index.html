@@ -4066,8 +4066,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += predSecCab(1, "Contexto del pasaje", "c2") + '<div class="pr-card pr-ed c2">'
       + edI("Contexto del pasaje", "ctx", s.ctx, 4, "Ubica brevemente qué ocurre en el texto y por qué importa.") + '</div>';
     h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-ed c2">'
-      + edI("Introducción", "intro", s.intro, 5, "Una pregunta, historia breve, dato o situación cotidiana que capte la atención y conecte con la vida de las personas.")
-      + edI("Continuación de la introducción", "pte", s.pte, 3, "Conecta la necesidad o inquietud inicial con la idea central que desarrollarás.") + '</div>';
+      + edI("Introducción", "intro", s.intro, 5, "Una pregunta, historia breve, dato o situación cotidiana que capte la atención y conecte con la vida de las personas.") + '</div>';
     h += predSecCab(3, "Desarrollo", "c3") + '<p class="note ed-nt">2 a 4 puntos principales que nazcan del texto y avancen en orden lógico.</p>';
     s.pts.forEach(function(p, i){
       h += '<div class="pr-card ed-p c3" data-pi="' + i + '"><div class="ed-ph"><b>Punto ' + (i + 1) + '</b><span><button type="button" data-pup="' + i + '" aria-label="Subir"' + (i ? "" : " disabled") + '>↑</button><button type="button" data-pdn="' + i + '" aria-label="Bajar"' + (i < s.pts.length - 1 ? "" : " disabled") + '>↓</button><button type="button" data-pdel="' + i + '" aria-label="Quitar este punto">✕</button></span></div>'
@@ -4099,7 +4098,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function presSlides(s){
     var L = [{ k: "Sermón", t: s.t, b: "Texto: " + s.texto + (s.clave ? " · Clave: " + s.clave : "") + (s.autor ? "\n" + s.autor : "") }];
     if (s.idea) L.push({ k: "Tema o idea central", b: s.idea }); if (s.prop) L.push({ k: "Propósito", b: s.prop });
-    if (s.ctx) L.push({ k: "Contexto del pasaje", b: s.ctx }); var ib = [s.intro, s.pte].filter(Boolean).join("\n\n"); if (ib) L.push({ k: "Introducción", b: ib });
+    if (s.ctx) L.push({ k: "Contexto del pasaje", b: s.ctx }); var ib = s.intro || ""; if (ib) L.push({ k: "Introducción", b: ib });
     s.pts.forEach(function(p, i){ L.push({ k: "Punto " + (i + 1), t: p[0], r: p[1], b: String(p[2] || "").split(/\s+(?=[a-f]\.\s)/).join("\n"), a: p[3] && p[3].length ? "Textos secundarios: " + p[3].join(" · ") : "" }); });
     if (s.ilus) L.push({ k: "Ilustración", b: s.ilus }); if (s.apl) L.push({ k: "Aplicación práctica", b: s.apl });
     var cb = [s.res, s.llamado, s.orar].filter(Boolean).join("\n\n"); if (cb) L.push({ k: "Conclusión", b: cb });
@@ -4297,7 +4296,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += predSecCab("•", "Base del bosquejo", "c1") + '<div class="pr-card pr-sc c1">' + fl("Texto bíblico", s.texto + (s.clave ? " (clave: " + s.clave + ")" : "")) + fl("Tema o idea central", s.idea) + fl("Propósito", s.prop) + fl("Título", s.t) + '</div>';
     function pl(t){ return t ? '<p>' + pf(t) + '</p>' : ""; }
     h += predSecCab(1, "Contexto del pasaje", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.ctx) + '</div>';
-    h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.intro) + pl(s.pte) + '</div>';
+    h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.intro) + '</div>';
     h += predSecCab(3, "Desarrollo", "c3") + '<div class="pr-card pr-sc c3">';
     s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + esc(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span></p><div class="pr-subs">' + predSubs(p[2]) + '</div>' + (p[3] && p[3].length ? '<p><span class="pr-ap">Textos secundarios: ' + predRefs(p[3]) + '.</span></p>' : ""); });
     h += fl("Ilustración", s.ilus) + fl("Aplicación práctica", s.apl) + '</div>';
@@ -4632,7 +4631,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += bxs(1, "Contexto", "el pasaje en su lugar", "c5");
     h += bx("CONTEXTO DEL PASAJE", ctx, "c5");
     h += bxs(2, "Introducción", "para abrir el mensaje", "c2");
-    h += bx("INTRODUCCIÓN", [s.intro, puente].filter(function(x){ return x && String(x).trim(); }).join(" "), "c2");
+    h += bx("INTRODUCCIÓN", s.intro, "c2");
     h += bxs(3, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
     pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span>' + predSubs(p[2]) + (p[3] && p[3].length ? '<div class="ap">Textos secundarios: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
     h += bx("ILUSTRACIÓN", s.ilus, "c3") + bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
