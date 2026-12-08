@@ -4281,7 +4281,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         if ((t = e.target.closest("[data-ppas]"))){ predPaso(+t.dataset.ppas); return; }
         if (e.target.closest("[data-pcl]")){ predCerrar(); return; }
         if ((t = e.target.closest("[data-ptab]"))){ predFlush(); PR.tab = t.dataset.ptab; predPintar(); $("predBody").scrollTop = 0; return; }
-        if ((t = e.target.closest("[data-ppdf]"))){ predPDF(t); return; }
+        if ((t = e.target.closest("[data-ppdf]"))){ predPdfMenu(t); return; }
       });
       el.addEventListener("input", function(e){ if (!PR.edit || !e.target.closest("[data-ed],[data-pf]")) return; clearTimeout(PR.sv); PR.sv = setTimeout(function(){ if (PR.edit && $("predBody").querySelector("[data-ed]")) predGuardar(); }, 500); });
       el.addEventListener("change", function(e){ if (e.target.matches && e.target.matches("[data-pnt]")) store.set("pdfNotas", e.target.checked); });
@@ -4485,13 +4485,25 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (HIST) armar(); else getJSON("historia.json").then(function(j){ HIST = j; armar(); }, function(){ armar(); });
   }
   function predCtx(c){ c = String(c || "").replace(/\s+/g, " ").trim(); if (!c) return ""; var re = /[^.!?]+[.!?]+(\s|$)/g, m, o = ""; while ((m = re.exec(c)) && o.length < 230) o += m[0]; o = (o || c).trim(); return o.length > 460 ? o.slice(0, 460).replace(/\s+\S*$/, "") + "…" : o; }
-  function predPDF(btn){
+  function predPdfMenu(btn){
+    var o = document.getElementById("predPdfM"); if (o) o.remove();
+    o = document.createElement("div"); o.id = "predPdfM";
+    o.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+    var it = [["sermon", "Solo el sermón"], ["ensenanza", "Solo la enseñanza"], ["exegesis", "Solo la exégesis"], ["todo", "Todo junto"]];
+    o.innerHTML = '<div style="width:100%;max-width:520px;background:#1e2433;color:#fff;border-radius:18px 18px 0 0;padding:18px 16px 26px;font-family:inherit"><p style="margin:0 0 12px;font-weight:700;font-size:17px">¿Qué quieres bajar en PDF?</p>'
+      + it.map(function(x){ return '<button type="button" data-q="' + x[0] + '" style="display:block;width:100%;margin:0 0 8px;padding:15px;border:0;border-radius:12px;background:#33405f;color:#fff;font:inherit;font-size:16px;text-align:left">' + x[1] + '</button>'; }).join("")
+      + '<button type="button" data-q="" style="display:block;width:100%;padding:12px;border:0;background:none;color:#aab4cc;font:inherit;font-size:15px">Cancelar</button></div>';
+    o.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b && e.target !== o) return; var q = b ? b.dataset.q : ""; o.remove(); if (q) predPDF(btn, q); });
+    document.body.appendChild(o);
+  }
+  function predPDF(btn, que){
     var b0 = PR.b, P0 = PR.P, orig = btn ? btn.innerHTML : "", hecho = false;
     if (btn){ btn.disabled = true; btn.textContent = "Preparando…"; }
     var wd = setTimeout(function(){ if (hecho) return; hecho = true; if (btn){ btn.disabled = false; btn.innerHTML = orig; } toast("No se pudo preparar el PDF. Revisa tu conexión e inténtalo otra vez."); }, 40000);
-    predApoyo(b0, P0, function(apoyo){ if (hecho) return; hecho = true; clearTimeout(wd); if (btn){ btn.disabled = false; btn.innerHTML = orig; } predPDF2(btn, apoyo); });
+    predApoyo(b0, P0, function(apoyo){ if (hecho) return; hecho = true; clearTimeout(wd); if (btn){ btn.disabled = false; btn.innerHTML = orig; } predPDF2(btn, apoyo, que); });
   }
-  function predPDF2(btn, apoyo){
+  function predPDF2(btn, apoyo, que){
+    que = que || "todo";
     var b = PR.b, P = PR.P, s = predEf(PR.s), ref = META.books[b][0] + " " + predRango(P), e = s.ens, h = "";
     var cita = (s.cita || "").replace(/\s*[^»]*$/, ""), citaRef = s.clave || "";
     var pts = s.pts || [], prop = s.prop, ctx = s.ctx, puente = s.pte;
@@ -4514,19 +4526,27 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var mnp = store.get("pdfNotas", true) ? predMisNotas(b, P.d) : [];
     if (mnp.length) h += notasHTML(b, mnp);
     h += '<div class="notas"><span class="lab">MIS NOTAS</span><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
+    var iA = h.length;
     h += '<div class="bxs kw c5"><b>A</b><span>Anexo · Clase para enseñar</span><em>' + (+e.min || 45) + ' minutos</em><i></i></div>';
     h += '<div class="fila"><span class="lab">OBJETIVO</span><p>' + esc(e.obj) + '</p></div><div class="fila ult"><span class="lab">PARA EMPEZAR</span><p>' + esc(e.ini) + '</p></div>';
     h += '<div class="preg"><span class="lab">PREGUNTAS PARA CONVERSAR</span><ol>' + e.q.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join("") + '</ol></div>';
     h += '<div class="fila"><span class="lab">ACTIVIDAD</span><p>' + esc(e.act) + '</p></div><div class="fila"><span class="lab">PARA MEMORIZAR</span><p>' + esc(e.mem) + '</p></div><div class="fila ult"><span class="lab">ORACIÓN FINAL</span><p>' + esc(e.orar) + '</p></div>';
     var f = (PRED[b] || {}).ficha, k = predNotas(b, P);
     var resLibro = f && (f.resumen || (INTROS && INTROS[b] && INTROS[b].resumen)) || "";
+    var iB = h.length;
     h += '<div class="bxs kw c5"><b>B</b><span>Anexo · Exégesis del pasaje</span><em>ficha y palabras originales</em><i></i></div>';
     if (f) h += '<div class="ficha"><div><span class="lab">AUTOR</span>' + esc(f.autor) + '</div><div><span class="lab">FECHA</span>' + esc(f.fecha) + '</div><div><span class="lab">GÉNERO LITERARIO</span>' + esc(f.genero) + '</div><div><span class="lab">PROPÓSITO</span>' + esc(f.prop) + '</div><div class="w"><span class="lab">ESTRUCTURA DEL LIBRO</span>' + esc(f.estr) + '</div>' + (resLibro ? '<div class="w"><span class="lab">RESUMEN DEL LIBRO (CONTEXTO)</span>' + esc(resLibro) + '</div>' : "") + '</div>';
     if (k.length){ h += '<div class="kh kw"><span>ORIGINAL</span><span>SE LEE</span><span>CITA</span><span>SIGNIFICADO</span></div>'; k.slice(0, 10).forEach(function(w){ h += '<div class="kr"><span class="g">' + esc(w[0]) + '</span><span class="t">' + esc(w[1]) + '</span><span class="c">' + esc(w[3]) + '</span><span>' + esc(w[2]) + '</span></div>'; }); }
     if (s.palabra) h += '<div class="nota"><span class="lab">ESTUDIO DE UNA PALABRA EN TODA LA BIBLIA</span>' + esc(s.palabra) + '</div>';
     if (s.trad) h += '<div class="nota"><span class="lab">NOTA DE TRADUCCIÓN</span>' + esc(s.trad) + '</div>';
-    h += '<div class="cierre">Bosquejo según el formato homilético · Biblia Multiversión</div>';
-    docPDF(h, "predica-" + norm(ref).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), btn, { cab: [s.t, ref], pie: "Biblia Multiversión · Prepara tu prédica" });
+    var iC = h.length, cie = '<div class="cierre">Bosquejo según el formato homilético · Biblia Multiversión</div>';
+    var ban = function(t){ return '<div class="banda"><div class="k">' + t + '</div><h1>' + esc(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span><span>Reina-Valera 1960</span></div></div>'; };
+    var nom = "predica-";
+    if (que === "sermon"){ h = h.slice(0, iA) + cie; nom = "sermon-"; }
+    else if (que === "ensenanza"){ h = ban("ENSEÑANZA") + h.slice(iA, iB).replace(/<div class="bxs kw c5"><b>A<\/b><span>Anexo · Clase para enseñar<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Clase para enseñar</span>') + cie; nom = "ensenanza-"; }
+    else if (que === "exegesis"){ h = ban("EXÉGESIS") + h.slice(iB, iC).replace(/<div class="bxs kw c5"><b>B<\/b><span>Anexo · Exégesis del pasaje<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Exégesis del pasaje</span>') + cie; nom = "exegesis-"; }
+    else h += cie;
+    docPDF(h, nom + norm(ref).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), btn, { cab: [s.t, ref], pie: "Biblia Multiversión · Prepara tu prédica" });
   }
   /* ---------- Premios: medallas, trofeos, diamantes y paloma dorada ---------- */
   function hoyStr(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
