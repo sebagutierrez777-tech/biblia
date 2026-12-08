@@ -4055,7 +4055,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   }
   function predSecCab(n, t, c){ return '<div class="bxs ' + c + '"><b>' + n + '</b><span>' + t + '</span><i></i></div>'; }
   function predSerEdit(s0){
-    var s = predEf(s0), h = '<div class="pr-card pr-ed"><p class="pr-lab">Editando tu sermón</p><p class="note">Cambia lo que quieras: se guarda solo, en este teléfono. Después puedes presentarlo o sacar el PDF con tu versión.</p><div class="pr-neg"><button type="button" data-pneg><b>N</b> Negrita</button><span>Selecciona una palabra o frase y toca. Saldrá en negrita en la vista y en el PDF.</span></div>'
+    var s = predEf(s0), h = '<div class="pr-card pr-ed"><p class="pr-lab">Editando tu sermón</p><p class="note">Cambia lo que quieras: se guarda solo, en este teléfono. Después puedes presentarlo o sacar el PDF con tu versión.</p><div class="pr-neg"><button type="button" data-pneg><b>N</b> Negrita</button><span>Selecciona una palabra o frase y toca (en el computador también sirve Ctrl+B). Saldrá en negrita en la vista y en el PDF.</span></div>'
       + edI("Predicador", "autor", s.autor, 0, "Quien predica. Ej.: Ps. Jorge Pacheco. Se usa en todos tus sermones.") + '</div>';
     h += predSecCab("•", "Base del bosquejo", "c1") + '<div class="pr-card pr-ed c1">'
       + edI("Texto bíblico", "texto", s.texto, 0, "El pasaje que vas a explicar y aplicar, considerando su contexto histórico y literario.")
@@ -4408,8 +4408,13 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   }
   var NEG = null;
   document.addEventListener("selectionchange", function(){ var a = document.activeElement; if (a && a.tagName === "TEXTAREA" && a.closest && a.closest("#predBody") && a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; });
+  var NEGTA = null;
+  function negCap(e){ var a = e.target; if (a && a.tagName === "TEXTAREA" && a.closest && a.closest("#predBody")){ NEGTA = a; if (a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; } }
+  ["focusin", "select", "mouseup", "keyup", "touchend", "pointerup"].forEach(function(t){ document.addEventListener(t, negCap, true); });
+  document.addEventListener("mousedown", function(e){ if (e.target.closest && e.target.closest("[data-pneg]")){ e.preventDefault(); if (NEGTA && document.body.contains(NEGTA) && NEGTA.selectionStart !== NEGTA.selectionEnd) NEG = { el: NEGTA, a: NEGTA.selectionStart, b: NEGTA.selectionEnd }; } }, true);
+  document.addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === "b" && e.target && e.target.tagName === "TEXTAREA" && e.target.closest && e.target.closest("#predBody")){ e.preventDefault(); NEG = { el: e.target, a: e.target.selectionStart, b: e.target.selectionEnd }; if (NEG.a !== NEG.b) predNegrita(); else toast("Primero selecciona la palabra o frase"); } }, true);
   function predNegrita(){
-    var q = NEG; if (!q || !document.body.contains(q.el)){ toast("Primero selecciona la palabra o frase"); return; }
+    var q = NEG; if ((!q || !document.body.contains(q.el)) && NEGTA && document.body.contains(NEGTA) && NEGTA.selectionStart !== NEGTA.selectionEnd) q = { el: NEGTA, a: NEGTA.selectionStart, b: NEGTA.selectionEnd }; if (!q || !document.body.contains(q.el)){ toast("Primero selecciona la palabra o frase"); return; }
     var v = q.el.value, a = q.a, b = q.b, ya = v.slice(a - 2, a) === "**" && v.slice(b, b + 2) === "**", ini = v.slice(a, b);
     if (/^\*\*[\s\S]+\*\*$/.test(ini)){ q.el.value = v.slice(0, a) + ini.slice(2, -2) + v.slice(b); q.el.setSelectionRange(a, b - 4); }
     else if (ya){ q.el.value = v.slice(0, a - 2) + ini + v.slice(b + 2); q.el.setSelectionRange(a - 2, b - 2); }
@@ -4437,8 +4442,6 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (k = i - 1; k >= 0; k--) if (predDe(b, per[k])){ ant = per[k]; break; }
     for (k = i + 1; k < per.length; k++) if (predDe(b, per[k])){ sig = per[k]; break; }
     h += '<div class="chap-nav pr-nav"><button type="button" data-ppas="-1"' + (ant ? "" : " disabled") + '><small>Pasaje anterior</small>' + (ant ? "‹ " + esc(META.books[b][0] + " " + ant.d[0] + ":" + ant.d[1]) : "") + '</button><button type="button" data-ppas="1"' + (sig ? "" : " disabled") + '><small>Siguiente pasaje</small>' + (sig ? esc(META.books[b][0] + " " + sig.d[0] + ":" + sig.d[1]) + " ›" : "") + '</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de pasaje.</p>';
-    var mn = predMisNotas(b, P.d);
-    if (mn.length && PR.tab !== "exe") h = '<div class="pr-mn"><b>Tus notas de este pasaje (' + mn.length + ')</b>' + mn.map(function(x){ return '<p><em>' + esc(refText(b, x[0], x[1])) + '</em> ' + esc(x[2]) + '</p>'; }).join("") + '<label class="pr-nt"><input type="checkbox" data-pnt' + (store.get("pdfNotas", true) ? " checked" : "") + '> Incluir mis notas en el PDF</label></div>' + h;
     $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke y en el manual de homilética de «La Biblia para la predicación» (SBU). Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
   }
 
@@ -4598,11 +4601,16 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var o = document.getElementById("predPdfM"); if (o) o.remove();
     o = document.createElement("div"); o.id = "predPdfM";
     o.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
-    var it = [["sermon", "Solo el sermón"], ["ensenanza", "Solo la enseñanza"], ["exegesis", "Solo la exégesis"], ["todo", "Todo junto"]];
-    o.innerHTML = '<div style="width:100%;max-width:520px;background:#1e2433;color:#fff;border-radius:18px 18px 0 0;padding:18px 16px 26px;font-family:inherit"><p style="margin:0 0 12px;font-weight:700;font-size:17px">¿Qué quieres bajar en PDF?</p>'
-      + it.map(function(x){ return '<button type="button" data-q="' + x[0] + '" style="display:block;width:100%;margin:0 0 8px;padding:15px;border:0;border-radius:12px;background:#33405f;color:#fff;font:inherit;font-size:16px;text-align:left">' + x[1] + '</button>'; }).join("")
-      + '<button type="button" data-q="" style="display:block;width:100%;padding:12px;border:0;background:none;color:#aab4cc;font:inherit;font-size:15px">Cancelar</button></div>';
-    o.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b && e.target !== o) return; var q = b ? b.dataset.q : ""; o.remove(); if (q) predPDF(btn, q); });
+    var it = [["sermon", "Sermón"], ["ensenanza", "Enseñanza"], ["exegesis", "Exégesis"]];
+    o.innerHTML = '<div style="width:100%;max-width:520px;background:#1e2433;color:#fff;border-radius:18px 18px 0 0;padding:18px 16px 26px;font-family:inherit"><p style="margin:0 0 4px;font-weight:700;font-size:17px">¿Qué quieres bajar en PDF?</p><p style="margin:0 0 12px;font-size:13.5px;color:#aab4cc">Marca una, dos o las tres.</p>'
+      + it.map(function(x){ return '<label style="display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:15px;border-radius:12px;background:#33405f;font-size:16px"><input type="checkbox" data-c="' + x[0] + '" ' + (x[0] === "sermon" ? "checked" : "") + ' style="width:22px;height:22px;accent-color:#f3c84b">' + x[1] + '</label>'; }).join("")
+      + '<button type="button" data-ok style="display:block;width:100%;margin:6px 0 4px;padding:15px;border:0;border-radius:12px;background:#f3c84b;color:#1b1b1b;font:inherit;font-weight:700;font-size:16px">Bajar PDF</button>'
+      + '<button type="button" data-q style="display:block;width:100%;padding:12px;border:0;background:none;color:#aab4cc;font:inherit;font-size:15px">Cancelar</button></div>';
+    o.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b && e.target !== o) return;
+      if (b && b.hasAttribute("data-ok")){ var q = [].map.call(o.querySelectorAll("input:checked"), function(x){ return x.dataset.c; }); if (!q.length){ toast("Marca al menos una"); return; } o.remove(); predPDF(btn, q); return; }
+      o.remove();
+    });
     document.body.appendChild(o);
   }
   function predPDF(btn, que){
@@ -4612,7 +4620,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     predApoyo(b0, P0, function(apoyo){ if (hecho) return; hecho = true; clearTimeout(wd); if (btn){ btn.disabled = false; btn.innerHTML = orig; } predPDF2(btn, apoyo, que); });
   }
   function predPDF2(btn, apoyo, que){
-    que = que || "todo";
+    que = que && que.length ? que : ["sermon", "ensenanza", "exegesis"]; if (typeof que === "string") que = que === "todo" ? ["sermon", "ensenanza", "exegesis"] : [que];
     var b = PR.b, P = PR.P, s = predEf(PR.s), ref = META.books[b][0] + " " + predRango(P), e = s.ens, h = "";
     var cita = (s.cita || "").replace(/\s*[^»]*$/, ""), citaRef = s.clave || "";
     var pts = s.pts || [], prop = s.prop, ctx = s.ctx, puente = s.pte;
@@ -4632,8 +4640,6 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var cj = [s.res, s.llamado, s.orar].filter(Boolean); if (cj.length) h += '<div class="bx c4"><span class="lab">CONCLUSIÓN</span><div>' + cj.map(function(x){ return '<p>' + pf(x) + '</p>'; }).join('') + '</div></div>';
     var ext = predDocPDF(s) + (apoyo || "");
     if (ext) h += bxs("+", "Para profundizar", "mirada doctrinal y apoyo", "c5") + ext;
-    var mnp = store.get("pdfNotas", true) ? predMisNotas(b, P.d) : [];
-    if (mnp.length) h += notasHTML(b, mnp);
     h += '<div class="notas"><span class="lab">MIS NOTAS</span><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
     var iA = h.length;
     h += '<div class="bxs kw c5"><b>A</b><span>Anexo · Clase para enseñar</span><em>' + (+e.min || 45) + ' minutos</em><i></i></div>';
@@ -4648,14 +4654,16 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (k.length){ h += '<div class="kh kw"><span>ORIGINAL</span><span>SE LEE</span><span>CITA</span><span>SIGNIFICADO</span></div>'; k.slice(0, 10).forEach(function(w){ h += '<div class="kr"><span class="g">' + esc(w[0]) + '</span><span class="t">' + esc(w[1]) + '</span><span class="c">' + esc(w[3]) + '</span><span>' + esc(w[2]) + '</span></div>'; }); }
     if (s.palabra) h += '<div class="nota"><span class="lab">ESTUDIO DE UNA PALABRA EN TODA LA BIBLIA</span>' + esc(s.palabra) + '</div>';
     if (s.trad) h += '<div class="nota"><span class="lab">NOTA DE TRADUCCIÓN</span>' + esc(s.trad) + '</div>';
-    if (s.fo && s.fo.notas) h += '<div class="nota"><span class="lab">MIS ANOTACIONES</span>' + esc(s.fo.notas).replace(/\n/g, '<br>') + '</div>';
     var iC = h.length, cie = '<div class="cierre">Bosquejo según el formato homilético · Biblia Multiversión</div>';
     var ban = function(t){ return '<div class="banda"><div class="k">' + t + '</div><h1>' + esc(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span><span>Reina-Valera 1960</span></div></div>'; };
-    var nom = "predica-";
-    if (que === "sermon"){ h = h.slice(0, iA) + cie; nom = "sermon-"; }
-    else if (que === "ensenanza"){ h = ban("ENSEÑANZA") + h.slice(iA, iB).replace(/<div class="bxs kw c5"><b>A<\/b><span>Anexo · Clase para enseñar<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Clase para enseñar</span>') + cie; nom = "ensenanza-"; }
-    else if (que === "exegesis"){ h = ban("EXÉGESIS") + h.slice(iB, iC).replace(/<div class="bxs kw c5"><b>B<\/b><span>Anexo · Exégesis del pasaje<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Exégesis del pasaje</span>') + cie; nom = "exegesis-"; }
-    else h += cie;
+    var nom = "predica-", all = que.length === 3, h0 = h;
+    if (!all){
+      var ST = que.indexOf("sermon") >= 0, ET = que.indexOf("ensenanza") >= 0, XT = que.indexOf("exegesis") >= 0, tt = ST ? "SERMÓN" : ET ? "ENSEÑANZA" : "EXÉGESIS";
+      h = (ST ? h0.slice(0, iA) : ban(que.length > 1 ? "ENSEÑANZA Y EXÉGESIS" : tt));
+      if (ET) h += h0.slice(iA, iB).replace(/<div class="bxs kw c5"><b>A<\/b><span>Anexo · Clase para enseñar<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Clase para enseñar</span>');
+      if (XT) h += h0.slice(iB, iC).replace(/<div class="bxs kw c5"><b>B<\/b><span>Anexo · Exégesis del pasaje<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Exégesis del pasaje</span>');
+      h += cie; nom = (ST ? "sermon-" : "") + (ET ? "ensenanza-" : "") + (XT ? "exegesis-" : "");
+    } else h += cie;
     docPDF(h, nom + norm(ref).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), btn, { cab: [s.t, ref], pie: "Biblia Multiversión · Prepara tu prédica" });
   }
   /* ---------- Premios: medallas, trofeos, diamantes y paloma dorada ---------- */
