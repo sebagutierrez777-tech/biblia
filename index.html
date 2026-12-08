@@ -4565,6 +4565,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var doc = box.querySelector(".doc"), bl = doc.querySelectorAll(".doc > *");
     // Evita cortar un bloque entre páginas y que un título quede solo al final de una página
     for (var i = 0; i < bl.length; i++){
+      // El pie de crédito no debe abrir una página solo para él: se compacta y, si aun así no cabe, se omite
+      if (bl[i].classList.contains("cierre")){
+        var tc = bl[i].offsetTop, fc = tc < CH + MT ? CH + MT : (Math.floor((tc - MT) / CH) + 1) * CH + MT;
+        if (tc + bl[i].offsetHeight > fc){ bl[i].style.margin = "6px 0 0"; bl[i].style.paddingTop = "6px"; tc = bl[i].offsetTop; if (tc + bl[i].offsetHeight > fc) bl[i].style.display = "none"; }
+        continue;
+      }
       var t = bl[i].offsetTop, hgt = bl[i].offsetHeight + (bl[i].classList.contains("kw") ? 150 : 0), fin0 = t < CH + MT ? CH + MT : (Math.floor((t - MT) / CH) + 1) * CH + MT;
       if (hgt < CH && t + hgt > fin0){ var sp = document.createElement("div"); sp.style.height = (fin0 - t) + "px"; bl[i].parentNode.insertBefore(sp, bl[i]); }
     }
