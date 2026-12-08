@@ -1314,6 +1314,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 </style>
 <style>
 /* Presentación y bienvenida */
+.ms-l{display:flex;flex-direction:column;gap:10px;flex:none}.ms-c{flex:none;display:flex;gap:8px;align-items:flex-start;height:auto}.ms-o{height:auto!important;min-height:0!important;aspect-ratio:auto!important;flex:1;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:3px}.ms-o b{font-size:16px}.ms-o small{color:var(--muted);font-size:13px}.ms-x{height:52px!important;min-height:0!important;aspect-ratio:auto!important;width:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:16px}
 .pr-open{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:12px 14px;min-height:60px;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink);text-align:left;font:inherit}.pr-ic{width:40px;height:40px;border-radius:12px;background:var(--rubric);display:flex;align-items:center;justify-content:center;flex:none}.pr-tx{flex:1;display:flex;flex-direction:column;gap:1px}.pr-tx b{font-size:15.5px}.pr-tx small{font-size:12.5px;color:var(--muted);line-height:1.3}.pr-open i{font-style:normal;font-size:22px;color:var(--rubric)}
 .pred{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--paper);animation:shIn .22s cubic-bezier(.2,.7,.3,1)}.pred[hidden]{display:none}
 .pred-h{background:var(--rubric);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;display:flex;flex-direction:column;gap:10px}.pred-r{display:flex;align-items:center;gap:10px}.pred-x{width:42px;height:42px;border-radius:21px;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1}.pred-t{flex:1;display:flex;flex-direction:column}.pred-t small{font-size:12px;opacity:.85}.pred-t b{font-size:17px}
@@ -2577,6 +2578,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   /* ---------- Más ---------- */
   function svgI(p){ return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
   var MAS = [
+    ["mis", "Mis sermones", "Los que has guardado o editado", svgI('<path d="M14 4l6 6M11 7l6 6-2.5 2.5-6-6zM8.5 9.5L3 15v3h3l5.5-5.5"/>'), "nt"],
     ["salv", "Plan de salvación", "Cómo empezar una vida con Jesús", svgI('<path d="M12 3v18M7 8h10"/>'), "nt"],
     ["nec", "Palabra para cada necesidad", "Versículos y oración para tu momento", svgI('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'), "nt"],
     ["creemos", "Lo que creemos", "Declaración de fe de la IDP y su historia", '<img src="logo-emblema.png" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:contain">', "nt"],
@@ -4292,7 +4294,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     s = predEf(s);
     function fl(l, t){ return t ? '<p><b>' + l + '.</b> ' + pf(t) + '</p>' : ""; }
     var h = predBarra(s) + '<div class="pr-card pr-hd"><p class="pr-lab">' + (predOv() ? "Tu sermón" : "Sermón listo") + '</p><h3 class="pr-h">' + esc(s.t) + '</h3><p class="pr-sub">Texto: ' + esc(s.texto) + (s.clave ? " · Versículo clave: " + esc(s.clave) : "") + (s.autor ? " · " + esc(s.autor) : "") + '</p></div>';
-    h += predSecCab(1, "Base del bosquejo", "c1") + '<div class="pr-card pr-sc c1">' + fl("Texto bíblico", s.texto + (s.clave ? " (clave: " + s.clave + ")" : "")) + fl("Tema o idea central", s.idea) + fl("Propósito", s.prop) + fl("Título", s.t) + '</div>';
+    h += predSecCab("•", "Base del bosquejo", "c1") + '<div class="pr-card pr-sc c1">' + fl("Texto bíblico", s.texto + (s.clave ? " (clave: " + s.clave + ")" : "")) + fl("Tema o idea central", s.idea) + fl("Propósito", s.prop) + fl("Título", s.t) + '</div>';
     function pl(t){ return t ? '<p>' + pf(t) + '</p>' : ""; }
     h += predSecCab(1, "Contexto del pasaje", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.ctx) + '</div>';
     h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.intro) + pl(s.pte) + '</div>';
@@ -4357,8 +4359,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (o.notas) h += '<div class="pr-card"><p><b>Mis anotaciones</b></p><p style="white-space:pre-wrap">' + esc(o.notas) + '</p></div>';
     return h;
   }
-  function predAbrir(){
-    var b = EST.b, P = estPer(EST.D[b], EST.c, EST.v), s = predDe(b, P); if (!s) return;
+  function predAbrir(b0, P0){
+    var b = b0 != null ? b0 : EST.b, P = P0 || estPer(EST.D[b], EST.c, EST.v), s = predDe(b, P); if (!s) return;
+    PR.edit = false; PR.editT = false; if (b0 != null) PR.tab = "ser";
     PR.b = b; PR.P = P; PR.s = s; PR.tab = PR.tab || "ser";
     var el = $("predSh");
     if (!el){
@@ -6158,6 +6161,34 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement && $("lb") && $("lb").dataset.fs) lbClose(); if (document.fullscreenElement && $("lb")) $("lb").dataset.fs = 1; });
   $("vMore").addEventListener("click", function(e){ var f = e.target.closest(".hz-f img"); if (!f) return; var w = f.closest(".hz-w"), c = w && w.querySelector("[id^=hz-]"); if (c) lbOpen(+c.id.slice(3)); });
   $("vMore").addEventListener("click", function(e){ var b = e.target.closest("[data-hs]"); if (b){ e.stopPropagation(); renderHistoria(b.dataset.hs); } }, true);
+  function renderMis(){
+    var el = $("vMore"), M = store.get("predMis", {}) || {}, ks = Object.keys(M).filter(function(k){ return M[k]; }).sort(function(a, b){ return (M[b].ts || 0) - (M[a].ts || 0); });
+    var h = masHead("Mis sermones", "");
+    if (!ks.length) h += '<p class="note">Aún no tienes sermones guardados. Abre un pasaje con prédica, toca <b>Editar mi sermón</b> y quedará aquí, guardado en este teléfono.</p>';
+    else {
+      h += '<p class="note">' + ks.length + (ks.length === 1 ? " sermón guardado" : " sermones guardados") + ' en este teléfono.</p><div class="ms-l">';
+      ks.forEach(function(k){
+        var o = M[k], a = k.split(":").map(Number), b = a[0], ref = (META.books[b] ? META.books[b][0] : "") + " " + a[1] + ":" + a[2], f = o.ts ? new Date(o.ts).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "";
+        var ed = [o.t || o.idea || o.pts ? "Sermón" : "", o.ens ? "Enseñanza" : "", o.exe ? "Exégesis" : ""].filter(Boolean).join(" · ");
+        h += '<div class="ms-c"><button type="button" class="ms-o" data-msk="' + esc(k) + '"><b>' + esc(o.t || ref) + '</b><small>' + esc(ref) + (f ? " · " + esc(f) : "") + (o.autor ? " · " + esc(o.autor) : "") + '</small><small>Editado: ' + esc(ed || "Sermón") + '</small></button><button type="button" class="ms-x" data-msd="' + esc(k) + '" aria-label="Borrar este sermón">✕</button></div>';
+      });
+      h += '</div>';
+    }
+    el.innerHTML = h;
+  }
+  function misAbrir(k){
+    var a = k.split(":").map(Number), b = a[0];
+    toast("Abriendo…");
+    estCargar(b, 0).then(function(){ return predCargar(b); }).then(function(){
+      var D = EST.D[b], P = D && (D.per || []).filter(function(p){ return p.d[0] === a[1] && p.d[1] === a[2]; })[0];
+      if (!P || !predDe(b, P)){ toast("No se pudo abrir ese sermón"); return; }
+      EST.b = b; predAbrir(b, P);
+    }, function(){ toast("No se pudo abrir. Revisa tu conexión."); });
+  }
+  $("vMore").addEventListener("click", function(e){
+    var o = e.target.closest("[data-msk]"); if (o){ misAbrir(o.dataset.msk); return; }
+    var d = e.target.closest("[data-msd]"); if (d && confirm("¿Borrar este sermón guardado? No se puede deshacer.")){ var M = store.get("predMis", {}) || {}; delete M[d.dataset.msd]; store.set("predMis", M); renderMis(); }
+  });
   var masSub = null;
   function masHead(t, back){ return '<div class="mas-h"><button type="button" class="icon" data-mas="' + (back || "") + '" aria-label="Volver">‹</button><h2>' + esc(t) + '</h2></div>'; }
   function renderMore(sub, opt){
@@ -6167,7 +6198,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (mapObj){ try{ mapObj.remove(); }catch(e){} mapObj = null; mapLayer = null; }
     if (DN && DN.map){ try{ DN.map.remove(); }catch(e){} DN.map = null; }
     if (!masSub){
-      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Herramientas", ["cmp", "sinred", "resp"]]];
+      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Herramientas", ["mis", "cmp", "sinred", "resp"]]];
       var h = '<h2 class="sec">Más</h2>';
       GR.forEach(function(g){ h += '<div class="mas-gt">' + esc(g[0]) + '</div><div class="mas-grid">';
         g[1].forEach(function(id){ var m = MAS.filter(function(x){ return x[0] === id; })[0]; if (m) h += '<button type="button" class="mas-it ' + m[4] + '" data-mas="' + m[0] + '"><span class="ic">' + m[3] + '</span><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></button>'; });
@@ -6180,6 +6211,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (sub === "gen") return renderGen();
     if (sub === "dic") return renderDic(opt);
     if (sub === "az") return renderAZ();
+    if (sub === "mis") return renderMis();
     if (sub === "resp") return renderResp();
     if (sub === "salv") return renderSalv();
     if (sub === "creemos") return renderCree();
