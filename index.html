@@ -4074,7 +4074,6 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         + '<label class="ed-l">Subpuntos<small class="ed-h">Explica cada punto con claridad bíblica y ejemplos sencillos que ayuden a visualizar la idea.</small><textarea class="ed-t" data-pf="2" rows="6">' + esc(p[2]) + '</textarea></label><label class="ed-l">Citas de apoyo (separadas por coma)<input class="ed-i" data-pf="3" value="' + esc((p[3] || []).join(", ")) + '"></label></div>';
     });
     h += '<button type="button" class="btn ghost ed-add" data-padd>＋ Agregar un punto</button><div class="pr-card pr-ed c3">'
-      + edI("Ilustración", "ilus", s.ilus, 4, "Un ejemplo sencillo que ayude a visualizar la idea.")
       + edI("Aplicación práctica", "apl", s.apl, 4, "Muestra cómo esa verdad se vive hoy en la familia, el trabajo o la fe, sin esperar hasta el final.") + '</div>';
     h += predSecCab(4, "Conclusión", "c4") + '<div class="pr-card pr-ed c4">'
       + edI("Resumen breve", "res", s.res, 3, "Reafirma la idea central en pocas palabras para que quede grabada.")
@@ -4100,7 +4099,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (s.idea) L.push({ k: "Tema o idea central", b: s.idea }); if (s.prop) L.push({ k: "Propósito", b: s.prop });
     if (s.ctx) L.push({ k: "Contexto del pasaje", b: s.ctx }); var ib = s.intro || ""; if (ib) L.push({ k: "Introducción", b: ib });
     s.pts.forEach(function(p, i){ L.push({ k: "Punto " + (i + 1), t: p[0], r: p[1], b: String(p[2] || "").split(/\s+(?=[a-f]\.\s)/).join("\n"), a: p[3] && p[3].length ? "Textos secundarios: " + p[3].join(" · ") : "" }); });
-    if (s.ilus) L.push({ k: "Ilustración", b: s.ilus }); if (s.apl) L.push({ k: "Aplicación práctica", b: s.apl });
+    if (s.apl) L.push({ k: "Aplicación práctica", b: s.apl });
     var cb = [s.res, s.llamado, s.orar].filter(Boolean).join("\n\n"); if (cb) L.push({ k: "Conclusión", b: cb });
     L.forEach(function(x){ ["t", "b", "a", "k"].forEach(function(c){ if (x[c]) x[c] = psin(x[c]); }); });
     return L;
@@ -4299,7 +4298,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.intro) + '</div>';
     h += predSecCab(3, "Desarrollo", "c3") + '<div class="pr-card pr-sc c3">';
     s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + esc(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span></p><div class="pr-subs">' + predSubs(p[2]) + '</div>' + (p[3] && p[3].length ? '<p><span class="pr-ap">Textos secundarios: ' + predRefs(p[3]) + '.</span></p>' : ""); });
-    h += fl("Ilustración", s.ilus) + fl("Aplicación práctica", s.apl) + '</div>';
+    h += fl("Aplicación práctica", s.apl) + '</div>';
     h += predSecCab(4, "Conclusión", "c4") + '<div class="pr-card pr-sc c4">' + pl(s.res) + pl(s.llamado) + pl(s.orar) + '</div>';
     h += predDocHtml(s);
     h += predGuia();
@@ -4634,7 +4633,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += bx("INTRODUCCIÓN", s.intro, "c2");
     h += bxs(3, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
     pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span>' + predSubs(p[2]) + (p[3] && p[3].length ? '<div class="ap">Textos secundarios: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
-    h += bx("ILUSTRACIÓN", s.ilus, "c3") + bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
+    h += bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
     h += bxs(4, "Conclusión", "", "c4");
     var cj = [s.res, s.llamado, s.orar].filter(Boolean); if (cj.length) h += '<div class="bx c4"><span class="lab">CONCLUSIÓN</span><div>' + cj.map(function(x){ return '<p>' + pf(x) + '</p>'; }).join('') + '</div></div>';
     var ext = predDocPDF(s) + (apoyo || "");
