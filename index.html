@@ -142,7 +142,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 
 
 /* Concordancia */
-.cc-fl{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.cc-feel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.cc-modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+#actions.on ~ #chFab,body:has(#actions.on) #chFab{display:none!important}.cc-fl{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.cc-feel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.cc-modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .cc-sum{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .cc-big{display:flex;align-items:baseline;gap:10px}
 .cc-big b{font-family:var(--read);font-size:44px;font-weight:600;line-height:1}
@@ -1499,7 +1499,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       </div>
     </div>
     <div class="act-r2">
-      <button id="actEst" hidden>📖 Estudiar este versículo</button><button id="actFav">♡ Favorito</button><button id="actNote">Nota</button><button id="actImg">Imagen</button><button id="actCopy">Copiar</button><button id="actCmp">Comparar</button><button id="actMemo">Memorizar</button>
+      <button id="actEst" hidden>📖 Estudiar este versículo</button><button id="actFav">♡ Favorito</button><button id="actNote">Nota</button><button id="actImg">Imagen</button><button id="actCopy">Copiar</button><button id="actShare">Compartir</button><button id="actCmp">Comparar</button><button id="actMemo">Memorizar</button>
     </div>
   </div>
   <div id="player" hidden>
@@ -1724,6 +1724,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (k = 1; k <= a.length; k++){ if (k < a.length && a[k] === q + 1){ q = a[k]; continue; } r.push(s0 === q ? "" + (s0 + 1) : (s0 + 1) + "-" + (q + 1)); if (k < a.length){ s0 = q = a[k]; } }
     return bname(cur.b) + " " + (cur.c + 1) + ":" + r.join(", ");
   }
+  function rangoTxt(b, c, a){
+    var r = [], s0 = a[0], q = a[0], k;
+    for (k = 1; k <= a.length; k++){ if (k < a.length && a[k] === q + 1){ q = a[k]; continue; } r.push(s0 === q ? "" + (s0 + 1) : (s0 + 1) + "-" + (q + 1)); if (k < a.length){ s0 = q = a[k]; } }
+    return bname(b) + " " + (c + 1) + ":" + r.join(", ");
+  }
+  function selTexto(){ var vs = bookData(cur.v, cur.b)[cur.c]; return msel.length === 1 ? vs[msel[0]] + "\n" + refText(cur.b, cur.c, msel[0]) + " (" + ver(cur.v).code + ")" : msel.map(function(x){ return (x + 1) + " " + vs[x]; }).join("\n") + "\n" + selTxt(msel) + " (" + ver(cur.v).code + ")"; }
   function setSel(i, mas){
     if (i == null) msel = []; else if (mas){ var q = msel.indexOf(i); if (q >= 0) msel.splice(q, 1); else msel.push(i); msel.sort(function(x, y){ return x - y; }); } else msel = [i];
     sel = msel.length ? (i != null && msel.indexOf(i) >= 0 ? i : msel[msel.length - 1]) : null;
@@ -1734,7 +1740,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (!msel.length){ bar.classList.remove("on"); return; }
     var uno = msel.length === 1;
     bar.classList.add("on"); try{ $("actEst").hidden = !estHay(cur.b); $("actEst").textContent = uno ? "📖 Estudiar este versículo" : "📖 Estudiar estos " + msel.length + " versículos"; }catch(e){}
-    ["actNote", "actImg", "actCmp", "actMemo"].forEach(function(id){ $(id).hidden = !uno; });
+    ["actMemo"].forEach(function(id){ $(id).hidden = !uno; });
     $("actRef").textContent = uno ? refText(cur.b, cur.c, sel) + " · " + ver(cur.v).code + (PROM[key(cur.b,cur.c,sel)] ? " · Promesa" : "") : selTxt(msel) + " · " + msel.length + " versículos";
     var todos = msel.every(function(x){ return favs.indexOf(key(cur.b,cur.c,x)) >= 0; });
     $("actFav").textContent = todos ? "♥ Quitar" + (uno ? "" : " (" + msel.length + ")") : "♡ Favorito" + (uno ? "" : " (" + msel.length + ")");
@@ -1878,8 +1884,14 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     catch(e){ toast("No se pudo copiar aquí"); }
     setSel(null);
   };
+  $("actShare").onclick = function(){
+    if (!msel.length) return; var t = selTexto();
+    if (navigator.share){ navigator.share({ text: t }).catch(function(){}); setSel(null); return; }
+    try{ navigator.clipboard.writeText(t).then(function(){ toast("Copiado, pégalo donde quieras"); }, function(){ toast("No se pudo compartir aquí"); }); }catch(e){ toast("No se pudo compartir aquí"); }
+    setSel(null);
+  };
   $("actMemo").onclick = function(){ if (sel == null) return; memoAdd(cur.b, cur.c, sel); setSel(null); };
-  $("actCmp").onclick = function(){ if (sel == null) return; cmpVerse = sel; setSel(null); tab("vCompare"); };
+  $("actCmp").onclick = function(){ if (!msel.length) return; cmpVerse = msel[0]; setSel(null); tab("vCompare"); };
 
   /* ---------- Pestañas ---------- */
   function vt(el){ if (!el) return; el.classList.remove("vt"); void el.offsetWidth; el.classList.add("vt"); }
@@ -6971,11 +6983,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   $("actDots").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) setHl(b.dataset.hl || null); });
   var noteKey = null;
   $("actNote").onclick = function(){
-    if (sel == null) return;
-    noteKey = key(cur.b,cur.c,sel);
-    $("noteRef").textContent = refText(cur.b,cur.c,sel);
+    if (!msel.length) return;
+    var f0 = msel[0], vs0 = bookData(cur.v, cur.b)[cur.c];
+    noteKey = key(cur.b,cur.c,f0);
+    $("noteRef").textContent = msel.length > 1 ? selTxt(msel) : refText(cur.b,cur.c,f0);
     $("noteTxt").value = NOTES[noteKey] || "";
-    $("noteVerse").textContent = bookData(cur.v, cur.b)[cur.c][sel] || "";
+    $("noteVerse").textContent = msel.length > 1 ? msel.map(function(x){ return (x + 1) + " " + (vs0[x] || ""); }).join(" ") : (vs0[f0] || "");
     $("noteDel").hidden = !NOTES[noteKey];
     setSel(null); openSheet("shNote"); setTimeout(function(){ $("noteTxt").focus(); }, 60);
   };
@@ -7207,6 +7220,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     adorno(ctx, W, H, !!bg.light); grain(ctx);
     var vbk = bookData(IMG.ver, IMG.b) || bookData(cur.v, IMG.b) || [], text = ((vbk[IMG.c] || [])[IMG.v] || "").replace(/\n/g, " ");
     var ref = refText(IMG.b, IMG.c, IMG.v) + " · " + ver(IMG.ver || cur.v).code, DV = IMG.devo;
+    if (IMG.vs){ text = IMG.vs.map(function(x){ return ((vbk[IMG.c] || [])[x] || "").replace(/\n/g, " "); }).join(" "); ref = rangoTxt(IMG.b, IMG.c, IMG.vs) + " · " + ver(IMG.ver || cur.v).code; }
     if (DV){ text = DV.c; ref = "Lectura: " + refText(IMG.b, IMG.c, IMG.v); }
     var pad = 110, maxW = W - pad * 2, maxH = H * (IMG.fmt === "story" ? 0.5 : 0.52) * (IMG.devo ? 0.7 : 1), size = 74, lines, lh;
     do { ctx.font = "400 " + size + "px Literata, Georgia, serif"; lines = wrapLines(ctx, IMG.devo ? text : "“" + text + "”", maxW); lh = size * 1.42; size -= 2; } while (lines.length * lh > maxH && size > 30);
@@ -7226,8 +7240,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     ctx.fillStyle = bg.tx; ctx.font = "700 34px Figtree, system-ui, sans-serif"; ctx.textBaseline = "middle";
     ctx.fillText("Iglesia de Dios", pad + 150, fy + eh / 2 - 22); ctx.font = "500 34px Figtree, system-ui, sans-serif"; ctx.fillText("de la Profecía", pad + 150, fy + eh / 2 + 22);
   }
-  function openImg(b, c, v, verId, devo){
-    IMG.b = b; IMG.c = c; IMG.v = v; IMG.ver = verId || cur.v; IMG.devo = devo || null;
+  function openImg(b, c, v, verId, devo, vs){
+    IMG.vs = vs && vs.length > 1 ? vs : null; IMG.b = b; IMG.c = c; IMG.v = v; IMG.ver = verId || cur.v; IMG.devo = devo || null;
     openSheet("shImg");
     var go2 = function(){ (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("400 60px Literata"), document.fonts.load("700 40px Figtree")]) : Promise.resolve()).then(drawImg, drawImg); };
     if (!EMBL.complete) EMBL.onload = go2;
@@ -7243,17 +7257,17 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   $("imgAd").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; IMG.ad = b.dataset.a; adSync(); drawImg(); });
   $("imgFmt").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; IMG.fmt = b.dataset.f; var a = $("imgFmt").querySelectorAll("button"); for (var i=0;i<a.length;i++) a[i].setAttribute("aria-pressed", a[i] === b); drawImg(); });
   function imgBlob(cb){ $("imgCanvas").toBlob(function(bl){ cb(bl); }, "image/png"); }
-  function imgName(){ return (IMG.devo ? "devocional-" + IMG.devo.t : refText(IMG.b, IMG.c, IMG.v)).replace(/[^\wáéíóúñ]+/gi, "-") + ".png"; }
+  function imgName(){ return (IMG.devo ? "devocional-" + IMG.devo.t : IMG.vs ? rangoTxt(IMG.b, IMG.c, IMG.vs) : refText(IMG.b, IMG.c, IMG.v)).replace(/[^\wáéíóúñ]+/gi, "-") + ".png"; }
   function imgDownload(bl){ var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = imgName(); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast("Imagen guardada en Descargas"); }
   $("imgShare").onclick = function(){
     imgBlob(function(bl){
       var f = new File([bl], imgName(), {type:"image/png"});
-      if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title: refText(IMG.b, IMG.c, IMG.v)}).catch(function(){});
+      if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title: IMG.vs ? rangoTxt(IMG.b, IMG.c, IMG.vs) : refText(IMG.b, IMG.c, IMG.v)}).catch(function(){});
       else imgDownload(bl);
     });
   };
   $("imgSave").onclick = function(){ imgBlob(imgDownload); };
-  $("actImg").onclick = function(){ if (sel == null) return; var i = sel; setSel(null); openImg(cur.b, cur.c, i); };
+  $("actImg").onclick = function(){ if (!msel.length) return; var a = msel.slice(); setSel(null); openImg(cur.b, cur.c, a[0], null, null, a); };
 
   /* ---------- Planes de lectura ---------- */
   function chList(b0, b1){ var l = []; for (var b=b0;b<b1;b++) for (var c=0;c<META.books[b][1].length;c++) l.push([b, c]); return l; }
