@@ -4505,8 +4505,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += bxs(3, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
     pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span>' + predSubs(p[2]) + (p[3] && p[3].length ? '<div class="ap">Textos secundarios: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
     h += bx("ILUSTRACIÓN", s.ilus, "c3") + bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
-    h += bxs(4, "Conclusión", "resumen y llamado", "c4");
-    h += bx("RESUMEN BREVE", s.res, "c4") + bx("EXHORTACIÓN Y LLAMADO", s.llamado, "c4") + bx("CERRAR CON ORACIÓN", s.orar, "c4");
+    h += bxs(4, "Conclusión", "", "c4");
+    var cj = [s.res, s.llamado, s.orar].filter(Boolean); if (cj.length) h += '<div class="bx c4"><span class="lab">CONCLUSIÓN</span><div>' + cj.map(function(x){ return '<p>' + pf(x) + '</p>'; }).join('') + '</div></div>';
     var ext = predDocPDF(s) + (apoyo || "");
     if (ext) h += bxs("+", "Para profundizar", "mirada doctrinal y apoyo", "c5") + ext;
     var mnp = store.get("pdfNotas", true) ? predMisNotas(b, P.d) : [];
