@@ -4249,7 +4249,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function presBajar(blob, nom, tipo){
     var o = document.getElementById("predPdfM"); if (o) o.remove();
     var url = URL.createObjectURL(blob), file = null, puedeC = false;
-    try{ file = new File([blob], nom, { type: blob.type }); puedeC = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); }catch(er){}
+    try{ file = new File([blob], nom, { type: blob.type }); puedeC = blob.type === "application/pdf" && !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); }catch(er){}
     o = document.createElement("div"); o.id = "predPdfM";
     o.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
     var bt = "display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:15px;border:0;border-radius:12px;background:#33405f;color:#fff;font:inherit;font-size:16px;text-align:left;text-decoration:none";
