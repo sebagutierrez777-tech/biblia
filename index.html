@@ -4508,6 +4508,45 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     else { q.el.value = v.slice(0, a) + mk + ini + mk + v.slice(b); q.el.setSelectionRange(a + ml, b + ml); }
     NEG = null; q.el.dispatchEvent(new Event("input", { bubbles: true })); q.el.focus();
   }
+  // Autocorrector propio (solo en computador): corrige tildes y errores claros al terminar una palabra
+  var AC = { d: null, cargando: false, ign: null, ult: null };
+  function acCargar(){
+    if (AC.d || AC.cargando) return; AC.cargando = true;
+    fetch("es-dic.json").then(function(r){ return r.json(); }).then(function(j){ var m = {}; j.w.split(" ").forEach(function(w, i){ if (!(w in m)) m[w] = i; }); AC.d = m; }).catch(function(){ AC.cargando = false; });
+  }
+  function acIgn(){ if (!AC.ign){ var a = store.get("acIgn", []) || []; AC.ign = {}; a.forEach(function(w){ AC.ign[w] = 1; }); } return AC.ign; }
+  function acQuitaTild(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ñ/g, "n"); }
+  function acFix(w){
+    var D = AC.d, lw = w.toLowerCase(); if (D[lw] != null || acIgn()[lw] || lw.length < 4) return null;
+    var al = "abcdefghijklmnopqrstuvwxyzáéíóúüñ", c = [], i, j, s = lw, n = s.length;
+    for (i = 0; i <= n; i++){
+      if (i < n) c.push(s.slice(0, i) + s.slice(i + 1));
+      if (i < n - 1) c.push(s.slice(0, i) + s[i + 1] + s[i] + s.slice(i + 2));
+      for (j = 0; j < al.length; j++){ if (i < n) c.push(s.slice(0, i) + al[j] + s.slice(i + 1)); c.push(s.slice(0, i) + al[j] + s.slice(i)); }
+    }
+    var best = null, bs = 1e12, base = acQuitaTild(lw);
+    c.forEach(function(x){ var r = D[x]; if (r == null) return; var sc = r + (acQuitaTild(x) === base && x.length === n ? 0 : 1e6); if (sc < bs){ bs = sc; best = x; } });
+    if (!best) return null;
+    if (bs >= 1e6 && n < 6) return null;
+    return /^[A-ZÁÉÍÓÚÑ]/.test(w) ? best.charAt(0).toUpperCase() + best.slice(1) : best;
+  }
+  function acPC(){ try { return window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (er){ return false; } }
+  document.addEventListener("focusin", function(e){ if (e.target && e.target.closest && e.target.closest("#predBody") && /^(TEXTAREA|INPUT)$/.test(e.target.tagName) && acPC()) acCargar(); });
+  document.addEventListener("input", function(e){
+    var el = e.target; if (!AC.d || !el || !el.closest || !el.closest("#predBody") || !/^(TEXTAREA|INPUT)$/.test(el.tagName) || el.type === "number") return;
+    if (e.inputType === "historyUndo" && AC.ult && AC.ult.el === el){ var u = AC.ult; AC.ult = null; if (el.value.substr(u.pos, u.orig.length) === u.orig){ var I = acIgn(); I[u.orig.toLowerCase()] = 1; store.set("acIgn", Object.keys(I)); } return; }
+    if (e.inputType !== "insertText" || !e.data || !/^[\s.,;:!?)»"]$/.test(e.data)) return;
+    var v = el.value, pos = el.selectionStart - 1; if (pos < 1 || v.charAt(pos) !== e.data) return;
+    var ini = pos; while (ini > 0 && /[A-Za-záéíóúüñÁÉÍÓÚÜÑ]/.test(v.charAt(ini - 1))) ini--;
+    var w = v.slice(ini, pos); if (w.length < 4) return;
+    if (/^[A-ZÁÉÍÓÚÑ]/.test(w)){ if (/[A-ZÁÉÍÓÚÑ]/.test(w.slice(1))) return; var pr = v.slice(0, ini).replace(/\s+$/, ""); if (pr && !/[.!?:]$/.test(pr) && !/\n\s*$/.test(v.slice(0, ini))) return; }
+    var f = acFix(w); if (!f || f === w) return;
+    var cur = el.selectionStart; el.setSelectionRange(ini, pos);
+    var ok = false; try { ok = document.execCommand("insertText", false, f); } catch (er){}
+    if (!ok){ el.value = v.slice(0, ini) + f + v.slice(pos); }
+    el.setSelectionRange(cur + f.length - w.length, cur + f.length - w.length);
+    AC.ult = { el: el, orig: w, pos: ini };
+  }, true);
   function predAlinear(m){
     var el = NEG && document.body.contains(NEG.el) ? NEG.el : NEGTA; if (!el || !document.body.contains(el)){ toast("Primero toca dentro del texto"); return; }
     var v = el.value, a = NEG && NEG.el === el ? NEG.a : el.selectionStart, b = NEG && NEG.el === el ? NEG.b : el.selectionEnd;
