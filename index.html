@@ -4247,8 +4247,24 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     return new Blob(parts.concat(cd, [new Uint8Array(e)]), { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
   }
   function presBajar(blob, nom, tipo){
-    try{ var file = new File([blob], nom, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)){ navigator.share({ files: [file], title: nom }).catch(function(){}); return; } }catch(er){}
-    var a = document.createElement("a"), url = URL.createObjectURL(blob); a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 4000); toast(tipo + " listo");
+    var o = document.getElementById("predPdfM"); if (o) o.remove();
+    var url = URL.createObjectURL(blob), file = null, puedeC = false;
+    try{ file = new File([blob], nom, { type: blob.type }); puedeC = !!(navigator.canShare && navigator.canShare({ files: [file] })); }catch(er){}
+    o = document.createElement("div"); o.id = "predPdfM";
+    o.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+    var bt = "display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:15px;border:0;border-radius:12px;background:#33405f;color:#fff;font:inherit;font-size:16px;text-align:left;text-decoration:none";
+    o.innerHTML = '<div style="width:100%;max-width:520px;background:#1e2433;color:#fff;border-radius:18px 18px 0 0;padding:18px 16px 26px;font-family:inherit"><p style="margin:0 0 4px;font-weight:700;font-size:17px">' + esc(tipo) + ' listo</p><p style="margin:0 0 12px;font-size:13.5px;color:#aab4cc;word-break:break-all">' + esc(nom) + '</p>'
+      + (puedeC ? '<button type="button" data-a="share" style="' + bt + '">Compartir o guardar en…</button>' : "")
+      + '<a data-a="dl" href="' + url + '" download="' + esc(nom) + '" style="' + bt + '">Descargar en este teléfono</a>'
+      + '<button type="button" data-a="x" style="display:block;width:100%;padding:12px;border:0;background:none;color:#aab4cc;font:inherit;font-size:15px">Cerrar</button></div>';
+    function cerrar(){ o.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); }
+    o.addEventListener("click", function(e){
+      var b = e.target.closest("[data-a]"); if (!b && e.target !== o) return; var a = b ? b.dataset.a : "x";
+      if (a === "share"){ navigator.share({ files: [file], title: nom }).then(cerrar, function(er){ if (er && er.name !== "AbortError") toast("No se pudo compartir. Prueba con Descargar."); }); return; }
+      if (a === "dl"){ toast("Descargando " + tipo + "…"); setTimeout(cerrar, 500); return; }
+      cerrar();
+    });
+    document.body.appendChild(o);
   }
   function presNombre(){ return "presentacion-" + norm(META.books[PR.b][0] + " " + predRango(PR.P)).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function presExpPDF(){
@@ -4302,7 +4318,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     o.innerHTML = '<div style="width:100%;max-width:520px;background:#1e2433;color:#fff;border-radius:18px 18px 0 0;padding:18px 16px 26px;font-family:inherit"><p style="margin:0 0 12px;font-weight:700;font-size:17px">Exportar la presentación como…</p>'
       + it.map(function(x){ return '<button type="button" data-q="' + x[0] + '" style="display:block;width:100%;margin:0 0 8px;padding:15px;border:0;border-radius:12px;background:#33405f;color:#fff;font:inherit;font-size:16px;text-align:left">' + x[1] + '</button>'; }).join("")
       + '<button type="button" data-q="" style="display:block;width:100%;padding:12px;border:0;background:none;color:#aab4cc;font:inherit;font-size:15px">Cancelar</button></div>';
-    o.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b && e.target !== o) return; var q = b ? b.dataset.q : ""; o.remove(); if (q === "pdf") presExpPDF(); else if (q === "pptx") presExpPPTX(); });
+    o.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b && e.target !== o) return; var q = b ? b.dataset.q : ""; o.remove(); try{ if (q === "pdf") presExpPDF(); else if (q === "pptx") presExpPPTX(); }catch(er){ toast("No se pudo preparar el archivo"); } });
     document.body.appendChild(o);
   }
   function presAbrir(){
