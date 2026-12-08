@@ -4060,6 +4060,154 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       + edI("Tema o idea central", "idea", s.idea, 3, "El asunto principal del pasaje expresado en una frase clara.")
       + edI("Propósito", "prop", s.prop, 3, "Lo que buscas lograr en los oyentes (enseñar, animar, confrontar o evangelizar).")
       + edI("Título", "t", s.t, 0, "Una frase breve, clara y atractiva que refleje el mensaje sin forzarlo.") + '</div>';
+    h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-ed c2">'
+      + edI("Gancho inicial", "intro", s.intro, 5, "Una pregunta, historia breve, dato o situación cotidiana que capte la atención y conecte con la vida de las personas.")
+      + edI("Contexto del pasaje", "ctx", s.ctx, 4, "Ubica brevemente qué ocurre en el texto y por qué importa.")
+      + edI("Proposición o puente", "pte", s.pte, 3, "Conecta la necesidad o inquietud inicial con la idea central que desarrollarás.") + '</div>';
+    h += predSecCab(3, "Desarrollo", "c3") + '<p class="note ed-nt">2 a 4 puntos principales que nazcan del texto y avancen en orden lógico.</p>';
+    s.pts.forEach(function(p, i){
+      h += '<div class="pr-card ed-p c3" data-pi="' + i + '"><div class="ed-ph"><b>Punto ' + (i + 1) + '</b><span><button type="button" data-pup="' + i + '" aria-label="Subir"' + (i ? "" : " disabled") + '>↑</button><button type="button" data-pdn="' + i + '" aria-label="Bajar"' + (i < s.pts.length - 1 ? "" : " disabled") + '>↓</button><button type="button" data-pdel="' + i + '" aria-label="Quitar este punto">✕</button></span></div>'
+        + '<label class="ed-l">Título del punto<input class="ed-i" data-pf="0" value="' + esc(p[0]) + '"></label><label class="ed-l">Cita<input class="ed-i" data-pf="1" value="' + esc(p[1]) + '"></label>'
+        + '<label class="ed-l">Subpuntos<small class="ed-h">Explica cada punto con claridad bíblica y ejemplos sencillos que ayuden a visualizar la idea.</small><textarea class="ed-t" data-pf="2" rows="6">' + esc(p[2]) + '</textarea></label><label class="ed-l">Citas de apoyo (separadas por coma)<input class="ed-i" data-pf="3" value="' + esc((p[3] || []).join(", ")) + '"></label></div>';
+    });
+    h += '<button type="button" class="btn ghost ed-add" data-padd>＋ Agregar un punto</button><div class="pr-card pr-ed c3">'
+      + edI("Ilustración", "ilus", s.ilus, 4, "Un ejemplo sencillo que ayude a visualizar la idea.")
+      + edI("Aplicación práctica", "apl", s.apl, 4, "Muestra cómo esa verdad se vive hoy en la familia, el trabajo o la fe, sin esperar hasta el final.") + '</div>';
+    h += predSecCab(4, "Conclusión", "c4") + '<div class="pr-card pr-ed c4">'
+      + edI("Resumen breve", "res", s.res, 3, "Reafirma la idea central en pocas palabras para que quede grabada.")
+      + edI("Exhortación y llamado", "llamado", s.llamado, 3, "Invita a una respuesta concreta de fe, obediencia o cambio.")
+      + edI("Oración con la que cierras", "orar", s.orar, 2, "Cierra con oración.") + '</div>'
+      + '<div class="pr-ac"><button type="button" data-pedok>✔ Listo</button><button type="button" data-prest>↺ Volver al original</button></div>';
+    return h;
+  }
+  function predLeer(){
+    var o = {}, q = $("predBody"); q.querySelectorAll("[data-ed]").forEach(function(x){ o[x.dataset.ed] = x.value; });
+    o.pts = []; q.querySelectorAll(".ed-p").forEach(function(d){ var f = function(n){ return d.querySelector('[data-pf="' + n + '"]').value; }; o.pts.push([f(0), f(1), f(2), f(3).split(",").map(function(x){ return x.trim(); }).filter(Boolean)]); });
+    return o;
+  }
+  function predGuardar(o){ o = o || predLeer(); if (o.autor != null) store.set("predAutor", String(o.autor).trim()); var M = store.get("predMis", {}) || {}; o.ts = Date.now(); M[predKey()] = o; store.set("predMis", M); }
+  var PRES = { i: 0, L: [], fs: 0, wl: null };
+  function presSlides(s){
+    var L = [{ k: "Sermón", t: s.t, b: "Texto: " + s.texto + (s.clave ? " · Clave: " + s.clave : "") + (s.autor ? "\n" + s.autor : "") }];
+    if (s.idea) L.push({ k: "Tema o idea central", b: s.idea }); if (s.prop) L.push({ k: "Propósito", b: s.prop });
+    if (s.intro) L.push({ k: "Gancho inicial", b: s.intro }); if (s.ctx) L.push({ k: "Contexto del pasaje", b: s.ctx }); if (s.pte) L.push({ k: "Proposición o puente", b: s.pte });
+    s.pts.forEach(function(p, i){ L.push({ k: "Punto " + (i + 1), t: p[0], r: p[1], b: p[2], a: p[3] && p[3].length ? "Apoyo: " + p[3].join(" · ") : "" }); });
+    if (s.ilus) L.push({ k: "Ilustración", b: s.ilus }); if (s.apl) L.push({ k: "Aplicación práctica", b: s.apl });
+    if (s.res) L.push({ k: "Resumen breve", b: s.res }); if (s.llamado) L.push({ k: "Exhortación y llamado", b: s.llamado }); if (s.orar) L.push({ k: "Oración", b: s.orar });
+    L.forEach(function(x){ ["t", "b", "a", "k"].forEach(function(c){ if (x[c]) x[c] = psin(x[c]); }); });
+    return L;
+  }
+  function presDeckHay(){ var D = store.get("presDeck", {}) || {}; return !!(D[predKey()] && D[predKey()].length); }
+  function presDeckCrear(){ var D = store.get("presDeck", {}) || {}, k = predKey(); if (D[k] && D[k].length) return D[k]; return presSlides(predEf(PR.s)).map(function(x){ x.id = x.k; return x; }); }
+  function presDeckGuardar(){ var D = store.get("presDeck", {}) || {}; D[predKey()] = PRES.L; store.set("presDeck", D); }
+  function presTmMs(){ var t = PRES.tm; return t.acc + (t.t0 ? Date.now() - t.t0 : 0); }
+  function presTmFmt(ms){ var s = Math.floor(Math.abs(ms) / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, q = function(n){ return n < 10 ? "0" + n : "" + n; }; return (h ? h + ":" + q(m) : q(m)) + ":" + q(x); }
+  function presTmPintar(){
+    var el = $("predPres"); if (!el || !PRES.tm) return; var b = el.querySelector(".pres-tm"), meta = store.get("presMeta", 0), ms = presTmMs(), txt, cl = "pres-tm";
+    if (meta){ var rem = meta * 60000 - ms; if (rem >= 0){ txt = presTmFmt(rem); if (rem <= 300000) cl += " w"; } else { txt = "+" + presTmFmt(-rem); cl += " o"; } } else txt = presTmFmt(ms);
+    b.className = cl; b.textContent = (PRES.tm.t0 ? "❚❚ " : "⏱ ") + txt;
+    el.querySelectorAll("[data-pmeta]").forEach(function(x){ x.classList.toggle("on", +x.dataset.pmeta === meta); });
+    var nt = el.querySelector("[data-pnotas]"); if (nt) nt.classList.toggle("on", !!store.get("presNotas", true));
+  }
+  function presTmToggle(){ var t = PRES.tm; if (t.t0){ t.acc += Date.now() - t.t0; t.t0 = null; } else t.t0 = Date.now(); presTmPintar(); }
+  function presEdPintar(){
+    var el = $("predPres"), box = el.querySelector(".pres-ed"), L = PRES.L, h = '<div class="pe-h"><b>Diapositivas</b><button type="button" data-pedx>Listo</button></div><div class="pe-b">';
+    L.forEach(function(S, i){
+      var id = S.id || S.k, op = PRES.edId === id;
+      h += '<div class="pe-i' + (op ? " open" : "") + '"><div class="pe-r"><span class="pe-n">' + (i + 1) + '</span><button type="button" class="pe-t" data-peo="' + i + '"><b>' + esc(S.k) + '</b><small>' + esc((S.t || S.b || "").replace(/\s+/g, " ").slice(0, 70)) + '</small></button><span><button type="button" data-peu="' + i + '" aria-label="Subir"' + (i ? "" : " disabled") + '>↑</button><button type="button" data-ped="' + i + '" aria-label="Bajar"' + (i < L.length - 1 ? "" : " disabled") + '>↓</button><button type="button" data-pex="' + i + '" aria-label="Quitar">✕</button></span></div>';
+      if (op) h += '<div class="pe-f" data-pfi="' + i + '"><label>Etiqueta (arriba, en pequeño)</label><input data-pef="k" value="' + esc(S.k) + '"><label>Título grande</label><input data-pef="t" value="' + esc(S.t || "") + '"><label>Texto</label><textarea data-pef="b" rows="6">' + esc(S.b || "") + '</textarea><label>Mi nota (sale como recuadro debajo del texto)</label><textarea data-pef="n" rows="3" placeholder="Algo que quieras recordar en este momento">' + esc(S.n || "") + '</textarea></div>';
+      h += '</div>';
+    });
+    h += '<button type="button" class="pe-add" data-peadd>＋ Agregar diapositiva</button>' + (presDeckHay() ? '<button type="button" class="pe-rst" data-perst>↺ Volver a la presentación original</button>' : "")
+      + '<p class="pe-nota">Tus cambios se guardan solos en este teléfono. Si después cambias el sermón en el editor, usa «Volver a la presentación original» para que se actualice.</p></div>';
+    box.innerHTML = h; box.classList.add("on");
+  }
+  function presEdClick(e){
+    var t, L = PRES.L, i;
+    if (e.target.closest("[data-pedx]")){ presEdCerrar(); return; }
+    if ((t = e.target.closest("[data-peo]"))){ i = +t.dataset.peo; var id = L[i].id || L[i].k; PRES.edId = PRES.edId === id ? null : id; PRES.i = i; presEdPintar(); return; }
+    if ((t = e.target.closest("[data-peu]"))){ i = +t.dataset.peu; if (i > 0){ var a = L[i]; L[i] = L[i - 1]; L[i - 1] = a; PRES.i = i - 1; presDeckGuardar(); presEdPintar(); } return; }
+    if ((t = e.target.closest("[data-ped]"))){ i = +t.dataset.ped; if (i < L.length - 1){ var b = L[i]; L[i] = L[i + 1]; L[i + 1] = b; PRES.i = i + 1; presDeckGuardar(); presEdPintar(); } return; }
+    if ((t = e.target.closest("[data-pex]"))){ i = +t.dataset.pex; if (L.length <= 1){ toast("La presentación necesita al menos una diapositiva"); return; } L.splice(i, 1); PRES.i = Math.min(PRES.i, L.length - 1); PRES.edId = null; presDeckGuardar(); presEdPintar(); return; }
+    if (e.target.closest("[data-peadd]")){ var nid = "c" + Date.now(); L.splice(PRES.i + 1, 0, { id: nid, k: "Diapositiva", t: "", b: "", n: "" }); PRES.i = PRES.i + 1; PRES.edId = nid; presDeckGuardar(); presEdPintar(); return; }
+    if (e.target.closest("[data-perst]")){ if (confirm("¿Volver a la presentación original? Se borrarán tus diapositivas y notas de este sermón.")){ var D = store.get("presDeck", {}) || {}; delete D[predKey()]; store.set("presDeck", D); PRES.L = presDeckCrear(); PRES.i = 0; PRES.edId = null; presEdPintar(); toast("Volviste a la presentación original"); } return; }
+  }
+  function presEdCerrar(){ var el = $("predPres"); el.querySelector(".pres-ed").classList.remove("on"); PRES.edId = null; if (PRES.i >= PRES.L.length) PRES.i = PRES.L.length - 1; presPintar(); }
+  function presHlTodos(){ return store.get("presHl", {}) || {}; }
+  function presHlDe(S){ var m = (presHlTodos()[predKey()] || {})[S.id || S.k]; return m && S.b && m.l === S.b.length ? m.r : []; }
+  function presHtml(S){
+    var t = S.b || "", R = presHlDe(S); if (!R.length) return esc(t);
+    var n = t.length, bg = [], fg = [], bd = [], i, j;
+    for (i = 0; i < n; i++){ bg[i] = -1; fg[i] = -1; bd[i] = 0; }
+    R.forEach(function(r){ for (j = r[0]; j < Math.min(r[1], n); j++){ if (r[2] < 4) bg[j] = r[2]; else if (r[2] < 6) fg[j] = r[2]; else bd[j] = 1; } });
+    var h = "", a = 0;
+    while (a < n){
+      var b = a + 1; while (b < n && bg[b] === bg[a] && fg[b] === fg[a] && bd[b] === bd[a]) b++;
+      var x = esc(t.slice(a, b)), cl = (fg[a] >= 0 ? "f" + fg[a] : "") + (bd[a] ? " bd" : "");
+      if (cl) x = '<span class="' + cl.trim() + '">' + x + '</span>';
+      if (bg[a] >= 0) x = '<mark class="h' + bg[a] + '">' + x + '</mark>';
+      h += x; a = b;
+    }
+    return h;
+  }
+  function presMarcar(tipo){
+    var S = PRES.L[PRES.i], sel = PRES.sel; if (!S || !sel) return;
+    var A = presHlTodos(), k = predKey(); A[k] = A[k] || {}; var sid = S.id || S.k, m = A[k][sid]; if (!m || m.l !== S.b.length) m = A[k][sid] = { l: S.b.length, r: [] };
+    var out = [];
+    m.r.forEach(function(r){ if (r[1] <= sel[0] || r[0] >= sel[1]){ out.push(r); return; } if (r[0] < sel[0]) out.push([r[0], sel[0], r[2]]); if (r[1] > sel[1]) out.push([sel[1], r[1], r[2]]); });
+    if (tipo >= 0) out.push([sel[0], sel[1], tipo]);
+    m.r = out; if (!out.length) delete A[k][sid]; store.set("presHl", A);
+    try{ window.getSelection().removeAllRanges(); }catch(e){} PRES.sel = null; $("predPres").querySelector(".pres-sb").classList.remove("on"); presPintar();
+  }
+  function presSelCambio(){
+    var el = $("predPres"); if (!el || el.hidden) return; var bar = el.querySelector(".pres-sb"), sl = window.getSelection(), p = el.querySelector(".pres-c p");
+    if (!sl || sl.rangeCount === 0 || sl.isCollapsed || !p || !p.contains(sl.anchorNode) || !p.contains(sl.focusNode)){ PRES.sel = null; bar.classList.remove("on"); return; }
+    var r = sl.getRangeAt(0), pre = document.createRange(); pre.selectNodeContents(p); pre.setEnd(r.startContainer, r.startOffset); var a = pre.toString().length, b = a + r.toString().length;
+    if (b <= a){ PRES.sel = null; bar.classList.remove("on"); return; } PRES.sel = [a, b]; bar.classList.add("on");
+  }
+  function presAspecto(){ var el = $("predPres"), t = store.get("presTema", "o"), f = store.get("presFuente", "d"); el.className = "pres pt-" + t + " pf-" + f; el.querySelectorAll("[data-ptema]").forEach(function(x){ x.classList.toggle("on", x.dataset.ptema === t); }); el.querySelectorAll("[data-pfont]").forEach(function(x){ x.classList.toggle("on", x.dataset.pfont === f); }); }
+  function presPintar(){
+    var el = $("predPres"), S = PRES.L[PRES.i], fs = PRES.fs || store.get("presFs", 26);
+    el.querySelector(".pres-c").innerHTML = '<small>' + esc(S.k) + (S.r ? " · " + esc(S.r) : "") + '</small>' + (S.t ? '<h2>' + esc(S.t) + '</h2>' : "") + (S.b ? '<p>' + presHtml(S) + '</p>' : "") + (S.a ? '<em>' + esc(S.a) + '</em>' : "") + (S.n && store.get("presNotas", true) ? '<div class="pres-nt"><b>Mi nota</b>' + esc(S.n) + '</div>' : "");
+    el.querySelector(".pres-c").style.fontSize = fs + "px"; el.querySelector(".pres-n").textContent = (PRES.i + 1) + " / " + PRES.L.length;
+    el.querySelector(".pres-bar i").style.width = ((PRES.i + 1) / PRES.L.length * 100) + "%"; el.querySelector(".pres-c").scrollTop = 0;
+  }
+  function presAbrir(){
+    PRES.L = presDeckCrear(); PRES.i = 0; if (!PRES.tm || PRES.tm.key !== predKey()) PRES.tm = { key: predKey(), acc: 0, t0: null }; PRES.fs = store.get("presFs", 26);
+    var el = $("predPres");
+    if (!el){
+      el = document.createElement("div"); el.id = "predPres"; el.className = "pres"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Presentar sermón");
+      el.innerHTML = '<div class="pres-top"><span class="pres-n"></span><button type="button" class="pres-tm" data-ptm aria-label="Cronómetro"></button><span><button type="button" data-ppn aria-label="Aspecto: fondo y letra">🎨</button><button type="button" data-pfs="-2" aria-label="Letra más chica">A−</button><button type="button" data-pfs="2" aria-label="Letra más grande">A+</button><button type="button" data-pxx aria-label="Cerrar">✕</button></span></div><div class="pres-bar"><i></i></div><div class="pres-c" tabindex="0"></div><div class="pres-pn"><b>Fondo</b><div class="r"><button type="button" class="sw" data-ptema="o" style="background:#0f1424" aria-label="Oscuro"></button><button type="button" class="sw" data-ptema="a" style="background:#1b3a6b" aria-label="Azul"></button><button type="button" class="sw" data-ptema="n" style="background:#000" aria-label="Negro"></button><button type="button" class="sw" data-ptema="m" style="background:#f7f1e1" aria-label="Crema"></button><button type="button" class="sw" data-ptema="c" style="background:#fff" aria-label="Claro"></button></div><b>Letra</b><div class="r"><button type="button" class="ft" data-pfont="d">Normal</button><button type="button" class="ft" data-pfont="s" style="font-family:Georgia,serif">Elegante</button><button type="button" class="ft" data-pfont="a">Clara</button><button type="button" class="ft" data-pfont="n" style="font-weight:800">Gruesa</button></div><b>Tiempo</b><div class="r"><button type="button" class="ft" data-pmeta="0">Sin meta</button><button type="button" class="ft" data-pmeta="20">20 min</button><button type="button" class="ft" data-pmeta="30">30 min</button><button type="button" class="ft" data-pmeta="45">45 min</button><button type="button" class="ft" data-pmeta="60">60 min</button><button type="button" class="ft" data-ptmr>↺ Reiniciar</button></div><b>Notas</b><div class="r"><button type="button" class="ft tg" data-pnotas>Mostrar mis notas</button></div><b>Resaltar</b><p style="margin:0;font-size:13px;opacity:.85;line-height:1.4">Mantén presionado un texto para seleccionarlo y elige el color.</p></div><div class="pres-sb"><button type="button" class="h0" data-phl="0" aria-label="Fondo amarillo">A</button><button type="button" class="h1" data-phl="1" aria-label="Fondo verde">A</button><button type="button" class="h2" data-phl="2" aria-label="Fondo rosado">A</button><button type="button" class="h3" data-phl="3" aria-label="Fondo celeste">A</button><button type="button" class="f4" data-phl="4" aria-label="Letra roja">A</button><button type="button" class="f5" data-phl="5" aria-label="Letra azul">A</button><button type="button" data-phl="6" aria-label="Negrita"><b>N</b></button><button type="button" data-phl="-1" aria-label="Quitar color">⌫</button></div><div class="pres-nav"><button type="button" data-pnv="-1" aria-label="Anterior">‹</button><button type="button" class="pe-open" data-pdit aria-label="Editar esta diapositiva">✏️</button><button type="button" data-pnv="1" aria-label="Siguiente">›</button></div><div class="pres-ed"></div>';
+      document.body.appendChild(el);
+      el.addEventListener("click", function(e){ var t;
+        if (e.target.closest("[data-pxx]")){ presCerrar(); return; }
+        if (e.target.closest("[data-ptm]")){ presTmToggle(); return; }
+        if ((t = e.target.closest("[data-pmeta]"))){ store.set("presMeta", +t.dataset.pmeta); presTmPintar(); return; }
+        if (e.target.closest("[data-ptmr]")){ PRES.tm.acc = 0; PRES.tm.t0 = PRES.tm.t0 ? Date.now() : null; presTmPintar(); return; }
+        if (e.target.closest("[data-pnotas]")){ store.set("presNotas", !store.get("presNotas", true)); presTmPintar(); presPintar(); return; }
+        if (e.target.closest("[data-pdit]")){ PRES.edId = PRES.L[PRES.i].id || PRES.L[PRES.i].k; presEdPintar(); return; }
+        if (e.target.closest(".pres-ed")){ presEdClick(e); return; }
+        if (e.target.closest("[data-ppn]")){ el.querySelector(".pres-pn").classList.toggle("on"); return; }
+        if ((t = e.target.closest("[data-ptema]"))){ store.set("presTema", t.dataset.ptema); presAspecto(); return; }
+        if ((t = e.target.closest("[data-pfont]"))){ store.set("presFuente", t.dataset.pfont); presAspecto(); return; }
+        if ((t = e.target.closest("[data-pfs]"))){ PRES.fs = Math.max(16, Math.min(56, (PRES.fs || 26) + +t.dataset.pfs)); store.set("presFs", PRES.fs); presPintar(); return; }
+        if ((t = e.target.closest("[data-pnv]"))){ presIr(+t.dataset.pnv); return; }
+        if (e.target.closest(".pres-c")){ var sl0 = window.getSelection && window.getSelection(); if (sl0 && !sl0.isCollapsed && String(sl0) !== "") return; var pn0 = el.querySelector(".pres-pn"); if (pn0.classList.contains("on")){ pn0.classList.remove("on"); return; } var r = el.querySelector(".pres-c").getBoundingClientRect(); presIr(e.clientX - r.left < r.width / 3 ? -1 : 1); } });
+      el.querySelector(".pres-ed").addEventListener("input", function(e){ var f = e.target.closest("[data-pef]"), w = e.target.closest("[data-pfi]"); if (!f || !w) return; var S = PRES.L[+w.dataset.pfi]; S[f.dataset.pef] = f.value; presDeckGuardar(); });
+      var x0 = null; el.addEventListener("touchstart", function(e){ x0 = e.touches.length === 1 && !e.target.closest(".pres-ed, .pres-pn") ? e.touches[0].clientX : null; }, { passive: true });
+      el.querySelector(".pres-sb").addEventListener("pointerdown", function(e){ var t = e.target.closest("[data-phl]"); e.preventDefault(); if (t) presMarcar(+t.dataset.phl); }); el.querySelector(".pres-sb").addEventListener("mousedown", function(e){ e.preventDefault(); }); document.addEventListener("selectionchange", presSelCambio);
+      el.addEventListener("touchend", function(e){ if (x0 == null) return; var sl1 = window.getSelection && window.getSelection(); if (sl1 && !sl1.isCollapsed) { x0 = null; return; } var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) presIr(dx < 0 ? 1 : -1); }, { passive: true });
+    }
+    el.hidden = false; document.body.classList.add("pres-on"); presAspecto(); presTmPintar(); if (PRES.ti) clearInterval(PRES.ti); PRES.ti = setInterval(presTmPintar, 1000); el.querySelector(".pres-pn").classList.remove("on"); presPintar();
+    try{ if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function(l){ PRES.wl = l; }, function(){}); }catch(e){}
+  }
+  function presIr(d){ var n = PRES.i + d; if (n < 0 || n >= PRES.L.length){ if (n >= PRES.L.length) toast("Fin del sermón"); return; } PRES.i = n; presPintar(); }
+  function presCerrar(){ var el = $("predPres"); if (PRES.ti){ clearInterval(PRES.ti); PRES.ti = null; } if (PRES.tm && PRES.tm.t0){ PRES.tm.acc += Date.now() - PRES.tm.t0; PRES.tm.t0 = null; } if (el){ el.hidden = true; var ed0 = el.querySelector(".pres-ed"); if (ed0) ed0.classList.remove("on"); } document.body.classList.remove("pres-on"); try{ if (PRES.wl){ PRES.wl.release(); PRES.wl = null; } }catch(e){} }
+  function predSer(s){
+    s = predEf(s);
+    function fl(l, t){ return t ? '<p><b>' + l + '.</b> ' + pf(t) + '</p>' : ""; }
+    var h = predBarra(s) + '<div class="pr-card pr-hd"><p class="pr-lab">' + (predOv() ? "Tu sermón" : "Sermón listo") + '</p><h3 class="pr-h">' + esc(s.t) + '</h3><p class="pr-sub">Texto: ' + esc(s.texto) + (s.clave ? " · Versículo clave: " + esc(s.clave) : "") + (s.autor ? " · " + esc(s.autor) : "") + '</p></div>';
+    h += predSecCab(1, "Base del bosquejo", "c1") + '<div class="pr-card pr-sc c1">' + fl("Texto bíblico", s.texto + (s.clave ? " (clave: " + s.clave + ")" : "")) + fl("Tema o idea central", s.idea) + fl("Propósito", s.prop) + fl("Título", s.t) + '</div>';
     function pl(t){ return t ? '<p>' + pf(t) + '</p>' : ""; }
     h += predSecCab(1, "Contexto del pasaje", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.ctx) + '</div>';
     h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.intro) + pl(s.pte) + '</div>';
