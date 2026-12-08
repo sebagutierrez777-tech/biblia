@@ -4483,12 +4483,14 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += '<div class="banda"><div class="k">SERMÓN</div><h1>' + esc(s.t) + '</h1>' + (s.autor ? '<div class="pred">Predicador: ' + esc(s.autor) + '</div>' : "") + '<div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span>' + '</div></div>';
     if (cita) h += '<div class="cita">' + esc(cita) + '<small>' + esc(citaRef.toUpperCase()) + '</small></div>';
     h += '<div class="idea"><span class="lab">IDEA CENTRAL</span>' + esc(s.idea) + (prop ? '<span class="lab" style="margin-top:10px">PROPÓSITO</span>' + esc(prop) : "") + '</div>';
-    h += bxs(1, "Introducción", "contexto e introducción", "c2");
-    h += bx("CONTEXTO:", ctx, "c2") + bx("INTRODUCCIÓN:", [s.intro, puente].filter(function(x){ return x && String(x).trim(); }).join(" "), "c2");
-    h += bxs(2, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
+    h += bxs(1, "Contexto", "el pasaje en su lugar", "c5");
+    h += bx("CONTEXTO DEL PASAJE", ctx, "c5");
+    h += bxs(2, "Introducción", "para abrir el mensaje", "c2");
+    h += bx("INTRODUCCIÓN", [s.intro, puente].filter(function(x){ return x && String(x).trim(); }).join(" "), "c2");
+    h += bxs(3, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
     pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span><p>' + esc(p[2]) + '</p>' + (p[3] && p[3].length ? '<div class="ap">Apoyo: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
     h += bx("ILUSTRACIÓN", s.ilus, "c3") + bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
-    h += bxs(3, "Conclusión", "resumen y llamado", "c4");
+    h += bxs(4, "Conclusión", "resumen y llamado", "c4");
     h += bx("RESUMEN BREVE", s.res, "c4") + bx("EXHORTACIÓN Y LLAMADO", s.llamado, "c4") + bx("CERRAR CON ORACIÓN", s.orar, "c4");
     var ext = predDocPDF(s) + (apoyo || "");
     if (ext) h += bxs("+", "Para profundizar", "mirada doctrinal y apoyo", "c5") + ext;
@@ -4500,8 +4502,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += '<div class="preg"><span class="lab">PREGUNTAS PARA CONVERSAR</span><ol>' + e.q.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join("") + '</ol></div>';
     h += '<div class="fila"><span class="lab">ACTIVIDAD</span><p>' + esc(e.act) + '</p></div><div class="fila"><span class="lab">PARA MEMORIZAR</span><p>' + esc(e.mem) + '</p></div><div class="fila ult"><span class="lab">ORACIÓN FINAL</span><p>' + esc(e.orar) + '</p></div>';
     var f = (PRED[b] || {}).ficha, k = predNotas(b, P);
+    var resLibro = f && (f.resumen || (INTROS && INTROS[b] && INTROS[b].resumen)) || "";
     h += '<div class="bxs kw c5"><b>B</b><span>Anexo · Exégesis del pasaje</span><em>ficha y palabras originales</em><i></i></div>';
-    if (f) h += '<div class="ficha"><div><span class="lab">AUTOR</span>' + esc(f.autor) + '</div><div><span class="lab">FECHA</span>' + esc(f.fecha) + '</div><div><span class="lab">GÉNERO</span>' + esc(f.genero) + '</div><div><span class="lab">PROPÓSITO</span>' + esc(f.prop) + '</div><div class="w"><span class="lab">ESTRUCTURA DEL LIBRO</span>' + esc(f.estr) + '</div></div>';
+    if (f) h += '<div class="ficha"><div><span class="lab">AUTOR</span>' + esc(f.autor) + '</div><div><span class="lab">FECHA</span>' + esc(f.fecha) + '</div><div><span class="lab">GÉNERO LITERARIO</span>' + esc(f.genero) + '</div><div><span class="lab">PROPÓSITO</span>' + esc(f.prop) + '</div><div class="w"><span class="lab">ESTRUCTURA DEL LIBRO</span>' + esc(f.estr) + '</div>' + (resLibro ? '<div class="w"><span class="lab">RESUMEN DEL LIBRO (CONTEXTO)</span>' + esc(resLibro) + '</div>' : "") + '</div>';
     if (k.length){ h += '<div class="kh kw"><span>ORIGINAL</span><span>SE LEE</span><span>CITA</span><span>SIGNIFICADO</span></div>'; k.slice(0, 10).forEach(function(w){ h += '<div class="kr"><span class="g">' + esc(w[0]) + '</span><span class="t">' + esc(w[1]) + '</span><span class="c">' + esc(w[3]) + '</span><span>' + esc(w[2]) + '</span></div>'; }); }
     if (s.palabra) h += '<div class="nota"><span class="lab">ESTUDIO DE UNA PALABRA EN TODA LA BIBLIA</span>' + esc(s.palabra) + '</div>';
     if (s.trad) h += '<div class="nota"><span class="lab">NOTA DE TRADUCCIÓN</span>' + esc(s.trad) + '</div>';
