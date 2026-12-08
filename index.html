@@ -2239,7 +2239,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function volverTitulo(v){ if (v.sub === "resumen" && v.opt != null) return "al resumen de " + bname(v.opt); for (var i=0;i<MAS.length;i++) if (MAS[i][0] === v.sub) return "a " + MAS[i][1]; for (var g=0;g<GAMES.length;g++) if (GAMES[g][0] === v.sub) return "a " + GAMES[g][1]; return "a Más"; }
   $("vMore").addEventListener("click", function(e){
     if (!masSub) return;
-    if (e.target.closest("[data-rb], .chip[data-b], [data-cb]")) volverA = { sub: masSub === "memoP" ? "memo" : masSub, opt: masSub === "resumen" ? rsCur : undefined, top: $("main").scrollTop };
+    if (e.target.closest("[data-rb], .chip[data-b], [data-cb], [data-msn]")) volverA = { sub: masSub === "memoP" ? "memo" : masSub, opt: masSub === "resumen" ? rsCur : undefined, top: $("main").scrollTop };
   }, true);
   function volverHtml(){ return volverA ? '<button type="button" class="volver" data-volver>‹ Volver ' + esc(volverTitulo(volverA)) + '</button>' : ""; }
   function volver(){ var v = volverA; volverA = null; if (!v) return false; tab("vMore"); renderMore(v.sub, v.opt); setTimeout(function(){ $("main").scrollTop = v.top || 0; }, 30); return true; }
