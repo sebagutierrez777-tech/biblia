@@ -4717,7 +4717,6 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var cj = [s.res, s.llamado, s.orar].filter(Boolean); if (cj.length) h += '<div class="bx c4"><span class="lab">CONCLUSIÓN</span><div>' + cj.map(function(x){ return '<p>' + pf(x) + '</p>'; }).join('') + '</div></div>';
     var ext = predDocPDF(s) + (apoyo || "");
     if (ext) h += bxs("+", "Para profundizar", "mirada doctrinal y apoyo", "c5") + ext;
-    h += '<div class="notas"><span class="lab">MIS NOTAS</span><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
     var iA = h.length;
     h += '<div class="bxs kw c5"><b>A</b><span>Anexo · Clase para enseñar</span><em>' + (+e.min || 45) + ' minutos</em><i></i></div>';
     h += '<div class="fila"><span class="lab">OBJETIVO</span><p>' + esc(e.obj) + '</p></div><div class="fila ult"><span class="lab">PARA EMPEZAR</span><p>' + esc(e.ini) + '</p></div>';
