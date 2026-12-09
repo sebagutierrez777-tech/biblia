@@ -4086,12 +4086,29 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function predKey(){ return PR.b + ":" + PR.P.d[0] + ":" + PR.P.d[1]; }
   function predOv(){ var M = store.get("predMis", {}); return M && M[predKey()] || null; }
   function predPte(pts){ var nm = (pts || []).map(function(p){ return "«" + p[0] + "»"; }); if (!nm.length) return ""; var l = nm.length > 1 ? nm.slice(0, -1).join(", ") + " y " + nm[nm.length - 1] : nm[0]; return "Para llegar a esa verdad, miraremos el texto en " + nm.length + (nm.length > 1 ? " partes: " : " parte: ") + l + "."; }
+  // Versículo clave escrito a mano ("7", "4:7" o "2 Timoteo 4:7"): busca su texto en la Reina-Valera 1960
+  function predClave(txt, orig){
+    try {
+      txt = String(txt || "").trim(); if (!txt) return null;
+      var base = parseRef(String(orig || "")), r = parseRef(txt), b, c, v1, v2, m;
+      if (r && r.v != null){ b = r.b; c = r.c; v1 = r.v; m = /[-–]\s*(\d{1,3})\s*$/.exec(txt); v2 = m ? +m[1] - 1 : v1; }
+      else {
+        b = base ? base.b : PR.b; m = /^(?:(\d{1,3})\s*[:.,]\s*)?(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/.exec(txt); if (!m) return null;
+        c = m[1] ? +m[1] - 1 : (base ? base.c : PR.P.d[0] - 1); v1 = +m[2] - 1; v2 = m[3] ? +m[3] - 1 : v1;
+      }
+      if (b == null || c < 0 || c >= META.books[b][1].length || v1 < 0 || v2 < v1 || v2 >= META.books[b][1][c]) return null;
+      var vb = bookData("rvr1960", b); if (!vb) return null;
+      var tx = []; for (var i = v1; i <= v2; i++) tx.push(String(vb[c][i] || "").replace(/\n/g, " "));
+      return { t: tx.join(" ").trim(), ref: refText(b, c, v1) + (v2 > v1 ? "-" + (v2 + 1) : "") };
+    } catch (er){ return null; }
+  }
   function predEf(s){
     var o = predOv(), r = {}, k; for (k in s) r[k] = s[k];
     if (o){
       ["t", "texto", "clave", "idea", "prop", "intro", "ctx", "pte", "ilus", "apl", "res", "llamado", "orar", "autor", "tipo", "sub"].forEach(function(f){ if (o[f] != null) r[f] = o[f]; });
       if (o.ens) r.ens = Object.assign({}, s.ens || {}, o.ens); if (o.exe){ if (o.exe.palabra != null) r.palabra = o.exe.palabra; if (o.exe.trad != null) r.trad = o.exe.trad; r.fo = o.exe; }
-      if (o.pts && o.pts.length) r.pts = o.pts; if (o.clave != null && o.clave !== s.clave) r.cita = "";
+      if (o.pts && o.pts.length) r.pts = o.pts;
+      if (o.clave != null && o.clave !== s.clave){ r.cita = ""; var rc = predClave(o.clave, s.clave); if (rc){ r.cita = "«" + rc.t + "»"; r.clave = rc.ref; } }
     }
     var e = s.ens || {};
     if (r.prop == null) r.prop = e.obj ? String(e.obj).replace(/^Que el grupo/, "Que cada oyente") : "";
