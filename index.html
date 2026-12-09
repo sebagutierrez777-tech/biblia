@@ -4091,7 +4091,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function predRefs(a){ return (a || []).map(function(r){ return esc(r); }).join(" · "); }
   function predKey(){ return PR.b + ":" + PR.P.d[0] + ":" + PR.P.d[1] + (PR.cp ? "#" + PR.cp : ""); }
   function predOv(){ var M = store.get("predMis", {}); return M && M[predKey()] || null; }
-  function predPte(pts){ var nm = (pts || []).map(function(p){ return "«" + p[0] + "»"; }); if (!nm.length) return ""; var l = nm.length > 1 ? nm.slice(0, -1).join(", ") + " y " + nm[nm.length - 1] : nm[0]; return "Para llegar a esa verdad, miraremos el texto en " + nm.length + (nm.length > 1 ? " partes: " : " parte: ") + l + "."; }
+  function predPte(pts){ var nm = (pts || []).map(function(p){ return "«" + psin(p[0]) + "»"; }); if (!nm.length) return ""; var l = nm.length > 1 ? nm.slice(0, -1).join(", ") + " y " + nm[nm.length - 1] : nm[0]; return "Para llegar a esa verdad, miraremos el texto en " + nm.length + (nm.length > 1 ? " partes: " : " parte: ") + l + "."; }
   // Versículo clave escrito a mano ("7", "4:7" o "2 Timoteo 4:7"): busca su texto en la Reina-Valera 1960
   function predClave(txt, orig){
     try {
@@ -4178,10 +4178,10 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function predFicha(b, s){ var f = (PRED[b] || {}).ficha, o = s && s.fo; if (!f && !o) return null; var r = {}, k; for (k in (f || {})) r[k] = f[k]; if (o) ["autor", "fecha", "genero", "prop", "estr"].forEach(function(c){ if (o[c] != null) r[c] = o[c]; }); return r; }
   var PRES = { i: 0, L: [], fs: 0, wl: null };
   function presSlides(s){
-    var L = [{ k: "Sermón", t: s.t, b: "Texto: " + s.texto + (s.clave ? " · Clave: " + s.clave : "") + (s.autor ? "\n" + s.autor : "") }];
+    var L = [{ k: "Sermón", t: psin(s.t), b: "Texto: " + s.texto + (s.clave ? " · Clave: " + s.clave : "") + (s.autor ? "\n" + s.autor : "") }];
     if (s.idea) L.push({ k: "Tema", b: s.idea }); var tp = predTipoTxt(s), ap = [s.prop, tp ? "Tipo: " + tp : ""].filter(Boolean).join("\n"); if (ap) L.push({ k: "Área / propósito", b: ap });
     if (s.ctx) L.push({ k: "Contexto del pasaje", b: s.ctx }); var ib = s.intro || ""; if (ib) L.push({ k: "Introducción", b: ib });
-    s.pts.forEach(function(p, i){ L.push({ k: "Punto " + (i + 1), t: p[0], r: p[1], b: String(p[2] || "").split(/\s+(?=[a-f]\.\s)/).join("\n"), a: p[3] && p[3].length ? "Textos secundarios: " + p[3].join(" · ") : "" }); });
+    s.pts.forEach(function(p, i){ L.push({ k: "Punto " + (i + 1), t: psin(p[0]), r: p[1], b: String(p[2] || "").split(/\s+(?=[a-f]\.\s)/).join("\n"), a: p[3] && p[3].length ? "Textos secundarios: " + p[3].join(" · ") : "" }); });
     if (s.apl) L.push({ k: "Aplicación práctica", b: s.apl });
     var cb = [s.res, s.llamado, s.orar].filter(Boolean).join("\n\n"); if (cb) L.push({ k: "Conclusión", b: cb });
     L.forEach(function(x){ ["t", "b", "a", "k"].forEach(function(c){ if (x[c]) x[c] = psin(x[c]); }); });
@@ -4397,13 +4397,13 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function predSer(s){
     s = predEf(s);
     function fl(l, t){ return t ? (/\n/.test(String(t)) ? '<p><b>' + l + '.</b></p>' + pfb(t) : '<p><b>' + l + '.</b> ' + pf(t) + '</p>') : ""; }
-    var h = predBarra(s) + '<div class="pr-card pr-hd"><p class="pr-lab">' + (predOv() ? "Tu sermón" : "Sermón listo") + '</p><h3 class="pr-h">' + esc(s.t) + '</h3><p class="pr-sub">Texto: ' + esc(s.texto) + (s.clave ? " · Versículo clave: " + esc(s.clave) : "") + (s.autor ? " · " + esc(s.autor) : "") + '</p></div>';
+    var h = predBarra(s) + '<div class="pr-card pr-hd"><p class="pr-lab">' + (predOv() ? "Tu sermón" : "Sermón listo") + '</p><h3 class="pr-h">' + pf(s.t) + '</h3><p class="pr-sub">Texto: ' + esc(s.texto) + (s.clave ? " · Versículo clave: " + esc(s.clave) : "") + (s.autor ? " · " + esc(s.autor) : "") + '</p></div>';
     h += predSecCab("•", "Base del bosquejo", "c1") + '<div class="pr-card pr-sc c1">' + fl("Título", s.t) + fl("Texto bíblico", s.texto + (s.clave ? " (clave: " + s.clave + ")" : "")) + fl("Tema", s.idea) + fl("Área / propósito", s.prop) + fl("Tipo", predTipoTxt(s)) + '</div>';
     function pl(t){ return t ? pfb(t) : ""; }
     h += predSecCab(1, "Contexto del pasaje", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.ctx) + '</div>';
     h += predSecCab(2, "Introducción", "c2") + '<div class="pr-card pr-sc c2">' + pl(s.intro) + '</div>';
     h += predSecCab(3, "Desarrollo", "c3") + '<div class="pr-card pr-sc c3">';
-    s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + esc(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span></p><div class="pr-subs">' + predSubs(p[2]) + '</div>' + (p[3] && p[3].length ? '<p><span class="pr-ap">Textos secundarios: ' + predRefs(p[3]) + '.</span></p>' : ""); });
+    s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + pf(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span></p><div class="pr-subs">' + predSubs(p[2]) + '</div>' + (p[3] && p[3].length ? '<p><span class="pr-ap">Textos secundarios: ' + predRefs(p[3]) + '.</span></p>' : ""); });
     h += fl("Aplicación práctica", s.apl) + '</div>';
     h += predSecCab(4, "Conclusión", "c4") + '<div class="pr-card pr-sc c4">' + pl(s.res) + pl(s.llamado) + pl(s.orar) + '</div>';
     h += predDocHtml(s);
@@ -4475,7 +4475,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       deslizar(el, predPaso);
       el.addEventListener("click", function(e){
         var t;
-        if (e.target.closest("[data-pdup]")){ var nk = misDup(predKey(), predEf(PR.s).t || "Sermón"); if (nk){ PR.cp = nk.split("#")[1]; PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Copia creada. Ahora trabajas en la copia; el original sigue en Mis sermones."); } return; }
+        if (e.target.closest("[data-pdup]")){ var nk = misDup(predKey(), psin(predEf(PR.s).t) || "Sermón"); if (nk){ PR.cp = nk.split("#")[1]; PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Copia creada. Ahora trabajas en la copia; el original sigue en Mis sermones."); } return; }
         if (e.target.closest("[data-pedit]")){ PR.edit = true; predPintar(); $("predBody").scrollTop = 0; return; }
         if (e.target.closest("[data-pedT]")){ PR.editT = true; predPintar(); $("predBody").scrollTop = 0; return; }
         if (e.target.closest("[data-pedTok]")){ predGuardarT(); PR.editT = false; predPintar(); $("predBody").scrollTop = 0; toast("Tus cambios quedaron guardados"); return; }
@@ -4483,7 +4483,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         if (e.target.closest("[data-ppres]")){ presAbrir(); return; }
         if (e.target.closest("[data-pexp]")){ presExpMenu(); return; }
         if ((t = e.target.closest("[data-parea]"))){ var fa = $("predBody").querySelector('[data-ed="prop"]'); if (fa){ fa.value = t.dataset.parea; fa.dispatchEvent(new Event("input", { bubbles: true })); } return; }
-        if (e.target.closest("[data-pneg],[data-pfmt],[data-palg],[data-plst]")){ var ae = document.activeElement; if (ae && ae.tagName === "INPUT" && ae.closest && ae.closest("#predBody")){ toast("Este cuadro es corto y no lleva formato. Úsalo en los cuadros grandes (contexto, introducción, puntos, aplicación)."); return; } }
+        if (e.target.closest("[data-pneg],[data-pfmt],[data-palg],[data-plst]")){ var ae = document.activeElement; if (ae && ae.tagName === "INPUT" && ae.closest && ae.closest("#predBody")){ var okI = ae.dataset.ed === "t" || ae.dataset.pf === "0"; if (!okI){ toast("Esta casilla es una referencia o un nombre y no lleva formato. Úsalo en los títulos y en los cuadros grandes."); return; } if (e.target.closest("[data-plst],[data-palg]")){ toast("En un título no hay listas ni alineación. Solo negrita, cursiva y subrayado."); return; } } }
         if (e.target.closest("[data-pneg]")){ predNegrita(); return; }
         if ((t = e.target.closest("[data-pfmt]"))){ predNegrita(t.dataset.pfmt); return; }
         if ((t = e.target.closest("[data-palg]"))){ predAlinear(t.dataset.palg); return; }
@@ -4518,7 +4518,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     predPintar(); bd.scrollTop = 0;
   }
   var NEG = null;
-  document.addEventListener("selectionchange", function(){ var a = document.activeElement; if (a && a.tagName === "TEXTAREA" && a.closest && a.closest("#predBody") && a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; });
+  document.addEventListener("selectionchange", function(){ var a = document.activeElement; if (negOk(a) && a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; });
   // Columna de formato: si se abre el teclado, pasa a fila pegada justo encima de él
   var FLH = 0;
   function flPos(){
@@ -4533,10 +4533,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   document.addEventListener("focusin", function(){ setTimeout(flPos, 350); });
   document.addEventListener("focusout", function(){ setTimeout(flPos, 350); });
   var NEGTA = null;
-  function negCap(e){ var a = e.target; if (a && a.tagName === "TEXTAREA" && a.closest && a.closest("#predBody")){ NEGTA = a; if (a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; } }
+  function negOk(a){ return !!(a && a.closest && a.closest("#predBody") && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && (a.dataset.ed === "t" || a.dataset.pf === "0")))); }
+  function negCap(e){ var a = e.target; if (negOk(a)){ NEGTA = a; if (a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; } }
   ["focusin", "select", "mouseup", "keyup", "touchend", "pointerup"].forEach(function(t){ document.addEventListener(t, negCap, true); });
   document.addEventListener("mousedown", function(e){ if (e.target.closest && e.target.closest("[data-pneg],[data-pfmt],[data-plst],[data-palg]")){ e.preventDefault(); if (NEGTA && document.body.contains(NEGTA) && NEGTA.selectionStart !== NEGTA.selectionEnd) NEG = { el: NEGTA, a: NEGTA.selectionStart, b: NEGTA.selectionEnd }; } }, true);
-  document.addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && /^[biu]$/.test(String(e.key).toLowerCase()) && e.target && e.target.tagName === "TEXTAREA" && e.target.closest && e.target.closest("#predBody")){ e.preventDefault(); NEG = { el: e.target, a: e.target.selectionStart, b: e.target.selectionEnd }; var kk = String(e.key).toLowerCase(); if (NEG.a !== NEG.b) predNegrita(kk === "i" ? "*" : kk === "u" ? "__" : "**"); else toast("Primero selecciona la palabra o frase"); } }, true);
+  document.addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && /^[biu]$/.test(String(e.key).toLowerCase()) && negOk(e.target)){ e.preventDefault(); NEG = { el: e.target, a: e.target.selectionStart, b: e.target.selectionEnd }; var kk = String(e.key).toLowerCase(); if (NEG.a !== NEG.b) predNegrita(kk === "i" ? "*" : kk === "u" ? "__" : "**"); else toast("Primero selecciona la palabra o frase"); } }, true);
   function predNegrita(mk){
     mk = mk || "**"; var ml = mk.length;
     var q = NEG; if ((!q || !document.body.contains(q.el)) && NEGTA && document.body.contains(NEGTA) && NEGTA.selectionStart !== NEGTA.selectionEnd) q = { el: NEGTA, a: NEGTA.selectionStart, b: NEGTA.selectionEnd }; if (!q || !document.body.contains(q.el)){ toast("Primero selecciona la palabra o frase"); return; }
@@ -4814,7 +4815,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var pts = s.pts || [], prop = s.prop, ctx = s.ctx, puente = s.pte;
     function bxs(n, t, sub, c){ return '<div class="bxs kw ' + c + '"><b>' + n + '</b><span>' + t + '</span><em>' + sub + '</em><i></i></div>'; }
     function bx(l, txt, c, x){ return txt ? '<div class="bx ' + c + '"><span class="lab">' + l + '</span><div>' + pfb(txt) + (x || "") + '</div></div>' : ""; }
-    h += '<div class="banda"><div class="k">SERMÓN</div><h1>' + esc(s.t) + '</h1>' + (s.autor ? '<div class="pred">Predicador: ' + esc(s.autor) + '</div>' : "") + '<div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span>' + '</div></div>';
+    h += '<div class="banda"><div class="k">SERMÓN</div><h1>' + pf(s.t) + '</h1>' + (s.autor ? '<div class="pred">Predicador: ' + esc(s.autor) + '</div>' : "") + '<div class="chips"><span>Texto: ' + esc(s.texto) + '</span>' + (s.clave ? '<span>Versículo clave: ' + esc(s.clave) + '</span>' : "") + '<span>Reina-Valera 1960</span>' + '</div></div>';
     if (cita) h += '<div class="cita">' + esc(cita) + '<small>' + esc(citaRef.toUpperCase()) + '</small></div>';
     var irw = function(k, v){ return v ? '<div class="ir"><span class="lab">' + k + '</span><span class="iv">' + v + '</span></div>' : ""; };
     h += '<div class="idea">' + irw("TEMA", pf(s.idea)) + irw("ÁREA / PROPÓSITO", prop ? esc(prop) : "") + irw("TIPO", predTipoTxt(s) ? esc(predTipoTxt(s)) : "") + '</div>';
@@ -4823,7 +4824,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += bxs(2, "Introducción", "para abrir el mensaje", "c2");
     h += bx("INTRODUCCIÓN", s.intro, "c2");
     h += bxs(3, "Desarrollo", pts.length + (pts.length === 1 ? " punto principal" : " puntos principales"), "c3");
-    pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span>' + predSubs(p[2]) + (p[3] && p[3].length ? '<div class="ap">Textos secundarios: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
+    pts.forEach(function(p, i){ h += '<div class="bxp c3"><span class="n">' + (i + 1) + '</span><div><h3>' + pf(p[0]) + '<em>' + esc(p[1]) + '</em></h3><span class="lab">SUBPUNTOS</span>' + predSubs(p[2]) + (p[3] && p[3].length ? '<div class="ap">Textos secundarios: ' + predRefs(p[3]) + '</div>' : "") + '</div></div>'; });
     h += bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
     h += bxs(4, "Conclusión", "", "c4");
     var cj = [s.res, s.llamado, s.orar].filter(Boolean); if (cj.length) h += '<div class="bx c4"><span class="lab">CONCLUSIÓN</span><div>' + cj.map(function(x){ return pfb(x); }).join('') + '</div></div>';
@@ -4844,7 +4845,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (s.palabra) h += '<div class="nota"><span class="lab">ESTUDIO DE UNA PALABRA EN TODA LA BIBLIA</span>' + esc(s.palabra) + '</div>';
     if (s.trad) h += '<div class="nota"><span class="lab">NOTA DE TRADUCCIÓN</span>' + esc(s.trad) + '</div>';
     var iC = h.length, cie = '<div class="cierre">Bosquejo según el formato homilético · Biblia Multiversión</div>';
-    var ban = function(t){ return '<div class="banda"><div class="k">' + t + '</div><h1>' + esc(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span><span>Reina-Valera 1960</span></div></div>'; };
+    var ban = function(t){ return '<div class="banda"><div class="k">' + t + '</div><h1>' + pf(s.t) + '</h1><div class="chips"><span>Texto: ' + esc(s.texto) + '</span><span>Reina-Valera 1960</span></div></div>'; };
     var nom = "predica-", all = que.length === 3, h0 = h;
     if (!all){
       var ST = que.indexOf("sermon") >= 0, ET = que.indexOf("ensenanza") >= 0, XT = que.indexOf("exegesis") >= 0, tt = ST ? "SERMÓN" : ET ? "ENSEÑANZA" : "EXÉGESIS";
@@ -4853,7 +4854,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       if (XT) h += h0.slice(iB, iC).replace(/<div class="bxs kw c5"><b>B<\/b><span>Anexo · Exégesis del pasaje<\/span>/, '<div class="bxs kw c5"><b>•</b><span>Exégesis del pasaje</span>');
       h += cie; nom = (ST ? "sermon-" : "") + (ET ? "ensenanza-" : "") + (XT ? "exegesis-" : "");
     } else h += cie;
-    docPDF(h, nom + norm(ref).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), btn, { cab: [s.t, ref], pie: "Biblia Multiversión · Prepara tu prédica" });
+    docPDF(h, nom + norm(ref).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), btn, { cab: [psin(s.t), ref], pie: "Biblia Multiversión · Prepara tu prédica" });
   }
   /* ---------- Premios: medallas, trofeos, diamantes y paloma dorada ---------- */
   function hoyStr(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -6367,7 +6368,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       ks.forEach(function(k){
         var o = M[k], a = k.split("#")[0].split(":").map(Number), b = a[0], ref = (META.books[b] ? META.books[b][0] : "") + " " + a[1] + ":" + a[2], f = o.ts ? new Date(o.ts).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "";
         var ed = [o.t || o.idea || o.pts ? "Sermón" : "", o.ens ? "Enseñanza" : "", o.exe ? "Exégesis" : ""].filter(Boolean).join(" · ");
-        h += '<div class="ms-c"><button type="button" class="ms-o" data-msk="' + esc(k) + '"><b>' + esc(o.t || ref) + '</b><small>' + esc(ref) + (f ? " · " + esc(f) : "") + (o.autor ? " · " + esc(o.autor) : "") + '</small><small>Editado: ' + esc(ed || "Sermón") + '</small></button><button type="button" class="ms-x ms-y" data-msr="' + esc(k) + '" aria-label="Cambiar el nombre" title="Cambiar el nombre del sermón">✎</button><button type="button" class="ms-x ms-y" data-msc="' + esc(k) + '" aria-label="Duplicar este sermón" title="Duplicar este sermón (queda una copia para borrador)">⧉</button><button type="button" class="ms-x" data-msd="' + esc(k) + '" aria-label="Borrar este sermón" title="Borrar este sermón">✕</button></div>';
+        h += '<div class="ms-c"><button type="button" class="ms-o" data-msk="' + esc(k) + '"><b>' + esc(psin(o.t) || ref) + '</b><small>' + esc(ref) + (f ? " · " + esc(f) : "") + (o.autor ? " · " + esc(o.autor) : "") + '</small><small>Editado: ' + esc(ed || "Sermón") + '</small></button><button type="button" class="ms-x ms-y" data-msr="' + esc(k) + '" aria-label="Cambiar el nombre" title="Cambiar el nombre del sermón">✎</button><button type="button" class="ms-x ms-y" data-msc="' + esc(k) + '" aria-label="Duplicar este sermón" title="Duplicar este sermón (queda una copia para borrador)">⧉</button><button type="button" class="ms-x" data-msd="' + esc(k) + '" aria-label="Borrar este sermón" title="Borrar este sermón">✕</button></div>';
       });
       h += '</div>';
     }
@@ -6397,8 +6398,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   $("vMore").addEventListener("click", function(e){
     var n = e.target.closest("[data-msn]"); if (n){ var q = n.dataset.msn.split(".").map(Number); go(q[0], q[1], q[2]); return; }
     var o = e.target.closest("[data-msk]"); if (o){ misAbrir(o.dataset.msk); return; }
-    var cd = e.target.closest("[data-msc]"); if (cd){ var Mc = store.get("predMis", {}) || {}, kc = cd.dataset.msc, oc = Mc[kc] || {}, ac = kc.split("#")[0].split(":").map(Number); misDup(kc, oc.t || ((META.books[ac[0]] ? META.books[ac[0]][0] : "") + " " + ac[1] + ":" + ac[2])); renderMis(); toast("Copia creada"); return; }
-    var rn = e.target.closest("[data-msr]"); if (rn){ var Mr = store.get("predMis", {}) || {}, kr = rn.dataset.msr, orr = Mr[kr]; if (orr){ var nn = prompt("Nombre del sermón:", orr.t || ""); if (nn != null){ nn = nn.trim(); if (nn){ orr.t = nn; orr.ts = Date.now(); store.set("predMis", Mr); renderMis(); toast("Nombre cambiado"); } } } return; }
+    var cd = e.target.closest("[data-msc]"); if (cd){ var Mc = store.get("predMis", {}) || {}, kc = cd.dataset.msc, oc = Mc[kc] || {}, ac = kc.split("#")[0].split(":").map(Number); misDup(kc, psin(oc.t) || ((META.books[ac[0]] ? META.books[ac[0]][0] : "") + " " + ac[1] + ":" + ac[2])); renderMis(); toast("Copia creada"); return; }
+    var rn = e.target.closest("[data-msr]"); if (rn){ var Mr = store.get("predMis", {}) || {}, kr = rn.dataset.msr, orr = Mr[kr]; if (orr){ var nn = prompt("Nombre del sermón:", psin(orr.t) || ""); if (nn != null){ nn = nn.trim(); if (nn){ orr.t = nn; orr.ts = Date.now(); store.set("predMis", Mr); renderMis(); toast("Nombre cambiado"); } } } return; }
     var d = e.target.closest("[data-msd]"); if (d && confirm("¿Borrar este sermón guardado? No se puede deshacer.")){ misBorrarDatos(d.dataset.msd); renderMis(); }
   });
   var masSub = null;
