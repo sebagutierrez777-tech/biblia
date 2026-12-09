@@ -1312,7 +1312,6 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .pr-gu summary{cursor:pointer;padding:2px 0}.pr-gu .pr-ol{margin:8px 0 0;padding-left:20px}.pr-gu li{margin:6px 0}
 #vMore:has(.jg-niv){touch-action:pan-y}
 @media (hover:none),(pointer:coarse){[data-msc],.pr-ac2{display:none!important}}
-.pred-b.pr-fl{padding-right:58px}.pred-b.pr-fl .pr-neg{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:30;flex-direction:column;flex-wrap:nowrap;gap:5px;margin:0;padding:6px;border-radius:14px;max-height:80vh;overflow:auto}.pred-b.pr-fl .pr-neg button{min-width:38px;width:38px;padding:7px 0}
 </style>
 <style>
 /* Presentación y bienvenida */
@@ -4135,7 +4134,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   }
   function predSecCab(n, t, c){ return '<div class="bxs ' + c + '"><b>' + n + '</b><span>' + t + '</span><i></i></div>'; }
   function predSerEdit(s0){
-    var s = predEf(s0), h = '<div class="pr-card pr-ed"><p class="pr-lab">Editando tu sermón</p><p class="note">Cambia lo que quieras: se guarda solo, en este teléfono. Después puedes presentarlo o sacar el PDF con tu versión. Selecciona el texto y toca N, K o S. Las flechas alinean el párrafo. Para listas, toca dentro del texto y elige la lista. Cada línea nueva es un párrafo aparte.</p><div class="pr-neg"><button type="button" data-pneg title="Negrita (Ctrl+B)"><b>N</b></button><button type="button" data-pfmt="*" title="Cursiva (Ctrl+I)"><i>K</i></button><button type="button" data-pfmt="__" title="Subrayado (Ctrl+U)"><u>S</u></button><button type="button" data-plst="ul" title="Lista con viñetas">• ≡</button><button type="button" data-plst="ol" title="Lista numerada">1. ≡</button><button type="button" data-palg="" title="Alinear a la izquierda">⇤</button><button type="button" data-palg="c" title="Centrar">↔</button><button type="button" data-palg="j" title="Justificar">☰</button><button type="button" data-palg="d" title="Alinear a la derecha">⇥</button></div>'
+    var s = predEf(s0), h = '<div class="pr-card pr-ed"><p class="pr-lab">Editando tu sermón</p><p class="note">Cambia lo que quieras: se guarda solo, en este teléfono. Después puedes presentarlo o sacar el PDF con tu versión.</p><div class="pr-neg"><button type="button" data-pneg title="Negrita (Ctrl+B)"><b>N</b></button><button type="button" data-pfmt="*" title="Cursiva (Ctrl+I)"><i>K</i></button><button type="button" data-pfmt="__" title="Subrayado (Ctrl+U)"><u>S</u></button><button type="button" data-plst="ul" title="Lista con viñetas">• ≡</button><button type="button" data-plst="ol" title="Lista numerada">1. ≡</button><button type="button" data-palg="" title="Alinear a la izquierda">⇤</button><button type="button" data-palg="c" title="Centrar">↔</button><button type="button" data-palg="j" title="Justificar">☰</button><button type="button" data-palg="d" title="Alinear a la derecha">⇥</button><span>Selecciona el texto y toca N, K o S. Las flechas alinean el párrafo. Para listas, toca dentro del texto y elige la lista. Cada línea nueva es un párrafo aparte.</span></div>'
       + edI("Predicador", "autor", s.autor, 0, "Quien predica. Ej.: Ps. Jorge Pacheco. Se usa en todos tus sermones.") + '</div>';
     h += predSecCab("•", "Base del bosquejo", "c1") + '<div class="pr-card pr-ed c1">'
       + edI("Título", "t", s.t, 0, "Una frase breve, clara y atractiva que refleje el mensaje sin forzarlo.")
@@ -4609,7 +4608,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (k = i - 1; k >= 0; k--) if (predDe(b, per[k])){ ant = per[k]; break; }
     for (k = i + 1; k < per.length; k++) if (predDe(b, per[k])){ sig = per[k]; break; }
     h += '<div class="chap-nav pr-nav"><button type="button" data-ppas="-1"' + (ant ? "" : " disabled") + '><small>Pasaje anterior</small>' + (ant ? "‹ " + esc(META.books[b][0] + " " + ant.d[0] + ":" + ant.d[1]) : "") + '</button><button type="button" data-ppas="1"' + (sig ? "" : " disabled") + '><small>Siguiente pasaje</small>' + (sig ? esc(META.books[b][0] + " " + sig.d[0] + ":" + sig.d[1]) + " ›" : "") + '</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de pasaje.</p>';
-    $("predBody").classList.toggle("pr-fl", h.indexOf('class="pr-neg"') >= 0); $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke y en el manual de homilética de «La Biblia para la predicación» (SBU). Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
+    $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke y en el manual de homilética de «La Biblia para la predicación» (SBU). Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
   }
 
   /* PDF de varias páginas a partir de HTML (sermón, clase, exégesis y otros estudios) */
