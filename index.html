@@ -6350,7 +6350,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       ks.forEach(function(k){
         var o = M[k], a = k.split("#")[0].split(":").map(Number), b = a[0], ref = (META.books[b] ? META.books[b][0] : "") + " " + a[1] + ":" + a[2], f = o.ts ? new Date(o.ts).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "";
         var ed = [o.t || o.idea || o.pts ? "Sermón" : "", o.ens ? "Enseñanza" : "", o.exe ? "Exégesis" : ""].filter(Boolean).join(" · ");
-        h += '<div class="ms-c"><button type="button" class="ms-o" data-msk="' + esc(k) + '"><b>' + esc(o.t || ref) + '</b><small>' + esc(ref) + (f ? " · " + esc(f) : "") + (o.autor ? " · " + esc(o.autor) : "") + '</small><small>Editado: ' + esc(ed || "Sermón") + '</small></button><button type="button" class="ms-x ms-y" data-msr="' + esc(k) + '" aria-label="Cambiar el nombre">✎</button><button type="button" class="ms-x ms-y" data-msc="' + esc(k) + '" aria-label="Duplicar este sermón">⧉</button><button type="button" class="ms-x" data-msd="' + esc(k) + '" aria-label="Borrar este sermón">✕</button></div>';
+        h += '<div class="ms-c"><button type="button" class="ms-o" data-msk="' + esc(k) + '"><b>' + esc(o.t || ref) + '</b><small>' + esc(ref) + (f ? " · " + esc(f) : "") + (o.autor ? " · " + esc(o.autor) : "") + '</small><small>Editado: ' + esc(ed || "Sermón") + '</small></button><button type="button" class="ms-x ms-y" data-msr="' + esc(k) + '" aria-label="Cambiar el nombre" title="Cambiar el nombre del sermón">✎</button><button type="button" class="ms-x ms-y" data-msc="' + esc(k) + '" aria-label="Duplicar este sermón" title="Duplicar este sermón (queda una copia para borrador)">⧉</button><button type="button" class="ms-x" data-msd="' + esc(k) + '" aria-label="Borrar este sermón" title="Borrar este sermón">✕</button></div>';
       });
       h += '</div>';
     }
@@ -8155,5 +8155,6 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   });
 })();
 </script>
+<script>document.addEventListener("mouseover",function(e){var b=e.target.closest&&e.target.closest("button[aria-label],a[aria-label]");if(b&&!b.title)b.title=b.getAttribute("aria-label");});</script>
 </body>
 </html>
