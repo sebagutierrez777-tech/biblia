@@ -1313,6 +1313,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 #vMore:has(.jg-niv){touch-action:pan-y}
 @media (hover:none),(pointer:coarse){[data-msc],.pr-ac2{display:none!important}}
 .pred-b.pr-fl{padding-right:58px}.pred-b.pr-fl .pr-neg{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:30;flex-direction:column;flex-wrap:nowrap;gap:5px;margin:0;padding:6px;border-radius:14px;max-height:80vh;overflow:auto}.pred-b.pr-fl .pr-neg button{min-width:38px;width:38px;padding:7px 0}
+.pred-b.pr-fl.kb{padding-right:16px}.pred-b.pr-fl.kb .pr-neg{right:auto;transform:none;flex-direction:row;gap:4px;padding:4px 6px;max-height:none;overflow-x:auto;overflow-y:hidden;justify-content:center}.pred-b.pr-fl.kb .pr-neg button{min-width:0;width:32px;height:36px;padding:0;flex:none}
 </style>
 <style>
 /* Presentación y bienvenida */
@@ -4482,6 +4483,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         if (e.target.closest("[data-ppres]")){ presAbrir(); return; }
         if (e.target.closest("[data-pexp]")){ presExpMenu(); return; }
         if ((t = e.target.closest("[data-parea]"))){ var fa = $("predBody").querySelector('[data-ed="prop"]'); if (fa){ fa.value = t.dataset.parea; fa.dispatchEvent(new Event("input", { bubbles: true })); } return; }
+        if (e.target.closest("[data-pneg],[data-pfmt],[data-palg],[data-plst]")){ var ae = document.activeElement; if (ae && ae.tagName === "INPUT" && ae.closest && ae.closest("#predBody")){ toast("Este cuadro es corto y no lleva formato. Úsalo en los cuadros grandes (contexto, introducción, puntos, aplicación)."); return; } }
         if (e.target.closest("[data-pneg]")){ predNegrita(); return; }
         if ((t = e.target.closest("[data-pfmt]"))){ predNegrita(t.dataset.pfmt); return; }
         if ((t = e.target.closest("[data-palg]"))){ predAlinear(t.dataset.palg); return; }
@@ -4517,6 +4519,19 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   }
   var NEG = null;
   document.addEventListener("selectionchange", function(){ var a = document.activeElement; if (a && a.tagName === "TEXTAREA" && a.closest && a.closest("#predBody") && a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; });
+  // Columna de formato: si se abre el teclado, pasa a fila pegada justo encima de él
+  var FLH = 0;
+  function flPos(){
+    var bar = document.querySelector("#predBody.pr-fl .pr-neg"), pb = $("predBody"), vv = window.visualViewport; if (!bar || !vv) return;
+    FLH = Math.max(FLH, window.innerHeight, vv.height);
+    var kb = FLH - vv.height > 140;
+    pb.classList.toggle("kb", kb);
+    if (kb){ bar.style.top = Math.max(vv.offsetTop + 4, vv.offsetTop + vv.height - bar.offsetHeight - 6) + "px"; bar.style.left = (vv.offsetLeft + 6) + "px"; bar.style.width = (vv.width - 12) + "px"; }
+    else { bar.style.top = bar.style.left = bar.style.width = ""; }
+  }
+  if (window.visualViewport){ visualViewport.addEventListener("resize", flPos); visualViewport.addEventListener("scroll", flPos); window.addEventListener("orientationchange", function(){ FLH = 0; setTimeout(flPos, 400); }); }
+  document.addEventListener("focusin", function(){ setTimeout(flPos, 350); });
+  document.addEventListener("focusout", function(){ setTimeout(flPos, 350); });
   var NEGTA = null;
   function negCap(e){ var a = e.target; if (a && a.tagName === "TEXTAREA" && a.closest && a.closest("#predBody")){ NEGTA = a; if (a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; } }
   ["focusin", "select", "mouseup", "keyup", "touchend", "pointerup"].forEach(function(t){ document.addEventListener(t, negCap, true); });
@@ -4609,7 +4624,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (k = i - 1; k >= 0; k--) if (predDe(b, per[k])){ ant = per[k]; break; }
     for (k = i + 1; k < per.length; k++) if (predDe(b, per[k])){ sig = per[k]; break; }
     h += '<div class="chap-nav pr-nav"><button type="button" data-ppas="-1"' + (ant ? "" : " disabled") + '><small>Pasaje anterior</small>' + (ant ? "‹ " + esc(META.books[b][0] + " " + ant.d[0] + ":" + ant.d[1]) : "") + '</button><button type="button" data-ppas="1"' + (sig ? "" : " disabled") + '><small>Siguiente pasaje</small>' + (sig ? esc(META.books[b][0] + " " + sig.d[0] + ":" + sig.d[1]) + " ›" : "") + '</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de pasaje.</p>';
-    $("predBody").classList.toggle("pr-fl", h.indexOf('class="pr-neg"') >= 0); $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke y en el manual de homilética de «La Biblia para la predicación» (SBU). Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
+    $("predBody").classList.toggle("pr-fl", h.indexOf('class="pr-neg"') >= 0); setTimeout(flPos, 50); $("predBody").innerHTML = h + '<p class="pr-cred">Contenido propio de la Biblia Multiversión, inspirado en las notas de Juan Wesley y Adam Clarke y en el manual de homilética de «La Biblia para la predicación» (SBU). Úsalo como base y deja que el Espíritu Santo lo haga tuyo.</p>';
   }
 
   /* PDF de varias páginas a partir de HTML (sermón, clase, exégesis y otros estudios) */
