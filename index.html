@@ -4383,7 +4383,6 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     s.pts.forEach(function(p, i){ h += '<p><b>' + (i + 1) + '. ' + esc(p[0]) + '</b> <span class="pr-r">(' + esc(p[1]) + ')</span></p><div class="pr-subs">' + predSubs(p[2]) + '</div>' + (p[3] && p[3].length ? '<p><span class="pr-ap">Textos secundarios: ' + predRefs(p[3]) + '.</span></p>' : ""); });
     h += fl("Aplicación práctica", s.apl) + '</div>';
     h += predSecCab(4, "Conclusión", "c4") + '<div class="pr-card pr-sc c4">' + pl(s.res) + pl(s.llamado) + pl(s.orar) + '</div>';
-    h += predDocHtml(s);
     h += predGuia();
     return h;
   }
@@ -4417,6 +4416,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h = predBarraT() + '<div class="pr-card"><p class="pr-lab">Modo enseñanza · ' + (+e.min || 45) + ' minutos</p><p><b>Objetivo:</b> ' + esc(e.obj) + '</p><p><b>Para empezar:</b> ' + esc(e.ini) + '</p></div>';
     h += '<div class="pr-card"><p><b>Preguntas para conversar</b></p><ol class="pr-ol">'; q.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; }); h += '</ol></div>';
     h += '<div class="pr-card"><p><b>Actividad:</b> ' + esc(e.act) + '</p><p><b>Para memorizar:</b> ' + esc(e.mem) + '</p><p><b>Oración final:</b> ' + esc(e.orar) + '</p></div>';
+    h += predDocHtml(s);
     return h;
   }
   function predNotas(b, P){
@@ -4788,13 +4788,14 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += bx("APLICACIÓN PRÁCTICA", s.apl, "c3");
     h += bxs(4, "Conclusión", "", "c4");
     var cj = [s.res, s.llamado, s.orar].filter(Boolean); if (cj.length) h += '<div class="bx c4"><span class="lab">CONCLUSIÓN</span><div>' + cj.map(function(x){ return pfb(x); }).join('') + '</div></div>';
-    var ext = predDocPDF(s) + (apoyo || "");
-    if (ext) h += bxs("+", "Para profundizar", "mirada doctrinal y apoyo", "c5") + ext;
+    var ext = apoyo || "";
+    if (ext) h += bxs("+", "Para profundizar", "apoyo", "c5") + ext;
     var iA = h.length;
     h += '<div class="bxs kw c5"><b>A</b><span>Anexo · Clase para enseñar</span><em>' + (+e.min || 45) + ' minutos</em><i></i></div>';
     h += '<div class="fila"><span class="lab">OBJETIVO</span><p>' + esc(e.obj) + '</p></div><div class="fila ult"><span class="lab">PARA EMPEZAR</span><p>' + esc(e.ini) + '</p></div>';
     h += '<div class="preg"><span class="lab">PREGUNTAS PARA CONVERSAR</span><ol>' + e.q.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join("") + '</ol></div>';
     h += '<div class="fila"><span class="lab">ACTIVIDAD</span><p>' + esc(e.act) + '</p></div><div class="fila"><span class="lab">PARA MEMORIZAR</span><p>' + esc(e.mem) + '</p></div><div class="fila ult"><span class="lab">ORACIÓN FINAL</span><p>' + esc(e.orar) + '</p></div>';
+    h += predDocPDF(s);
     var f = predFicha(b, s), k = predNotas(b, P);
     var resLibro = f && (f.resumen || (INTROS && INTROS[b] && INTROS[b].resumen)) || "";
     var iB = h.length;
