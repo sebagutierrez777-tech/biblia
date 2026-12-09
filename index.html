@@ -5573,7 +5573,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   var FB = { key: "AIzaSyCxRhMfzP3l_zQKwFCrT0N5J6jrKD5eqcA", pid: "biblia-multiversion-305f2" };
   var FS = "https://firestore.googleapis.com/v1/projects/" + FB.pid + "/databases/(default)/documents";
   var RKP = store.get("rkPerfil", null), RKA = store.get("rkAuth", null), RKC = {}, RKTAB = "sem", rkBusy = false;
-  var RK_MAX = 5000;
+  var RK_MAX = 100000;
   function semId(d){ d = d ? new Date(d) : new Date(); var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + "-S" + ("0" + Math.ceil(((t - y0) / 864e5 + 1) / 7)).slice(-2); }
   function rkSem(){ var S = store.get("jSem", null), w = semId(); if (!S || S.w !== w){ S = { w: w, b: {} }; store.set("jSem", S); } return S; }
   function rkTotal(){ var n = 0; Object.keys(JSCORE).forEach(function(k){ var v = +JSCORE[k]; if (v > 0) n += v; }); return Math.min(RK_MAX, Math.round(n)); }
