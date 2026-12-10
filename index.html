@@ -6087,7 +6087,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       return Promise.all([fsReq("GET", "/grupos/" + c), fsReq("POST", "/grupos/" + c + ":runQuery", { structuredQuery: { from: [{ collectionId: "m" }], limit: 100 } }), a, fsReq("POST", "/grupos/" + c + ":runQuery", { structuredQuery: { from: [{ collectionId: "x" }], limit: 30 } }).catch(function(){ return []; }), fsReq("POST", "/grupos/" + c + ":runQuery", { structuredQuery: { from: [{ collectionId: "f" }], limit: 100 } }).catch(function(){ return []; })]);
     }).then(function(r){
       if (masSub !== "grupos") return;
-      if (!r[0]){ el.innerHTML = masHead("Grupo", "grupos") + '<p class="note">Este grupo ya no existe.</p>'; return; }
+      if (!r[0]){ el.innerHTML = masHead("Grupo", "grupos") + '<p class="note">Este grupo ya no existe. Su encargado lo eliminó.</p><div class="cm-m"><button type="button" class="btn" id="grQuitar" data-grc="' + c + '">Quitarlo de mi lista</button></div>'; return; }
       var f = fsOut(r[0].fields), nc = META.books[f.bk][1].length, M = [];
       (r[1] || []).forEach(function(x){ if (x.document){ var d = fsOut(x.document.fields); d.uid = x.document.name.split("/").pop(); M.push(d); } });
       M.sort(function(a, b){ return (b.d || 0) - (a.d || 0); });
@@ -6101,7 +6101,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       X.sort(function(a, b){ return (b.c || 0) - (a.c || 0); });
       GRX = { c: c, M: M, X: X, uid: r[2].uid, own: f.o === r[2].uid, nm: f.nm };
       h += grActividades(GRX, F);
-      h += '<div class="cm-m"><button type="button" class="btn" id="grComp" data-grc="' + c + '" data-grn="' + esc(f.nm) + '">Invitar con el código ' + c + '</button><button type="button" class="btn ghost" id="grSal" data-grc="' + c + '">Salir del grupo</button></div>';
+      h += '<div class="cm-m"><button type="button" class="btn" id="grComp" data-grc="' + c + '" data-grn="' + esc(f.nm) + '">Invitar con el código ' + c + '</button>' + (GRX.own ? '<button type="button" class="btn ghost" id="grDel" data-grc="' + c + '">Eliminar este grupo</button>' : '<button type="button" class="btn ghost" id="grSal" data-grc="' + c + '">Salir del grupo</button>') + '</div>';
       el.innerHTML = h;
     }).catch(function(er){ el.innerHTML = masHead("Grupo", "grupos") + '<p class="note">No se pudo cargar. Revisa tu conexión.</p>'; });
   }
@@ -6116,6 +6116,17 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if ((b = e.target.closest("#grMas"))) { var n = +b.dataset.grn + 1; b.disabled = true; rkToken().then(function(a){ return fsUp("/grupos/" + b.dataset.grc + "/m/" + a.uid, { n: RKP.n, l: RKP.l || "", d: n, u: Date.now() }); }).then(function(){ toast(n >= +b.dataset.grt ? "¡Terminaste el libro! 🎉" : "¡Muy bien! Capítulo " + n + " leído"); grVer(b.dataset.grc); }, function(er){ b.disabled = false; pfError(er); }); return; }
     if ((b = e.target.closest("#grLeer"))) { go(+b.dataset.grb, +b.dataset.grcap, 0); return; }
     if ((b = e.target.closest("#grComp"))) { var t = "Te invito al reto de lectura «" + b.dataset.grn + "» en Biblia Multiversión. Entra a Más → Retos de lectura en grupo → Unirme y escribe el código " + b.dataset.grc + ".\nhttps://sebagutierrez777-tech.github.io/biblia/"; if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Invitación copiada"); }); }catch(x){} } return; }
+    if ((b = e.target.closest("#grQuitar"))) { var cq = b.dataset.grc; store.set("grupos", grMios().filter(function(g){ return g.c !== cq; })); renderMore("grupos"); return; }
+    if ((b = e.target.closest("#grDel"))) {
+      if (!confirm("¿Eliminar este grupo para todos? Se borran sus retos, encuestas y avances. No se puede deshacer.")) return;
+      var cd = b.dataset.grc; b.disabled = true; b.textContent = "Eliminando…";
+      function cola(col){ return fsReq("POST", "/grupos/" + cd + ":runQuery", { structuredQuery: { from: [{ collectionId: col }], limit: 300 } }).catch(function(){ return []; }).then(function(rs){ return (rs || []).filter(function(x){ return x.document; }).map(function(x){ return x.document.name.split("/documents")[1]; }); }); }
+      rkToken().then(function(){ return Promise.all([cola("x"), cola("f"), cola("m")]); }).then(function(L){
+        var P = [].concat(L[0], L[1], L[2]);
+        return Promise.all(P.map(function(p){ return fsReq("DELETE", p).catch(function(){}); }));
+      }).then(function(){ return fsReq("DELETE", "/grupos/" + cd); }).then(function(){ store.set("grupos", grMios().filter(function(g){ return g.c !== cd; })); toast("Grupo eliminado"); renderMore("grupos"); }, function(er){ b.disabled = false; b.textContent = "Eliminar este grupo"; pfError(er); });
+      return;
+    }
     if ((b = e.target.closest("#grSal"))) { if (!confirm("¿Salir de este grupo?")) return; var c = b.dataset.grc; rkToken().then(function(a){ return fsReq("DELETE", "/grupos/" + c + "/m/" + a.uid); }).then(function(){ store.set("grupos", grMios().filter(function(g){ return g.c !== c; })); toast("Saliste del grupo"); renderMore("grupos"); }, pfError); return; }
   });
 
