@@ -2356,6 +2356,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if ((x = t.closest("[data-dicgo]"))){ e.stopPropagation(); tab("vMore"); renderMore("dic", x.dataset.dicgo); return; }
     if ((x = t.closest("[data-nv]"))){ e.stopPropagation(); var q3 = x.dataset.nv.split("."); go(+q3[0], +q3[1], +q3[2]); return; }
     if ((x = t.closest("[data-nec]"))){ e.stopPropagation(); tab("vMore"); renderMore("nec", x.dataset.nec); return; }
+    if ((x = t.closest("[data-go]"))){ e.stopPropagation(); tab("vMore"); renderMore(x.dataset.go); return; }
     if ((x = t.closest("[data-fi]"))){ e.stopPropagation(); openFicha(+x.dataset.fi); return; }
     if ((x = t.closest("[data-tmr]"))){ e.stopPropagation(); var p = x.dataset.tmr.split("."); go(+p[0], +p[1], 0); return; }
     if ((x = t.closest("[data-tms]"))){ e.stopPropagation(); tab("vMore"); renderMore("resumen", +x.dataset.tms); return; }
@@ -2382,7 +2383,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         var ok = true; for (var t=0;t<terms.length;t++){ if (!res[t].test(a[3])){ ok = false; break; } }
         if (ok) hits.push(a);
       }
-      lastHits = hits; lastTerms = terms; shown = 0; lastDef = defPanel(q); box.innerHTML = needPanel(q) + temaPanel(q);
+      lastHits = hits; lastTerms = terms; shown = 0; lastDef = defPanel(q); var pn = needPanel(q) + temaPanel(q) + appPanel(q); box.innerHTML = pn || hits.length ? pn : quizaPanel();
       var c = document.createElement("p"); c.className = "count";
       c.textContent = hits.length ? hits.length.toLocaleString("es-CL") + (hits.length === 1 ? " versículo" : " versículos") + " en " + ver(cur.v).code : "Sin resultados en " + ver(cur.v).code + ". Prueba con otra palabra o con otra versión.";
       box.appendChild(c); moreResults();
@@ -6689,18 +6690,48 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 
   /* ---------- Palabra para cada necesidad y oración ---------- */
   var NEC = null;
-  function loadNec(){ return NEC ? Promise.resolve(NEC) : getJSON("necesidades.json").then(function(j){ return NEC = j; }); }
+  var INT = null;
+  function loadNec(){ return NEC && INT ? Promise.resolve(NEC) : Promise.all([getJSON("necesidades.json"), getJSON("intenciones.json").catch(function(){ return { n: {}, a: [] }; })]).then(function(r){ INT = r[1]; return NEC = r[0]; }); }
+  var INT_STOP = " tengo tiene siento sentir estoy estas quiero necesito como muy mucho mucha poco pero porque cuando donde algo todo nada bien mal esta este esto esos estos para sobre desde hasta entre unos unas ".replace(/ +/g, " ");
+  function iToks(s){ return norm(s).replace(/[^a-z0-9ñ ]/g, " ").split(/\s+/).filter(function(w){ return w.length >= 4 && INT_STOP.indexOf(" " + w + " ") < 0; }); }
+  function iSame(a, b){ return a === b || (a.length >= 6 && b.length >= 6 && a.slice(0, 5) === b.slice(0, 5)); }
+  function iScore(nq, qt, frases, extraToks){
+    var sc = 0, vocab = (extraToks || []).slice();
+    (frases || []).forEach(function(f){ var nf = norm(f).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim(); if (nf && nq.indexOf(" " + nf + " ") >= 0) sc = Math.max(sc, 2.5 + nf.length / 200); vocab = vocab.concat(iToks(f)); });
+    var m = qt.filter(function(w){ return vocab.some(function(v){ return iSame(v, w); }); }).length;
+    if (m >= 2) sc = Math.max(sc, 1.6 + 0.2 * m); else if (m === 1) sc = Math.max(sc, qt.length === 1 ? 1.5 : 1);
+    return sc;
+  }
+  function needRank(q){
+    var nq = " " + norm(q).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim() + " ", core = nq.trim(), qt = iToks(q), R = [];
+    if (core.length < 3 || !NEC) return R;
+    NEC.n.forEach(function(t){ var sc = 0; t.k.forEach(function(k){ var x = k === core ? 3 : (k.length >= 4 && nq.indexOf(" " + k + " ") >= 0) ? 2 + k.length / 100 : (core.length >= 4 && k.indexOf(core) === 0) ? 1 : 0; if (x > sc) sc = x; });
+      var y = iScore(nq, qt, INT && INT.n && INT.n[t.id], t.k.map(norm)); if (y > sc) sc = y; if (sc >= 1.5) R.push({ t: t, sc: sc }); });
+    return R.sort(function(a, b){ return b.sc - a.sc; });
+  }
+  function appPanel(q){
+    if (!INT || !INT.a) return "";
+    var nq = " " + norm(q).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim() + " ", qt = iToks(q), R = [];
+    INT.a.forEach(function(a){ var sc = iScore(nq, qt, a.k); if (sc >= 2) R.push({ a: a, sc: sc }); });
+    R = R.sort(function(x, y){ return y.sc - x.sc; }).slice(0, 2); if (!R.length) return "";
+    return '<section class="tm"><div class="tm-l">Te llevo a…</div><div class="tm-btns">' + R.map(function(x){ return '<button type="button" class="btn" data-go="' + x.a.s + '">' + x.a.i + ' ' + esc(x.a.t) + '</button>'; }).join("") + '</div></section>';
+  }
+  function quizaPanel(){
+    if (!NEC) return "";
+    var ids = ["miedo", "consuelo", "paz", "fuerza", "perdon", "esperanza", "sanidad", "soledad"], h = '<section class="tm"><div class="tm-l">¿Qué necesitas hoy? Elige y te muestro versículos</div><div class="tm-btns">';
+    ids.forEach(function(id){ var t = NEC.n.filter(function(x){ return x.id === id; })[0]; if (t) h += '<button type="button" class="chip" data-nec="' + id + '">' + t.i + ' ' + esc(t.t) + '</button>'; });
+    return h + '</div></section>';
+  }
   function vtxt(b, c, v){ var d = DATA[cur.v]; return (d && d[b] && d[b][c - 1] && d[b][c - 1][v - 1]) || ""; }
   function necV(r){ var t = vtxt(r[0], r[1], r[2]); if (!t) return ""; return '<button type="button" class="nv" data-nv="' + r[0] + "." + (r[1] - 1) + "." + (r[2] - 1) + '"><b>' + esc(refText(r[0], r[1] - 1, r[2] - 1)) + '</b><span>' + esc(t) + '</span></button>'; }
   function needPanel(q){
     if (!NEC) return "";
-    var nq = " " + norm(q).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim() + " ", core = nq.trim(), best = null, bs = 0;
-    if (core.length < 3) return "";
-    NEC.n.forEach(function(t){ t.k.forEach(function(k){ var sc = k === core ? 3 : (k.length >= 4 && nq.indexOf(" " + k + " ") >= 0) ? 2 + k.length / 100 : (core.length >= 4 && k.indexOf(core) === 0) ? 1 : 0; if (sc > bs){ bs = sc; best = t; } }); });
-    if (!best) return "";
+    var R = needRank(q), best = R[0] && R[0].t; if (!best) return "";
     var vs = best.v.map(necV).filter(Boolean).slice(0, 4); if (!vs.length) return "";
     var h = '<section class="tm nc"><div class="tm-h"><small>Palabra para ti</small><b>' + best.i + " " + esc(best.t) + '</b></div><p class="tm-d">' + esc(best.d) + '</p>' + vs.join("");
     h += '<div class="tm-btns"><button type="button" class="btn" data-nec="' + best.id + '">Ver todos los versículos</button>' + (best.id === "oracion" ? '<button type="button" class="chip" data-nec="orar">Aprender a orar</button>' : "") + '</div>';
+    var ot = R.slice(1, 4).filter(function(x){ return x.sc >= 1.5; });
+    if (ot.length) h += '<div class="tm-l">¿O quizá necesitas…?</div><div class="tm-btns">' + ot.map(function(x){ return '<button type="button" class="chip" data-nec="' + x.t.id + '">' + x.t.i + ' ' + esc(x.t.t) + '</button>'; }).join("") + '</div>';
     return h + '</section>';
   }
   function renderNec(opt){
