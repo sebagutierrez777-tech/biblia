@@ -6193,7 +6193,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       if (ml1.length){ y1 += 30; ctx.font = "400 38px Figtree, system-ui, sans-serif"; ml1.forEach(function(l, i){ ctx.fillText(l, W / 2, y1 + i * 50); }); }
       sombra(false);
     }
-    if (DV.logo === "b" || DV.logo === "r"){ var lg = dvLogoCv(DV.logo); if (lg){ var lh2 = DV.fmt === "st" ? 190 : 140, lw2 = lg.width * lh2 / lg.height; ctx.save(); ctx.shadowColor = DV.logo === "b" ? "rgba(0,0,0,.45)" : "rgba(255,255,255,.35)"; ctx.shadowBlur = 16; ctx.drawImage(lg, (W - lw2) / 2, DV.fmt === "st" ? 110 : 60, lw2, lh2); ctx.restore(); } }
+    if (DV.logo === "b" || DV.logo === "r"){ var lg = dvLogoCv(DV.logo); if (lg){ var lh2 = DV.fmt === "st" ? 190 : 140, lw2 = lg.width * lh2 / lg.height; ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 16; ctx.drawImage(lg, (W - lw2) / 2, DV.fmt === "st" ? 110 : 60, lw2, lh2); ctx.restore(); } }
     if (fir && DV.est === 3){ ctx.textAlign = "center"; ctx.font = "600 38px Figtree, system-ui, sans-serif"; ctx.fillStyle = "#fff"; sombra(true); ctx.fillText(fir, W / 2, DV.by3 + DV.bh3 + 62); sombra(false); }
     else if (fir && DV.est !== 2){ ctx.textAlign = "center"; ctx.font = "600 36px Figtree, system-ui, sans-serif"; ctx.fillStyle = "#fff"; sombra(true); ctx.fillText(fir, W / 2, H - 120); sombra(false); }
     if (fir && DV.est === 2){ ctx.textAlign = "left"; ctx.font = "600 34px Figtree, system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillText(fir, pad, H - 90); }
