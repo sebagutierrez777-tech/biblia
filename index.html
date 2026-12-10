@@ -738,6 +738,16 @@ html.simple .act-r2{display:flex!important}
 :root:is([data-tone="noche"],[data-tone="bosque"],[data-tone="vino"],[data-tone="grafito"]) .g-win b{color:#4ade80}
 .g-bad{color:#b91c1c;font-weight:700;font-size:15px}
 .pz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}.pz-top b{font-size:16px}.pz-top span{font-size:13px;font-weight:800;color:var(--rubric)}
+.pz-svg{display:block;width:min(100%,340px);margin:6px auto 12px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}.pz-svg.sm{width:150px;margin:0 auto 8px}.pz-svg g[data-pzs]:focus{outline:none}.pz-svg g[data-pzs]:focus path,.pz-svg g[data-pzs]:hover path{stroke:#fff;stroke-width:4}
+.pz-q small,.ru-c{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--rubric)}.pz-go{text-align:center;margin:8px 0}
+.ca-road{position:relative;height:300px;margin:8px 0;border-radius:16px;overflow:hidden;background:#3a3d44;touch-action:manipulation;background-image:linear-gradient(90deg,transparent 33%,rgba(255,255,255,.35) 33%,rgba(255,255,255,.35) calc(33% + 2px),transparent calc(33% + 2px),transparent 66%,rgba(255,255,255,.35) 66%,rgba(255,255,255,.35) calc(66% + 2px),transparent calc(66% + 2px))}
+.ca-gates{position:absolute;left:0;right:0;top:-70px;display:flex;height:58px}.ca-gate{flex:1;margin:0 3px;padding:4px 6px;border-radius:10px;background:#f2c14e;color:#2a2000;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}.ca-gate.ok{background:#4caf6a;color:#fff}.ca-gate.no{background:#c8321f;color:#fff}
+.ca-car{position:absolute;bottom:10px;width:33.333%;text-align:center;font-size:40px;line-height:50px;height:50px;transform:none;transition:left .15s ease}.ca-car.crash{animation:caShake .4s}@keyframes caShake{25%{transform:translateX(-8px) rotate(-8deg)}75%{transform:translateX(8px) rotate(8deg)}}
+.ca-ctl{display:flex;gap:10px}.ca-ctl button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:22px;color:var(--ink)}
+.pe-track{position:relative;height:54px;margin:8px 0 12px;border-radius:14px;background:#3a3d44;overflow:hidden}.pe-track:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.4)}.pe-track span{position:absolute;top:6px;font-size:34px;line-height:42px;z-index:1}
+.pe-tmr{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:0 0 10px}.pe-tmr i{display:block;height:100%;background:#c8321f;transition:width .1s linear}
+.ru-l{list-style:none;margin:6px 0 14px;padding:0 0 0 6px}.ru-l li{position:relative;padding:4px 0 10px 28px;font-size:14px;font-weight:700;color:var(--muted,#888)}.ru-l li:before{content:"";position:absolute;left:8px;top:18px;bottom:-4px;width:3px;background:var(--line)}.ru-l li:last-child:before{display:none}.ru-l li i{position:absolute;left:2px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--line);border:2px solid var(--surface)}.ru-l li.done{color:var(--ink)}.ru-l li.done i{background:#15803d}.ru-l li.done:before{background:#15803d}.ru-l li em{position:absolute;right:0;top:0;font-style:normal;font-size:26px}
+@media (prefers-reduced-motion:reduce){.ca-car.crash{animation:none}.pe-tmr i{transition:none}}
 .pz-a{min-height:90px;padding:12px;border-radius:16px;background:var(--surface);border:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;margin-bottom:14px}
 .pz-a.good{border:2px solid #15803d}.pz-a.bad{border:2px solid #b91c1c}
 .pz-ph{color:var(--muted);font-size:15px}
@@ -3010,6 +3020,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
   var JLVL = (function(l){ return l === "e" ? "e" : l === "a" ? "a" : "p"; })(store.get("jNivel", "p"));
   var GAMES = [
+    ["pizza", "Pizza de ocho porciones", "Elige una porción y hornéala con una pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12L5.6 18.4M12 12H3M12 12h9"/>', "#c8321f", "e"],
+    ["ruleta", "Ruleta pizzera", "Gira la pizza: la porción que salga trae tu pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 12l5-3M12 12l-4 4"/>', "#d97a1f", "e"],
+    ["armapizza", "Arma la pizza", "Ordena ocho hechos del más antiguo al más reciente", '<path d="M4 8h16l-8 13z"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="11" r="1"/>', "#a8321f", "e"],
+    ["carretera", "Carretera de tres carriles", "Maneja la patrulla hasta la respuesta correcta", '<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>', "#3b4a63", "e"],
+    ["persecucion", "Persecución", "Alcanza al auto que huye: diez segundos por pregunta", '<path d="M3 15l2-5h9l3 5M3 15h16v3H3zM7 18v2M15 18v2"/>', "#b02a37", "e"],
+    ["ruta", "Ruta de las ciudades", "Recorre un viaje bíblico parada por parada", '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>', "#2f6f6a", "e"],
     ["memo", "Memorizar versículos", "Esconde palabras por niveles hasta saberlo de memoria", '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', "#9b5c72", "ae", "Practica hasta el nivel 4 y repásalos"],
     ["sopa", "Sopa de letras", "Animales, oficios, el nacimiento de Jesús y más", '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>', "#4a6496", "ae", "Reyes, jueces, tribus y viajes de Pablo, con diagonales"],
     ["puzzle", "Puzzle de versículos", "Ordena las palabras de un versículo corto", '<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z"/>', "#4f7a5a", "ae", "Versículos largos, palabra por palabra"],
@@ -3033,11 +3049,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     ["cedro", "La honda de David", "Mueve a David y lanza piedras al gigante Goliat", '<circle cx="7" cy="17" r="3"/><path d="M9 15l6-6M15 9l3-5M18 4l2 4M15 9l5 1"/>', "#8a5a2b", "p"],
     ["arpa", "El arpa de David", "Toca las notas justo cuando llegan a la línea", '<path d="M6 3c8 0 12 4 12 12v6H9V9M9 9c0-3 3-3 3-6M12 7v14M15 9v12"/>', "#7c4dbd", "p"]
   ];
-  var JORD = { a: ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia", "memo"], e: ["trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas", "memo"], p: ["pares", "arca", "misiones", "torre", "jonas", "muros", "pesca", "rebano", "cedro", "arpa"] };
+  var JORD = { a: ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia", "memo"], e: ["pizza", "ruleta", "armapizza", "carretera", "persecucion", "ruta", "trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas", "memo"], p: ["pares", "arca", "misiones", "torre", "jonas", "muros", "pesca", "rebano", "cedro", "arpa"] };
   var GAME_IDS = GAMES.map(function(g){ return g[0]; });
   function JK(id){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return JLVL === "e" && g && g[5] === "ae" ? id + "_e" : id; }
   function gHead(t){ return masHead(t, "juegos").replace("</h2>", ' <small class="jg-lv ' + JLVL + '">' + (JLVL === "e" ? "Experimentados" : JLVL === "p" ? "Principiantes" : "Aprendices") + '</small></h2>'); }
-  function setNivel(l){ if (l === JLVL) return; JLVL = l; store.set("jNivel", l); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = null; renderJuegos(); }
+  function setNivel(l){ if (l === JLVL) return; JLVL = l; store.set("jNivel", l); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = PZG = APG = RU = null; caStop(); peStop(); CA = PE = null; renderJuegos(); }
 
   /* Deslizar con el dedo entre Principiantes, Aprendices y Experimentados */
   (function(){
@@ -4937,7 +4953,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   var PR_UM = {
     p: { pares: [150, 400, 700, "puntos"], arca: [100, 200, 270, "puntos"], misiones: [60, 180, 360, "puntos"], torre: [80, 150, 250, "puntos"], jonas: [40, 90, 150, "puntos"], muros: [200, 500, 900, "puntos"], pesca: [60, 140, 240, "puntos"], rebano: [100, 200, 300, "puntos"], cedro: [100, 240, 440, "puntos"], arpa: [250, 500, 750, "puntos"] },
     a: { trio: [8, 12, 15, "de 16"], hecho: [30, 40, 50, "puntos"], sopa: [60, 75, 85, "puntos"], parejas: [40, 70, 90, "puntos"], quien: [10, 25, 45, "puntos"], puzzle: [30, 60, 100, "puntos"], trivia: [5, 7, 8, "de 10"] },
-    e: { trivia: [6, 8, 10, "de 10"], crono: [30, 40, 50, "puntos"], donde: [40, 60, 72, "de 80"], genea: [4, 6, 8, "de 8"], libros: [40, 60, 80, "puntos"], sopa: [90, 105, 112, "puntos"], puzzle: [40, 80, 150, "puntos"], quien: [15, 35, 60, "puntos"], parejas: [40, 65, 85, "puntos"] }
+    e: { pizza: [30, 60, 85, "puntos"], ruleta: [30, 60, 85, "puntos"], armapizza: [40, 60, 80, "puntos"], carretera: [30, 50, 70, "puntos"], persecucion: [30, 55, 75, "puntos"], ruta: [30, 50, 70, "puntos"], trivia: [6, 8, 10, "de 10"], crono: [30, 40, 50, "puntos"], donde: [40, 60, 72, "de 80"], genea: [4, 6, 8, "de 8"], libros: [40, 60, 80, "puntos"], sopa: [90, 105, 112, "puntos"], puzzle: [40, 80, 150, "puntos"], quien: [15, 35, 60, "puntos"], parejas: [40, 65, 85, "puntos"] }
   };
   function prKey(id, l){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return (l === "e" && g && g[5] === "ae" ? id + "_e" : id) + (JCHG.indexOf(id) >= 0 ? "_p" : ""); }
   function prNivelMed(id, l){ var U = PR_UM[l] && PR_UM[l][id]; if (!U) return 0; var v = JSCORE[prKey(id, l)]; if (v == null) return 0; return v >= U[2] ? 3 : v >= U[1] ? 2 : v >= U[0] ? 1 : 0; }
@@ -5109,7 +5125,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   $("vMore").addEventListener("click", function(e){
     if (masSub !== "premios") return;
     var b = e.target.closest("[data-pv]"); if (b){ e.stopPropagation(); PRTAB = b.dataset.pv; renderPremios(); return; }
-    var r = e.target.closest("[data-pvl]"); if (r && r.dataset.pvl !== JLVL){ JLVL = r.dataset.pvl; store.set("jNivel", JLVL); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = null; }
+    var r = e.target.closest("[data-pvl]"); if (r && r.dataset.pvl !== JLVL){ JLVL = r.dataset.pvl; store.set("jNivel", JLVL); SOPA = PZ = QS = TV = MJ = OL = HC = TR = CR = DN = GN = PZG = APG = RU = null; caStop(); peStop(); CA = PE = null; }
   }, true);
   setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 2500);
   /* ---------- Duelo en vivo (Firebase, sondeo cada 1,5 s) ---------- */
@@ -6585,6 +6601,183 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   /* Cronología */
   var CR = null;
   function crNuevo(){ var L = JUEGOS.crono, ids = jDeck("crono", 5, jIdx(L)).sort(function(a, b){ return a - b; }); CR = { ids: ids, pool: shuffle(ids), next: 0, err: 0, bad: null, racha: CR ? CR.racha : 0 }; }
+  /* ---------- Pizza, ruleta, arma la pizza y el auto de patrulla ---------- */
+  var PZN = ["Ley", "Historia", "Poesía", "Profetas", "Evangelios", "Hechos", "Cartas", "Apocalipsis"], PZG = null, APG = null, CA = null, PE = null, RU = null;
+  function pzCat(b){ return b <= 4 ? 0 : b <= 16 ? 1 : b <= 21 ? 2 : b <= 38 ? 3 : b <= 42 ? 4 : b === 43 ? 5 : b <= 64 ? 6 : 7; }
+  function pzBanco(){ return JUEGOS.trivia.concat(JUEGOS.reto || [], JUEGOS.pizza || []).filter(function(q){ return q.r && q.o && q.o.length >= 3 && ver(cur.v).books[q.r[0]] !== false; }); }
+  function pzPreg(q, n){ var d = shuffle(q.o.slice(1)).slice(0, n - 1); return { q: q.q, o: shuffle([q.o[0]].concat(d)), a: q.o[0], r: q.r }; }
+  function pzCorazones(n, t){ var h = ""; for (var i = 0; i < t; i++) h += i < n ? "❤️" : "🖤"; return h; }
+  function pzPol(r, deg){ var a = (deg - 90) * Math.PI / 180; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; }
+  function pzSVG(st, rot, clic, num, sm){
+    var h = '<svg class="pz-svg' + (sm ? ' sm' : '') + '" viewBox="0 0 300 310" role="img" aria-label="Pizza de ocho porciones"><polygon points="140,2 160,2 150,20" fill="#c8321f"/><g id="pzW" style="transform-origin:150px 160px;transform:rotate(' + (rot || 0) + 'deg)"><g transform="translate(0,10)"><circle cx="150" cy="150" r="136" fill="#8a5a36"/>';
+    for (var i = 0; i < 8; i++){
+      var a = pzPol(126, i * 45 - 22.5), b = pzPol(126, i * 45 + 22.5), s = st[i], m = pzPol(84, i * 45), d = pzPol(48, i * 45), fill = s === "ok" ? "#e0a02a" : s === "bad" ? "#5a3a2b" : "#f2c14e";
+      h += '<g' + (clic ? ' data-pzs="' + i + '" tabindex="0" role="button" aria-label="Porción ' + PZN[i] + (s === "ok" ? ", lista" : s === "bad" ? ", quemada" : "") + '" style="cursor:pointer"' : '') + '><path d="M150,150 L' + a[0] + ',' + a[1] + ' A126,126 0 0 1 ' + b[0] + ',' + b[1] + ' Z" fill="' + fill + '" stroke="#c8321f" stroke-width="3"/>' +
+        '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="7" fill="' + (s === "bad" ? "#3a241a" : "#c8321f") + '" opacity=".85"/>' +
+        '<text x="' + m[0] + '" y="' + m[1] + '" text-anchor="middle" dominant-baseline="middle" font-size="' + (num ? 15 : 10) + '" font-weight="800" fill="' + (s === "bad" ? "#f4e3d6" : "#2a2000") + '">' + (num ? (s === "ok" ? "✓" : String(i + 1)) : ((s === "ok" ? "✓ " : s === "bad" ? "✕ " : "") + PZN[i])) + '</text></g>';
+    }
+    return h + '</g></g></svg>';
+  }
+  function pzNuevo(modo){
+    var B = pzBanco(), q = [];
+    for (var c = 0; c < 8; c++){ var ids = []; B.forEach(function(x, i){ if (pzCat(x.r[0]) === c) ids.push(i); }); q.push(pzPreg(B[jDeck("pz" + c, 1, ids)[0]], 3)); }
+    PZG = { modo: modo, st: [], q: q, lives: 3, cur: -1, res: null, rot: 0, rec: null, spin: false };
+  }
+  function pzPts(){ var n = PZG.st.filter(function(s){ return s === "ok"; }).length; return n * 10 + (n === 8 ? PZG.lives * 5 : 0); }
+  function renderPizza(modo){
+    var id = modo === "ru" ? "ruleta" : "pizza", tit = modo === "ru" ? "Ruleta pizzera" : "Pizza de ocho porciones";
+    if (!gReady()) return gLoading(tit, function(){ renderPizza(modo); });
+    if (!PZG || PZG.modo !== modo) pzNuevo(modo);
+    var G = PZG, n = G.st.filter(function(s){ return s === "ok"; }).length, h = gHead(tit) + gRec(id, pzPts()) + '<div class="pz-top"><b>Vidas ' + pzCorazones(G.lives, 3) + '</b><span>' + n + ' de 8 porciones</span></div>';
+    var fin = n === 8 || G.lives <= 0, q = G.cur >= 0 ? G.q[G.cur] : null;
+    h += pzSVG(G.st, G.rot, modo === "el" && !fin && !q, false, !!q && !fin);
+    if (fin){
+      if (G.rec == null) G.rec = jSave(RK(id), pzPts()); try{ sfx(n === 8 ? "win" : "no"); }catch(e){}
+      h += '<div class="g-win"><b>' + (n === 8 ? "¡Pizza completa! " + pzPts() + " puntos" : "Se quemó la pizza") + '</b><p>' + (n === 8 ? "Con " + G.lives + (G.lives === 1 ? " vida" : " vidas") + " de sobra." : "Horneaste " + n + " de 8 porciones.") + (G.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-pznew>Hacer otra pizza</button></div>';
+    } else if (q){
+      h += '<div class="pz-q"><small>' + PZN[G.cur] + '</small><p class="tv-q">' + esc(q.q) + '</p><div class="tv-o">';
+      q.o.forEach(function(o, k){ var c = G.res != null ? (o === q.a ? " good" : k === G.res ? " bad" : "") : ""; h += '<button type="button" class="tv-b' + c + '" data-pzo="' + k + '"' + (G.res != null ? " disabled" : "") + '>' + esc(o) + '</button>'; });
+      h += '</div>' + (G.res != null ? '<p class="tv-f">' + (q.o[G.res] === q.a ? "¡Porción horneada!" : "Se quemó. Era: " + esc(q.a)) + '</p>' + refChips([q.r]) + '<button type="button" class="btn mp-ok" data-pzn>Seguir</button>' : '') + '</div>';
+    } else h += modo === "ru" ? '<div class="pz-go"><button type="button" class="btn" data-pzspin>Girar la pizza</button></div>' : '<p class="note">Toca una porción para recibir su pregunta. Si se quema, puedes rehacerla, pero pierdes una vida.</p>';
+    $("vMore").innerHTML = h;
+  }
+  function pzPreguntar(i){ var G = PZG; if (G.st[i] === "bad"){ var B = pzBanco(), ids = []; B.forEach(function(x, k){ if (pzCat(x.r[0]) === i) ids.push(k); }); G.q[i] = pzPreg(B[jDeck("pz" + i, 1, ids)[0]], 3); } G.cur = i; G.res = null; renderPizza(G.modo); }
+  function pzClick(e){
+    var G = PZG; if (!G) return; var b;
+    if ((b = e.target.closest("[data-pzs]"))){ if (G.cur < 0 && G.st[+b.dataset.pzs] !== "ok" && G.lives > 0) pzPreguntar(+b.dataset.pzs); return; }
+    if ((b = e.target.closest("[data-pzo]")) && G.res == null && G.cur >= 0){ var q = G.q[G.cur]; G.res = +b.dataset.pzo; var ok = q.o[G.res] === q.a; G.st[G.cur] = ok ? "ok" : "bad"; if (!ok) G.lives--; try{ sfx(ok ? "ok" : "no"); buzz(ok ? 20 : [30, 40, 30]); }catch(x){} renderPizza(G.modo); return; }
+    if (e.target.closest("[data-pzn]")){ G.cur = -1; G.res = null; renderPizza(G.modo); return; }
+    if (e.target.closest("[data-pznew]")){ pzNuevo(G.modo); renderPizza(G.modo); return; }
+    if ((b = e.target.closest("[data-pzspin]")) && !G.spin){
+      var libres = []; for (var i = 0; i < 8; i++) if (G.st[i] !== "ok") libres.push(i); if (!libres.length) return;
+      var t = libres[Math.floor(Math.random() * libres.length)]; G.spin = true; b.disabled = true; try{ sfx("flip"); }catch(x){}
+      G.rot += 1080 + ((360 - t * 45) - (G.rot % 360) + 360) % 360; var w = $("pzW"); if (w){ w.style.transition = "transform 2.4s cubic-bezier(.12,.7,.15,1)"; w.style.transform = "rotate(" + G.rot + "deg)"; }
+      setTimeout(function(){ G.spin = false; if (masSub === "ruleta" && PZG === G) pzPreguntar(t); }, 2550);
+    }
+  }
+  $("vMore").addEventListener("click", function(e){ if (masSub === "pizza" || masSub === "ruleta") pzClick(e); });
+  $("vMore").addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && masSub === "pizza" && e.target.closest && e.target.closest("[data-pzs]")){ e.preventDefault(); pzClick(e); } });
+
+  /* Arma la pizza: ordena ocho hechos y hornea una porción por acierto */
+  function apNuevo(){
+    var L = JUEGOS.crono, ids = [], g = 0;
+    do { ids = shuffle(jIdx(L)).slice(0, 8).sort(function(a, b){ return a - b; }); var ok = true; for (var i = 1; i < ids.length; i++) if (ids[i] - ids[i - 1] < 3) ok = false; } while (!ok && g++ < 80);
+    APG = { ids: ids, pool: shuffle(ids), next: 0, err: 0, bad: null, rec: null };
+  }
+  function renderArmaPizza(){
+    if (!gReady()) return gLoading("Arma la pizza", renderArmaPizza);
+    if (!APG) apNuevo();
+    var L = JUEGOS.crono, A = APG, pts = Math.max(0, 80 - A.err * 10), st = []; for (var i = 0; i < 8; i++) st.push(i < A.next ? "ok" : "");
+    var h = gHead("Arma la pizza") + gRec("armapizza", A.next === 8 ? pts : Math.max(0, A.next * 10 - A.err * 10)) + '<div class="pz-top"><b>Toca los hechos del más antiguo al más reciente</b><span>Errores: ' + A.err + '</span></div>' + pzSVG(st, 0, false, true) + '<ol class="hs-t cr-t">';
+    A.ids.slice(0, A.next).forEach(function(i, n){ h += '<li style="--e:' + HUES[n * 2 % HUES.length] + '"><b>' + esc(L[i][0]) + '</b>' + refChips([L[i][1]]) + '</li>'; });
+    h += '</ol>';
+    if (A.next < 8){ h += '<div class="tv-o">'; A.pool.forEach(function(i){ if (A.ids.indexOf(i) >= A.next) h += '<button type="button" class="tv-b' + (A.bad === i ? " bad" : "") + '" data-ap="' + i + '">' + esc(L[i][0]) + '</button>'; }); h += '</div>'; }
+    else { if (A.rec == null) A.rec = jSave(RK("armapizza"), pts); try{ sfx("win"); }catch(e){} h += '<div class="g-win"><b>' + (A.err ? "¡Pizza armada! " : "¡Perfecta! ") + pts + ' puntos</b><p>' + (A.err ? "Con " + A.err + (A.err === 1 ? " error." : " errores.") : "Sin errores.") + (A.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-apnew>Otra pizza</button></div>'; }
+    $("vMore").innerHTML = h;
+  }
+  $("vMore").addEventListener("click", function(e){ if (masSub !== "armapizza") return; var b;
+    if ((b = e.target.closest("[data-ap]"))){ var i = +b.dataset.ap; if (i === APG.ids[APG.next]){ APG.next++; APG.bad = null; try{ sfx("ok"); }catch(x){} } else { APG.err++; APG.bad = i; try{ sfx("no"); buzz(60); }catch(x){} } renderArmaPizza(); }
+    else if (e.target.closest("[data-apnew]")){ apNuevo(); renderArmaPizza(); } });
+
+  /* Carretera de tres carriles */
+  function caStop(){ if (CA){ CA.run = false; cancelAnimationFrame(CA.raf); } }
+  function caNuevo(){ var B = pzBanco(), ids = jDeck("carretera", 8, jIdx(B)); CA = { qs: ids.map(function(i){ return pzPreg(B[i], 3); }), i: 0, lives: 2, ok: 0, lane: 1, y: -70, speed: 90, run: false, raf: 0, last: 0, fin: false, rec: null, msg: "", started: false }; }
+  function renderCarretera(){
+    if (!gReady()) return gLoading("Carretera de tres carriles", renderCarretera);
+    caStop(); if (!CA) caNuevo();
+    var C = CA, h = gHead("Carretera de tres carriles") + gRec("carretera", C.ok * 10);
+    if (C.fin){
+      var pts = C.ok * 10 + (C.lives > 0 ? C.lives * 5 : 0); if (C.rec == null) C.rec = jSave(RK("carretera"), pts); try{ sfx(C.lives > 0 ? "win" : "no"); }catch(e){}
+      $("vMore").innerHTML = h + '<div class="g-win big"><b>' + pts + ' puntos</b><p>' + (C.lives > 0 ? "¡Llegaste al final!" : "Se acabaron las vidas.") + ' Acertaste ' + C.ok + ' de ' + C.qs.length + '.' + (C.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-canew>Jugar otra vez</button></div>'; return; }
+    h += '<div class="pz-top"><b id="caLv">Vidas ' + pzCorazones(C.lives, 2) + '</b><span id="caN">Pregunta ' + (C.i + 1) + ' de ' + C.qs.length + '</span></div><p class="tv-q" id="caQ">' + (C.started ? esc(C.qs[C.i].q) : "Cambia de carril con ◀ ▶ o tocando la carretera. Choca con la respuesta correcta.") + '</p>' +
+      '<div class="ca-road" id="caRoad"><div class="ca-gates" id="caG"></div><div class="ca-car" id="caC" style="left:' + (C.lane * 33.333) + '%">🚓</div></div><div class="ca-ctl"><button type="button" data-cal aria-label="Carril a la izquierda">◀</button><button type="button" data-car aria-label="Carril a la derecha">▶</button></div><p class="tv-f" id="caM" aria-live="polite"></p>' +
+      (C.started ? '' : '<button type="button" class="btn mp-ok" data-cago>Empezar</button>');
+    $("vMore").innerHTML = h; if (C.started) caPuerta();
+  }
+  function caPuerta(){
+    var C = CA, q = C.qs[C.i]; $("caQ").textContent = q.q; $("caN").textContent = "Pregunta " + (C.i + 1) + " de " + C.qs.length; $("caG").innerHTML = q.o.map(function(o){ return '<div class="ca-gate">' + esc(o) + '</div>'; }).join("");
+    C.y = -70; $("caG").style.top = C.y + "px"; C.run = true; C.last = performance.now(); C.raf = requestAnimationFrame(caLoop);
+  }
+  function caLoop(ts){
+    var C = CA; if (!C || !C.run) return; if (masSub !== "carretera" || !$("caRoad")){ C.run = false; return; }
+    var dt = Math.min(.05, (ts - C.last) / 1000); C.last = ts; C.y += C.speed * dt; $("caG").style.top = C.y + "px";
+    if (C.y >= $("caRoad").clientHeight - 10 - 50 - 58){ C.run = false; caResolver(); } else C.raf = requestAnimationFrame(caLoop);
+  }
+  function caResolver(){
+    var C = CA, q = C.qs[C.i], g = $("caG").children, ok = q.o[C.lane] === q.a;
+    [].forEach.call(g, function(el, i){ if (q.o[i] === q.a) el.classList.add("ok"); else if (i === C.lane) el.classList.add("no"); });
+    if (ok){ C.ok++; C.speed += 8; try{ sfx("ok"); buzz(20); }catch(e){} $("caM").textContent = "¡Carril correcto!"; }
+    else { C.lives--; try{ sfx("no"); buzz([30, 40, 30]); }catch(e){} $("caM").textContent = "Chocaste. Era: " + q.a; var c = $("caC"); c.classList.add("crash"); setTimeout(function(){ c.classList.remove("crash"); }, 450); }
+    $("caLv").textContent = "Vidas " + pzCorazones(C.lives, 2); C.i++;
+    setTimeout(function(){ if (masSub !== "carretera" || !CA || CA !== C) return; if (C.lives <= 0 || C.i >= C.qs.length){ C.fin = true; renderCarretera(); } else { $("caM").textContent = ""; caPuerta(); } }, 1300);
+  }
+  function caMover(d){ if (!CA || CA.fin) return; CA.lane = Math.max(0, Math.min(2, CA.lane + d)); var c = $("caC"); if (c) c.style.left = (CA.lane * 33.333) + "%"; }
+  $("vMore").addEventListener("click", function(e){ if (masSub !== "carretera") return; var b;
+    if (e.target.closest("[data-cal]")) caMover(-1); else if (e.target.closest("[data-car]")) caMover(1);
+    else if ((b = e.target.closest("#caRoad"))){ var r = b.getBoundingClientRect(); caMover(e.clientX < r.left + r.width / 2 ? -1 : 1); }
+    else if (e.target.closest("[data-cago]")){ CA.started = true; renderCarretera(); }
+    else if (e.target.closest("[data-canew]")){ caNuevo(); CA.started = true; renderCarretera(); } });
+  document.addEventListener("keydown", function(e){ if (masSub === "carretera" && CA && CA.run){ if (e.key === "ArrowLeft") caMover(-1); else if (e.key === "ArrowRight") caMover(1); } });
+
+  /* Persecución: diez segundos por pregunta */
+  function peStop(){ if (PE) clearInterval(PE.tm); }
+  function peNuevo(){ var B = pzBanco(), ids = jDeck("persecucion", 8, jIdx(B)); PE = { qs: ids.map(function(i){ return pzPreg(B[i], 4); }), i: 0, pat: 2, riv: 44, ok: 0, res: null, t: 10, tm: 0, fin: 0, rec: null, started: false, dp: 2, dr: 44 }; }
+  function peTrack(){ return '<div class="pe-track"><span id="peP" style="left:' + Math.min(PE.dp, 88) + '%">🚓</span><span id="peR" style="left:' + Math.min(PE.dr, 88) + '%">🚗</span></div>'; }
+  function renderPersecucion(){
+    if (!gReady()) return gLoading("Persecución", renderPersecucion);
+    peStop(); if (!PE) peNuevo();
+    var P = PE, asked = P.i, h = gHead("Persecución") + gRec("persecucion", P.ok * 10);
+    if (P.fin){
+      var win = P.fin === 1, pts = P.ok * 10 + (win ? 20 + (8 - asked) * 5 : 0); if (P.rec == null) P.rec = jSave(RK("persecucion"), pts); try{ sfx(win ? "win" : "no"); }catch(e){}
+      $("vMore").innerHTML = h + '<div class="pz-top"><b>' + (win ? "¡Lo alcanzaste!" : "Se escapó") + '</b><span>' + P.ok + ' aciertos</span></div>' + peTrack() + '<div class="g-win big"><b>' + pts + ' puntos</b><p>' + (win ? "Lo atrapaste en " + asked + (asked === 1 ? " pregunta." : " preguntas.") : "Se acabaron las preguntas antes de alcanzarlo.") + (P.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-penew>Otra persecución</button></div>'; return; }
+    if (!P.started){ $("vMore").innerHTML = h + '<p class="tv-q">Tu patrulla persigue a un auto que huye. Cada acierto te acerca; cada error o tiempo agotado lo deja escapar. Tienes 10 segundos por pregunta.</p>' + peTrack() + '<button type="button" class="btn mp-ok" data-pego>Empezar</button>'; return; }
+    var q = P.qs[P.i];
+    h += '<div class="pz-top"><b>Pregunta ' + (P.i + 1) + ' de ' + P.qs.length + '</b><span id="peD">Distancia ' + Math.max(0, Math.round(P.riv - P.pat)) + ' m</span></div>' + peTrack() + '<div class="pe-tmr"><i id="peT" style="width:' + (P.res == null ? P.t * 10 : 0) + '%"></i></div><p class="tv-q">' + esc(q.q) + '</p><div class="tv-o">';
+    q.o.forEach(function(o, k){ var c = P.res != null ? (o === q.a ? " good" : k === P.res ? " bad" : "") : ""; h += '<button type="button" class="tv-b' + c + '" data-peo="' + k + '"' + (P.res != null ? " disabled" : "") + '>' + esc(o) + '</button>'; });
+    h += '</div>' + (P.res != null ? '<p class="tv-f">' + (P.res === -1 ? "Se acabó el tiempo. Era: " + esc(q.a) : q.o[P.res] === q.a ? "¡Acelerada!" : "Fallaste. Era: " + esc(q.a)) + '</p>' + refChips([q.r]) : '');
+    $("vMore").innerHTML = h;
+    if (P.res == null){ P.tm = setInterval(function(){ if (masSub !== "persecucion" || !$("peT")){ clearInterval(P.tm); return; } P.t = Math.max(0, P.t - .1); $("peT").style.width = (P.t * 10) + "%"; if (P.t <= 0){ clearInterval(P.tm); peResp(-1); } }, 100); }
+  }
+  function peResp(k){
+    var P = PE; if (!P || P.res != null) return; clearInterval(P.tm); P.res = k; var q = P.qs[P.i], ok = k >= 0 && q.o[k] === q.a;
+    if (ok){ P.pat += 10; P.ok++; } else P.riv += 10; try{ sfx(ok ? "ok" : "no"); buzz(ok ? 20 : [30, 40, 30]); }catch(e){}
+    renderPersecucion();
+    var a = $("peP"), b = $("peR"); if (a && b){ a.style.transition = b.style.transition = "left .6s ease"; void a.offsetWidth; a.style.left = Math.min(P.pat, 88) + "%"; b.style.left = Math.min(P.riv, 88) + "%"; var d = $("peD"); if (d) d.textContent = "Distancia " + Math.max(0, Math.round(P.riv - P.pat)) + " m"; }
+    P.dp = P.pat; P.dr = P.riv;
+    setTimeout(function(){ if (masSub !== "persecucion" || PE !== P) return; P.i++; P.res = null; P.t = 10; if (P.pat >= P.riv) P.fin = 1; else if (P.i >= P.qs.length) P.fin = 2; renderPersecucion(); }, 1500);
+  }
+  $("vMore").addEventListener("click", function(e){ if (masSub !== "persecucion") return; var b;
+    if ((b = e.target.closest("[data-peo]"))) peResp(+b.dataset.peo);
+    else if (e.target.closest("[data-pego]")){ PE.started = true; renderPersecucion(); }
+    else if (e.target.closest("[data-penew]")){ peNuevo(); PE.started = true; renderPersecucion(); } });
+
+  /* Ruta de las ciudades */
+  function ruNuevo(){ var R = JUEGOS.rutas, k = jDeck("ruta", 1, jIdx(R))[0], r = R[k]; RU = { r: r, i: 0, lives: 3, pts: 0, falla: false, bad: [], res: null, rec: null, fin: 0 }; RU.q = r.s.map(function(s){ return { c: s.c, q: s.q, o: shuffle(s.o), a: s.o[0], r: s.r }; }); }
+  function renderRuta(){
+    if (!gReady() || !JUEGOS.rutas) return gLoading("Ruta de las ciudades", renderRuta);
+    if (!RU) ruNuevo();
+    var U = RU, n = U.q.length, h = gHead("Ruta de las ciudades") + gRec("ruta", U.pts) + '<div class="pz-top"><b>' + esc(U.r.n) + '</b><span>Vidas ' + pzCorazones(U.lives, 3) + '</span></div><ol class="ru-l">';
+    h += '<li class="' + (U.i === 0 && U.res == null ? "here" : "done") + '"><i></i><span>Salida</span>' + (U.i === 0 && !U.fin ? '<em>🚓</em>' : '') + '</li>';
+    U.q.forEach(function(s, k){ var hecho = k < U.i, aqui = (k === U.i - 1 && !U.fin) || (U.fin === 1 && k === n - 1); h += '<li class="' + (hecho ? "done" : "") + '"><i></i><span>' + esc(s.c) + '</span>' + (aqui ? '<em>🚓</em>' : '') + '</li>'; });
+    h += '</ol>';
+    if (U.fin){
+      var win = U.fin === 1; if (U.rec == null) U.rec = jSave(RK("ruta"), U.pts); try{ sfx(win ? "win" : "no"); }catch(e){}
+      h += '<div class="g-win"><b>' + (win ? "¡Llegaste a la meta! " : "Te quedaste sin vidas. ") + U.pts + ' puntos</b><p>' + (win ? "Recorriste " + esc(U.r.n) + " completo." : "Llegaste hasta " + (U.i ? esc(U.q[U.i - 1].c) : "la salida") + ".") + (U.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-runew>Otra ruta</button></div>';
+    } else {
+      var q = U.q[U.i]; h += '<p class="tv-q"><small class="ru-c">Siguiente parada: ' + esc(q.c) + '</small><br>' + esc(q.q) + '</p><div class="tv-o">';
+      q.o.forEach(function(o, k){ var bad = U.bad.indexOf(k) >= 0, good = U.res != null && o === q.a; h += '<button type="button" class="tv-b' + (good ? " good" : bad ? " bad" : "") + '" data-ruo="' + k + '"' + (bad || U.res != null ? " disabled" : "") + '>' + esc(o) + '</button>'; });
+      h += '</div>' + (U.res != null ? '<p class="tv-f">¡Correcto! El auto avanza.</p>' + refChips([q.r]) + '<button type="button" class="btn mp-ok" data-run>' + (U.i < n - 1 ? "Seguir el camino" : "Ver resultado") + '</button>' : (U.bad.length ? '<p class="tv-f">Ese no era. Pierdes una vida; prueba otra.</p>' : '<p class="note">Cada parada vale 10 puntos, 5 si aciertas al segundo intento.</p>'));
+    }
+    $("vMore").innerHTML = h;
+  }
+  $("vMore").addEventListener("click", function(e){ if (masSub !== "ruta") return; var b, U = RU;
+    if ((b = e.target.closest("[data-ruo]")) && U && U.res == null){ var k = +b.dataset.ruo, q = U.q[U.i];
+      if (q.o[k] === q.a){ U.res = k; U.pts += U.bad.length === 0 ? 10 : U.bad.length === 1 ? 5 : 0; try{ sfx("ok"); buzz(20); }catch(x){} }
+      else { U.bad.push(k); U.lives--; try{ sfx("no"); buzz([30, 40, 30]); }catch(x){} if (U.lives <= 0) U.fin = 2; }
+      renderRuta(); }
+    else if (e.target.closest("[data-run]")){ U.i++; U.res = null; U.bad = []; if (U.i >= U.q.length){ U.fin = 1; U.i = U.q.length; } renderRuta(); }
+    else if (e.target.closest("[data-runew]")){ ruNuevo(); renderRuta(); } });
+
   function renderCrono(){
     if (!gReady()) return gLoading("Cronología", renderCrono);
     if (!CR) crNuevo();
@@ -6968,6 +7161,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (sub === "hecho") return renderHecho();
     if (sub === "trio") return renderTrio();
     if (sub === "crono") return renderCrono();
+    if (sub === "pizza") return renderPizza("el");
+    if (sub === "ruleta") return renderPizza("ru");
+    if (sub === "armapizza") return renderArmaPizza();
+    if (sub === "carretera") return renderCarretera();
+    if (sub === "persecucion") return renderPersecucion();
+    if (sub === "ruta") return renderRuta();
     if (sub === "donde") return renderDonde();
     if (sub === "genea") return renderGenea();
     if (GMI[sub]) return gmIntro(sub);
