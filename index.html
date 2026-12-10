@@ -6693,13 +6693,13 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       var pts = C.ok * 10 + (C.lives > 0 ? C.lives * 5 : 0); if (C.rec == null) C.rec = jSave(RK("carretera"), pts); try{ sfx(C.lives > 0 ? "win" : "no"); }catch(e){}
       $("vMore").innerHTML = h + '<div class="g-win big"><b>' + pts + ' puntos</b><p>' + (C.lives > 0 ? "¡Llegaste al final!" : "Se acabaron las vidas.") + ' Acertaste ' + C.ok + ' de ' + C.qs.length + '.' + (C.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-canew>Jugar otra vez</button></div>'; return; }
     h += '<div class="pz-top"><b id="caLv">Vidas ' + pzCorazones(C.lives, 2) + '</b><span id="caN">Pregunta ' + (C.i + 1) + ' de ' + C.qs.length + '</span></div><p class="tv-q" id="caQ">' + (C.started ? esc(C.qs[C.i].q) : "Cambia de carril con ◀ ▶ o tocando la carretera. Choca con la respuesta correcta.") + '</p>' +
-      '<div class="ca-road" id="caRoad"><div class="ca-gates" id="caG"></div><div class="ca-car" id="caC" style="left:' + (C.lane * 33.333) + '%">🚓</div></div><div class="ca-ctl"><button type="button" data-cal aria-label="Carril a la izquierda">◀</button><button type="button" data-car aria-label="Carril a la derecha">▶</button></div><p class="tv-f" id="caM" aria-live="polite"></p>' +
+      '<div class="ca-road" id="caRoad"><div class="ca-gates" id="caG"></div><div class="ca-car" id="caC" style="left:' + (C.lane * 33.333) + '%">🚔</div></div><div class="ca-ctl"><button type="button" data-cal aria-label="Carril a la izquierda">◀</button><button type="button" data-car aria-label="Carril a la derecha">▶</button></div><p class="tv-f" id="caM" aria-live="polite"></p>' +
       (C.started ? '' : '<button type="button" class="btn mp-ok" data-cago>Empezar</button>');
     $("vMore").innerHTML = h; if (C.started) caPuerta();
   }
   function caPuerta(){
     var C = CA, q = C.qs[C.i]; $("caQ").textContent = q.q; $("caN").textContent = "Pregunta " + (C.i + 1) + " de " + C.qs.length; $("caG").innerHTML = q.o.map(function(o){ return '<div class="ca-gate">' + esc(o) + '</div>'; }).join("");
-    C.y = -70; $("caG").style.top = C.y + "px"; C.run = true; C.last = performance.now(); C.raf = requestAnimationFrame(caLoop);
+    C.speed = 38 + 9 * C.i; C.y = -70; $("caG").style.top = C.y + "px"; C.run = true; C.last = performance.now(); C.raf = requestAnimationFrame(caLoop);
   }
   function caLoop(ts){
     var C = CA; if (!C || !C.run) return; if (masSub !== "carretera" || !$("caRoad")){ C.run = false; return; }
@@ -6709,7 +6709,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function caResolver(){
     var C = CA, q = C.qs[C.i], g = $("caG").children, ok = q.o[C.lane] === q.a;
     [].forEach.call(g, function(el, i){ if (q.o[i] === q.a) el.classList.add("ok"); else if (i === C.lane) el.classList.add("no"); });
-    if (ok){ C.ok++; C.speed += 8; try{ sfx("ok"); buzz(20); }catch(e){} $("caM").textContent = "¡Carril correcto!"; }
+    if (ok){ C.ok++; try{ sfx("ok"); buzz(20); }catch(e){} $("caM").textContent = "¡Carril correcto!"; }
     else { C.lives--; try{ sfx("no"); buzz([30, 40, 30]); }catch(e){} $("caM").textContent = "Chocaste. Era: " + q.a; var c = $("caC"); c.classList.add("crash"); setTimeout(function(){ c.classList.remove("crash"); }, 450); }
     $("caLv").textContent = "Vidas " + pzCorazones(C.lives, 2); C.i++;
     setTimeout(function(){ if (masSub !== "carretera" || !CA || CA !== C) return; if (C.lives <= 0 || C.i >= C.qs.length){ C.fin = true; renderCarretera(); } else { $("caM").textContent = ""; caPuerta(); } }, 1300);
