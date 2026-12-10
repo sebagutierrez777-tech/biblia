@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v280";
+var SHELL = "biblia-shell-v281";
 var DATA = "biblia-data-v1";
 var FONTS = "biblia-fonts-v1";
 var FOTOS = "biblia-fotos-v1";
