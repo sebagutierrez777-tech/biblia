@@ -3020,8 +3020,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
   var JLVL = (function(l){ return l === "e" ? "e" : l === "a" ? "a" : "p"; })(store.get("jNivel", "p"));
   var GAMES = [
-    ["pizza", "Pizza de ocho porciones", "Elige una porción y hornéala con una pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12L5.6 18.4M12 12H3M12 12h9"/>', "#c8321f", "e"],
-    ["ruleta", "Ruleta pizzera", "Gira la pizza: la porción que salga trae tu pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 12l5-3M12 12l-4 4"/>', "#d97a1f", "e"],
+    ["pizza", "Pizza de ocho porciones", "Elige una porción y hornéala con una pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12L5.6 18.4M12 12H3M12 12h9"/>', "#c8321f", "a"],
+    ["ruleta", "Ruleta pizzera", "Gira la pizza: la porción que salga trae tu pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 12l5-3M12 12l-4 4"/>', "#d97a1f", "p"],
     ["armapizza", "Arma la pizza", "Ordena ocho hechos del más antiguo al más reciente", '<path d="M4 8h16l-8 13z"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="11" r="1"/>', "#a8321f", "e"],
     ["carretera", "Carretera de tres carriles", "Maneja la patrulla hasta la respuesta correcta", '<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>', "#3b4a63", "e"],
     ["persecucion", "Persecución", "Alcanza al auto que huye: diez segundos por pregunta", '<path d="M3 15l2-5h9l3 5M3 15h16v3H3zM7 18v2M15 18v2"/>', "#b02a37", "e"],
@@ -3049,7 +3049,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     ["cedro", "La honda de David", "Mueve a David y lanza piedras al gigante Goliat", '<circle cx="7" cy="17" r="3"/><path d="M9 15l6-6M15 9l3-5M18 4l2 4M15 9l5 1"/>', "#8a5a2b", "p"],
     ["arpa", "El arpa de David", "Toca las notas justo cuando llegan a la línea", '<path d="M6 3c8 0 12 4 12 12v6H9V9M9 9c0-3 3-3 3-6M12 7v14M15 9v12"/>', "#7c4dbd", "p"]
   ];
-  var JORD = { a: ["trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia", "memo"], e: ["pizza", "ruleta", "armapizza", "carretera", "persecucion", "ruta", "trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas", "memo"], p: ["pares", "arca", "misiones", "torre", "jonas", "muros", "pesca", "rebano", "cedro", "arpa"] };
+  var JORD = { a: ["pizza", "trio", "hecho", "sopa", "parejas", "quien", "puzzle", "trivia", "memo"], e: ["armapizza", "carretera", "persecucion", "ruta", "trivia", "crono", "donde", "genea", "libros", "sopa", "puzzle", "quien", "parejas", "memo"], p: ["ruleta", "pares", "arca", "misiones", "torre", "jonas", "muros", "pesca", "rebano", "cedro", "arpa"] };
   var GAME_IDS = GAMES.map(function(g){ return g[0]; });
   function JK(id){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return JLVL === "e" && g && g[5] === "ae" ? id + "_e" : id; }
   function gHead(t){ return masHead(t, "juegos").replace("</h2>", ' <small class="jg-lv ' + JLVL + '">' + (JLVL === "e" ? "Experimentados" : JLVL === "p" ? "Principiantes" : "Aprendices") + '</small></h2>'); }
@@ -4951,9 +4951,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function prLista(l){ return l === "p" ? PR_JP : l === "a" ? PR_JA : PR_JE; }
   function prNom(l){ return l === "p" ? "Principiantes" : l === "a" ? "Aprendices" : "Experimentados"; }
   var PR_UM = {
-    p: { pares: [150, 400, 700, "puntos"], arca: [100, 200, 270, "puntos"], misiones: [60, 180, 360, "puntos"], torre: [80, 150, 250, "puntos"], jonas: [40, 90, 150, "puntos"], muros: [200, 500, 900, "puntos"], pesca: [60, 140, 240, "puntos"], rebano: [100, 200, 300, "puntos"], cedro: [100, 240, 440, "puntos"], arpa: [250, 500, 750, "puntos"] },
-    a: { trio: [8, 12, 15, "de 16"], hecho: [30, 40, 50, "puntos"], sopa: [60, 75, 85, "puntos"], parejas: [40, 70, 90, "puntos"], quien: [10, 25, 45, "puntos"], puzzle: [30, 60, 100, "puntos"], trivia: [5, 7, 8, "de 10"] },
-    e: { pizza: [30, 60, 85, "puntos"], ruleta: [30, 60, 85, "puntos"], armapizza: [40, 60, 80, "puntos"], carretera: [30, 50, 70, "puntos"], persecucion: [30, 55, 75, "puntos"], ruta: [30, 50, 70, "puntos"], trivia: [6, 8, 10, "de 10"], crono: [30, 40, 50, "puntos"], donde: [40, 60, 72, "de 80"], genea: [4, 6, 8, "de 8"], libros: [40, 60, 80, "puntos"], sopa: [90, 105, 112, "puntos"], puzzle: [40, 80, 150, "puntos"], quien: [15, 35, 60, "puntos"], parejas: [40, 65, 85, "puntos"] }
+    p: { ruleta: [30, 60, 85, "puntos"], pares: [150, 400, 700, "puntos"], arca: [100, 200, 270, "puntos"], misiones: [60, 180, 360, "puntos"], torre: [80, 150, 250, "puntos"], jonas: [40, 90, 150, "puntos"], muros: [200, 500, 900, "puntos"], pesca: [60, 140, 240, "puntos"], rebano: [100, 200, 300, "puntos"], cedro: [100, 240, 440, "puntos"], arpa: [250, 500, 750, "puntos"] },
+    a: { pizza: [30, 60, 85, "puntos"], trio: [8, 12, 15, "de 16"], hecho: [30, 40, 50, "puntos"], sopa: [60, 75, 85, "puntos"], parejas: [40, 70, 90, "puntos"], quien: [10, 25, 45, "puntos"], puzzle: [30, 60, 100, "puntos"], trivia: [5, 7, 8, "de 10"] },
+    e: { armapizza: [40, 60, 80, "puntos"], carretera: [30, 50, 70, "puntos"], persecucion: [30, 55, 75, "puntos"], ruta: [30, 50, 70, "puntos"], trivia: [6, 8, 10, "de 10"], crono: [30, 40, 50, "puntos"], donde: [40, 60, 72, "de 80"], genea: [4, 6, 8, "de 8"], libros: [40, 60, 80, "puntos"], sopa: [90, 105, 112, "puntos"], puzzle: [40, 80, 150, "puntos"], quien: [15, 35, 60, "puntos"], parejas: [40, 65, 85, "puntos"] }
   };
   function prKey(id, l){ var g = GAMES.filter(function(x){ return x[0] === id; })[0]; return (l === "e" && g && g[5] === "ae" ? id + "_e" : id) + (JCHG.indexOf(id) >= 0 ? "_p" : ""); }
   function prNivelMed(id, l){ var U = PR_UM[l] && PR_UM[l][id]; if (!U) return 0; var v = JSCORE[prKey(id, l)]; if (v == null) return 0; return v >= U[2] ? 3 : v >= U[1] ? 2 : v >= U[0] ? 1 : 0; }
@@ -6604,7 +6604,10 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   /* ---------- Pizza, ruleta, arma la pizza y el auto de patrulla ---------- */
   var PZN = ["Ley", "Historia", "Poesía", "Profetas", "Evangelios", "Hechos", "Cartas", "Apocalipsis"], PZG = null, APG = null, CA = null, PE = null, RU = null;
   function pzCat(b){ return b <= 4 ? 0 : b <= 16 ? 1 : b <= 21 ? 2 : b <= 38 ? 3 : b <= 42 ? 4 : b === 43 ? 5 : b <= 64 ? 6 : 7; }
-  function pzBanco(){ return JUEGOS.trivia.concat(JUEGOS.reto || [], JUEGOS.pizza || []).filter(function(q){ return q.r && q.o && q.o.length >= 3 && ver(cur.v).books[q.r[0]] !== false; }); }
+  function pzBanco(){ var T = JUEGOS.trivia.concat(JUEGOS.reto || [], JUEGOS.pizza || []).filter(function(q){ return q.r && q.o && q.o.length >= 3 && ver(cur.v).books[q.r[0]] !== false; });
+    if (JLVL === "e") return T;
+    var F = T.filter(function(q){ return !q.e; }), cnt = {}; F.forEach(function(q){ var c = pzCat(q.r[0]); cnt[c] = (cnt[c] || 0) + 1; });
+    return F.concat(T.filter(function(q){ return q.e && (cnt[pzCat(q.r[0])] || 0) < 8; })); }
   function pzPreg(q, n){ var d = shuffle(q.o.slice(1)).slice(0, n - 1); return { q: q.q, o: shuffle([q.o[0]].concat(d)), a: q.o[0], r: q.r }; }
   function pzCorazones(n, t){ var h = ""; for (var i = 0; i < t; i++) h += i < n ? "❤️" : "🖤"; return h; }
   function pzPol(r, deg){ var a = (deg - 90) * Math.PI / 180; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; }
