@@ -2641,6 +2641,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   var MAS = [
     ["devoimg", "Devocional con imagen", "Tu foto, un versículo y un mensaje para compartir", svgI('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>'), "nt"],
     ["oracion", "Peticiones, grupos y retos", "Oren juntos y fortalezcan su grupo", svgI('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 8v5M9.5 10.5h5"/>'), "nt"],
+    ["mihistoria", "Mi historia", "Tus puntos, premios y constancia en tarjetas", svgI('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'), "at"],
     ["grupos", "Grupos y retos", "Lean un libro, hagan retos, encuestas y tareas juntos", svgI('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/>'), "at"],
     ["mis", "Mis sermones", "Tus sermones y tus notas", svgI('<path d="M14 4l6 6M11 7l6 6-2.5 2.5-6-6zM8.5 9.5L3 15v3h3l5.5-5.5"/>'), "nt"],
     ["salv", "Plan de salvación", "Cómo empezar una vida con Jesús", svgI('<path d="M12 3v18M7 8h10"/>'), "nt"],
@@ -5887,7 +5888,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     else h += '<button type="button" class="cm-rp" data-orrep="' + esc(d.id) + '">Reportar</button>';
     return h + '</article>';
   }
-  function comTabs(t){ return '<div class="dv-seg cm-tabs" role="group" aria-label="Comunidad"><button type="button" data-mas="oracion" aria-pressed="' + (t === "oracion") + '">🙏 Oración</button><button type="button" data-mas="grupos" aria-pressed="' + (t === "grupos") + '">👥 Grupos</button><button type="button" data-mas="mihistoria" aria-pressed="' + (t === "mihistoria") + '">✨ Mi historia</button></div>'; }
+  function comTabs(t){ return '<div class="dv-seg cm-tabs" role="group" aria-label="Comunidad"><button type="button" data-mas="oracion" aria-pressed="' + (t === "oracion") + '">🙏 Oración</button><button type="button" data-mas="grupos" aria-pressed="' + (t === "grupos") + '">👥 Grupos</button></div>'; }
   function renderOracion(){
     var el = $("vMore"), h = masHead("Comunidad", "") + comTabs("oracion");
     h += '<p class="note">Comparte lo que necesitas y acompaña a otros con una oración. Se ven por tres semanas.</p>';
@@ -5936,7 +5937,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   /* Retos de lectura en grupo */
   var GR_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function renderMiHistoria(){
-    var el = $("vMore"), h = masHead("Comunidad", "") + comTabs("mihistoria");
+    var el = $("vMore"), h = masHead("Mi historia");
     h += '<p class="note">Tu historia resume tu paso por la Biblia: tus puntos, premios y constancia. Puedes verla tú y también quienes abran tu perfil en el ranking.</p>';
     if (!RKP){ el.innerHTML = h + cmNecesitaPerfil(); return; }
     var G = prGanados(), rr = racha();
@@ -6880,7 +6881,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (mapObj){ try{ mapObj.remove(); }catch(e){} mapObj = null; mapLayer = null; }
     if (DN && DN.map){ try{ DN.map.remove(); }catch(e){} DN.map = null; }
     if (!masSub){
-      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Comunidad", ["oracion"]], ].concat(store.get("rolLider", 0) ? [["Para pastores y líderes", ["devoimg"]]] : []).concat([["Herramientas", ["mis", "cmp", "sinred", "resp"]]]);
+      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Comunidad", ["oracion", "mihistoria"]], ].concat(store.get("rolLider", 0) ? [["Para pastores y líderes", ["devoimg"]]] : []).concat([["Herramientas", ["mis", "cmp", "sinred", "resp"]]]);
       var h = '<h2 class="sec">Más</h2>';
       GR.forEach(function(g){ h += '<div class="mas-gt">' + esc(g[0]) + '</div><div class="mas-grid">';
         g[1].forEach(function(id){ var m = MAS.filter(function(x){ return x[0] === id; })[0]; if (m) h += '<button type="button" class="mas-it ' + m[4] + '" data-mas="' + m[0] + '"><span class="ic">' + m[3] + '</span><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></button>'; });
