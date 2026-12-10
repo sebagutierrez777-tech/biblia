@@ -1670,8 +1670,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   var $ = function(id){ return document.getElementById(id); };
   var store = {
     get: function(k, d){ try{ var v = localStorage.getItem("biblia." + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
-    set: function(k, v){ try{ localStorage.setItem("biblia." + k, JSON.stringify(v)); }catch(e){} }
+    set: function(k, v){ try{ localStorage.setItem("biblia." + k, JSON.stringify(v)); }catch(e){} if (SYNK[k] && typeof sermonSyncPronto === "function") sermonSyncPronto(); }
   };
+  var SYNK = { predMis: 1, presDeck: 1, presHl: 1, predBorr: 1, predCats: 1 };
   var META = null, DATA = {}, PENDING = {}, NORM = {};
   var cur = store.get("pos", {v:"rvr1960", b:42, c:2});
   var favs = store.get("favs", []);
@@ -4519,7 +4520,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         if ((t = e.target.closest("[data-palg]"))){ predAlinear(t.dataset.palg); return; }
         if ((t = e.target.closest("[data-plst]"))){ predLista(t.dataset.plst); return; }
         if (e.target.closest("[data-pedok]")){ predGuardar(); PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Tu sermón quedó guardado"); return; }
-        if (e.target.closest("[data-prest]")){ if (confirm(PR.cp ? "¿Borrar esta copia? El sermón original no se toca." : "¿Volver al sermón original? Se borrarán tus cambios de este pasaje.")){ var M = store.get("predMis", {}) || {}; if (PR.cp){ misBorrarDatos(predKey()); PR.cp = null; PR.s = predDe(PR.b, PR.P) || PR.s; } else { delete M[predKey()]; store.set("predMis", M); } PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Volviste al sermón original"); } return; }
+        if (e.target.closest("[data-prest]")){ if (confirm(PR.cp ? "¿Borrar esta copia? El sermón original no se toca." : "¿Volver al sermón original? Se borrarán tus cambios de este pasaje.")){ var M = store.get("predMis", {}) || {}; if (PR.cp){ misBorrarDatos(predKey()); PR.cp = null; PR.s = predDe(PR.b, PR.P) || PR.s; } else { var TB2 = store.get("predBorr", {}) || {}; TB2[predKey()] = Date.now(); store.set("predBorr", TB2); delete M[predKey()]; store.set("predMis", M); } PR.edit = false; predPintar(); $("predBody").scrollTop = 0; toast("Volviste al sermón original"); } return; }
         var sc0 = $("predBody").scrollTop;
         if (e.target.closest("[data-padd]")){ var o1 = predLeer(); o1.pts.push(["", "", "", []]); predGuardar(o1); predPintar(); $("predBody").scrollTop = sc0; return; }
         if ((t = e.target.closest("[data-pup],[data-pdn],[data-pdel]"))){
@@ -6435,7 +6436,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     else { h += '<div class="ms-l">'; nk.forEach(function(k){ var a = k.split(".").map(Number); h += '<button type="button" class="ms-o" data-msn="' + k + '"><b>' + esc(refText(a[0], a[1], a[2])) + '</b><small style="white-space:pre-wrap">' + esc(NOTES[k]) + '</small></button>'; }); h += '</div>'; }
     el.innerHTML = h;
   }
-  function misBorrarDatos(k){ var M = store.get("predMis", {}) || {}, D = store.get("presDeck", {}) || {}, H = store.get("presHl", {}) || {}; delete M[k]; delete D[k]; delete H[k]; store.set("predMis", M); store.set("presDeck", D); store.set("presHl", H); }
+  function misBorrarDatos(k){ var M = store.get("predMis", {}) || {}, D = store.get("presDeck", {}) || {}, H = store.get("presHl", {}) || {}; delete M[k]; delete D[k]; delete H[k]; var TB = store.get("predBorr", {}) || {}; TB[k] = Date.now(); store.set("predBorr", TB); store.set("predMis", M); store.set("presDeck", D); store.set("presHl", H); }
   function misDup(k, titulo){
     var M = store.get("predMis", {}) || {}, D = store.get("presDeck", {}) || {}, H = store.get("presHl", {}) || {}, base = k.split("#")[0], id = Date.now().toString(36) + Math.floor(Math.random() * 36).toString(36), nk = base + "#" + id;
     var c = JSON.parse(JSON.stringify(M[k] || {})); c.t = String(titulo || "Sermón").replace(/\s*\(copia( \d+)?\)$/, "") + " (copia)"; c.ts = Date.now(); M[nk] = c; store.set("predMis", M);
@@ -7105,11 +7106,54 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       return f;
     });
   }
+  /* Sincronización automática de sermones (mismo código de la nube) */
+  var SYNC = { t: null, busy: false, again: false };
+  function sermonUnir(L, R){
+    var out = { M: {}, D: {}, H: {}, B: {}, cambio: false };
+    var LM = L.M || {}, RM = R.M || {}, LD = L.D || {}, RD = R.D || {}, LH = L.H || {}, RH = R.H || {}, TB = {};
+    [L.B || {}, R.B || {}].forEach(function(b){ Object.keys(b).forEach(function(k){ if (!(TB[k] > b[k])) TB[k] = b[k]; }); });
+    var keys = {}; [LM, RM, LD, RD, LH, RH].forEach(function(o){ Object.keys(o).forEach(function(k){ keys[k] = 1; }); });
+    Object.keys(keys).forEach(function(k){
+      var l = LM[k], r = RM[k], tl = l && l.ts || 0, tr = r && r.ts || 0, tb = TB[k] || 0;
+      var vivo = Math.max(tl, tr);
+      if (tb && tb >= vivo && (l || r || LD[k] || RD[k] || LH[k] || RH[k])){ if (l || LD[k] || LH[k]) out.cambio = true; return; }
+      var useR = r && (!l || tr > tl);
+      if (r || l){ out.M[k] = useR ? r : l; if (useR) out.cambio = true; }
+      var dR = useR || (!l && !r);
+      var d = dR ? (RD[k] || LD[k]) : (LD[k] || RD[k]); if (d){ out.D[k] = d; if (d !== LD[k]) out.cambio = true; }
+      var h = dR ? (RH[k] || LH[k]) : (LH[k] || RH[k]); if (h){ out.H[k] = h; if (JSON.stringify(h) !== JSON.stringify(LH[k])) out.cambio = true; }
+    });
+    Object.keys(TB).forEach(function(k){ if (TB[k] > Date.now() - 90 * 864e5) out.B[k] = TB[k]; });
+    return out;
+  }
+  function sermonSync(){
+    var c = store.get("nubeCod", ""); if (!c || !navigator.onLine) return Promise.resolve(false);
+    if (SYNC.busy){ SYNC.again = true; return Promise.resolve(false); }
+    SYNC.busy = true;
+    return rkToken().then(function(){ return fsReq("GET", "/respaldos/" + c); }).then(function(d){
+      var R = {}; if (d){ var f = fsOut(d.fields); try{ R = JSON.parse(f.d || "{}"); }catch(e){ R = {}; } }
+      function pj(x){ try{ return x ? JSON.parse(x) || {} : {}; }catch(e){ return {}; } }
+      var u = sermonUnir({ M: store.get("predMis", {}), D: store.get("presDeck", {}), H: store.get("presHl", {}), B: store.get("predBorr", {}) }, { M: pj(R.predMis), D: pj(R.presDeck), H: pj(R.presHl), B: pj(R.predBorr) });
+      var ca = store.get("predCats", []) || [], cr = []; try{ cr = JSON.parse(R.predCats || "[]") || []; }catch(e){}
+      var cn = ca.slice(); cr.forEach(function(x){ if (cn.indexOf(x) < 0) cn.push(x); });
+      var nuevo = u.cambio || cn.length !== ca.length;
+      SYNK_OFF = true; store.set("predMis", u.M); store.set("presDeck", u.D); store.set("presHl", u.H); store.set("predBorr", u.B); store.set("predCats", cn); SYNK_OFF = false;
+      if (nuevo){ try{ if ($("vMore") && typeof renderMis === "function") renderMis(); }catch(e){} }
+      return nubeSubir(false).then(function(){ store.set("sincUlt", Date.now()); return nuevo; }, function(){ return nuevo; });
+    }).catch(function(){ return false; }).then(function(r){ SYNC.busy = false; if (SYNC.again){ SYNC.again = false; sermonSyncPronto(); } return r; });
+  }
+  var SYNK_OFF = false;
+  function sermonSyncPronto(){ if (SYNK_OFF || !store.get("nubeCod", "")) return; clearTimeout(SYNC.t); SYNC.t = setTimeout(function(){ sermonSync(); }, 4000); }
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) sermonSync(); });
+  window.addEventListener("online", function(){ sermonSync(); });
+  window.addEventListener("focus", function(){ if (Date.now() - store.get("sincUlt", 0) > 30000) sermonSync(); });
+  setInterval(function(){ if (!document.hidden) sermonSync(); }, 60000);
+  setTimeout(sermonSync, 3000);
   document.addEventListener("visibilitychange", function(){ if (document.hidden && store.get("nubeCod", "") && Date.now() - store.get("nubeUlt", 0) > 3 * 3600e3) nubeSubir(false).catch(function(){}); });
   setTimeout(function(){ if (store.get("nubeCod", "") && Date.now() - store.get("nubeUlt", 0) > 24 * 3600e3) nubeSubir(false).catch(function(){}); }, 8000);
   function nubeHtml(){
     var c = store.get("nubeCod", ""), u = store.get("nubeUlt", 0);
-    var h = '<div class="nb"><div class="nb-h"><span aria-hidden="true">☁️</span><div><b>Respaldo en la nube</b><small>' + (c ? "Activado. Se guarda solo cuando cierras la app." : "Guarda todo con un código y recupéralo en cualquier celular.") + '</small></div></div>';
+    var h = '<div class="nb"><div class="nb-h"><span aria-hidden="true">☁️</span><div><b>Respaldo en la nube</b><small>' + (c ? "Activado. Tus sermones se sincronizan solos con los demás dispositivos que usen este código." : "Guarda todo con un código y recupéralo en cualquier celular.") + '</small></div></div>';
     if (c){
       h += '<p class="nb-l">Tu código de respaldo</p><div class="du-code nb-code">' + nubeFmt(c).split("").map(function(x){ return x === "-" ? '<em>–</em>' : '<i>' + x + '</i>'; }).join("") + '</div>';
       h += '<p class="note" style="text-align:center">Anótalo o guárdalo en un lugar seguro. Quien tenga este código puede ver y recuperar tus datos.</p>';
