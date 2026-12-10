@@ -6040,8 +6040,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (DV.est === 3){
       var mw = W - 160, cw = mw - 100, maxH = H * 0.5;
       do { ctx.font = "italic 400 " + size + "px Literata, Georgia, serif"; lines = dvLineas(ctx, txt, cw); lh = size * 1.4; size -= 2; } while (lines.length * lh > maxH && size > 28);
-      ctx.font = "400 " + (size + 2) * 0.55 + "px Figtree, system-ui, sans-serif"; var ml = msg ? dvLineas(ctx, msg, cw) : [], mh = ml.length ? ml.length * 46 + 30 : 0, bh = lines.length * lh + 40 + 46 + mh + 90, by = (H - bh) / 2;
-      ctx.fillStyle = "rgba(255,255,255,.93)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(80, by, mw, bh, 36) : ctx.rect(80, by, mw, bh); ctx.fill();
+      ctx.font = "400 " + (size + 2) * 0.55 + "px Figtree, system-ui, sans-serif"; var ml = msg ? dvLineas(ctx, msg, cw) : [], mh = ml.length ? ml.length * 46 + 30 : 0, bh = lines.length * lh + 40 + 46 + mh + 90, by = (H - bh - (fir ? 110 : 0)) / 2;
+      DV.by3 = by; DV.bh3 = bh; ctx.fillStyle = "rgba(255,255,255,.93)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(80, by, mw, bh, 36) : ctx.rect(80, by, mw, bh); ctx.fill();
       ctx.fillStyle = "#1f2433"; ctx.font = "italic 400 " + (size + 2) + "px Literata, Georgia, serif"; lines.forEach(function(l, i){ ctx.fillText(l, 130, by + 50 + i * lh); });
       var y = by + 50 + lines.length * lh + 26; ctx.fillStyle = "#3a4e86"; ctx.font = "700 38px Figtree, system-ui, sans-serif"; ctx.fillText(ref, 130, y);
       if (ml.length){ ctx.fillStyle = "#4a5160"; ctx.font = "400 34px Figtree, system-ui, sans-serif"; ml.forEach(function(l, i){ ctx.fillText(l, 130, y + 62 + i * 46); }); }
@@ -6061,7 +6061,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       if (ml1.length){ y1 += 30; ctx.font = "400 38px Figtree, system-ui, sans-serif"; ml1.forEach(function(l, i){ ctx.fillText(l, W / 2, y1 + i * 50); }); }
       sombra(false);
     }
-    if (fir && DV.est !== 2){ ctx.textAlign = "center"; ctx.font = "600 36px Figtree, system-ui, sans-serif"; ctx.fillStyle = "#fff"; sombra(true); ctx.fillText(fir, W / 2, H - 120); sombra(false); }
+    if (fir && DV.est === 3){ ctx.textAlign = "center"; ctx.font = "600 38px Figtree, system-ui, sans-serif"; ctx.fillStyle = "#fff"; sombra(true); ctx.fillText(fir, W / 2, DV.by3 + DV.bh3 + 44); sombra(false); }
+    else if (fir && DV.est !== 2){ ctx.textAlign = "center"; ctx.font = "600 36px Figtree, system-ui, sans-serif"; ctx.fillStyle = "#fff"; sombra(true); ctx.fillText(fir, W / 2, H - 120); sombra(false); }
     if (fir && DV.est === 2){ ctx.textAlign = "left"; ctx.font = "600 34px Figtree, system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillText(fir, pad, H - 90); }
   }
   function dvBlob(cb){ var cv = document.createElement("canvas"); dvDibujar(cv); cv.toBlob(cb, "image/png"); }
