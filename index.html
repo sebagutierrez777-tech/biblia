@@ -5022,10 +5022,27 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   /* Reto del día */
   function seedRnd(str){ var h = 1779033703 ^ str.length; for (var i = 0; i < str.length; i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return function(){ h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
   function retoPreg(dia){
-    var r = seedRnd("reto" + dia), T = JUEGOS.trivia, fac = [], dif = [];
-    T.forEach(function(q, i){ (q.e ? dif : fac).push(i); });
-    function tomar(L, n){ L = L.slice(); var out = []; while (out.length < n && L.length){ out.push(L.splice(Math.floor(r() * L.length), 1)[0]); } return out; }
-    return tomar(fac, 3).concat(tomar(dif, 2)).map(function(i){ var q = T[i], o = q.o.slice(); for (var k = o.length - 1; k > 0; k--){ var j = Math.floor(r() * (k + 1)), t = o[k]; o[k] = o[j]; o[j] = t; } return { q: q.q, o: o, a: q.o[0], r: q.r }; });
+    var J = JUEGOS, r = seedRnd("reto" + dia), n = Math.floor(Date.parse(dia + "T00:00:00Z") / 864e5);
+    var T = J.trivia.concat(J.reto || []), F = [], D = [];
+    T.forEach(function(q){ (q.e ? D : F).push(q); });
+    function perm(len, sd){ var a = [], g = seedRnd(sd), i, k, t; for (i = 0; i < len; i++) a.push(i); for (i = len - 1; i > 0; i--){ k = Math.floor(g() * (i + 1)); t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
+    function ord(len, key, c){ var o = perm(len, "rt" + key + c + "-" + len); if (c > 0 && len > 8){ var m = Math.min(8, Math.floor(len / 4)), g = ord(len, key, c - 1).slice(-m); o = o.filter(function(x){ return g.indexOf(x) < 0; }).concat(o.filter(function(x){ return g.indexOf(x) >= 0; })); } return o; }
+    function pick(L, key, c){ var len = L.length; return L[ord(len, key, Math.floor(c / len))[c % len]]; }
+    function mez(a){ a = a.slice(); for (var k = a.length - 1; k > 0; k--){ var j = Math.floor(r() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+    function otros(L, x, ix, m){ var out = [], M = mez(L); M.forEach(function(y){ var v = ix == null ? y : y[ix]; if (v !== x && out.indexOf(v) < 0 && out.length < m) out.push(v); }); return out; }
+    function mc(q, a, d, ref){ return { q: q, o: mez([a].concat(d)), a: a, r: ref }; }
+    function triv(q){ return { q: q.q, o: mez(q.o), a: q.o[0], r: q.r }; }
+    var Q = [triv(pick(F, "f", n * 2)), triv(pick(F, "f", n * 2 + 1))], k3 = n % 3, c3 = Math.floor(n / 3), x;
+    if (k3 === 0){ x = pick(J.hechos, "h", c3); Q.push(mc("«" + x[1] + "». ¿De quién se trata?", x[0], otros(J.hechos, x[0], 0, 3), x[2])); }
+    else if (k3 === 1){ x = pick(J.trio, "t", c3); Q.push(mc("«" + x[0] + "» y «" + x[2] + "». ¿Con qué personaje se relaciona?", x[1], otros(J.trio, x[1], 1, 3), x[3])); }
+    else { x = pick(J.donde, "d", c3); Q.push(mc("¿Qué lugar es? «" + x[3] + "»", x[0], otros(J.donde, x[0], 0, 3), x[4])); }
+    Q.push(triv(pick(D, "d", n)));
+    var k5 = n % 2, c5 = Math.floor(n / 2);
+    if (k5 === 0){ var C = J.crono, a = pick(C.map(function(z, i){ return i; }), "c", c5), b = Math.floor(r() * C.length), g = 0; while (Math.abs(a - b) < 6 && g++ < 80) b = Math.floor(r() * C.length); var e1 = C[Math.min(a, b)], e2 = C[Math.max(a, b)]; Q.push({ q: "¿Qué ocurrió primero en la historia bíblica?", o: mez([e1[0], e2[0]]), a: e1[0], r: e1[1] }); }
+    else { var FEM = ["Rebeca", "Raquel", "Miriam", "Débora", "Ana", "Abigaíl", "La reina de Sabá", "Jezabel", "Elisabet", "Dorcas", "Rahab", "Lidia", "Priscila"], GRU = function(z){ return z.indexOf(",") >= 0 || z.indexOf(" y ") >= 0; };
+      x = pick(J.pistas, "p", c5); var mf = FEM.indexOf(x[0]) >= 0, gr = GRU(x[0]), pool = J.pistas.filter(function(y){ return (FEM.indexOf(y[0]) >= 0) === mf && GRU(y[0]) === gr; }); if (pool.length < 4) pool = J.pistas;
+      Q.push(mc("¿Quién o qué es? " + x[1].join(" "), x[0], otros(pool, x[0], 0, 3), null)); }
+    return Q;
   }
   function retoEstado(){ var R = store.get("reto", null), h = hoyStr(); if (!R || R.d !== h){ R = { d: h, res: [], sel: null }; store.set("reto", R); } return R; }
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
