@@ -4534,6 +4534,26 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   if (window.visualViewport){ visualViewport.addEventListener("resize", flPos); visualViewport.addEventListener("scroll", flPos); window.addEventListener("orientationchange", function(){ FLH = 0; setTimeout(flPos, 400); }); }
   document.addEventListener("focusin", function(){ setTimeout(flPos, 350); });
   document.addEventListener("focusout", function(){ setTimeout(flPos, 350); });
+  // Teclado en el computador: flechas cambian de pestaña (o de diapositiva) y Esc vuelve atrás
+  document.addEventListener("keydown", function(e){
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key; if (k !== "Escape" && k !== "ArrowLeft" && k !== "ArrowRight") return;
+    var tg = e.target, campo = !!(tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable));
+    var modal = document.getElementById("predPdfM"); if (modal){ if (k === "Escape"){ modal.remove(); e.preventDefault(); } return; }
+    var pres = $("predPres"); if (pres && !pres.hidden){
+      if (campo){ if (k === "Escape") tg.blur(); return; }
+      if (k === "Escape") presCerrar(); else { var nb = pres.querySelector('[data-pnv="' + (k === "ArrowRight" ? 1 : -1) + '"]'); if (nb) nb.click(); }
+      e.preventDefault(); return;
+    }
+    var sh = $("predSh");
+    if (sh && !sh.hidden){
+      if (k === "Escape"){ if (campo) tg.blur(); else predCerrar(); e.preventDefault(); return; }
+      if (campo) return;
+      var T = ["ser", "ens", "exe"], i = T.indexOf(PR.tab) + (k === "ArrowRight" ? 1 : -1); if (i < 0 || i > 2) return;
+      predFlush(); PR.tab = T[i]; predPintar(); $("predBody").scrollTop = 0; e.preventDefault(); return;
+    }
+    if (k === "Escape" && !campo && !$("lb") && !document.querySelector(".map-fs")){ var bk = document.querySelector("#vMore .mas-h [data-mas]"); if (bk && bk.offsetParent !== null) bk.click(); }
+  });
   var NEGTA = null;
   function negOk(a){ return !!(a && a.closest && a.closest("#predBody") && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && (a.dataset.ed === "t" || a.dataset.pf === "0")))); }
   function negCap(e){ var a = e.target; if (negOk(a)){ NEGTA = a; if (a.selectionStart !== a.selectionEnd) NEG = { el: a, a: a.selectionStart, b: a.selectionEnd }; } }
