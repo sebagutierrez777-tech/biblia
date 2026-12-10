@@ -6135,7 +6135,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += '<button type="button" class="btn" id="dvFoto">' + (DV.img ? "Cambiar la foto" : "Elegir una foto de mi galería") + '</button><input type="file" id="dvFile" accept="image/*" hidden>';
     h += '<div class="dv-seg" id="dvEst" role="group" aria-label="Estilo"><button type="button" data-e="1" aria-pressed="' + (DV.est === 1) + '">1 · Centrado</button><button type="button" data-e="2" aria-pressed="' + (DV.est === 2) + '">2 · Franja</button><button type="button" data-e="3" aria-pressed="' + (DV.est === 3) + '">3 · Tarjeta</button></div>';
     h += '<label class="ed-l">Fondo del texto: <span id="dvOv">' + (DV.fo < 35 ? "muy transparente" : DV.fo < 70 ? "transparente suave" : "más sólido") + '</span><input type="range" id="dvO" min="0" max="100" step="5" value="' + DV.fo + '" aria-label="Transparencia del fondo del texto"></label>';
-    h += '<div class="dv-seg" id="dvLg" role="group" aria-label="Logo de la iglesia"><button type="button" data-l="n" aria-pressed="' + (DV.logo === "n") + '">Sin logo</button><button type="button" data-l="b" aria-pressed="' + (DV.logo === "b") + '">Logo blanco</button><button type="button" data-l="r" aria-pressed="' + (DV.logo === "r") + '">Logo rojo</button></div>';
+    h += '<div class="dv-seg" id="dvLg" role="group" aria-label="Logo de la iglesia"><button type="button" data-l="n" aria-pressed="' + (DV.logo === "n") + '">Sin logo</button><button type="button" data-l="b" aria-pressed="' + (DV.logo === "b") + '">Logo blanco</button><button type="button" data-l="r" aria-pressed="' + (DV.logo === "r") + '">Logo a color</button></div>';
     h += '<div class="dv-seg" id="dvFmt" role="group" aria-label="Formato"><button type="button" data-f="sq" aria-pressed="' + (DV.fmt === "sq") + '">Cuadrado</button><button type="button" data-f="st" aria-pressed="' + (DV.fmt === "st") + '">Vertical (historia)</button></div>';
     h += '<label class="ed-l">Libro<select id="dvB">' + META.books.map(function(b, i){ return '<option value="' + i + '"' + (i === DV.b ? " selected" : "") + '>' + esc(b[0]) + '</option>'; }).join("") + '</select></label>';
     h += '<div class="dv-tres"><label class="ed-l">Capítulo<select id="dvC"></select></label><label class="ed-l">Desde<select id="dvV1"></select></label><label class="ed-l">Hasta<select id="dvV2"></select></label></div>';
@@ -6200,12 +6200,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   }
   var DVL = {};
   function dvLogoCv(c){
-    if (DVL[c]) return DVL[c]; if (!EMBL.complete || !EMBL.naturalWidth) return null;
-    var w = EMBL.naturalWidth, h = EMBL.naturalHeight, cv = document.createElement("canvas"); cv.width = w; cv.height = h; var x = cv.getContext("2d"); x.drawImage(EMBL, 0, 0);
-    try{ var im = x.getImageData(0, 0, w, h), d = im.data, col = c === "r" ? [206, 36, 52] : [255, 255, 255];
-      for (var i = 0; i < d.length; i += 4){ var nb = Math.max(0, Math.min(1, (255 - Math.min(d[i], d[i+1], d[i+2])) / 120)); d[i+3] = d[i+3] * nb; d[i] = col[0]; d[i+1] = col[1]; d[i+2] = col[2]; }
-      x.putImageData(im, 0, 0); }catch(e){ return null; }
-    DVL[c] = cv; return cv;
+    if (DVL[c]) return DVL[c].complete && DVL[c].naturalWidth ? DVL[c] : null;
+    var im = new Image(); im.onload = function(){ if (masSub === "devoimg" && $("dvCv")) dvDibujar(); }; im.src = c === "r" ? "logo-dev-color.png" : "logo-dev-blanco.png"; DVL[c] = im; return null;
   }
   function dvBlob(cb){ var cv = document.createElement("canvas"); dvDibujar(cv); cv.toBlob(cb, "image/png"); }
   function dvNombre(){ return "devocional-" + (META.books[DV.b][0] + "-" + (DV.c + 1) + "-" + (DV.v1 + 1)).replace(/[^\wáéíóúñ]+/gi, "-") + ".png"; }
