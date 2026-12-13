@@ -2652,6 +2652,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function svgI(p){ return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
   var MAS = [
     ["devoimg", "Devocional con imagen", "Tu foto, un versículo y un mensaje para compartir", svgI('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>'), "nt"],
+    ["impserm", "Importar sermón", "Pega un sermón que ya tienes y queda en Mis sermones", svgI('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'), "nt"],
     ["oracion", "Peticiones, grupos y retos", "Oren juntos y fortalezcan su grupo", svgI('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 8v5M9.5 10.5h5"/>'), "nt"],
     ["mihistoria", "Mi historia", "Tus puntos, premios y constancia en tarjetas", svgI('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'), "at"],
     ["grupos", "Grupos y retos", "Lean un libro, hagan retos, encuestas y tareas juntos", svgI('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/>'), "at"],
@@ -7191,6 +7192,77 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement && $("lb") && $("lb").dataset.fs) lbClose(); if (document.fullscreenElement && $("lb")) $("lb").dataset.fs = 1; });
   $("vMore").addEventListener("click", function(e){ var f = e.target.closest(".hz-f img"); if (!f) return; var w = f.closest(".hz-w"), c = w && w.querySelector("[id^=hz-]"); if (c) lbOpen(+c.id.slice(3)); });
   $("vMore").addEventListener("click", function(e){ var b = e.target.closest("[data-hs]"); if (b){ e.stopPropagation(); renderHistoria(b.dataset.hs); } }, true);
+  /* ---------- Importar sermón (pastores y líderes) ---------- */
+  var IMP = { r: null };
+  function impPasaje(t){ var x = String(t || "").replace(/\s*[-–—]\s*\d+(?:\s*[:.,]\s*\d+)?\s*$/, ""); var r = parseRef(x); if (r && r.v == null) r.v = 0; return r; }
+  function impParse(tx){
+    var L = String(tx || "").replace(/\r/g, "").split("\n"), R = { t: "", clave: "", idea: "", intro: "", pts: [], ilus: "", apl: "", llamado: "" }, cur = null, pt = null, prim = true;
+    var H = [[/^(?:t[ií]tulo|tema)\s*[:\-–]\s*(.*)$/i, "t"], [/^(?:texto b[ií]blico|texto|pasaje|lectura)\s*[:\-–]\s*(.*)$/i, "clave"], [/^(?:idea central|proposici[oó]n|idea principal|mensaje central|tesis)\s*[:\-–]?\s*(.*)$/i, "idea"], [/^introducci[oó]n\s*[:\-–]?\s*(.*)$/i, "intro"], [/^ilustraci[oó]n\s*[:\-–]?\s*(.*)$/i, "ilus"], [/^(?:aplicaci[oó]n|conclusi[oó]n|cierre)\s*[:\-–]?\s*(.*)$/i, "apl"], [/^(?:llamado(?: al altar)?|invitaci[oó]n|llamamiento)\s*[:\-–]?\s*(.*)$/i, "llamado"]];
+    var NU = /^(?:punto\s+)?(?:([IVX]{1,5})|(\d{1,2}))\s*[.)\-–]\s+(.+)$/, OR = /^(primero|segundo|tercero|cuarto|quinto)\b[:.,]?\s*(.*)$/i;
+    function add(k, t){ if (!t) return; if (k === "pt"){ pt[2] = pt[2] ? pt[2] + "\n" + t : t; } else R[k] = R[k] ? R[k] + "\n" + t : t; }
+    L.forEach(function(raw){
+      var ln = raw.trim(); if (!ln){ if (cur === "pt" && pt && pt[2] && !/\n$/.test(pt[2])) pt[2] += "\n"; return; }
+      var m, hit = false;
+      for (var i = 0; i < H.length && !hit; i++){ m = H[i][0].exec(ln); if (m){ hit = true; cur = H[i][1]; prim = false; if (cur === "t" || cur === "clave"){ R[cur] = m[1].trim(); cur = null; } else add(cur, m[1].trim()); } }
+      if (hit) return;
+      m = NU.exec(ln); var m2 = !m && OR.exec(ln);
+      if (m || m2){
+        var tt = (m ? m[3] : m2[2]).trim(), rf = ""; var mr = /\(([^()]*\d+\s*[:.]\s*\d+[^()]*)\)\s*$/.exec(tt); if (mr){ rf = mr[1].trim(); tt = tt.replace(mr[0], "").trim(); }
+        pt = [tt.replace(/[:.]\s*$/, ""), rf, "", []]; R.pts.push(pt); cur = "pt"; prim = false; return;
+      }
+      if (prim && !R.t){ R.t = ln; prim = false; return; }
+      if (cur) add(cur, ln); else if (!R.intro && !R.pts.length) R.intro = ln;
+    });
+    R.pts.forEach(function(p){ p[2] = p[2].replace(/\n+$/, ""); });
+    return R;
+  }
+  function renderImp(){
+    var el = $("vMore"), h = masHead("Importar sermón", "");
+    h += '<p class="note">Pega aquí un sermón que ya tienes escrito. La app lo separa en título, introducción, puntos, aplicación y llamado, tú lo revisas y queda guardado en Mis sermones, donde puedes editarlo, presentarlo o sacar el PDF. Funciona mejor si tu texto usa títulos como <b>Introducción</b>, <b>I.</b> / <b>II.</b> para los puntos, <b>Aplicación</b> y <b>Llamado</b>.</p>';
+    h += '<label class="ed-l">Pasaje base<small class="ed-h">Ej.: Juan 3:16 o Salmos 23:1-6. Sirve para ubicar el sermón en la Biblia.</small><input class="ed-i" id="impP" placeholder="Libro capítulo:versículo"></label>';
+    h += '<label class="ed-l">Predicador (opcional)<input class="ed-i" id="impA" value="' + esc(store.get("predAutor", "") || "") + '"></label>';
+    h += '<label class="ed-l">Texto del sermón<small class="ed-h">Pégalo aquí o carga un archivo de texto (.txt).</small><textarea class="ed-t" id="impT" rows="10" spellcheck="true" lang="es"></textarea></label>';
+    h += '<div class="pr-ac"><button type="button" data-imp="arc">📄 Cargar archivo .txt</button><button type="button" data-imp="an">🔍 Revisar cómo lo entendí</button></div><input type="file" id="impF" accept=".txt,.md,text/plain" style="display:none"><div id="impV"></div>';
+    el.innerHTML = h; IMP.r = null;
+  }
+  function impVista(){
+    var R = IMP.r, v = $("impV"); if (!R || !v) return;
+    function f(l, k, a){ return '<label class="ed-l">' + l + (a ? '<textarea class="ed-t" rows="' + a + '" data-impk="' + k + '">' + esc(R[k] || "") + '</textarea>' : '<input class="ed-i" data-impk="' + k + '" value="' + esc(R[k] || "") + '">') + '</label>'; }
+    var h = '<h3 class="ms-h">Así lo entendí</h3><p class="note">Corrige lo que haga falta antes de guardar.</p>' + f("Título", "t") + f("Versículo clave", "clave") + f("Idea central", "idea", 2) + f("Introducción", "intro", 4);
+    R.pts.forEach(function(p, i){ h += '<div class="pr-card"><p class="pr-lab">Punto ' + (i + 1) + '</p><label class="ed-l">Título<input class="ed-i" data-impp="' + i + ':0" value="' + esc(p[0]) + '"></label><label class="ed-l">Texto bíblico<input class="ed-i" data-impp="' + i + ':1" value="' + esc(p[1]) + '"></label><label class="ed-l">Desarrollo<textarea class="ed-t" rows="5" data-impp="' + i + ':2">' + esc(p[2]) + '</textarea></label></div>'; });
+    if (!R.pts.length) h += '<p class="note">No encontré puntos numerados. Si tu sermón los tiene, márcalos con <b>I.</b>, <b>II.</b> o <b>1.</b>, <b>2.</b> al comienzo de la línea y vuelve a revisar. También puedes guardarlo así y completarlo después.</p>';
+    h += f("Ilustración", "ilus", 3) + f("Aplicación o conclusión", "apl", 3) + f("Llamado", "llamado", 2) + '<div class="pr-ac"><button type="button" data-imp="gd">💾 Guardar en Mis sermones</button></div>';
+    v.innerHTML = h;
+  }
+  function impGuardar(){
+    var R = IMP.r; if (!R) return;
+    var rf = impPasaje(($("impP") || {}).value) || impPasaje(R.clave);
+    if (!rf){ toast("Escribe el pasaje base, por ejemplo: Juan 3:16"); var e = $("impP"); if (e) e.focus(); return; }
+    var tx = R.t || ""; if (!tx.trim()){ toast("Falta el título del sermón"); return; }
+    var M = store.get("predMis", {}) || {}, id = Date.now().toString(36) + Math.floor(Math.random() * 36).toString(36), k = rf.b + ":" + (rf.c + 1) + ":" + ((rf.v || 0) + 1) + "#" + id;
+    var o = { t: R.t, idea: R.idea, intro: R.intro, pts: R.pts.map(function(p){ return [p[0], p[1], p[2], []]; }), ilus: R.ilus, apl: R.apl, llamado: R.llamado, autor: (($("impA") || {}).value || "").trim(), ts: Date.now(), cat: "Importados", imp: 1 };
+    var cl = (R.clave || "").trim() || refText(rf.b, rf.c, rf.v || 0); o.clave = cl; o.texto = (($("impP") || {}).value || "").trim() || cl;
+    var pc = store.get("predCats", []) || []; if (pc.indexOf("Importados") < 0 && CAT_BASE.indexOf("Importados") < 0){ pc.push("Importados"); store.set("predCats", pc); }
+    M[k] = o; store.set("predMis", M); if (o.autor) store.set("predAutor", o.autor);
+    toast("Sermón guardado en Mis sermones"); renderMore("mis");
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-imp]"); if (!b || masSub !== "impserm") return;
+    var a = b.getAttribute("data-imp");
+    if (a === "arc"){ var f = $("impF"); if (f) f.click(); return; }
+    if (a === "an"){ var t = ($("impT") || {}).value || ""; if (t.trim().length < 20){ toast("Pega primero el texto del sermón"); return; } IMP.r = impParse(t); if (!(($("impP") || {}).value || "").trim() && IMP.r.clave){ var pr = impPasaje(IMP.r.clave); if (pr) $("impP").value = IMP.r.clave; } impVista(); var v = $("impV"); if (v) v.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (a === "gd") impGuardar();
+  });
+  document.addEventListener("input", function(e){
+    if (masSub !== "impserm" || !IMP.r) return; var t = e.target, k = t.getAttribute && t.getAttribute("data-impk"), p = t.getAttribute && t.getAttribute("data-impp");
+    if (k) IMP.r[k] = t.value; else if (p){ var q = p.split(":"); IMP.r.pts[+q[0]][+q[1]] = t.value; }
+  });
+  document.addEventListener("change", function(e){
+    if (masSub !== "impserm" || !e.target || e.target.id !== "impF") return; var f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 600000){ toast("El archivo es muy grande"); return; }
+    var rd = new FileReader(); rd.onload = function(){ var t = $("impT"); if (t) t.value = String(rd.result || ""); toast("Archivo cargado. Toca Revisar cómo lo entendí."); }; rd.readAsText(f, "utf-8"); e.target.value = "";
+  });
+
   function renderMis(){
     var el = $("vMore"), M = store.get("predMis", {}) || {}, ks = Object.keys(M).filter(function(k){ return M[k]; }).sort(function(a, b){ return (M[b].ts || 0) - (M[a].ts || 0); });
     var h = masHead("Mis sermones", "");
@@ -7230,6 +7302,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     toast("Abriendo…");
     estCargar(b, 0).then(function(){ return predCargar(b); }).then(function(){
       var D = EST.D[b], P = D && (D.per || []).filter(function(p){ return p.d[0] === a[1] && p.d[1] === a[2]; })[0];
+      var MI = (store.get("predMis", {}) || {})[k + (cp ? "#" + cp : "")];
+      if (MI && MI.imp){
+        if (!P) P = { d: [a[1], a[2], a[1], a[2]], t: MI.t || "", c: "" };
+        if (!predDe(b, P)){ PRED[b] = PRED[b] || { libro: b, s: {} }; PRED[b].s = PRED[b].s || {}; PRED[b].s[P.d[0] + ":" + P.d[1]] = { t: "", texto: "", pts: [] }; }
+      }
       if (!P || !predDe(b, P)){ toast("No se pudo abrir ese sermón"); return; }
       EST.b = b; predAbrir(b, P, cp);
     }, function(){ toast("No se pudo abrir. Revisa tu conexión."); });
@@ -7251,7 +7328,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (mapObj){ try{ mapObj.remove(); }catch(e){} mapObj = null; mapLayer = null; }
     if (DN && DN.map){ try{ DN.map.remove(); }catch(e){} DN.map = null; }
     if (!masSub){
-      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Comunidad", ["oracion", "mihistoria"]], ].concat(store.get("rolLider", 0) ? [["Para pastores y líderes", ["devoimg"]]] : []).concat([["Herramientas", ["mis", "cmp", "sinred", "resp"]]]);
+      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Comunidad", ["oracion", "mihistoria"]], ].concat(store.get("rolLider", 0) ? [["Para pastores y líderes", ["devoimg", "impserm"]]] : []).concat([["Herramientas", ["mis", "cmp", "sinred", "resp"]]]);
       var h = '<h2 class="sec">Más</h2>';
       GR.forEach(function(g){ h += '<div class="mas-gt">' + esc(g[0]) + '</div><div class="mas-grid">';
         g[1].forEach(function(id){ var m = MAS.filter(function(x){ return x[0] === id; })[0]; if (m) h += '<button type="button" class="mas-it ' + m[4] + '" data-mas="' + m[0] + '"><span class="ic">' + m[3] + '</span><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></button>'; });
@@ -7273,6 +7350,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (sub === "ranking") return renderRanking();
     if (sub === "oracion") return renderOracion();
     if (sub === "devoimg") return renderDevo(opt);
+    if (sub === "impserm") return renderImp();
     if (sub === "grupos") return renderGrupos(opt);
     if (sub === "mihistoria") return renderMiHistoria();
     if (sub === "reto") return renderReto();
