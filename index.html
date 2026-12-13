@@ -4485,6 +4485,81 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       + '<li><b>Busca la analogía:</b> ¿qué situación de hoy se parece a la de aquella iglesia? Sin forzarla ni exagerarla.</li>'
       + '<li><b>Sé concreto:</b> apunta a lo que dice el texto, no a generalidades, y mantén un tono pastoral con el evangelio claro.</li>'
       + '<li><b>Pistas del texto:</b> repeticiones («por la fe…»), paralelismos, himnos y confesiones breves ayudan a ordenar el mensaje.</li></ol></details>';
+    return h + predGuia2();
+  }
+  /* Más consejos: bosquejo (Vidal Sandoval), formato JPH e interpretación por tipo de texto (Hermenéutica 1 y 2). Ideas redactadas con palabras propias. */
+  var PG_FH = "Hermenéutica 2: La interpretación de los géneros de las Escrituras, Q. McGhee, S. Eutsler y C. Gibbs (Serie Fe y Acción)";
+  var PG_GEN = [
+    [function(b){ return b >= 0 && b <= 16; }, "Cómo predicar un relato del Antiguo Testamento", PG_FH + ", lecciones 1 a 5, pp. 19-43", [
+      "<b>Parte del lugar y la época.</b> Mira el trasfondo histórico y cultural, y qué se cuenta antes y después del pasaje.",
+      "<b>Que contar no es aprobar.</b> Que un personaje haga algo no significa que Dios lo apruebe. Fíjate si el texto lo aplaude, lo condena o solo lo narra.",
+      "<b>Busca lo que el autor quiso enseñar,</b> no una alegoría inventada. Mira la trama (planteamiento, conflicto, crisis, solución y final) y los personajes, con su contraparte.",
+      "<b>Ubica el relato dentro de la gran historia</b> de la salvación, desde lo pequeño hacia lo grande.",
+      "<b>Cierra con tres preguntas:</b> ¿qué muestra Dios de sí mismo?, ¿cómo se une esto a la salvación por Cristo? y ¿qué quiere Dios que seamos y hagamos?"]],
+    [function(b){ return b >= 1 && b <= 4; }, "Cómo predicar la ley", PG_FH + ", lecciones 6 a 9, pp. 45-61", [
+      "<b>La ley es parte de un pacto.</b> La salvación, antes y ahora, es por fe en Dios; la fe se nota en lo que uno hace.",
+      "<b>Distingue tres tipos de leyes:</b> ceremoniales (rituales y tabernáculo), civiles (la vida entre el pueblo) y morales (lo que siempre es bueno o malo).",
+      "<b>Vivimos por los principios éticos de la ley,</b> no por sus rituales. Algunas leyes civiles ilustran principios que siguen vigentes."]],
+    [function(b){ return b === 18; }, "Cómo predicar un salmo", PG_FH + ", lecciones 10 a 13, pp. 63-83", [
+      "<b>Empieza por el contexto:</b> el sobrescrito, el autor, la fecha y la situación en que se escribió.",
+      "<b>Lee las líneas en pareja.</b> En la poesía hebrea una línea ayuda a entender la otra (paralelismo sinónimo, antitético, sintético o en quiasmo).",
+      "<b>Respeta el lenguaje figurado:</b> no conviertas una imagen en un dato literal.",
+      "<b>Reconoce la forma del salmo:</b> alabanza, lamento o gratitud, cada uno con sus partes. También hay salmos mesiánicos y de juicio."]],
+    [function(b){ return b === 17 || b === 19 || b === 20 || b === 21; }, "Cómo predicar sabiduría y proverbios", PG_FH + ", lecciones 14 a 16, pp. 85-97", [
+      "<b>Mira la forma del proverbio</b> (hay seis) y compara las dos líneas: una aclara a la otra.",
+      "<b>Un proverbio es un principio, no una promesa.</b> Enseña lo que suele pasar, y puede no aplicarse igual en todo contexto.",
+      "<b>Léelo dentro de todo el libro,</b> no suelto. En Job ayuda conocer la estructura; en Eclesiastés, atender las señales del propio libro."]],
+    [function(b){ return b >= 22 && b <= 38 && b !== 24; }, "Cómo predicar a los profetas", PG_FH + ", lecciones 17 y 18, pp. 99-115", [
+      "<b>Ubica al profeta en su tiempo.</b> Los libros no van en orden cronológico: Isaías y Miqueas vivieron en la misma época.",
+      "<b>Distingue predicación y predicción:</b> el profeta hablaba de parte de Dios a su gente y, a veces, anunciaba lo que vendría.",
+      "<b>Recuerda los dos caminos:</b> bendición por obedecer, maldición por desobedecer, que atraviesan todo el Antiguo y el Nuevo Testamento.",
+      "<b>Hoy ministramos de manera parecida:</b> con el carácter, la unción y la autoridad de la Palabra."]],
+    [function(b){ return b >= 39 && b <= 42; }, "Cómo predicar un Evangelio", PG_FH + ", lecciones 19 a 22, pp. 117-135", [
+      "<b>Piensa en el reino de Dios.</b> Ya llegó con Jesús, pero todavía no se completa hasta que vuelva.",
+      "<b>Mira las dos cosas juntas:</b> lo que Jesús enseñó y lo que Jesús hizo.",
+      "<b>Las normas de Jesús son la ética del reino:</b> cómo viven hoy los que le pertenecen.",
+      "<b>Apóyate en las cartas</b> para entender cómo la iglesia vivió lo que Jesús enseñó, y responde las tres preguntas finales del relato."]],
+    [function(b){ return b === 43; }, "Cómo predicar el libro de Hechos", PG_FH + ", lecciones 23 y 24, pp. 137-147", [
+      "<b>Lucas es historiador y también teólogo.</b> Escogió lo que contó para enseñar.",
+      "<b>Separa lo que se describe de lo que se manda.</b> Que algo pasara en la iglesia primitiva no siempre es una norma para siempre.",
+      "<b>Mira el papel del Espíritu Santo</b> y compara lo que enfatizan Lucas, Juan y Pablo sobre él."]],
+    [function(b){ return b >= 44 && b <= 64; }, "Cómo interpretar una carta antes de predicarla", PG_FH + ", lecciones 25 y 26, pp. 149-157", [
+      "<b>Averigua quién escribe a quién,</b> cuándo y por qué: el problema que enfrentaba esa iglesia.",
+      "<b>Lee los versículos de antes y de después:</b> el contexto da el significado real.",
+      "<b>Compara con pasajes paralelos</b> del mismo autor, de otro autor y del otro Testamento.",
+      "<b>Distingue lo literal de lo figurado</b> y fíjate en cómo se relacionan las palabras."]],
+    [function(b){ return b === 26 || b === 65; }, "Cómo predicar pasajes apocalípticos", PG_FH + ", lecciones 27 y 28, pp. 159-171", [
+      "<b>Mantén el énfasis en el Rey y su reino.</b> Apocalipsis es la revelación de Jesucristo.",
+      "<b>Deja que el autor explique sus símbolos:</b> muchas veces los interpreta él mismo.",
+      "<b>Usa el trasfondo histórico</b> y los pasajes paralelos para ver la gran historia.",
+      "<b>Atiende los contrastes</b> y acepta con humildad lo que no queda del todo claro."]]
+  ];
+  function predGuia2(){
+    var h = "", b = PR ? PR.b : -1, det = function(t, L, f){ return '<details class="pr-card pr-gu"><summary><b>' + t + '</b></summary><ol class="pr-ol">' + L.map(function(x){ return "<li>" + x + "</li>"; }).join("") + '</ol><p class="note" style="margin:8px 0 0;font-size:12px"><i>Fuente: ' + f + '.</i></p></details>'; };
+    PG_GEN.forEach(function(g){ if (g[0](b)) h += det(g[1], g[3], g[2]); });
+    h += det("Antes de interpretar cualquier texto", [
+      "<b>Ubica el contexto histórico y cultural:</b> quién, a quién, cuándo y en qué situación.",
+      "<b>Lee en círculos de contexto:</b> el versículo, el párrafo, el libro y toda la Biblia.",
+      "<b>Cuida las palabras y el lenguaje:</b> decide con pautas claras si algo es literal o figurado.",
+      "<b>Conecta con el pacto y el reino,</b> y saca principios bíblicos antes de aplicar.",
+      "<b>Pide la ayuda del Espíritu Santo</b> para entender y para aplicar."], "Hermenéutica 1: Principios generales para la interpretación de las Escrituras, Q. McGhee y C. Gibbs (Serie Fe y Acción), caps. 3 a 9");
+    h += det("Armar el bosquejo paso a paso", [
+      "<b>Propósito, texto, asunto y tema.</b> Primero decide para qué predicas y de qué trata el pasaje.",
+      "<b>Escribe la proposición:</b> la frase que resume todo el sermón. Puede ser de deber, de poder, de valor, declarativa o una pregunta.",
+      "<b>Hazle una interrogante sermonaria:</b> ¿quién?, ¿cuál?, ¿qué?, ¿por qué?, ¿cuándo?, ¿dónde? o ¿cómo? (si la proposición ya es una pregunta, no hace falta).",
+      "<b>Responde con la oración de transición,</b> que trae la palabra clave. Por ejemplo: «…produce cuatro resultados».",
+      "<b>Las divisiones salen del texto</b> y deben ser claras, parecidas entre sí y en orden lógico.",
+      "<b>Cada división se desarrolla</b> con explicación, ilustración, aplicación y exhortación. Las subdivisiones no se anuncian.",
+      "<b>Conclusión e introducción se preparan al final.</b> No anuncies la conclusión: recapitula, aplica o ilustra, y que sea breve y solemne."], "Consejos homiléticos para predicadores cristianos, Pastor Juan Vidal Sandoval, caps. 1 a 4, pp. 4-20");
+    h += det("Formato de bosquejo JPH", [
+      "<b>Base:</b> texto bíblico con su contexto, tema o idea central en una frase, propósito (enseñar, animar, confrontar o evangelizar) y un título breve.",
+      "<b>Introducción:</b> un gancho (pregunta, historia o situación cotidiana), el contexto del pasaje y un puente hacia la idea central.",
+      "<b>Desarrollo:</b> de 2 a 4 puntos que nazcan del texto, con ilustraciones sencillas y aplicación práctica desde el primer punto.",
+      "<b>Conclusión:</b> resumen breve y un llamado concreto a responder, cerrando con oración."], "Formato homilético JPH");
+    h += det("Tipos de sermón y el predicador", [
+      "<b>Tipos:</b> homilía, textual, temático, expositivo, doctrinal, evangelístico, devocional, ético, de aliento, analógico, histórico, biográfico y conmemorativo.",
+      "<b>Aprende de Jesús:</b> estudiaba la Palabra, conocía a su audiencia y enseñaba verdades profundas con imágenes sencillas.",
+      "<b>El llamado de Dios</b> es la principal cualidad del predicador; lo demás se desarrolla con estudio y humildad."], "Consejos homiléticos para predicadores cristianos, Pastor Juan Vidal Sandoval, caps. 5 y 6, pp. 21-23");
     return h;
   }
   function predBarraT(){
