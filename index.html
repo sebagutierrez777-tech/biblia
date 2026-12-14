@@ -7240,12 +7240,13 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function renderNoticias(){
     var el = $("vMore"), h = masHead("Noticias", "");
     el.innerHTML = h + '<p class="note">Cargando…</p>';
-    Promise.all([ntQuien(), ntCargar(true).catch(function(e){ return e; })]).then(function(r){
+    Promise.all([ntQuien().catch(function(){ return null; }), Promise.race([ntCargar(true).catch(function(e){ return e; }), new Promise(function(ok){ setTimeout(function(){ ok({ lento: 1 }); }, 8000); })])]).then(function(r){
       var me = r[0], L = r[1], h2 = masHead("Noticias", "");
       if (masSub !== "noticias") return; store.set("ntVista", Date.now());
       if (me) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>' + (me.adm ? "" : " (" + esc(me.k) + ")") + '. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Publicar una noticia</p><label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90"></label><label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es"></textarea></label><label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label><div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></div>';
-      if (Array.isArray(L)) { if (!L.length) h2 += '<p class="note">Por ahora no hay noticias publicadas.</p>'; L.forEach(function(d){ h2 += ntTarjeta(d); }); }
-      else h2 += '<p class="note">No se pudieron cargar las noticias. ' + (L && L.error && L.error.status === "PERMISSION_DENIED" ? "Falta habilitarlas en el servidor." : "Revisa tu conexión.") + '</p>';
+      var ntEsp = '<div class="pr-card"><p class="pr-lab">📰 Estamos trabajando en las noticias</p><p class="note">Por favor, paciencia. Muy pronto verás aquí los avisos oficiales de la iglesia y del IBDL.</p></div>';
+      if (Array.isArray(L)) { if (!L.length) h2 += ntEsp; L.forEach(function(d){ h2 += ntTarjeta(d); }); }
+      else h2 += ntEsp;
       if (me && me.adm){ el.innerHTML = h2 + '<p class="note">Cargando publicadores…</p>'; ntPubs().then(function(){ if (masSub === "noticias") el.innerHTML = h2 + ntPubsHtml(); }, function(){ if (masSub === "noticias") el.innerHTML = h2 + '<p class="note">No se pudieron cargar los publicadores.</p>'; }); NT.h2 = h2; }
       else { NT.h2 = null; h2 += '<details class="pr-card"><summary>Soy publicador autorizado</summary><label class="ed-l">Tu código personal<input class="ed-i" id="ntC" autocapitalize="characters" autocomplete="off" placeholder="XXXXX-XXXXX"></label><div class="pr-ac"><button type="button" data-nt="entrar">Entrar</button></div></details>'; el.innerHTML = h2; }
     });
