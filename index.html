@@ -2652,6 +2652,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function svgI(p){ return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
   var MAS = [
     ["devoimg", "Devocional con imagen", "Tu foto, un versículo y un mensaje para compartir", svgI('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>'), "nt"],
+    ["noticias", "Noticias", "Avisos oficiales de la iglesia y del IBDL", svgI('<path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zM19 9h2v8a2 2 0 0 1-2 2M8 9h7M8 13h7"/>'), "nt"],
     ["impserm", "Importar sermón", "Pega un sermón que ya tienes y queda en Mis sermones", svgI('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'), "nt"],
     ["oracion", "Peticiones, grupos y retos", "Oren juntos y fortalezcan su grupo", svgI('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 8v5M9.5 10.5h5"/>'), "nt"],
     ["mihistoria", "Mi historia", "Tus puntos, premios y constancia en tarjetas", svgI('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'), "at"],
@@ -7192,6 +7193,87 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement && $("lb") && $("lb").dataset.fs) lbClose(); if (document.fullscreenElement && $("lb")) $("lb").dataset.fs = 1; });
   $("vMore").addEventListener("click", function(e){ var f = e.target.closest(".hz-f img"); if (!f) return; var w = f.closest(".hz-w"), c = w && w.querySelector("[id^=hz-]"); if (c) lbOpen(+c.id.slice(3)); });
   $("vMore").addEventListener("click", function(e){ var b = e.target.closest("[data-hs]"); if (b){ e.stopPropagation(); renderHistoria(b.dataset.hs); } }, true);
+  /* ---------- Noticias oficiales (publican solo personas autorizadas) ---------- */
+  var NT = { L: null, at: 0, me: undefined, P: null, nuevo: null }, NT_ADM = "6be22481fc16831b76c10c6da5cac1f01b20a4507f1279399f06f9d903bb8ded", NT_AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function ntNorm(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function ntSha(t){ var b = new TextEncoder().encode(t); return crypto.subtle.digest("SHA-256", b).then(function(d){ return Array.prototype.map.call(new Uint8Array(d), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  function ntQuien(forzar){
+    if (!forzar && NT.me !== undefined) return Promise.resolve(NT.me);
+    var c = ntNorm(store.get("ntCod", "")); if (!c){ NT.me = null; return Promise.resolve(null); }
+    return ntSha(c).then(function(h){
+      if (h === NT_ADM) return (NT.me = { adm: 1, n: "Administrador", k: "Administración", h: h });
+      return fsReq("GET", "/pub/" + h).then(function(d){ var f = d && d.fields ? fsOut(d.fields) : null; return (NT.me = f && f.on === 1 ? { n: f.n, k: f.k, h: h } : null); }, function(){ return (NT.me = null); });
+    }, function(){ return (NT.me = null); });
+  }
+  function ntCargar(forzar){
+    if (!forzar && NT.L && Date.now() - NT.at < 120000) return Promise.resolve(NT.L);
+    return rkToken().then(function(){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "noticias" }], orderBy: [{ field: { fieldPath: "c" }, direction: "DESCENDING" }], limit: 30 } }); }).then(function(res){
+      var L = []; (res || []).forEach(function(r){ if (!r.document) return; var d = fsOut(r.document.fields); d.id = r.document.name.split("/").pop(); if (!d.t || (d.ex ? d.ex < Date.now() : d.c < Date.now() - 60 * 864e5)) return; L.push(d); });
+      NT.L = L; NT.at = Date.now(); return L;
+    });
+  }
+  function ntFecha(c){ return new Date(c).toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" }); }
+  function ntHomePintar(){
+    var el = $("ntHome"); if (!el) return;
+    ntCargar().then(function(L){
+      el = $("ntHome"); if (!el || !L.length) return; var d = L[0], vis = store.get("ntVista", 0), nuevo = d.c > vis;
+      el.innerHTML = '<button type="button" class="du-card" data-mas="noticias"><span class="rt-fire" aria-hidden="true">📰</span><span><b>' + (nuevo ? "Noticia nueva: " : "Noticias: ") + esc(d.t) + '</b><small>' + esc(d.k || "") + (d.k ? " · " : "") + ntFecha(d.c) + '</small></span><i aria-hidden="true">›</i></button>';
+    }, function(){});
+  }
+  function ntTarjeta(d){
+    var me = NT.me, mia = me && (me.adm || me.h === d.h);
+    return '<article class="cm-c"><div class="cm-t"><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small></div><p>' + esc(d.x || "").replace(/\n/g, "<br>") + '</p>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">Borrar esta noticia</button></div>' : "") + '</article>';
+  }
+  function ntPubs(){
+    return rkToken().then(function(){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "pub" }], limit: 50 } }); }).then(function(res){
+      var L = []; (res || []).forEach(function(r){ if (!r.document) return; var d = fsOut(r.document.fields); d.id = r.document.name.split("/").pop(); L.push(d); }); NT.P = L; return L;
+    });
+  }
+  function ntPubsHtml(){
+    var h = '<h3 class="ms-h">Publicadores autorizados</h3><p class="note">Solo ellos ven el botón para publicar. Cada uno entra con su propio código. Si dejas de confiar en un código, lo desactivas y deja de funcionar.</p>';
+    if (NT.nuevo) h += '<div class="pr-card"><p class="pr-lab">Código nuevo para ' + esc(NT.nuevo.n) + '</p><p style="font-size:22px;letter-spacing:2px;font-weight:700;margin:6px 0">' + esc(NT.nuevo.c) + '</p><p class="note">Cópialo y envíaselo a esa persona ahora. Por seguridad, no se vuelve a mostrar.</p><div class="pr-ac"><button type="button" data-nt="copiar">📋 Copiar código</button></div></div>';
+    (NT.P || []).forEach(function(p){ h += '<div class="ms-c"><div class="ms-o"><b>' + esc(p.n) + '</b><small>' + esc(p.k || "") + " · " + (p.on === 1 ? "Activo" : "Desactivado") + '</small></div><button type="button" class="ms-x ms-y" data-nt="onoff" data-id="' + esc(p.id) + '" data-on="' + (p.on === 1 ? 0 : 1) + '" title="' + (p.on === 1 ? "Desactivar" : "Activar") + '">' + (p.on === 1 ? "⏸" : "▶") + '</button><button type="button" class="ms-x" data-nt="quitar" data-id="' + esc(p.id) + '" title="Borrar">🗑</button></div>'; });
+    if (!(NT.P || []).length) h += '<p class="note">Todavía no hay publicadores. Agrega al obispo nacional, al director del IBDL y al director de comunicaciones.</p>';
+    h += '<div class="pr-card"><p class="pr-lab">Agregar publicador</p><label class="ed-l">Nombre<input class="ed-i" id="ntPn" placeholder="Ej.: Sergio Cedeño González"></label><label class="ed-l">Cargo<input class="ed-i" id="ntPk" placeholder="Ej.: Obispo nacional"></label><div class="pr-ac"><button type="button" data-nt="nuevo">＋ Crear su código</button></div></div>';
+    return h;
+  }
+  function renderNoticias(){
+    var el = $("vMore"), h = masHead("Noticias", "");
+    el.innerHTML = h + '<p class="note">Cargando…</p>';
+    Promise.all([ntQuien(), ntCargar(true).catch(function(e){ return e; })]).then(function(r){
+      var me = r[0], L = r[1], h2 = masHead("Noticias", "");
+      if (masSub !== "noticias") return; store.set("ntVista", Date.now());
+      if (me) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>' + (me.adm ? "" : " (" + esc(me.k) + ")") + '. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Publicar una noticia</p><label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90"></label><label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es"></textarea></label><label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label><div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></div>';
+      if (Array.isArray(L)) { if (!L.length) h2 += '<p class="note">Por ahora no hay noticias publicadas.</p>'; L.forEach(function(d){ h2 += ntTarjeta(d); }); }
+      else h2 += '<p class="note">No se pudieron cargar las noticias. ' + (L && L.error && L.error.status === "PERMISSION_DENIED" ? "Falta habilitarlas en el servidor." : "Revisa tu conexión.") + '</p>';
+      if (me && me.adm){ el.innerHTML = h2 + '<p class="note">Cargando publicadores…</p>'; ntPubs().then(function(){ if (masSub === "noticias") el.innerHTML = h2 + ntPubsHtml(); }, function(){ if (masSub === "noticias") el.innerHTML = h2 + '<p class="note">No se pudieron cargar los publicadores.</p>'; }); NT.h2 = h2; }
+      else { NT.h2 = null; h2 += '<details class="pr-card"><summary>Soy publicador autorizado</summary><label class="ed-l">Tu código personal<input class="ed-i" id="ntC" autocapitalize="characters" autocomplete="off" placeholder="XXXXX-XXXXX"></label><div class="pr-ac"><button type="button" data-nt="entrar">Entrar</button></div></details>'; el.innerHTML = h2; }
+    });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-nt]"); if (!b || masSub !== "noticias") return; var a = b.getAttribute("data-nt"), id = b.getAttribute("data-id");
+    if (a === "entrar"){ var c = ntNorm(($("ntC") || {}).value); if (c.length < 8){ toast("Escribe tu código completo"); return; } store.set("ntCod", c); NT.me = undefined; ntQuien(true).then(function(me){ if (!me){ store.set("ntCod", ""); toast("Ese código no es válido o está desactivado"); } else { toast("Bienvenido, " + me.n); } renderNoticias(); }); return; }
+    if (a === "salir"){ store.set("ntCod", ""); NT.me = null; NT.nuevo = null; renderNoticias(); return; }
+    if (a === "pub"){
+      var t = (($("ntT") || {}).value || "").trim(), x = (($("ntX") || {}).value || "").trim(), dd = +(($("ntD") || {}).value || 30), me = NT.me;
+      if (!me){ toast("Entra con tu código"); return; } if (t.length < 3 || x.length < 5){ toast("Escribe el título y el mensaje"); return; }
+      if (typeof rkMala === "function" && (rkMala(t) || rkMala(x))){ toast("Revisa las palabras del mensaje"); return; }
+      b.disabled = true; b.textContent = "Publicando…";
+      rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); return fsSet("/noticias/" + nid, { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h }, true); }).then(function(){ NT.L = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
+      return;
+    }
+    if (a === "del"){ if (!confirm("¿Borrar esta noticia para todos?")) return; fsReq("DELETE", "/noticias/" + id).then(function(){ NT.L = null; toast("Noticia borrada"); renderNoticias(); }, pfError); return; }
+    if (!NT.me || !NT.me.adm) return;
+    if (a === "nuevo"){
+      var n = (($("ntPn") || {}).value || "").trim(), k = (($("ntPk") || {}).value || "").trim(); if (n.length < 3 || k.length < 3){ toast("Escribe el nombre y el cargo"); return; }
+      var r = crypto.getRandomValues(new Uint8Array(10)), c2 = ""; for (var i = 0; i < 10; i++) c2 += NT_AL[r[i] % NT_AL.length]; var cv = c2.slice(0, 5) + "-" + c2.slice(5);
+      ntSha(c2).then(function(h){ return fsSet("/pub/" + h, { n: n, k: k, on: 1 }, true); }).then(function(){ NT.nuevo = { n: n, c: cv }; renderNoticias(); }, pfError); return;
+    }
+    if (a === "copiar"){ try{ navigator.clipboard.writeText(NT.nuevo.c).then(function(){ toast("Código copiado"); }); }catch(er){ toast(NT.nuevo.c); } return; }
+    if (a === "onoff"){ fsSet("/pub/" + id, { on: +b.getAttribute("data-on") }, false).then(function(){ renderNoticias(); }, pfError); return; }
+    if (a === "quitar"){ if (!confirm("¿Borrar este publicador? Su código dejará de funcionar.")) return; fsReq("DELETE", "/pub/" + id).then(function(){ renderNoticias(); }, pfError); }
+  });
+
   /* ---------- Importar sermón (pastores y líderes) ---------- */
   var IMP = { r: null };
   function impPasaje(t){ var x = String(t || "").replace(/\s*[-–—]\s*\d+(?:\s*[:.,]\s*\d+)?\s*$/, ""); var r = parseRef(x); if (r && r.v == null) r.v = 0; return r; }
@@ -7328,7 +7410,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (mapObj){ try{ mapObj.remove(); }catch(e){} mapObj = null; mapLayer = null; }
     if (DN && DN.map){ try{ DN.map.remove(); }catch(e){} DN.map = null; }
     if (!masSub){
-      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Comunidad", ["oracion", "mihistoria"]], ].concat(store.get("rolLider", 0) ? [["Para pastores y líderes", ["devoimg", "impserm"]]] : []).concat([["Herramientas", ["mis", "cmp", "sinred", "resp"]]]);
+      var GR = [["Estudiar la Biblia", ["nec", "salv", "creemos", "resumen", "historia", "mapa", "gen", "dic", "biblio", "az"]], ["Jugar y descubrir", ["juegos", "otros"]], ["Comunidad", ["noticias", "oracion", "mihistoria"]], ].concat(store.get("rolLider", 0) ? [["Para pastores y líderes", ["devoimg", "impserm"]]] : []).concat([["Herramientas", ["mis", "cmp", "sinred", "resp"]]]);
       var h = '<h2 class="sec">Más</h2>';
       GR.forEach(function(g){ h += '<div class="mas-gt">' + esc(g[0]) + '</div><div class="mas-grid">';
         g[1].forEach(function(id){ var m = MAS.filter(function(x){ return x[0] === id; })[0]; if (m) h += '<button type="button" class="mas-it ' + m[4] + '" data-mas="' + m[0] + '"><span class="ic">' + m[3] + '</span><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></button>'; });
@@ -7351,6 +7433,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (sub === "oracion") return renderOracion();
     if (sub === "devoimg") return renderDevo(opt);
     if (sub === "impserm") return renderImp();
+    if (sub === "noticias") return renderNoticias();
     if (sub === "grupos") return renderGrupos(opt);
     if (sub === "mihistoria") return renderMiHistoria();
     if (sub === "reto") return renderReto();
@@ -9014,7 +9097,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (!META){ el.innerHTML = '<p class="note">Cargando…</p>'; load(cur.v).then(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); }, function(){ el.innerHTML = '<p class="note">No se pudo cargar la versión.</p>'; }); return; }
     var vid = cur.v, r = vddRef();
     if (!ver(vid).books[r[0]] || (bookData(vid, r[0]) && !bookData(vid, r[0])[r[1]][r[2]])) vid = "rvr1960";
-    var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Mi Biblia") + '</h2>' + albCard() + avisosHtml() + osInvitaHtml() + respAvisoHtml(); seeAvisos();
+    var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Mi Biblia") + '</h2>' + albCard() + '<div id="ntHome"></div>' + avisosHtml() + osInvitaHtml() + respAvisoHtml(); seeAvisos(); setTimeout(ntHomePintar, 0);
     var vbk = bookData(vid, r[0]), vt = vbk ? vbk[r[1]][r[2]] : null;
     if (!vbk) loadBook(vid, r[0]).then(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); });
     h += '<section class="vdd" aria-label="Versículo del día"><div class="vdd-h"><img src="logo-emblema.png" alt=""><div><b>Versículo del día</b><span>' + esc(dateTxt()) + '</span></div></div>';
