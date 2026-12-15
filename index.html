@@ -9670,6 +9670,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var t = e.target, x;
     if ((x = t.closest("[data-notaspdf]"))){ notasPDF(x); return; }
     if (t.closest("[data-albopen]")){ albAbrir(); return; }
+    if ((x = t.closest("[data-mas]"))){ tab("vMore"); renderMore(x.dataset.mas); return; }
     if ((x = t.closest(".del"))){ var i = favs.indexOf(x.dataset.k); if (i >= 0) favs.splice(i,1); store.set("favs", favs); renderFavs(); return; }
     if ((x = t.closest("[data-act]"))){
       var r = vddRef(), a = x.dataset.act;
