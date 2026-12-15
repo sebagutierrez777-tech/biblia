@@ -7550,7 +7550,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (o.y === 2 && d.ev) extra += '<p class="nt-evl">📖 ' + esc(d.ev) + '</p>';
     return '<article class="nt-cd' + (NT.open === d.id ? " on" : "") + '" id="nt-' + esc(d.id) + '" data-nt="abrir" data-id="' + esc(d.id) + '" style="border-left-color:' + NT_PAL[o.p] + '"><div class="nt-ch">' +
       (o.i ? '<span class="nt-chip nt-imp2">Importante</span>' : "") + (cat ? '<span class="nt-chip nt-c' + o.c + '">' + cat + '</span>' : "") + (ev ? '<span class="nt-chip">' + ev.txt + '</span>' : "") + (d.vd ? '<span class="nt-chip">▶ Video</span>' : "") + '</div><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small><div class="nt-x">' + extra +
-      esc(d.x || "").replace(/\n/g, "<br>") + (d.vd ? ntVid(d.vd) : "") + '</div>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
+      esc(d.x || "").replace(/\n/g, "<br>") + (d.vd ? ntVid(d.vd) : "") + '</div>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="edit" data-id="' + esc(d.id) + '">✏️ Editar esta noticia</button><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
   }
   function ntVista(L, vacio){
     if (!L.length) return vacio;
@@ -7574,6 +7574,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   }
   function ntInit(){
     clearTimeout(NT.tm); clearInterval(NT.tm); NT.pH1 = NT.pH2 = null; ntLista(); ntEdSync(); ntPrev();
+    if (NT.abrirEd){ NT.abrirEd = 0; var edw = $("ntEd"); if (edw){ edw.open = true; try{ edw.scrollIntoView({ block: "start" }); }catch(er){} } }
     if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
   function ntEditor(){
@@ -7581,7 +7582,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var e = NT.ed;
     function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + (n || "Ninguno") + '</button>'; }).join("") + '</div>'; }
     function gr(id, tit, cuerpo, ab){ return '<details class="nt-g"' + (id ? ' id="' + id + '"' : "") + (ab ? " open" : "") + '><summary>' + tit + '</summary>' + cuerpo + '</details>'; }
-    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Elige una plantilla o arma tu diseño. A la derecha (o arriba en el celular) ves cómo queda.</p><div class="nt-edw"><div class="nt-edp"><p class="nt-lb">Así se ve el banner</p><div class="nt-sl nt-pv" id="ntPv"></div><p class="nt-lb">Así se ve al abrir la noticia</p><div id="ntPc"></div></div><div class="nt-edc">' +
+    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">' + (NT.edId ? "✏️ Editar la noticia" : "✏️ Publicar una noticia") + '</summary>' + (NT.edId ? '<div class="pr-card"><p class="note" style="margin:0 0 8px"><b>Estás editando una noticia ya publicada.</b> Al guardar, el cambio se ve al instante para todos.</p><div class="pr-ac"><button type="button" data-nt="edcancel">Cancelar la edición</button></div></div>' : "") + '<p class="note">Elige una plantilla o arma tu diseño. A la derecha (o arriba en el celular) ves cómo queda.</p><div class="nt-edw"><div class="nt-edp"><p class="nt-lb">Así se ve el banner</p><div class="nt-sl nt-pv" id="ntPv"></div><p class="nt-lb">Así se ve al abrir la noticia</p><div id="ntPc"></div></div><div class="nt-edc">' +
       '<p class="nt-lb">Plantillas</p>' + fila("tpl", NT_TP.map(function(t){ return t[0]; })) +
       '<label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90" data-ns="ti" value="' + esc(e.ti) + '"></label>' +
       '<label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es" data-ns="mx">' + esc(e.mx) + '</textarea></label>' +
@@ -7599,8 +7600,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       gr("", "✨ Efectos y velocidad", '<p class="nt-lb">Efecto animado</p>' + fila("f", NT_FX) + '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>') +
       gr("", "🎬 Video y duración",
         '<label class="ed-l">Video (opcional)<input class="ed-i" type="url" maxlength="300" data-ns="vd" placeholder="Pega el enlace de YouTube, Vimeo, Facebook o un .mp4" value="' + esc(e.vd) + '"></label><p class="note">El video se reproduce dentro de la noticia, sin salir de la app.</p>' +
-        '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>') +
-      '<div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></div></div></details>';
+        '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD">' + (NT.edId ? '<option value="0" selected>Dejar como está</option>' : "") + '<option value="15">15 días</option><option value="30"' + (NT.edId ? "" : " selected") + '>30 días</option><option value="60">60 días</option></select></label>') +
+      '<div class="pr-ac"><button type="button" data-nt="pub">' + (NT.edId ? "💾 Guardar cambios" : "📣 Publicar") + '</button></div><p class="note">' + (NT.edId ? "Guarda los cambios en la noticia original, pero no envía notificación." : "Se publica en la app de todos, pero no envía notificación.") + '</p></div></div></details>';
   }
   function ntEvStr(e){ return e.y === 3 ? [e.evf || "", e.evh || "", String(e.evl || "").replace(/\|/g, "/")].join("|") : e.y === 2 ? (e.vr || "") : ""; }
   function ntImg(file, cb){
@@ -7712,10 +7713,23 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       var ed = NT.ed || {}, evs = ntEvStr(ed), vd = String(ed.vd || "").trim();
       if (ed.y === 3 && !ed.evf){ toast("Elige la fecha del evento"); return; } if (vd && !/^https?:\/\//i.test(vd)){ toast("El enlace del video debe empezar con https://"); return; }
       if (typeof rkMala === "function" && (rkMala(t) || rkMala(x))){ toast("Revisa las palabras del mensaje"); return; }
-      b.disabled = true; b.textContent = "Publicando…";
+      b.disabled = true; b.textContent = NT.edId ? "Guardando…" : "Publicando…";
+      if (NT.edId){
+        var uid = NT.edId, cm = { t: t, x: x, s: ntEnc(NT.ed), im: ed.im || null, ev: (evs && evs !== "||") ? evs : null, vd: vd || null }; if (dd > 0) cm.ex = Date.now() + dd * 864e5;
+        var ks = Object.keys(cm), qq = ks.map(function(k){ return "updateMask.fieldPaths=" + k; }).join("&") + "&currentDocument.exists=true", ff = {}; ks.forEach(function(k){ if (cm[k] != null) ff[k] = fsVal(cm[k]); });
+        fsReq("PATCH", "/noticias/" + uid + "?" + qq, { fields: ff }).then(function(){ NT.L = null; NT.ed = null; NT.edId = null; toast("Cambios guardados"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "💾 Guardar cambios"; pfError(er); });
+        return;
+      }
       rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); var doc = { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h, s: ntEnc(NT.ed || { p: 4, t: 0, l: 0, c: 2, i: 0, e: 0, y: 0 }) }; if (ed.im) doc.im = ed.im; if (evs && evs !== "||") doc.ev = evs; if (vd) doc.vd = vd; return fsSet("/noticias/" + nid, doc, true); }).then(function(){ NT.L = null; NT.ed = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
       return;
     }
+    if (a === "edit"){
+      var dn = (NT.L || []).filter(function(q){ return q.id === id; })[0], m3 = NT.me; if (!dn || !m3 || !(m3.adm || m3.h === dn.h)) return;
+      var o3 = ntDec(dn.s), pe = String(dn.ev || "").split("|");
+      NT.ed = { p: o3.p, t: o3.t, l: o3.l, c: o3.c, i: o3.i, e: o3.e, y: o3.y, v: o3.v, b: o3.b, f: o3.f, m: o3.m, d: 30, ti: dn.t || "", mx: dn.x || "", im: dn.im || "", evf: o3.y === 3 ? pe[0] || "" : "", evh: o3.y === 3 ? pe[1] || "" : "", evl: o3.y === 3 ? pe.slice(2).join("|") : "", vr: o3.y === 2 ? dn.ev || "" : "", vd: dn.vd || "" };
+      NT.edId = id; NT.abrirEd = 1; renderNoticias(); return;
+    }
+    if (a === "edcancel"){ NT.ed = null; NT.edId = null; renderNoticias(); return; }
     if (a === "del"){ if (!confirm("¿Borrar esta noticia para todos?")) return; fsReq("DELETE", "/noticias/" + id).then(function(){ NT.L = null; toast("Noticia borrada"); renderNoticias(); }, pfError); return; }
     if (!NT.me || !NT.me.adm) return;
     if (a === "nuevo"){
