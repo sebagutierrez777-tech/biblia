@@ -7386,12 +7386,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     NT_LG = [["Sin logo", ""], ["Iglesia", "logo-iglesia.png"], ["Emblema", "logo-emblema-claro.png"], ["Emblema blanco", "logo-dev-blanco.png"], ["Emblema a color", "logo-dev-color.png"], ["Símbolos", "logo-dev-simbolos.png"]],
     NT_CAT = ["Iglesia", "IBDL", "General"], NT_LY = ["Banner grande", "Tarjeta"];
   function ntDec(s){
-    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0 };
-    String(s || "").replace(/([ptlciey])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
-    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 1) o.y = 0; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
+    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0, v: 1 };
+    String(s || "").replace(/([ptlcieyv])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
+    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 1) o.y = 0; if (o.v > 2) o.v = 1; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
     return o;
   }
-  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + o.e + "y" + o.y; }
+  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + o.e + "y" + o.y + "v" + (o.v == null ? 1 : o.v); }
   function ntLogo(o){ var f = NT_LG[o.l][1]; if (f === "logo-emblema-claro.png" && o.p === 8) f = "logo-emblema.png"; return f; }
   function ntSlide(d){
     var o = ntDec(d.s), cat = NT_CAT[o.c], lg = ntLogo(o);
@@ -7409,13 +7409,13 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function ntVista(L, vacio){
     if (!L.length) return vacio;
     var im = L.filter(function(d){ return ntDec(d.s).i; }), h = "";
-    if (im.length){ var tt = im.map(function(d){ return '<span>' + esc(d.t) + '</span>'; }).join(""); h += '<div class="nt-tk" role="status"><div>' + tt + tt + '</div></div>'; }
+    if (im.length){ var tt = im.map(function(d){ return '<span>' + esc(d.t) + '</span>'; }).join(""); var vm = Math.max.apply(null, im.map(function(d){ return ntDec(d.s).v; })), du = [40, 24, 12][vm]; h += '<div class="nt-tk" role="status"><div style="animation-duration:' + du + 's">' + tt + tt + '</div></div>'; }
     h += '<div class="nt-fl" id="ntFl"><button type="button" class="on" data-nt="flt" data-v="">Todas</button>' + NT_CAT.map(function(c, i){ return '<button type="button" data-nt="flt" data-v="' + i + '">' + c + '</button>'; }).join("") + '</div>';
     h += '<div class="nt-sl" id="ntSl"></div><div class="nt-dots" id="ntDots"></div><div id="ntCards"></div>';
     return h;
   }
   function ntLista(){
-    var L = (NT.L || []).filter(function(d){ return NT.flt == null || ntDec(d.s).c === NT.flt; }), S = L.filter(function(d){ return ntDec(d.s).y === 0; }).slice(0, 5);
+    var L = (NT.L || []).filter(function(d){ return NT.flt == null || ntDec(d.s).c === NT.flt; }), S = L.filter(function(d){ return ntDec(d.s).y === 0; }).slice(0, 5); NT.S = S;
     var sl = $("ntSl"), cd = $("ntCards"), dt = $("ntDots"); NT.k = 0;
     if (sl){ sl.style.display = S.length ? "" : "none"; sl.innerHTML = S.map(function(d, i){ d.on = i === 0; return ntSlide(d); }).join(""); }
     if (dt) dt.innerHTML = S.length > 1 ? S.map(function(d, i){ return '<i' + (i === 0 ? ' class="on"' : "") + '></i>'; }).join("") : "";
@@ -7427,11 +7427,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (var i = 0; i < s.length; i++){ s[i].classList.toggle("on", i === NT.k); if (d[i]) d[i].classList.toggle("on", i === NT.k); }
   }
   function ntInit(){
-    clearInterval(NT.tm); ntLista(); ntEdSync(); ntPrev();
-    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) NT.tm = setInterval(function(){ if (!$("ntSl")){ clearInterval(NT.tm); return; } if (!document.hidden) ntGo(NT.k + 1); }, 4800);
+    clearTimeout(NT.tm); clearInterval(NT.tm); ntLista(); ntEdSync(); ntPrev();
+    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
   function ntEditor(){
-    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 1, y: 0, d: 30, ti: "", mx: "" };
+    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 1, y: 0, v: 1, d: 30, ti: "", mx: "" };
     var e = NT.ed;
     function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + n + '</button>'; }).join("") + '</div>'; }
     return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Así se verá en la app. Cambia los colores, el logo y el diseño, y mira el resultado al instante.</p><div class="nt-sl nt-pv" id="ntPv"></div>' +
@@ -7442,7 +7442,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       '<p class="nt-lb">Color de las letras</p>' + fila("t", NT_TXN) +
       '<p class="nt-lb">Logo</p><div class="nt-row">' + NT_LG.map(function(g, i){ return '<button type="button" class="nt-lgb" data-ns="l" data-v="' + i + '" title="' + g[0] + '" aria-label="' + g[0] + '">' + (g[1] ? '<img src="' + g[1] + '" alt="">' : "Sin logo") + '</button>'; }).join("") + '</div>' +
       '<p class="nt-lb">Diseño</p>' + fila("y", NT_LY) +
-      '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="e" data-v="x">✨ Brillo animado</button><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>' +
+      '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="e" data-v="x">✨ Brillo animado</button><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>' +
       '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>' +
       '<div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></details>';
   }
