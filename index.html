@@ -7404,7 +7404,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var me = NT.me, mia = me && (me.adm || me.h === d.h), o = ntDec(d.s), cat = NT_CAT[o.c];
     return '<article class="nt-cd' + (NT.open === d.id ? " on" : "") + '" id="nt-' + esc(d.id) + '" data-nt="abrir" data-id="' + esc(d.id) + '" style="border-left-color:' + NT_PAL[o.p] + '"><div class="nt-ch">' +
       (o.i ? '<span class="nt-chip nt-imp2">Importante</span>' : "") + (cat ? '<span class="nt-chip nt-c' + o.c + '">' + cat + '</span>' : "") + '</div><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small><div class="nt-x">' +
-      esc(d.x || "").replace(/\n/g, "<br>") + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">Borrar esta noticia</button></div>' : "") + '</div></article>';
+      esc(d.x || "").replace(/\n/g, "<br>") + '</div>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
   }
   function ntVista(L, vacio){
     if (!L.length) return vacio;
