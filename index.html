@@ -1289,6 +1289,9 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .nt-evl b{display:inline;font-size:inherit;margin:0}.nt-xi{width:100%;border-radius:12px;margin:0 0 10px;display:block}.nt-evl{margin:0 0 8px;font-size:14px}.nt-evl a{color:#2e4a87;font-weight:600}
 .nt-vd{position:relative;padding-top:56.25%;margin:12px 0 4px;border-radius:12px;overflow:hidden;background:#000}.nt-vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.nt-vv{width:100%;border-radius:12px;margin:12px 0 4px;background:#000}
 .nt-fb{cursor:pointer;display:inline-block}
+.nt-g{border:1.5px solid var(--line);border-radius:12px;margin:10px 0;padding:0 12px;background:var(--surface)}.nt-g>summary{padding:12px 0;font-weight:600;font-size:15px;cursor:pointer;list-style:none}.nt-g>summary::-webkit-details-marker{display:none}.nt-g>summary:after{content:"▾";float:right;opacity:.6}.nt-g[open]>summary:after{content:"▴"}.nt-g[open]{padding-bottom:10px}
+.nt-edp .nt-cd{cursor:default;margin-bottom:0}.nt-edp .nt-pv{margin:0 0 6px}
+@media (min-width:820px){.nt-edw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.nt-edp{position:sticky;top:8px}}
 @media (prefers-reduced-motion:reduce){.nt-lz,.nt-sn,.nt-cf{animation:none}}
 
 
@@ -7492,32 +7495,34 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (var i = 0; i < s.length; i++){ s[i].classList.toggle("on", i === NT.k); if (d[i]) d[i].classList.toggle("on", i === NT.k); }
   }
   function ntInit(){
-    clearTimeout(NT.tm); clearInterval(NT.tm); ntLista(); ntEdSync(); ntPrev();
+    clearTimeout(NT.tm); clearInterval(NT.tm); NT.pH1 = NT.pH2 = null; ntLista(); ntEdSync(); ntPrev();
     if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
   function ntEditor(){
     if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 0, y: 0, v: 1, b: 0, f: 1, m: 0, d: 30, ti: "", mx: "", im: "", evf: "", evh: "", evl: "", vr: "", vd: "" };
     var e = NT.ed;
     function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + (n || "Ninguno") + '</button>'; }).join("") + '</div>'; }
-    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Así se verá en la app. Elige una plantilla o arma tu diseño, y mira el resultado al instante.</p><div class="nt-sl nt-pv" id="ntPv"></div>' +
+    function gr(id, tit, cuerpo, ab){ return '<details class="nt-g"' + (id ? ' id="' + id + '"' : "") + (ab ? " open" : "") + '><summary>' + tit + '</summary>' + cuerpo + '</details>'; }
+    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Elige una plantilla o arma tu diseño. A la derecha (o arriba en el celular) ves cómo queda.</p><div class="nt-edw"><div class="nt-edp"><p class="nt-lb">Así se ve el banner</p><div class="nt-sl nt-pv" id="ntPv"></div><p class="nt-lb">Así se ve al abrir la noticia</p><div id="ntPc"></div></div><div class="nt-edc">' +
       '<p class="nt-lb">Plantillas</p>' + fila("tpl", NT_TP.map(function(t){ return t[0]; })) +
       '<label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90" data-ns="ti" value="' + esc(e.ti) + '"></label>' +
       '<label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es" data-ns="mx">' + esc(e.mx) + '</textarea></label>' +
-      '<p class="nt-lb">Diseño</p>' + fila("y", NT_LY) +
-      '<div id="ntEvB" style="display:none"><label class="ed-l">Fecha del evento<input class="ed-i" type="date" data-ns="evf" value="' + esc(e.evf) + '"></label><label class="ed-l">Hora<input class="ed-i" type="time" data-ns="evh" value="' + esc(e.evh) + '"></label><label class="ed-l">Lugar<input class="ed-i" maxlength="80" data-ns="evl" placeholder="Ej.: Templo central" value="' + esc(e.evl) + '"></label></div>' +
-      '<div id="ntVrB" style="display:none"><label class="ed-l">Cita (libro y capítulo)<input class="ed-i" maxlength="60" data-ns="vr" placeholder="Ej.: Salmo 23:1" value="' + esc(e.vr) + '"></label><p class="note">Escribe el versículo en el título.</p></div>' +
-      '<p class="nt-lb">Categoría</p>' + fila("c", NT_CAT) +
-      '<p class="nt-lb">Color</p><div class="nt-row">' + NT_PAL.map(function(c, i){ return '<button type="button" class="nt-sw" data-ns="p" data-v="' + i + '" style="background:' + c + '" title="' + NT_PALN[i] + '" aria-label="' + NT_PALN[i] + '"></button>'; }).join("") + '</div>' +
-      '<p class="nt-lb">Fondo</p>' + fila("b", NT_BG) +
-      '<p class="nt-lb">Imagen de fondo</p><div class="nt-row"><label class="nt-o nt-fb">📷 Elegir imagen<input type="file" accept="image/*" id="ntIm" hidden></label><button type="button" class="nt-o" data-nt="imq" id="ntImQ" style="display:none">✕ Quitar imagen</button></div><p class="note" id="ntImN">La imagen se achica sola para que la app siga rápida.</p>' +
-      '<p class="nt-lb">Color de las letras</p>' + fila("t", NT_TXN) +
-      '<p class="nt-lb">Logo</p><div class="nt-row">' + NT_LG.map(function(g, i){ return '<button type="button" class="nt-lgb" data-ns="l" data-v="' + i + '" title="' + g[0] + '" aria-label="' + g[0] + '">' + (g[1] ? '<img src="' + g[1] + '" alt="">' : "Sin logo") + '</button>'; }).join("") + '</div>' +
-      '<p class="nt-lb">Ícono</p>' + fila("m", NT_IC) +
-      '<p class="nt-lb">Efecto animado</p>' + fila("f", NT_FX) +
-      '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>' +
-      '<label class="ed-l">Video (opcional)<input class="ed-i" type="url" maxlength="300" data-ns="vd" placeholder="Pega el enlace de YouTube, Vimeo, Facebook o un .mp4" value="' + esc(e.vd) + '"></label><p class="note">El video se reproduce dentro de la noticia, sin salir de la app.</p>' +
-      '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>' +
-      '<div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></details>';
+      gr("ntGd", "🎨 Diseño y colores",
+        '<p class="nt-lb">Diseño</p>' + fila("y", NT_LY) +
+        '<div id="ntEvB" style="display:none"><label class="ed-l">Fecha del evento<input class="ed-i" type="date" data-ns="evf" value="' + esc(e.evf) + '"></label><label class="ed-l">Hora<input class="ed-i" type="time" data-ns="evh" value="' + esc(e.evh) + '"></label><label class="ed-l">Lugar<input class="ed-i" maxlength="80" data-ns="evl" placeholder="Ej.: Templo central" value="' + esc(e.evl) + '"></label></div>' +
+        '<div id="ntVrB" style="display:none"><label class="ed-l">Cita (libro y capítulo)<input class="ed-i" maxlength="60" data-ns="vr" placeholder="Ej.: Salmo 23:1" value="' + esc(e.vr) + '"></label><p class="note">Escribe el versículo en el título.</p></div>' +
+        '<p class="nt-lb">Categoría</p>' + fila("c", NT_CAT) +
+        '<p class="nt-lb">Color</p><div class="nt-row">' + NT_PAL.map(function(c, i){ return '<button type="button" class="nt-sw" data-ns="p" data-v="' + i + '" style="background:' + c + '" title="' + NT_PALN[i] + '" aria-label="' + NT_PALN[i] + '"></button>'; }).join("") + '</div>' +
+        '<p class="nt-lb">Fondo</p>' + fila("b", NT_BG) + '<p class="nt-lb">Color de las letras</p>' + fila("t", NT_TXN), 1) +
+      gr("", "🖼️ Imagen, logo e ícono",
+        '<p class="nt-lb">Imagen de fondo</p><div class="nt-row"><label class="nt-o nt-fb">📷 Elegir imagen<input type="file" accept="image/*" id="ntIm" hidden></label><button type="button" class="nt-o" data-nt="imq" id="ntImQ" style="display:none">✕ Quitar imagen</button></div><p class="note" id="ntImN">La imagen se achica sola para que la app siga rápida.</p>' +
+        '<p class="nt-lb">Logo</p><div class="nt-row">' + NT_LG.map(function(g, i){ return '<button type="button" class="nt-lgb" data-ns="l" data-v="' + i + '" title="' + g[0] + '" aria-label="' + g[0] + '">' + (g[1] ? '<img src="' + g[1] + '" alt="">' : "Sin logo") + '</button>'; }).join("") + '</div>' +
+        '<p class="nt-lb">Ícono</p>' + fila("m", NT_IC)) +
+      gr("", "✨ Efectos y velocidad", '<p class="nt-lb">Efecto animado</p>' + fila("f", NT_FX) + '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>') +
+      gr("", "🎬 Video y duración",
+        '<label class="ed-l">Video (opcional)<input class="ed-i" type="url" maxlength="300" data-ns="vd" placeholder="Pega el enlace de YouTube, Vimeo, Facebook o un .mp4" value="' + esc(e.vd) + '"></label><p class="note">El video se reproduce dentro de la noticia, sin salir de la app.</p>' +
+        '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>') +
+      '<div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></div></div></details>';
   }
   function ntEvStr(e){ return e.y === 3 ? [e.evf || "", e.evh || "", String(e.evl || "").replace(/\|/g, "/")].join("|") : e.y === 2 ? (e.vr || "") : ""; }
   function ntImg(file, cb){
@@ -7548,27 +7553,33 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (q) q.style.display = e.im ? "" : "none"; if (n) n.textContent = e.im ? "Imagen lista (" + Math.round(e.im.length / 1024) + " KB). Se ve de fondo con un velo oscuro." : "La imagen se achica sola para que la app siga rápida.";
   }
   function ntPrev(){
-    var e = NT.ed, el = $("ntPv"); if (!e || !el) return;
-    el.innerHTML = ntSlide({ t: e.ti, k: NT.me ? NT.me.k : "", c: Date.now(), s: ntEnc(e), on: true, im: e.im, ev: ntEvStr(e) });
+    var e = NT.ed, el = $("ntPv"), pc = $("ntPc"); if (!e || !el) return;
+    var d = { t: e.ti, k: NT.me ? NT.me.k : "", c: Date.now(), s: ntEnc(e), on: true, im: e.im, ev: ntEvStr(e) }, h1 = ntSlide(d);
+    if (NT.pH1 !== h1){ el.innerHTML = h1; NT.pH1 = h1; }
+    if (pc){
+      var sv = NT.me; NT.me = null;
+      var h2 = ntTarjeta({ id: "pv", t: e.ti || "Título de tu noticia", x: e.mx || "Aquí va el mensaje de tu noticia.", n: sv ? sv.n : "", k: d.k, c: d.c, s: d.s, im: e.im, ev: d.ev, vd: e.vd, h: "" }).replace(' data-nt="abrir"', "").replace('class="nt-cd', 'class="nt-cd on');
+      NT.me = sv; if (NT.pH2 !== h2){ pc.innerHTML = h2; NT.pH2 = h2; }
+    }
   }
   document.addEventListener("input", function(e){
     var t = e.target; if (!t || !t.getAttribute || masSub !== "noticias" || !NT.ed) return; var k = t.getAttribute("data-ns");
-    if (NT_TXK[k]){ NT.ed[k] = t.value; if (k !== "mx") ntPrev(); }
+    if (NT_TXK[k]){ NT.ed[k] = t.value; ntPrev(); }
   });
   document.addEventListener("click", function(e){
     if (masSub !== "noticias") return; var b = e.target.closest && e.target.closest("[data-ns]");
     if (b && NT.ed){
       var k = b.getAttribute("data-ns"), v = b.getAttribute("data-v");
       if (k === "i") NT.ed[k] = NT.ed[k] ? 0 : 1;
-      else if (k === "tpl"){ var tp = NT_TP[+v]; if (tp){ for (var kk in tp[1]) NT.ed[kk] = tp[1][kk]; if (tp[2] && !NT.ed.ti){ NT.ed.ti = tp[2]; var ti = $("ntT"); if (ti) ti.value = tp[2]; } } }
-      else if (!NT_TXK[k]){ NT.ed[k] = +v; if (k === "p") NT.ed.t = (+v === 8) ? 1 : (NT.ed.t === 1 ? 0 : NT.ed.t); }
+      else if (k === "tpl"){ var tp = NT_TP[+v]; if (tp){ for (var kk in tp[1]) NT.ed[kk] = tp[1][kk]; if (tp[1].y > 1){ var gd2 = $("ntGd"); if (gd2) gd2.open = true; } if (tp[2] && !NT.ed.ti){ NT.ed.ti = tp[2]; var ti = $("ntT"); if (ti) ti.value = tp[2]; } } }
+      else if (!NT_TXK[k]){ NT.ed[k] = +v; if (k === "y" && +v > 1){ var gd = $("ntGd"); if (gd) gd.open = true; } if (k === "p") NT.ed.t = (+v === 8) ? 1 : (NT.ed.t === 1 ? 0 : NT.ed.t); }
       ntEdSync(); ntPrev(); return;
     }
-    var f = e.target.closest && e.target.closest("[data-nt]"); if (!f) return; var a = f.getAttribute("data-nt");
+    var f = e.target.closest && e.target.closest("[data-nt]"); if (!f) return; var a = f.getAttribute("data-nt"), id = f.getAttribute("data-id");
     if (a === "imq"){ if (NT.ed){ NT.ed.im = ""; ntEdSync(); ntPrev(); } return; }
     if (a === "flt"){ var v = f.getAttribute("data-v"); NT.flt = v === "" ? null : +v; document.querySelectorAll("#ntFl button").forEach(function(x){ x.classList.toggle("on", x === f); }); ntLista(); }
     else if (a === "abrir"){
-      var id = f.getAttribute("data-id"); if (!id) return; var c = $("nt-" + id); if (!c) return;
+      if (!id) return; var c = $("nt-" + id); if (!c) return;
       if (f.classList.contains("nt-sd")){ c.classList.add("on"); NT.open = id; c.scrollIntoView({ behavior: "smooth", block: "center" }); }
       else if (!e.target.closest("[data-nt=del]")){ c.classList.toggle("on"); NT.open = c.classList.contains("on") ? id : null; }
     }
@@ -7635,41 +7646,95 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       ntSha(c2).then(function(h){ return fsSet("/pub/" + h, { n: n, k: k, on: 1 }, true); }).then(function(){ NT.nuevo = { n: n, c: cv }; renderNoticias(); }, pfError); return;
     }
     if (a === "copiar"){ try{ navigator.clipboard.writeText(NT.nuevo.c).then(function(){ toast("Código copiado"); }); }catch(er){ toast(NT.nuevo.c); } return; }
-    if (a === "onoff"){ fsSet("/pub/" + id, { on: +b.getAttribute("data-on") }, false).then(function(){ renderNoticias(); }, pfError); return; }
+    if (a === "onoff"){ fsSet("/pub/" + id, { on: +f.getAttribute("data-on") }, false).then(function(){ renderNoticias(); }, pfError); return; }
     if (a === "quitar"){ if (!confirm("¿Borrar este publicador? Su código dejará de funcionar.")) return; fsReq("DELETE", "/pub/" + id).then(function(){ renderNoticias(); }, pfError); }
   });
 
   /* ---------- Importar sermón (pastores y líderes) ---------- */
   var IMP = { r: null };
   function impPasaje(t){ var x = String(t || "").replace(/\s*[-–—]\s*\d+(?:\s*[:.,]\s*\d+)?\s*$/, ""); var r = parseRef(x); if (r && r.v == null) r.v = 0; return r; }
+  /* lector de .docx sin librerías: zip + deflate nativo del navegador */
+  function impUnzip(u8, nombre){
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), i = u8.length - 22, td = new TextDecoder();
+    while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
+    if (i < 0) return Promise.reject(new Error("zip"));
+    var n = dv.getUint16(i + 10, true), p = dv.getUint32(i + 16, true);
+    for (var k = 0; k < n; k++){
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var met = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true), nm = td.decode(u8.subarray(p + 46, p + 46 + nl));
+      p += 46 + nl + el + cl;
+      if (nm !== nombre) continue;
+      var ln = dv.getUint16(off + 26, true), le = dv.getUint16(off + 28, true), ds = off + 30 + ln + le, dat = u8.subarray(ds, ds + cs);
+      if (met === 0) return Promise.resolve(td.decode(dat));
+      var st = new Blob([dat]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Response(st).arrayBuffer().then(function(b){ return td.decode(new Uint8Array(b)); });
+    }
+    return Promise.resolve("");
+  }
+  function impDocxTexto(buf){
+    var u8 = new Uint8Array(buf);
+    return Promise.all([impUnzip(u8, "word/document.xml"), impUnzip(u8, "word/numbering.xml")]).then(function(r){
+      var doc = r[0], num = r[1]; if (!doc) throw new Error("vacío");
+      var fmt = {}, map = {}, m, re;
+      re = /<w:abstractNum\b[^>]*w:abstractNumId="(\d+)"[^>]*>([\s\S]*?)<\/w:abstractNum>/g;
+      while ((m = re.exec(num))){ var id = m[1], lv = {}, r2 = /<w:lvl\b[^>]*w:ilvl="(\d+)"[^>]*>([\s\S]*?)<\/w:lvl>/g, q; while ((q = r2.exec(m[2]))){ var nf = /<w:numFmt w:val="([^"]+)"/.exec(q[2]); lv[q[1]] = nf ? nf[1] : "decimal"; } fmt[id] = lv; }
+      re = /<w:num\b[^>]*w:numId="(\d+)"[^>]*>\s*<w:abstractNumId w:val="(\d+)"/g;
+      while ((m = re.exec(num))) map[m[1]] = m[2];
+      var cnt = {}, out = [], ps = doc.match(/<w:p\b[\s\S]*?<\/w:p>/g) || [];
+      function rom(n){ var v = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]], s = ""; v.forEach(function(a){ while (n >= a[0]){ s += a[1]; n -= a[0]; } }); return s; }
+      ps.forEach(function(p){
+        var t = "", tk = p.replace(/<w:tab\/>/g, "\u0001").replace(/<w:br\/>/g, "\u0002"), r3 = /<w:t(?: [^>]*)?>([^<]*)<\/w:t>|\u0001|\u0002/g, w;
+        while ((w = r3.exec(tk))) t += w[1] != null ? w[1] : (w[0] === "\u0001" ? " " : "\n");
+        t = t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&").trim();
+        var np = /<w:numPr>[\s\S]*?<\/w:numPr>/.exec(p), lab = "";
+        if (np){
+          var ni = /<w:numId w:val="(\d+)"/.exec(np[0]), il = /<w:ilvl w:val="(\d+)"/.exec(np[0]), nid = ni ? ni[1] : "0", lvl = il ? +il[1] : 0;
+          if (nid !== "0" && t){
+            var c = cnt[nid] = cnt[nid] || [0, 0, 0, 0, 0, 0, 0, 0, 0]; c[lvl]++; for (var z = lvl + 1; z < 9; z++) c[z] = 0;
+            var f = (fmt[map[nid]] || {})[lvl] || "decimal", n = c[lvl];
+            lab = f === "upperRoman" ? rom(n) + "." : f === "lowerRoman" ? rom(n).toLowerCase() + "." : f === "upperLetter" ? String.fromCharCode(64 + n) + "." : f === "lowerLetter" ? String.fromCharCode(96 + n) + "." : f === "bullet" ? "•" : n + ")";
+          }
+        }
+        out.push((lab ? lab + " " : "") + t.replace(/\n/g, "\n"));
+      });
+      return out.join("\n");
+    });
+  }
   function impParse(tx){
-    var L = String(tx || "").replace(/\r/g, "").split("\n"), R = { t: "", clave: "", idea: "", intro: "", pts: [], ilus: "", apl: "", llamado: "" }, cur = null, pt = null, prim = true;
-    var H = [[/^(?:t[ií]tulo|tema)\s*[:\-–]\s*(.*)$/i, "t"], [/^(?:texto b[ií]blico|texto|pasaje|lectura)\s*[:\-–]\s*(.*)$/i, "clave"], [/^(?:idea central|proposici[oó]n|idea principal|mensaje central|tesis)\s*[:\-–]?\s*(.*)$/i, "idea"], [/^introducci[oó]n\s*[:\-–]?\s*(.*)$/i, "intro"], [/^ilustraci[oó]n\s*[:\-–]?\s*(.*)$/i, "ilus"], [/^(?:aplicaci[oó]n|conclusi[oó]n|cierre)\s*[:\-–]?\s*(.*)$/i, "apl"], [/^(?:llamado(?: al altar)?|invitaci[oó]n|llamamiento)\s*[:\-–]?\s*(.*)$/i, "llamado"]];
+    var L = String(tx || "").replace(/\r/g, "").split("\n"), R = { t: "", tema: "", clave: "", idea: "", intro: "", pts: [], ilus: "", apl: "", llamado: "" }, cur = null, pt = null, prim = true, NM = {};
+    var H = [[/^t[ií]tulo\s*[:\-–]\s*(.*)$/i, "t"], [/^tema\s*[:\-–]\s*(.*)$/i, "tema"], [/^texto b[ií]blico\s*()$/i, "ign"], [/^(?:oraci[oó]n de transici[oó]n|o\.?\s?t\.?)\s*[:\-–]\s*(.*)$/i, "intro"], [/^(?:texto b[ií]blico|texto|pasaje|lectura)\s*[:\-–]\s*(.*)$/i, "clave"], [/^(?:idea central|proposici[oó]n|idea principal|mensaje central|tesis)\s*[:\-–]?\s*(.*)$/i, "idea"], [/^introducci[oó]n\s*[:\-–]?\s*(.*)$/i, "intro"], [/^ilustraci[oó]n\s*[:\-–]?\s*(.*)$/i, "ilus"], [/^(?:aplicaci[oó]n|conclusi[oó]n|cierre)\s*[:\-–]?\s*(.*)$/i, "apl"], [/^(?:llamado(?:\s+a(?:l| el)\s+altar)?|invitaci[oó]n|llamamiento)\s*[:\-–]?\s*(.*)$/i, "llamado"]];
     var NU = /^(?:punto\s+)?(?:([IVX]{1,5})|(\d{1,2}))\s*[.)\-–]\s+(.+)$/, OR = /^(primero|segundo|tercero|cuarto|quinto)\b[:.,]?\s*(.*)$/i;
-    function add(k, t){ if (!t) return; if (k === "pt"){ pt[2] = pt[2] ? pt[2] + "\n" + t : t; } else R[k] = R[k] ? R[k] + "\n" + t : t; }
+    function nrm(x){ return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").trim(); }
+    function add(k, t){ if (!t || k === "ign") return; if (k === "pt"){ pt[2] = pt[2] ? pt[2] + "\n" + t : t; } else R[k] = R[k] ? R[k] + "\n" + t : t; }
     L.forEach(function(raw){
       var ln = raw.trim(); if (!ln){ if (cur === "pt" && pt && pt[2] && !/\n$/.test(pt[2])) pt[2] += "\n"; return; }
       var m, hit = false;
-      for (var i = 0; i < H.length && !hit; i++){ m = H[i][0].exec(ln); if (m){ hit = true; cur = H[i][1]; prim = false; if (cur === "t" || cur === "clave"){ R[cur] = m[1].trim(); cur = null; } else add(cur, m[1].trim()); } }
+      for (var i = 0; i < H.length && !hit; i++){ m = H[i][0].exec(ln); if (m){ hit = true; cur = H[i][1]; prim = false; if (cur === "t" || cur === "clave" || cur === "tema"){ R[cur] = m[1].trim(); cur = null; } else add(cur, m[1].trim()); } }
       if (hit) return;
+      if (cur === "ign") return;
       m = NU.exec(ln); var m2 = !m && OR.exec(ln);
       if (m || m2){
-        var tt = (m ? m[3] : m2[2]).trim(), rf = ""; var mr = /\(([^()]*\d+\s*[:.]\s*\d+[^()]*)\)\s*$/.exec(tt); if (mr){ rf = mr[1].trim(); tt = tt.replace(mr[0], "").trim(); }
-        pt = [tt.replace(/[:.]\s*$/, ""), rf, "", []]; R.pts.push(pt); cur = "pt"; prim = false; return;
+        var tt = (m ? m[3] : m2[2]).trim(), rf = "", key = m ? (m[1] || m[2]) : m2[1].toLowerCase(), ex = NM[key];
+        if (ex && !ex[2]){ var a1 = nrm(tt), b1 = nrm(ex[0]); if (a1 && b1 && (a1.indexOf(b1.slice(0, 25)) === 0 || b1.indexOf(a1.slice(0, 25)) === 0)){ pt = ex; cur = "pt"; return; } pt = ex; cur = "pt"; add("pt", tt); return; }
+        var mr = /\(([^()]*\d+\s*[:.]\s*\d+[^()]*)\)\s*[.;]?\s*$/.exec(tt); if (mr){ rf = mr[1].trim(); tt = tt.replace(mr[0], "").trim(); }
+        else { var mv = /\s*\b(?:Vr|Vrs|Vers|Vs|Vv|v)\.?\s*(\d+(?:\s*[-–]\s*\d+)?)\s*\.?\s*$/i.exec(tt); if (mv){ rf = "v:" + mv[1].replace(/\s/g, ""); tt = tt.replace(mv[0], "").trim(); } }
+        pt = [tt.replace(/[:.]\s*$/, ""), rf, "", []]; R.pts.push(pt); NM[key] = pt; cur = "pt"; prim = false; return;
       }
       if (prim && !R.t){ R.t = ln; prim = false; return; }
       if (cur) add(cur, ln); else if (!R.intro && !R.pts.length) R.intro = ln;
     });
-    R.pts.forEach(function(p){ p[2] = p[2].replace(/\n+$/, ""); });
+    var base = String(R.clave || "").replace(/\s*[:.,]\s*\d+.*$/, "").trim();
+    R.pts.forEach(function(p){ p[2] = p[2].replace(/\n+$/, ""); if (/^v:/.test(p[1])) p[1] = base ? base + ":" + p[1].slice(2) : "v. " + p[1].slice(2); });
+    if (R.tema){ var tm = R.tema.replace(/[.]\s*$/, ""); if (!R.t) R.t = tm; else R.idea = "Tema: " + tm + (R.idea ? "\n" + R.idea : ""); }
     return R;
   }
   function renderImp(){
     var el = $("vMore"), h = masHead("Importar sermón", "");
-    h += '<p class="note">Pega aquí un sermón que ya tienes escrito. La app lo separa en título, introducción, puntos, aplicación y llamado, tú lo revisas y queda guardado en Mis sermones, donde puedes editarlo, presentarlo o sacar el PDF. Funciona mejor si tu texto usa títulos como <b>Introducción</b>, <b>I.</b> / <b>II.</b> para los puntos, <b>Aplicación</b> y <b>Llamado</b>.</p>';
+    h += '<p class="note">Pega aquí un sermón que ya tienes escrito. La app lo separa en título, introducción, puntos, aplicación y llamado, tú lo revisas y queda guardado en Mis sermones, donde puedes editarlo, presentarlo o sacar el PDF. Funciona mejor si tu texto usa títulos como <b>Introducción</b>, <b>I.</b> / <b>II.</b> para los puntos, <b>Aplicación</b> y <b>Llamado</b>. También puedes cargar el sermón directo desde un archivo de Word (.docx).</p>';
     h += '<label class="ed-l">Pasaje base<small class="ed-h">Ej.: Juan 3:16 o Salmos 23:1-6. Sirve para ubicar el sermón en la Biblia.</small><input class="ed-i" id="impP" placeholder="Libro capítulo:versículo"></label>';
     h += '<label class="ed-l">Predicador (opcional)<input class="ed-i" id="impA" value="' + esc(store.get("predAutor", "") || "") + '"></label>';
-    h += '<label class="ed-l">Texto del sermón<small class="ed-h">Pégalo aquí o carga un archivo de texto (.txt).</small><textarea class="ed-t" id="impT" rows="10" spellcheck="true" lang="es"></textarea></label>';
-    h += '<div class="pr-ac"><button type="button" data-imp="arc">📄 Cargar archivo .txt</button><button type="button" data-imp="an">🔍 Revisar cómo lo entendí</button></div><input type="file" id="impF" accept=".txt,.md,text/plain" style="display:none"><div id="impV"></div>';
+    h += '<label class="ed-l">Texto del sermón<small class="ed-h">Pégalo aquí o carga un archivo de Word (.docx) o de texto (.txt).</small><textarea class="ed-t" id="impT" rows="10" spellcheck="true" lang="es"></textarea></label>';
+    h += '<div class="pr-ac"><button type="button" data-imp="arc">📄 Cargar archivo (.docx o .txt)</button><button type="button" data-imp="an">🔍 Revisar cómo lo entendí</button></div><input type="file" id="impF" accept=".docx,.txt,.md,.doc,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none"><div id="impV"></div>';
     el.innerHTML = h; IMP.r = null;
   }
   function impVista(){
@@ -7707,6 +7772,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   document.addEventListener("change", function(e){
     if (masSub !== "impserm" || !e.target || e.target.id !== "impF") return; var f = e.target.files && e.target.files[0]; if (!f) return;
     if (f.size > 600000){ toast("El archivo es muy grande"); return; }
+    if (/\.doc$/i.test(f.name)){ toast("Los .doc antiguos no se pueden leer. Guárdalo como .docx en Word y vuelve a cargarlo."); e.target.value = ""; return; }
+    if (/\.docx$/i.test(f.name)){
+      if (typeof DecompressionStream === "undefined"){ toast("Este celular no puede abrir .docx. Pega el texto del sermón."); e.target.value = ""; return; }
+      var r2 = new FileReader(); r2.onload = function(){ impDocxTexto(r2.result).then(function(tx){ var t = $("impT"); if (t) t.value = tx; toast("Documento cargado. Toca Revisar cómo lo entendí."); }, function(){ toast("No pude leer ese documento. Prueba pegando el texto."); }); }; r2.readAsArrayBuffer(f); e.target.value = ""; return;
+    }
     var rd = new FileReader(); rd.onload = function(){ var t = $("impT"); if (t) t.value = String(rd.result || ""); toast("Archivo cargado. Toca Revisar cómo lo entendí."); }; rd.readAsText(f, "utf-8"); e.target.value = "";
   });
 
