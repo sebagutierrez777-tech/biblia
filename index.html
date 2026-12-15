@@ -4601,12 +4601,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += fl("Aplicación práctica", s.apl) + '</div>';
     h += predSecCab(4, "Conclusión", "c4") + '<div class="pr-card pr-sc c4">' + pl(s.res) + pl(s.llamado) + pl(s.orar) + '</div>';
     h += predDocHtml(s);
-    h += predRefs();
+    h += predRefsG();
     h += predGuia();
     return h;
   }
   /* Referencias al pie del sermón (solo en pantalla; el PDF no cambia). Fuentes del pasaje + del tipo de texto + del método. */
-  function predRefs(){
+  function predRefsG(){
     var b = PR.b, P = PR.P, L = [], g = [], seen = {};
     if (P && P.f) L.push(P.f);
     PG_GEN.forEach(function(x){ if (x[0](b) && !seen[x[2]]){ seen[x[2]] = 1; g.push(esc(x[2])); } });
@@ -6881,7 +6881,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     }
     return h + '</g></g></svg>';
   }
-  function pzNuevo(modo){
+  function pzaNuevo(modo){
     var B = pzBanco(), q = [];
     for (var c = 0; c < 8; c++){ var ids = []; B.forEach(function(x, i){ if (pzCat(x.r[0]) === c) ids.push(i); }); q.push(pzPreg(B[jDeck("pz" + c, 1, ids)[0]], 3)); }
     PZG = { modo: modo, st: [], q: q, lives: 3, cur: -1, res: null, rot: 0, rec: null, spin: false };
@@ -6890,7 +6890,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function renderPizza(modo){
     var id = modo === "ru" ? "ruleta" : "pizza", tit = modo === "ru" ? "Ruleta pizzera" : "Pizza de ocho porciones";
     if (!gReady()) return gLoading(tit, function(){ renderPizza(modo); });
-    if (!PZG || PZG.modo !== modo) pzNuevo(modo);
+    if (!PZG || PZG.modo !== modo) pzaNuevo(modo);
     var G = PZG, n = G.st.filter(function(s){ return s === "ok"; }).length, h = gHead(tit) + gRec(id, pzPts()) + '<div class="pz-top"><b>Vidas ' + pzCorazones(G.lives, 3) + '</b><span>' + n + ' de 8 porciones</span></div>';
     var fin = n === 8 || G.lives <= 0, q = G.cur >= 0 ? G.q[G.cur] : null;
     h += pzSVG(G.st, G.rot, modo === "el" && !fin && !q, false, !!q && !fin);
@@ -6910,7 +6910,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if ((b = e.target.closest("[data-pzs]"))){ if (G.cur < 0 && G.st[+b.dataset.pzs] !== "ok" && G.lives > 0) pzPreguntar(+b.dataset.pzs); return; }
     if ((b = e.target.closest("[data-pzo]")) && G.res == null && G.cur >= 0){ var q = G.q[G.cur]; G.res = +b.dataset.pzo; var ok = q.o[G.res] === q.a; G.st[G.cur] = ok ? "ok" : "bad"; if (!ok) G.lives--; try{ sfx(ok ? "ok" : "no"); buzz(ok ? 20 : [30, 40, 30]); }catch(x){} renderPizza(G.modo); return; }
     if (e.target.closest("[data-pzn]")){ G.cur = -1; G.res = null; renderPizza(G.modo); return; }
-    if (e.target.closest("[data-pznew]")){ pzNuevo(G.modo); renderPizza(G.modo); return; }
+    if (e.target.closest("[data-pznew]")){ pzaNuevo(G.modo); renderPizza(G.modo); return; }
     if ((b = e.target.closest("[data-pzspin]")) && !G.spin){
       var libres = []; for (var i = 0; i < 8; i++) if (G.st[i] !== "ok") libres.push(i); if (!libres.length) return;
       var t = libres[Math.floor(Math.random() * libres.length)]; G.spin = true; b.disabled = true; try{ sfx("flip"); }catch(x){}
@@ -7662,7 +7662,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     function bb(p){ var a = [99, -99, 999, -999]; p.forEach(function(q){ if (q[1] < a[0]) a[0] = q[1]; if (q[1] > a[1]) a[1] = q[1]; if (q[0] < a[2]) a[2] = q[0]; if (q[0] > a[3]) a[3] = q[0]; }); return a; }
     j.landB = j.land.map(bb); j.lakesB = j.lakes.map(bb); j.rivB = j.rivers.map(function(r){ return bb(r[1]); });
     return getJSON("mapas_detalle.json").then(function(d){ j.det = d; }, function(){ j.det = null; }).then(function(){ return MBASE = j; }); }); }
-  function loadTemas(){ return MTEMA ? Promise.resolve(MTEMA) : getJSON("mapas_tema.json").then(function(j){ return MTEMA = j; }); }
+  function loadMTemas(){ return MTEMA ? Promise.resolve(MTEMA) : getJSON("mapas_tema.json").then(function(j){ return MTEMA = j; }); }
   var MEST = {
     mod: { sea: "#cfe3f2", land: "#fbf8f1", lake: "#a9cdea", river: "#7fb1d9", coast: "#b5cbe0", txt: "#1c1a2b", reg: "#8a7f6a", seaTxt: "#3f6f99", pt: "#e0245e", sel: "#d4a72c", route: "#e0245e", font: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif", halo: "#ffffff", bg: "#ffffff", head: "#1c1a2b", sub: "#625f78", acc: "#b0174a", line: "#ddd7ee" },
     cla: { sea: "#c9d6c8", land: "#efe3c6", lake: "#b4c8c2", river: "#7fa0a4", coast: "#a89466", txt: "#3b2a16", reg: "#8a6a3a", seaTxt: "#4d6458", pt: "#a32a1d", sel: "#1f5f8b", route: "#a32a1d", font: "Georgia, 'Times New Roman', serif", halo: "#efe3c6", bg: "#efe3c6", head: "#3b2a16", sub: "#5c4528", acc: "#a32a1d", line: "#8a6a3a" }
@@ -7900,7 +7900,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (opt.place != null || !opt.keep){ MP.view = null; mapSelI = null; }
     el.innerHTML = masHead("Mapas bíblicos") + mapHead() + '<div class="mp-off" id="mpOff"></div><div id="mpMain"><p class="note">Cargando mapas…</p></div>';
     el.onclick = mapClicks; mapOffEstado();
-    Promise.all([loadMapas(), loadBase(), loadTemas()]).then(function(){
+    Promise.all([loadMapas(), loadBase(), loadMTemas()]).then(function(){
       if (opt.tema != null){ var t = MTEMA.filter(function(x){ return x.id === opt.tema; })[0]; if (t) return mapTema(t); }
       if (MP.modo === "gal") return mapGaleria();
       mapCap(opt);
