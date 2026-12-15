@@ -1270,6 +1270,27 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .nt-sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.nt-sw.on{border-color:#fff;box-shadow:0 0 0 3px #2e4a87}
 .nt-lgb{width:78px;height:54px;border-radius:10px;border:1.5px solid var(--line);background:#2e4a87;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:4px}.nt-lgb img{max-width:100%;max-height:100%;object-fit:contain}.nt-lgb.on{border-color:#EDC732;box-shadow:0 0 0 2px #EDC732}
 @media (prefers-reduced-motion:reduce){.nt-tk div,.nt-sh{animation:none}.nt-sd{transition:none}}
+.nt-b1{background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(0,0,0,.42))}
+.nt-b3{background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 1.6px);background-size:15px 15px}
+.nt-b4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24'%3E%3Cpath d='M0 12c10-10 20-10 40 0s30 10 40 0' fill='none' stroke='rgba(255,255,255,.16)' stroke-width='2'/%3E%3C/svg%3E");background-size:80px 24px}
+.nt-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nt-vl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.6))}
+.nt-lz{position:absolute;inset:-30px;background:radial-gradient(circle at 82% 0,rgba(237,199,50,.7),transparent 58%);animation:ntBr 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes ntBr{0%,100%{opacity:.25}50%{opacity:.75}}
+.nt-sn,.nt-cf{position:absolute;top:-12px;pointer-events:none}
+.nt-sn{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.9;animation:ntSn 4s linear infinite}
+@keyframes ntSn{from{transform:translateY(0)}to{transform:translateY(230px)}}
+.nt-cf{width:6px;height:10px;animation:ntCf 3.4s linear infinite}
+@keyframes ntCf{from{transform:translateY(0) rotate(0)}to{transform:translateY(230px) rotate(320deg)}}
+.nt-ic{position:absolute;right:14px;bottom:12px;font-size:34px;z-index:1}
+.nt-sdv .nt-bt{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;font-family:Georgia,"Times New Roman",serif}
+.nt-vs q{display:block;font-size:20px;line-height:1.35;font-style:italic;margin:6px 8px;quotes:"«" "»"}.nt-vs small{color:#EDC732;font-style:normal;font-family:system-ui,sans-serif}
+.nt-evr{display:flex;gap:12px;align-items:flex-end}.nt-evr b{margin:6px 0 2px}
+.nt-db{background:#fff;color:#1c3a78;border-radius:12px;padding:6px 12px;text-align:center;line-height:1.05;flex:none}.nt-db strong{display:block;font-size:26px}.nt-db em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:1px}
+.nt-evl b{display:inline;font-size:inherit;margin:0}.nt-xi{width:100%;border-radius:12px;margin:0 0 10px;display:block}.nt-evl{margin:0 0 8px;font-size:14px}.nt-evl a{color:#2e4a87;font-weight:600}
+.nt-vd{position:relative;padding-top:56.25%;margin:12px 0 4px;border-radius:12px;overflow:hidden;background:#000}.nt-vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.nt-vv{width:100%;border-radius:12px;margin:12px 0 4px;background:#000}
+.nt-fb{cursor:pointer;display:inline-block}
+@media (prefers-reduced-motion:reduce){.nt-lz,.nt-sn,.nt-cf{animation:none}}
+
 
 .du-box{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-bottom:6px}
 .du-box label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
@@ -7384,27 +7405,71 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     NT_PALN = ["Azul marino", "Morado", "Granate", "Rojo", "Azul", "Verde", "Café", "Carbón", "Oro"],
     NT_TX = ["#ffffff", "#14181f", "#EDC732"], NT_TXN = ["Blanco", "Oscuro", "Dorado"],
     NT_LG = [["Sin logo", ""], ["Iglesia", "logo-iglesia.png"], ["Emblema", "logo-emblema-claro.png"], ["Emblema blanco", "logo-dev-blanco.png"], ["Emblema a color", "logo-dev-color.png"], ["Símbolos", "logo-dev-simbolos.png"]],
-    NT_CAT = ["Iglesia", "IBDL", "General"], NT_LY = ["Banner grande", "Tarjeta"];
+    NT_CAT = ["Iglesia", "IBDL", "General"], NT_LY = ["Banner grande", "Tarjeta", "Versículo", "Evento"],
+    NT_BG = ["Liso", "Degradado", "Rayos de luz", "Puntos", "Ondas"], NT_FX = ["Ninguno", "✨ Brillo", "❄️ Nieve", "🎉 Confeti", "💡 Luz que respira"],
+    NT_IC = ["", "⛪", "🙏", "🎂", "🕯️", "🎉", "❄️", "📖", "📣"], NT_MES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"],
+    NT_TP = [
+      ["⛪ Culto especial", { p: 0, t: 0, l: 1, c: 0, i: 0, b: 2, f: 4, m: 1, y: 0, v: 1 }, "Culto especial"],
+      ["🙏 Oración urgente", { p: 3, t: 0, l: 0, c: 0, i: 1, b: 1, f: 1, m: 2, y: 0, v: 2 }, "Oración urgente"],
+      ["🎂 Cumpleaños", { p: 8, t: 1, l: 0, c: 2, i: 0, b: 3, f: 3, m: 3, y: 0, v: 1 }, "Feliz cumpleaños"],
+      ["🕯️ Con pesar", { p: 7, t: 0, l: 2, c: 0, i: 0, b: 0, f: 0, m: 4, y: 0, v: 0 }, "Con profundo pesar"],
+      ["🎉 Aniversario", { p: 1, t: 0, l: 1, c: 0, i: 0, b: 1, f: 3, m: 5, y: 0, v: 1 }, "Feliz aniversario"],
+      ["❄️ Navidad", { p: 4, t: 0, l: 1, c: 0, i: 0, b: 1, f: 2, m: 6, y: 0, v: 1 }, "Feliz Navidad"],
+      ["📅 Evento", { p: 2, t: 0, l: 1, c: 0, i: 0, b: 1, f: 0, m: 0, y: 3, v: 1 }, ""],
+      ["📖 Versículo", { p: 7, t: 2, l: 0, c: 0, i: 0, b: 0, f: 0, m: 7, y: 2, v: 0 }, ""]
+    ];
   function ntDec(s){
-    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0, v: 1 };
-    String(s || "").replace(/([ptlcieyv])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
-    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 1) o.y = 0; if (o.v > 2) o.v = 1; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
+    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0, v: 1, b: 0, f: 0, m: 0 }, tf = /f\d/.test(String(s || ""));
+    String(s || "").replace(/([ptlcieyvbfm])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
+    if (!tf && o.e) o.f = 1;
+    if (o.b >= NT_BG.length) o.b = 0; if (o.f >= NT_FX.length) o.f = 0; if (o.m >= NT_IC.length) o.m = 0;
+    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 3) o.y = 0; if (o.v > 2) o.v = 1; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
     return o;
   }
-  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + o.e + "y" + o.y + "v" + (o.v == null ? 1 : o.v); }
+  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + (o.f === 1 ? 1 : 0) + "y" + o.y + "v" + (o.v == null ? 1 : o.v) + "b" + (o.b || 0) + "f" + (o.f || 0) + "m" + (o.m || 0); }
   function ntLogo(o){ var f = NT_LG[o.l][1]; if (f === "logo-emblema-claro.png" && o.p === 8) f = "logo-emblema.png"; return f; }
+  function ntEv(ev){
+    var a = String(ev || "").split("|"), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a[0] || ""); if (!m) return null;
+    var f = new Date(+m[1], +m[2] - 1, +m[3]), hoy = new Date(); hoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    var dias = Math.round((f - hoy) / 864e5);
+    return { dia: f.getDate(), mes: NT_MES[f.getMonth()], h: a[1] || "", l: a[2] || "", dias: dias, txt: dias < 0 ? "Ya pasó" : dias === 0 ? "Hoy" : dias === 1 ? "Mañana" : "Faltan " + dias + " días" };
+  }
+  function ntFx(f){
+    var h = "", i, c = ["#EDC732", "#ffffff", "#EDC732", "#ffffff", "#f08a8a"];
+    if (f === 1) h = '<span class="nt-sh" aria-hidden="true"></span>';
+    else if (f === 2) for (i = 0; i < 14; i++) h += '<i class="nt-sn" style="left:' + (4 + i * 7) % 96 + '%;animation-delay:' + ((i * 37) % 40) / 10 + 's;animation-duration:' + (3.2 + (i % 4) * .7) + 's"></i>';
+    else if (f === 3) for (i = 0; i < 16; i++) h += '<i class="nt-cf" style="left:' + (3 + i * 6) % 97 + '%;background:' + c[i % 5] + ';animation-delay:' + ((i * 29) % 30) / 10 + 's"></i>';
+    else if (f === 4) h = '<span class="nt-lz" aria-hidden="true"></span>';
+    return h;
+  }
   function ntSlide(d){
-    var o = ntDec(d.s), cat = NT_CAT[o.c], lg = ntLogo(o);
-    return '<div class="nt-sd' + (d.on ? " on" : "") + '" data-nt="abrir" data-id="' + esc(d.id || "") + '" style="background:' + NT_PAL[o.p] + ';color:' + NT_TX[o.t] + '">' + (o.e ? '<span class="nt-sh" aria-hidden="true"></span>' : "") +
-      (lg ? '<img class="nt-lg' + (o.l === 5 ? " nt-lgw" : "") + '" src="' + lg + '" alt="">' : "") +
-      '<div class="nt-bt">' + (o.i ? '<span class="nt-chip nt-imp">Importante</span>' : "") + (cat ? '<span class="nt-chip">' + cat + '</span>' : "") +
-      '<b>' + esc(d.t || "Título de tu noticia") + '</b><small>' + esc(d.k || "") + (d.k ? " · " : "") + ntFecha(d.c || Date.now()) + '</small></div></div>';
+    var o = ntDec(d.s), cat = NT_CAT[o.c], lg = ntLogo(o), ev = (o.y === 3) ? ntEv(d.ev) : null, ic = NT_IC[o.m];
+    var chips = (o.i ? '<span class="nt-chip nt-imp">Importante</span>' : "") + (cat ? '<span class="nt-chip">' + cat + '</span>' : "") + (ev ? '<span class="nt-chip">' + ev.txt + '</span>' : "");
+    var cuerpo;
+    if (o.y === 2) cuerpo = '<div class="nt-bt nt-vs">' + chips + '<q>' + esc(d.t || "Escribe el versículo") + '</q><small>' + esc(d.ev || "") + '</small></div>';
+    else if (ev) cuerpo = '<div class="nt-bt nt-evr"><div class="nt-db"><strong>' + ev.dia + '</strong><em>' + ev.mes + '</em></div><div>' + chips + '<b>' + esc(d.t || "Título del evento") + '</b><small>' + esc((ev.h ? ev.h + " h" : "") + (ev.h && ev.l ? " · " : "") + ev.l) + '</small></div></div>';
+    else cuerpo = '<div class="nt-bt">' + chips + '<b>' + esc(d.t || "Título de tu noticia") + '</b><small>' + esc(d.k || "") + (d.k ? " · " : "") + ntFecha(d.c || Date.now()) + '</small></div>';
+    return '<div class="nt-sd nt-b' + o.b + (d.on ? " on" : "") + (o.y === 2 ? " nt-sdv" : "") + '" data-nt="abrir" data-id="' + esc(d.id || "") + '" style="background-color:' + NT_PAL[o.p] + ';color:' + (d.im && o.t === 1 ? "#fff" : NT_TX[o.t]) + '">' +
+      (d.im ? '<img class="nt-im" src="' + esc(d.im) + '" alt=""><span class="nt-vl"></span>' : "") + (o.b === 2 ? '<span class="nt-lz" aria-hidden="true"></span>' : "") + ntFx(o.f) +
+      (lg ? '<img class="nt-lg' + (o.l === 5 ? " nt-lgw" : "") + '" src="' + lg + '" alt="">' : "") + (ic ? '<span class="nt-ic" aria-hidden="true">' + ic + '</span>' : "") + cuerpo + '</div>';
+  }
+  function ntVid(u){
+    u = String(u || "").trim(); if (!/^https?:\/\//i.test(u)) return ""; var m;
+    if ((m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return '<div class="nt-vd"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&playsinline=1" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="Video"></iframe></div>';
+    if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return '<div class="nt-vd"><iframe src="https://player.vimeo.com/video/' + m[1] + '" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe></div>';
+    if (/facebook\.com|fb\.watch/i.test(u)) return '<div class="nt-vd"><iframe src="https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(u) + '&show_text=false" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="Video"></iframe></div>';
+    if (/\.(mp4|webm|ogg|mov)(\?|$)/i.test(u)) return '<video class="nt-vv" controls playsinline preload="metadata" src="' + esc(u) + '"></video>';
+    return '<p><a href="' + esc(u) + '" target="_blank" rel="noopener">▶ Ver video</a></p>';
   }
   function ntTarjeta(d){
-    var me = NT.me, mia = me && (me.adm || me.h === d.h), o = ntDec(d.s), cat = NT_CAT[o.c];
+    var me = NT.me, mia = me && (me.adm || me.h === d.h), o = ntDec(d.s), cat = NT_CAT[o.c], ev = (o.y === 3) ? ntEv(d.ev) : null;
+    var extra = "";
+    if (d.im) extra += '<img class="nt-xi" src="' + esc(d.im) + '" alt="">';
+    if (ev) extra += '<p class="nt-evl">📅 <b>' + ev.dia + " " + ev.mes + '</b>' + (ev.h ? " · " + esc(ev.h) + " h" : "") + (ev.l ? " · " + esc(ev.l) + ' · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.l) + '" target="_blank" rel="noopener">Cómo llegar</a>' : "") + '</p>';
+    if (o.y === 2 && d.ev) extra += '<p class="nt-evl">📖 ' + esc(d.ev) + '</p>';
     return '<article class="nt-cd' + (NT.open === d.id ? " on" : "") + '" id="nt-' + esc(d.id) + '" data-nt="abrir" data-id="' + esc(d.id) + '" style="border-left-color:' + NT_PAL[o.p] + '"><div class="nt-ch">' +
-      (o.i ? '<span class="nt-chip nt-imp2">Importante</span>' : "") + (cat ? '<span class="nt-chip nt-c' + o.c + '">' + cat + '</span>' : "") + '</div><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small><div class="nt-x">' +
-      esc(d.x || "").replace(/\n/g, "<br>") + '</div>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
+      (o.i ? '<span class="nt-chip nt-imp2">Importante</span>' : "") + (cat ? '<span class="nt-chip nt-c' + o.c + '">' + cat + '</span>' : "") + (ev ? '<span class="nt-chip">' + ev.txt + '</span>' : "") + (d.vd ? '<span class="nt-chip">▶ Video</span>' : "") + '</div><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small><div class="nt-x">' + extra +
+      esc(d.x || "").replace(/\n/g, "<br>") + (d.vd ? ntVid(d.vd) : "") + '</div>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
   }
   function ntVista(L, vacio){
     if (!L.length) return vacio;
@@ -7415,7 +7480,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     return h;
   }
   function ntLista(){
-    var L = (NT.L || []).filter(function(d){ return NT.flt == null || ntDec(d.s).c === NT.flt; }), S = L.filter(function(d){ return ntDec(d.s).y === 0; }).slice(0, 5); NT.S = S;
+    var L = (NT.L || []).filter(function(d){ return NT.flt == null || ntDec(d.s).c === NT.flt; }), S = L.filter(function(d){ var o = ntDec(d.s); if (o.y === 1) return false; if (o.y === 3){ var ev = ntEv(d.ev); if (ev && ev.dias < 0) return false; } return true; }).slice(0, 5); NT.S = S;
     var sl = $("ntSl"), cd = $("ntCards"), dt = $("ntDots"); NT.k = 0;
     if (sl){ sl.style.display = S.length ? "" : "none"; sl.innerHTML = S.map(function(d, i){ d.on = i === 0; return ntSlide(d); }).join(""); }
     if (dt) dt.innerHTML = S.length > 1 ? S.map(function(d, i){ return '<i' + (i === 0 ? ' class="on"' : "") + '></i>'; }).join("") : "";
@@ -7431,44 +7496,76 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
   function ntEditor(){
-    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 1, y: 0, v: 1, d: 30, ti: "", mx: "" };
+    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 0, y: 0, v: 1, b: 0, f: 1, m: 0, d: 30, ti: "", mx: "", im: "", evf: "", evh: "", evl: "", vr: "", vd: "" };
     var e = NT.ed;
-    function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + n + '</button>'; }).join("") + '</div>'; }
-    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Así se verá en la app. Cambia los colores, el logo y el diseño, y mira el resultado al instante.</p><div class="nt-sl nt-pv" id="ntPv"></div>' +
+    function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + (n || "Ninguno") + '</button>'; }).join("") + '</div>'; }
+    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Así se verá en la app. Elige una plantilla o arma tu diseño, y mira el resultado al instante.</p><div class="nt-sl nt-pv" id="ntPv"></div>' +
+      '<p class="nt-lb">Plantillas</p>' + fila("tpl", NT_TP.map(function(t){ return t[0]; })) +
       '<label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90" data-ns="ti" value="' + esc(e.ti) + '"></label>' +
       '<label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es" data-ns="mx">' + esc(e.mx) + '</textarea></label>' +
+      '<p class="nt-lb">Diseño</p>' + fila("y", NT_LY) +
+      '<div id="ntEvB" style="display:none"><label class="ed-l">Fecha del evento<input class="ed-i" type="date" data-ns="evf" value="' + esc(e.evf) + '"></label><label class="ed-l">Hora<input class="ed-i" type="time" data-ns="evh" value="' + esc(e.evh) + '"></label><label class="ed-l">Lugar<input class="ed-i" maxlength="80" data-ns="evl" placeholder="Ej.: Templo central" value="' + esc(e.evl) + '"></label></div>' +
+      '<div id="ntVrB" style="display:none"><label class="ed-l">Cita (libro y capítulo)<input class="ed-i" maxlength="60" data-ns="vr" placeholder="Ej.: Salmo 23:1" value="' + esc(e.vr) + '"></label><p class="note">Escribe el versículo en el título.</p></div>' +
       '<p class="nt-lb">Categoría</p>' + fila("c", NT_CAT) +
-      '<p class="nt-lb">Color del banner</p><div class="nt-row">' + NT_PAL.map(function(c, i){ return '<button type="button" class="nt-sw" data-ns="p" data-v="' + i + '" style="background:' + c + '" title="' + NT_PALN[i] + '" aria-label="' + NT_PALN[i] + '"></button>'; }).join("") + '</div>' +
+      '<p class="nt-lb">Color</p><div class="nt-row">' + NT_PAL.map(function(c, i){ return '<button type="button" class="nt-sw" data-ns="p" data-v="' + i + '" style="background:' + c + '" title="' + NT_PALN[i] + '" aria-label="' + NT_PALN[i] + '"></button>'; }).join("") + '</div>' +
+      '<p class="nt-lb">Fondo</p>' + fila("b", NT_BG) +
+      '<p class="nt-lb">Imagen de fondo</p><div class="nt-row"><label class="nt-o nt-fb">📷 Elegir imagen<input type="file" accept="image/*" id="ntIm" hidden></label><button type="button" class="nt-o" data-nt="imq" id="ntImQ" style="display:none">✕ Quitar imagen</button></div><p class="note" id="ntImN">La imagen se achica sola para que la app siga rápida.</p>' +
       '<p class="nt-lb">Color de las letras</p>' + fila("t", NT_TXN) +
       '<p class="nt-lb">Logo</p><div class="nt-row">' + NT_LG.map(function(g, i){ return '<button type="button" class="nt-lgb" data-ns="l" data-v="' + i + '" title="' + g[0] + '" aria-label="' + g[0] + '">' + (g[1] ? '<img src="' + g[1] + '" alt="">' : "Sin logo") + '</button>'; }).join("") + '</div>' +
-      '<p class="nt-lb">Diseño</p>' + fila("y", NT_LY) +
-      '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="e" data-v="x">✨ Brillo animado</button><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>' +
+      '<p class="nt-lb">Ícono</p>' + fila("m", NT_IC) +
+      '<p class="nt-lb">Efecto animado</p>' + fila("f", NT_FX) +
+      '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>' +
+      '<label class="ed-l">Video (opcional)<input class="ed-i" type="url" maxlength="300" data-ns="vd" placeholder="Pega el enlace de YouTube, Vimeo, Facebook o un .mp4" value="' + esc(e.vd) + '"></label><p class="note">El video se reproduce dentro de la noticia, sin salir de la app.</p>' +
       '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>' +
       '<div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></details>';
   }
+  function ntEvStr(e){ return e.y === 3 ? [e.evf || "", e.evh || "", String(e.evl || "").replace(/\|/g, "/")].join("|") : e.y === 2 ? (e.vr || "") : ""; }
+  function ntImg(file, cb){
+    var fr = new FileReader(); fr.onerror = function(){ cb(null); };
+    fr.onload = function(){ var im = new Image(); im.onerror = function(){ cb(null); }; im.onload = function(){
+      var W = Math.min(900, im.width), q = .8, out = ""; for (var n = 0; n < 6; n++){
+        var H = Math.round(im.height * W / im.width), cv = document.createElement("canvas"); cv.width = W; cv.height = H; cv.getContext("2d").drawImage(im, 0, 0, W, H);
+        out = cv.toDataURL("image/jpeg", q); if (out.length <= 140000) break; if (q > .5) q -= .1; else W = Math.round(W * .8);
+      }
+      cb(out.length <= 180000 ? out : null);
+    }; im.src = fr.result; };
+    fr.readAsDataURL(file);
+  }
+  document.addEventListener("change", function(e){
+    var t = e.target; if (!t || t.id !== "ntIm" || !NT.ed || !t.files || !t.files[0]) return;
+    var n = $("ntImN"); if (n) n.textContent = "Preparando la imagen…";
+    ntImg(t.files[0], function(r){ if (!r){ toast("No se pudo usar esa imagen"); if (n) n.textContent = "Prueba con otra imagen."; return; } NT.ed.im = r; ntEdSync(); ntPrev(); t.value = ""; });
+  });
+  var NT_TXK = { ti: 1, mx: 1, evf: 1, evh: 1, evl: 1, vr: 1, vd: 1 };
   function ntEdSync(){
     var e = NT.ed; if (!e || !$("ntPv")) return;
     document.querySelectorAll("[data-ns]").forEach(function(b){
-      var k = b.getAttribute("data-ns"), v = b.getAttribute("data-v"); if (k === "ti" || k === "mx") return;
-      b.classList.toggle("on", (k === "e" || k === "i") ? !!e[k] : e[k] === +v);
+      var k = b.getAttribute("data-ns"), v = b.getAttribute("data-v"); if (NT_TXK[k] || k === "tpl") return;
+      b.classList.toggle("on", k === "i" ? !!e[k] : e[k] === +v);
     });
+    var a = $("ntEvB"), b2 = $("ntVrB"), q = $("ntImQ"), n = $("ntImN");
+    if (a) a.style.display = e.y === 3 ? "" : "none"; if (b2) b2.style.display = e.y === 2 ? "" : "none";
+    if (q) q.style.display = e.im ? "" : "none"; if (n) n.textContent = e.im ? "Imagen lista (" + Math.round(e.im.length / 1024) + " KB). Se ve de fondo con un velo oscuro." : "La imagen se achica sola para que la app siga rápida.";
   }
   function ntPrev(){
     var e = NT.ed, el = $("ntPv"); if (!e || !el) return;
-    el.innerHTML = ntSlide({ t: e.ti, k: NT.me ? NT.me.k : "", c: Date.now(), s: ntEnc(e), on: true });
+    el.innerHTML = ntSlide({ t: e.ti, k: NT.me ? NT.me.k : "", c: Date.now(), s: ntEnc(e), on: true, im: e.im, ev: ntEvStr(e) });
   }
   document.addEventListener("input", function(e){
     var t = e.target; if (!t || !t.getAttribute || masSub !== "noticias" || !NT.ed) return; var k = t.getAttribute("data-ns");
-    if (k === "ti"){ NT.ed.ti = t.value; ntPrev(); } else if (k === "mx") NT.ed.mx = t.value;
+    if (NT_TXK[k]){ NT.ed[k] = t.value; if (k !== "mx") ntPrev(); }
   });
   document.addEventListener("click", function(e){
     if (masSub !== "noticias") return; var b = e.target.closest && e.target.closest("[data-ns]");
     if (b && NT.ed){
       var k = b.getAttribute("data-ns"), v = b.getAttribute("data-v");
-      if (k === "e" || k === "i") NT.ed[k] = NT.ed[k] ? 0 : 1; else if (k !== "ti" && k !== "mx"){ NT.ed[k] = +v; if (k === "p") NT.ed.t = (+v === 8) ? 1 : (NT.ed.t === 1 ? 0 : NT.ed.t); }
+      if (k === "i") NT.ed[k] = NT.ed[k] ? 0 : 1;
+      else if (k === "tpl"){ var tp = NT_TP[+v]; if (tp){ for (var kk in tp[1]) NT.ed[kk] = tp[1][kk]; if (tp[2] && !NT.ed.ti){ NT.ed.ti = tp[2]; var ti = $("ntT"); if (ti) ti.value = tp[2]; } } }
+      else if (!NT_TXK[k]){ NT.ed[k] = +v; if (k === "p") NT.ed.t = (+v === 8) ? 1 : (NT.ed.t === 1 ? 0 : NT.ed.t); }
       ntEdSync(); ntPrev(); return;
     }
     var f = e.target.closest && e.target.closest("[data-nt]"); if (!f) return; var a = f.getAttribute("data-nt");
+    if (a === "imq"){ if (NT.ed){ NT.ed.im = ""; ntEdSync(); ntPrev(); } return; }
     if (a === "flt"){ var v = f.getAttribute("data-v"); NT.flt = v === "" ? null : +v; document.querySelectorAll("#ntFl button").forEach(function(x){ x.classList.toggle("on", x === f); }); ntLista(); }
     else if (a === "abrir"){
       var id = f.getAttribute("data-id"); if (!id) return; var c = $("nt-" + id); if (!c) return;
@@ -7523,9 +7620,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (a === "pub"){
       var t = (($("ntT") || {}).value || "").trim(), x = (($("ntX") || {}).value || "").trim(), dd = +(($("ntD") || {}).value || 30), me = NT.me;
       if (!me){ toast("Entra con tu código"); return; } if (!me.adm && !me.u){ toast("Primero elige tu clave personal"); return; } if (t.length < 3 || x.length < 5){ toast("Escribe el título y el mensaje"); return; }
+      var ed = NT.ed || {}, evs = ntEvStr(ed), vd = String(ed.vd || "").trim();
+      if (ed.y === 3 && !ed.evf){ toast("Elige la fecha del evento"); return; } if (vd && !/^https?:\/\//i.test(vd)){ toast("El enlace del video debe empezar con https://"); return; }
       if (typeof rkMala === "function" && (rkMala(t) || rkMala(x))){ toast("Revisa las palabras del mensaje"); return; }
       b.disabled = true; b.textContent = "Publicando…";
-      rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); return fsSet("/noticias/" + nid, { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h, s: ntEnc(NT.ed || { p: 4, t: 0, l: 0, c: 2, i: 0, e: 0, y: 0 }) }, true); }).then(function(){ NT.L = null; NT.ed = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
+      rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); var doc = { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h, s: ntEnc(NT.ed || { p: 4, t: 0, l: 0, c: 2, i: 0, e: 0, y: 0 }) }; if (ed.im) doc.im = ed.im; if (evs && evs !== "||") doc.ev = evs; if (vd) doc.vd = vd; return fsSet("/noticias/" + nid, doc, true); }).then(function(){ NT.L = null; NT.ed = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
       return;
     }
     if (a === "del"){ if (!confirm("¿Borrar esta noticia para todos?")) return; fsReq("DELETE", "/noticias/" + id).then(function(){ NT.L = null; toast("Noticia borrada"); renderNoticias(); }, pfError); return; }
