@@ -1261,6 +1261,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .nt-cd:active{transform:scale(.99)}.nt-cd b{display:block;font-size:16px;margin:4px 0 2px}.nt-cd small{display:block;opacity:.75;font-size:13px}
 .nt-ch{min-height:0}.nt-ch .nt-chip{font-size:11px;padding:1px 8px;margin:0 6px 0 0}.nt-imp2{background:#b3261e;border-color:#b3261e!important;color:#fff}
 .nt-c0{color:#1c3a78}.nt-c1{color:#8a4a12}.nt-c2{color:#555}
+.nt-rx{display:flex;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.25)}.nt-rb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;border:1px solid rgba(128,128,128,.3);background:rgba(128,128,128,.08);color:inherit;font:inherit;cursor:pointer}.nt-rb b{font-size:24px;line-height:1.1;font-weight:400;transition:transform .15s}.nt-rb small{font-size:11px;opacity:.8}.nt-rb.on{background:rgba(64,120,220,.18);border-color:rgba(64,120,220,.6)}.nt-rb.on b{transform:scale(1.2)}.nt-rb small{white-space:nowrap}.nt-rn{font-weight:600;font-size:12px!important;opacity:1!important}.nt-ar .btn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;width:auto}.nt-ar{display:flex;gap:10px;align-items:center;margin-top:10px}.nt-ar small{opacity:.7;font-size:12px}
 .nt-x{display:none;margin-top:10px;line-height:1.55;font-size:15px}.nt-cd.on .nt-x{display:block;animation:ntUp .3s}
 @keyframes ntUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .nt-pv{height:170px;margin:8px 0 14px}.nt-pv .nt-sd{pointer-events:none}
@@ -7554,7 +7555,32 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (/\.(mp4|webm|ogg|mov)(\?|$)/i.test(u)) return '<video class="nt-vv" controls playsinline preload="metadata" src="' + esc(u) + '"></video>';
     return '<p><a href="' + esc(u) + '" target="_blank" rel="noopener">▶ Ver video</a></p>';
   }
-  function ntTarjeta(d){
+  var NT_RX = [["🙏", "Oración"], ["❤️", "Me encanta"], ["🙌", "Gloria a Dios"], ["✝️", "Amén"]];
+  function ntArchMap(){ var m = store.get("ntArch", {}); return m && typeof m === "object" ? m : {}; }
+  function ntRxHtml(id){
+    var R = (NT.R || {})[id] || {}, mi = (store.get("ntMy", {}) || {})[id] || 0;
+    return '<div class="nt-rx" data-rx="' + esc(id) + '">' + NT_RX.map(function(r, i){ var k = i + 1; return '<button type="button" class="nt-rb' + (mi === k ? " on" : "") + '" data-nt="rx" data-id="' + esc(id) + '" data-k="' + k + '" aria-label="' + r[1] + '"><b aria-hidden="true">' + r[0] + '</b><small>' + r[1] + '</small><small class="nt-rn">' + (R[k] || "&nbsp;") + '</small></button>'; }).join("") + '</div>';
+  }
+  function ntRxPintar(){ document.querySelectorAll("[data-rx]").forEach(function(el){ el.outerHTML = ntRxHtml(el.getAttribute("data-rx")); }); }
+  function ntReac(){
+    return rkToken().then(function(a){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "nreac" }], limit: 5000 } }).then(function(res){
+      var R = {}, my = {}; (res || []).forEach(function(r){ if (!r.document) return; var f = fsOut(r.document.fields), n = f.n, k = +f.r; if (!n || !(k >= 1 && k <= 4)) return; (R[n] = R[n] || {})[k] = (R[n][k] || 0) + 1; if (r.document.name.slice(-a.uid.length - 1) === "_" + a.uid) my[n] = k; });
+      NT.R = R; var m0 = store.get("ntMy", {}) || {}, m1 = {}; Object.keys(my).forEach(function(n){ m1[n] = my[n]; }); store.set("ntMy", m1); ntRxPintar(); return R;
+    }); }).catch(function(){});
+  }
+  function ntReaccionar(id, k){
+    var m = store.get("ntMy", {}) || {}, ant = m[id] || 0, nuevo = ant === k ? 0 : k, R = NT.R = NT.R || {}, c = R[id] = R[id] || {};
+    function aplica(de, a){ if (de) c[de] = Math.max(0, (c[de] || 1) - 1); if (a) c[a] = (c[a] || 0) + 1; if (a) m[id] = a; else delete m[id]; store.set("ntMy", m); ntRxPintar(); }
+    aplica(ant, nuevo);
+    rkToken().then(function(a){ var path = "/nreac/" + id + "_" + a.uid; return nuevo ? fsReq("PATCH", path + "?updateMask.fieldPaths=n&updateMask.fieldPaths=r&updateMask.fieldPaths=c", { fields: { n: fsVal(id), r: fsVal(nuevo), c: fsVal(Date.now()) } }) : fsReq("DELETE", path); }).catch(function(){ aplica(nuevo, ant); toast("No se pudo guardar tu reacción. Intenta de nuevo."); });
+  }
+  function ntArchivar(id){
+    var A = ntArchMap(), L = NT.L || [], d = null; L.forEach(function(x){ if (x.id === id) d = x; });
+    if (A[id]){ delete A[id]; store.set("ntArch", A); toast("Quitada de archivadas"); }
+    else if (d){ var c = {}; Object.keys(d).forEach(function(k){ if (k !== "im" && k !== "on") c[k] = d[k]; }); A[id] = c; store.set("ntArch", A); toast("Noticia archivada"); }
+    NT.open = null; ntLista();
+  }
+  function ntTarjeta(d, arch){
     var me = NT.me, mia = me && (me.adm || me.h === d.h), o = ntDec(d.s), cat = NT_CAT[o.c], ev = (o.y === 3) ? ntEv(d.ev) : null;
     var extra = "";
     if (d.im) extra += '<img class="nt-xi" src="' + esc(d.im) + '" alt="">';
@@ -7562,7 +7588,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (o.y === 2 && d.ev) extra += '<p class="nt-evl">📖 ' + esc(d.ev) + '</p>';
     return '<article class="nt-cd' + (NT.open === d.id ? " on" : "") + '" id="nt-' + esc(d.id) + '" data-nt="abrir" data-id="' + esc(d.id) + '" style="border-left-color:' + NT_PAL[o.p] + '"><div class="nt-ch">' +
       (o.i ? '<span class="nt-chip nt-imp2">Importante</span>' : "") + (cat ? '<span class="nt-chip nt-c' + o.c + '">' + cat + '</span>' : "") + (ev ? '<span class="nt-chip">' + ev.txt + '</span>' : "") + (d.vd ? '<span class="nt-chip">▶ Video</span>' : "") + '</div><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small><div class="nt-x">' + extra +
-      esc(d.x || "").replace(/\n/g, "<br>") + (d.vd ? ntVid(d.vd) : "") + '</div>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="edit" data-id="' + esc(d.id) + '">✏️ Editar esta noticia</button><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
+      esc(d.x || "").replace(/\n/g, "<br>") + (d.vd ? ntVid(d.vd) : "") + (d.id === "pv" ? "" : ntRxHtml(d.id) + '<div class="nt-ar"><button type="button" class="btn ghost" data-nt="arch" data-id="' + esc(d.id) + '">' + (arch ? "↩️ Quitar de archivadas" : "📥 Archivar") + '</button>' + (arch ? "" : '<small>Se guarda en tu celular. Si no la archivas, se oculta sola a los 60 días.</small>') + '</div>') + '</div>' + (mia && !arch ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="edit" data-id="' + esc(d.id) + '">✏️ Editar esta noticia</button><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">🗑 Borrar esta noticia</button></div>' : "") + '</article>';
   }
   function ntVista(L, vacio){
     if (!L.length) return vacio;
@@ -7573,11 +7599,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     return h;
   }
   function ntLista(){
-    var L = (NT.L || []).filter(function(d){ return NT.flt == null || ntDec(d.s).c === NT.flt; }), S = L.filter(function(d){ var o = ntDec(d.s); if (o.y === 1) return false; if (o.y === 3){ var ev = ntEv(d.ev); if (ev && ev.dias < 0) return false; } return true; }).slice(0, 5); NT.S = S;
+    var AR = ntArchMap(), L = (NT.L || []).filter(function(d){ return !AR[d.id] && (NT.flt == null || ntDec(d.s).c === NT.flt); }), S = L.filter(function(d){ var o = ntDec(d.s); if (o.y === 1) return false; if (o.y === 3){ var ev = ntEv(d.ev); if (ev && ev.dias < 0) return false; } return true; }).slice(0, 5); NT.S = S;
     var sl = $("ntSl"), cd = $("ntCards"), dt = $("ntDots"); NT.k = 0;
     if (sl){ sl.style.display = S.length ? "" : "none"; sl.innerHTML = S.map(function(d, i){ d.on = i === 0; return ntSlide(d); }).join(""); }
     if (dt) dt.innerHTML = S.length > 1 ? S.map(function(d, i){ return '<i' + (i === 0 ? ' class="on"' : "") + '></i>'; }).join("") : "";
-    if (cd) cd.innerHTML = L.length ? L.map(ntTarjeta).join("") : '<p class="note">No hay noticias en esta categoría.</p>';
+    if (cd) { var ak = Object.keys(AR).sort(function(a, b){ return (AR[b].c || 0) - (AR[a].c || 0); }); cd.innerHTML = (L.length ? L.map(function(d){ return ntTarjeta(d); }).join("") : '<p class="note">No hay noticias en esta categoría.</p>') + (ak.length ? '<details class="pr-card" id="ntAr"' + (NT.arAb ? " open" : "") + '><summary class="pr-lab">📥 Archivadas (' + ak.length + ')</summary>' + ak.map(function(k){ return ntTarjeta(AR[k], 1); }).join("") + '</details>' : ""); }
   }
   function ntGo(n){
     var s = document.querySelectorAll("#ntSl .nt-sd"), d = document.querySelectorAll("#ntDots i"); if (s.length < 2) return;
@@ -7585,7 +7611,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     for (var i = 0; i < s.length; i++){ s[i].classList.toggle("on", i === NT.k); if (d[i]) d[i].classList.toggle("on", i === NT.k); }
   }
   function ntInit(){
-    clearTimeout(NT.tm); clearInterval(NT.tm); NT.pH1 = NT.pH2 = null; ntLista(); ntEdSync(); ntPrev();
+    clearTimeout(NT.tm); clearInterval(NT.tm); NT.pH1 = NT.pH2 = null; ntLista(); ntEdSync(); ntPrev(); ntReac();
     if (NT.abrirEd){ NT.abrirEd = 0; var edw = $("ntEd"); if (edw){ edw.open = true; try{ edw.scrollIntoView({ block: "start" }); }catch(er){} } }
     if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
@@ -7667,6 +7693,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       ntEdSync(); ntPrev(); return;
     }
     var f = e.target.closest && e.target.closest("[data-nt]"); if (!f) return; var a = f.getAttribute("data-nt"), id = f.getAttribute("data-id");
+    if (a === "rx"){ ntReaccionar(id, +f.getAttribute("data-k")); return; }
+    if (a === "arch"){ var dt0 = $("ntAr"); NT.arAb = dt0 ? dt0.open : 0; ntArchivar(id); return; }
     if (a === "imq"){ if (NT.ed){ NT.ed.im = ""; ntEdSync(); ntPrev(); } return; }
     if (a === "flt"){ var v = f.getAttribute("data-v"); NT.flt = v === "" ? null : +v; document.querySelectorAll("#ntFl button").forEach(function(x){ x.classList.toggle("on", x === f); }); ntLista(); }
     else if (a === "abrir"){
