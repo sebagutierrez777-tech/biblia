@@ -1243,6 +1243,34 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .du-card{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 10px;padding:16px;border-radius:18px;border:0;text-align:left;color:#fff;background:linear-gradient(120deg,#3730a3,#4f46e5 55%,#6366f1);box-shadow:0 6px 18px rgba(67,56,202,.28)}
 .du-card b{display:block;font-size:19px}.du-card small{display:block;opacity:.92;font-size:14px;margin-top:2px;line-height:1.35}.du-card>i{margin-left:auto;font-style:normal;font-size:26px;opacity:.85}
 .du-card .rt-fire{font-size:26px}
+.nt-tk{background:#7a4a28;color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;padding:8px 0;border-radius:12px;margin:0 0 12px}
+.nt-tk div{display:inline-block;animation:ntTick 30s linear infinite}.nt-tk span{margin:0 26px}.nt-tk span:before{content:"●";font-size:9px;margin-right:10px;color:#EDC732}
+@keyframes ntTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.nt-fl{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.nt-fl button{border:1.5px solid var(--line);background:var(--surface);color:inherit;border-radius:99px;padding:6px 14px;font-size:14px}.nt-fl button.on{background:#2e4a87;border-color:#2e4a87;color:#fff}
+.nt-sl{position:relative;height:190px;border-radius:18px;overflow:hidden;margin:0 0 8px}
+.nt-sd{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transform:translateX(28px);transition:opacity .5s,transform .5s;pointer-events:none;overflow:hidden;cursor:pointer}
+.nt-sd.on{opacity:1;transform:none;pointer-events:auto}
+.nt-bt{position:relative;z-index:1;max-width:100%}.nt-bt b{display:block;font-size:22px;line-height:1.2;margin:8px 0 4px;font-weight:700}.nt-bt small{display:block;opacity:.88;font-size:13px}
+.nt-chip{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor;margin-right:6px;font-weight:600}
+.nt-chip.nt-imp{background:#fff;color:#b3261e;border-color:#fff}
+.nt-lg{position:absolute;top:14px;right:14px;height:54px;max-width:46%;object-fit:contain}.nt-lg[src$="logo-iglesia.png"]{height:46px}.nt-lg.nt-lgw{height:34px}
+.nt-sh{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:ntSh 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes ntSh{0%{left:-40%}55%,100%{left:130%}}
+.nt-dots{display:flex;gap:6px;justify-content:center;margin:0 0 14px;min-height:6px}.nt-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s}.nt-dots i.on{width:22px;border-radius:4px;background:#2e4a87}
+.nt-cd{padding:12px 14px;border:1.5px solid var(--line);border-left:5px solid #2e4a87;border-radius:14px;background:var(--surface);margin-bottom:10px;cursor:pointer;transition:transform .15s}
+.nt-cd:active{transform:scale(.99)}.nt-cd b{display:block;font-size:16px;margin:4px 0 2px}.nt-cd small{display:block;opacity:.75;font-size:13px}
+.nt-ch{min-height:0}.nt-ch .nt-chip{font-size:11px;padding:1px 8px;margin:0 6px 0 0}.nt-imp2{background:#b3261e;border-color:#b3261e!important;color:#fff}
+.nt-c0{color:#1c3a78}.nt-c1{color:#8a4a12}.nt-c2{color:#555}
+.nt-x{display:none;margin-top:10px;line-height:1.55;font-size:15px}.nt-cd.on .nt-x{display:block;animation:ntUp .3s}
+@keyframes ntUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nt-pv{height:170px;margin:8px 0 14px}.nt-pv .nt-sd{pointer-events:none}
+.nt-lb{margin:14px 0 6px;font-size:13px;font-weight:600;opacity:.8}
+.nt-row{display:flex;flex-wrap:wrap;gap:8px}
+.nt-o{border:1.5px solid var(--line);background:var(--surface);color:inherit;border-radius:10px;padding:7px 12px;font-size:14px}.nt-o.on{border-color:#2e4a87;background:#e4ebfa;color:#1c3a78;font-weight:600}
+.nt-sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.nt-sw.on{border-color:#fff;box-shadow:0 0 0 3px #2e4a87}
+.nt-lgb{width:78px;height:54px;border-radius:10px;border:1.5px solid var(--line);background:#2e4a87;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:4px}.nt-lgb img{max-width:100%;max-height:100%;object-fit:contain}.nt-lgb.on{border-color:#EDC732;box-shadow:0 0 0 2px #EDC732}
+@media (prefers-reduced-motion:reduce){.nt-tk div,.nt-sh{animation:none}.nt-sd{transition:none}}
+
 .du-box{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-bottom:6px}
 .du-box label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .du-box input{width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:17px}
@@ -7349,13 +7377,108 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var el = $("ntHome"); if (!el) return;
     ntCargar().then(function(L){
       el = $("ntHome"); if (!el || !L.length) return; var d = L[0], vis = store.get("ntVista", 0), nuevo = d.c > vis;
-      el.innerHTML = '<button type="button" class="du-card" data-mas="noticias"><span class="rt-fire" aria-hidden="true">📰</span><span><b>' + (nuevo ? "Noticia nueva: " : "Noticias: ") + esc(d.t) + '</b><small>' + esc(d.k || "") + (d.k ? " · " : "") + ntFecha(d.c) + '</small></span><i aria-hidden="true">›</i></button>';
+      el.innerHTML = '<button type="button" class="du-card" data-mas="noticias" style="background:' + NT_PAL[ntDec(d.s).p] + ';color:' + NT_TX[ntDec(d.s).t] + '"><span class="rt-fire" aria-hidden="true">📰</span><span><b>' + (nuevo ? "Noticia nueva: " : "Noticias: ") + esc(d.t) + '</b><small>' + esc(d.k || "") + (d.k ? " · " : "") + ntFecha(d.c) + '</small></span><i aria-hidden="true">›</i></button>';
     }, function(){});
   }
-  function ntTarjeta(d){
-    var me = NT.me, mia = me && (me.adm || me.h === d.h);
-    return '<article class="cm-c"><div class="cm-t"><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small></div><p>' + esc(d.x || "").replace(/\n/g, "<br>") + '</p>' + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">Borrar esta noticia</button></div>' : "") + '</article>';
+  var NT_PAL = ["#172172", "#4B2787", "#7a1f2b", "#c4121a", "#2e4a87", "#2f6b57", "#7a4a28", "#1f2430", "#EDC732"],
+    NT_PALN = ["Azul marino", "Morado", "Granate", "Rojo", "Azul", "Verde", "Café", "Carbón", "Oro"],
+    NT_TX = ["#ffffff", "#14181f", "#EDC732"], NT_TXN = ["Blanco", "Oscuro", "Dorado"],
+    NT_LG = [["Sin logo", ""], ["Iglesia", "logo-iglesia.png"], ["Emblema", "logo-emblema-claro.png"], ["Emblema blanco", "logo-dev-blanco.png"], ["Emblema a color", "logo-dev-color.png"], ["Símbolos", "logo-dev-simbolos.png"]],
+    NT_CAT = ["Iglesia", "IBDL", "General"], NT_LY = ["Banner grande", "Tarjeta"];
+  function ntDec(s){
+    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0 };
+    String(s || "").replace(/([ptlciey])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
+    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 1) o.y = 0; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
+    return o;
   }
+  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + o.e + "y" + o.y; }
+  function ntLogo(o){ var f = NT_LG[o.l][1]; if (f === "logo-emblema-claro.png" && o.p === 8) f = "logo-emblema.png"; return f; }
+  function ntSlide(d){
+    var o = ntDec(d.s), cat = NT_CAT[o.c], lg = ntLogo(o);
+    return '<div class="nt-sd' + (d.on ? " on" : "") + '" data-nt="abrir" data-id="' + esc(d.id || "") + '" style="background:' + NT_PAL[o.p] + ';color:' + NT_TX[o.t] + '">' + (o.e ? '<span class="nt-sh" aria-hidden="true"></span>' : "") +
+      (lg ? '<img class="nt-lg' + (o.l === 5 ? " nt-lgw" : "") + '" src="' + lg + '" alt="">' : "") +
+      '<div class="nt-bt">' + (o.i ? '<span class="nt-chip nt-imp">Importante</span>' : "") + (cat ? '<span class="nt-chip">' + cat + '</span>' : "") +
+      '<b>' + esc(d.t || "Título de tu noticia") + '</b><small>' + esc(d.k || "") + (d.k ? " · " : "") + ntFecha(d.c || Date.now()) + '</small></div></div>';
+  }
+  function ntTarjeta(d){
+    var me = NT.me, mia = me && (me.adm || me.h === d.h), o = ntDec(d.s), cat = NT_CAT[o.c];
+    return '<article class="nt-cd' + (NT.open === d.id ? " on" : "") + '" id="nt-' + esc(d.id) + '" data-nt="abrir" data-id="' + esc(d.id) + '" style="border-left-color:' + NT_PAL[o.p] + '"><div class="nt-ch">' +
+      (o.i ? '<span class="nt-chip nt-imp2">Importante</span>' : "") + (cat ? '<span class="nt-chip nt-c' + o.c + '">' + cat + '</span>' : "") + '</div><b>' + esc(d.t) + '</b><small>' + esc(d.n || "") + (d.k ? " · " + esc(d.k) : "") + " · " + ntFecha(d.c) + '</small><div class="nt-x">' +
+      esc(d.x || "").replace(/\n/g, "<br>") + (mia ? '<div class="cm-m"><button type="button" class="btn ghost" data-nt="del" data-id="' + esc(d.id) + '">Borrar esta noticia</button></div>' : "") + '</div></article>';
+  }
+  function ntVista(L, vacio){
+    if (!L.length) return vacio;
+    var im = L.filter(function(d){ return ntDec(d.s).i; }), h = "";
+    if (im.length){ var tt = im.map(function(d){ return '<span>' + esc(d.t) + '</span>'; }).join(""); h += '<div class="nt-tk" role="status"><div>' + tt + tt + '</div></div>'; }
+    h += '<div class="nt-fl" id="ntFl"><button type="button" class="on" data-nt="flt" data-v="">Todas</button>' + NT_CAT.map(function(c, i){ return '<button type="button" data-nt="flt" data-v="' + i + '">' + c + '</button>'; }).join("") + '</div>';
+    h += '<div class="nt-sl" id="ntSl"></div><div class="nt-dots" id="ntDots"></div><div id="ntCards"></div>';
+    return h;
+  }
+  function ntLista(){
+    var L = (NT.L || []).filter(function(d){ return NT.flt == null || ntDec(d.s).c === NT.flt; }), S = L.filter(function(d){ return ntDec(d.s).y === 0; }).slice(0, 5);
+    var sl = $("ntSl"), cd = $("ntCards"), dt = $("ntDots"); NT.k = 0;
+    if (sl){ sl.style.display = S.length ? "" : "none"; sl.innerHTML = S.map(function(d, i){ d.on = i === 0; return ntSlide(d); }).join(""); }
+    if (dt) dt.innerHTML = S.length > 1 ? S.map(function(d, i){ return '<i' + (i === 0 ? ' class="on"' : "") + '></i>'; }).join("") : "";
+    if (cd) cd.innerHTML = L.length ? L.map(ntTarjeta).join("") : '<p class="note">No hay noticias en esta categoría.</p>';
+  }
+  function ntGo(n){
+    var s = document.querySelectorAll("#ntSl .nt-sd"), d = document.querySelectorAll("#ntDots i"); if (s.length < 2) return;
+    NT.k = (n + s.length) % s.length;
+    for (var i = 0; i < s.length; i++){ s[i].classList.toggle("on", i === NT.k); if (d[i]) d[i].classList.toggle("on", i === NT.k); }
+  }
+  function ntInit(){
+    clearInterval(NT.tm); ntLista(); ntEdSync(); ntPrev();
+    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) NT.tm = setInterval(function(){ if (!$("ntSl")){ clearInterval(NT.tm); return; } if (!document.hidden) ntGo(NT.k + 1); }, 4800);
+  }
+  function ntEditor(){
+    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 1, y: 0, d: 30, ti: "", mx: "" };
+    var e = NT.ed;
+    function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + n + '</button>'; }).join("") + '</div>'; }
+    return '<details class="pr-card" id="ntEd"><summary class="pr-lab">✏️ Publicar una noticia</summary><p class="note">Así se verá en la app. Cambia los colores, el logo y el diseño, y mira el resultado al instante.</p><div class="nt-sl nt-pv" id="ntPv"></div>' +
+      '<label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90" data-ns="ti" value="' + esc(e.ti) + '"></label>' +
+      '<label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es" data-ns="mx">' + esc(e.mx) + '</textarea></label>' +
+      '<p class="nt-lb">Categoría</p>' + fila("c", NT_CAT) +
+      '<p class="nt-lb">Color del banner</p><div class="nt-row">' + NT_PAL.map(function(c, i){ return '<button type="button" class="nt-sw" data-ns="p" data-v="' + i + '" style="background:' + c + '" title="' + NT_PALN[i] + '" aria-label="' + NT_PALN[i] + '"></button>'; }).join("") + '</div>' +
+      '<p class="nt-lb">Color de las letras</p>' + fila("t", NT_TXN) +
+      '<p class="nt-lb">Logo</p><div class="nt-row">' + NT_LG.map(function(g, i){ return '<button type="button" class="nt-lgb" data-ns="l" data-v="' + i + '" title="' + g[0] + '" aria-label="' + g[0] + '">' + (g[1] ? '<img src="' + g[1] + '" alt="">' : "Sin logo") + '</button>'; }).join("") + '</div>' +
+      '<p class="nt-lb">Diseño</p>' + fila("y", NT_LY) +
+      '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="e" data-v="x">✨ Brillo animado</button><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>' +
+      '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>' +
+      '<div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></details>';
+  }
+  function ntEdSync(){
+    var e = NT.ed; if (!e || !$("ntPv")) return;
+    document.querySelectorAll("[data-ns]").forEach(function(b){
+      var k = b.getAttribute("data-ns"), v = b.getAttribute("data-v"); if (k === "ti" || k === "mx") return;
+      b.classList.toggle("on", (k === "e" || k === "i") ? !!e[k] : e[k] === +v);
+    });
+  }
+  function ntPrev(){
+    var e = NT.ed, el = $("ntPv"); if (!e || !el) return;
+    el.innerHTML = ntSlide({ t: e.ti, k: NT.me ? NT.me.k : "", c: Date.now(), s: ntEnc(e), on: true });
+  }
+  document.addEventListener("input", function(e){
+    var t = e.target; if (!t || !t.getAttribute || masSub !== "noticias" || !NT.ed) return; var k = t.getAttribute("data-ns");
+    if (k === "ti"){ NT.ed.ti = t.value; ntPrev(); } else if (k === "mx") NT.ed.mx = t.value;
+  });
+  document.addEventListener("click", function(e){
+    if (masSub !== "noticias") return; var b = e.target.closest && e.target.closest("[data-ns]");
+    if (b && NT.ed){
+      var k = b.getAttribute("data-ns"), v = b.getAttribute("data-v");
+      if (k === "e" || k === "i") NT.ed[k] = NT.ed[k] ? 0 : 1; else if (k !== "ti" && k !== "mx"){ NT.ed[k] = +v; if (k === "p") NT.ed.t = (+v === 8) ? 1 : (NT.ed.t === 1 ? 0 : NT.ed.t); }
+      ntEdSync(); ntPrev(); return;
+    }
+    var f = e.target.closest && e.target.closest("[data-nt]"); if (!f) return; var a = f.getAttribute("data-nt");
+    if (a === "flt"){ var v = f.getAttribute("data-v"); NT.flt = v === "" ? null : +v; document.querySelectorAll("#ntFl button").forEach(function(x){ x.classList.toggle("on", x === f); }); ntLista(); }
+    else if (a === "abrir"){
+      var id = f.getAttribute("data-id"); if (!id) return; var c = $("nt-" + id); if (!c) return;
+      if (f.classList.contains("nt-sd")){ c.classList.add("on"); NT.open = id; c.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      else if (!e.target.closest("[data-nt=del]")){ c.classList.toggle("on"); NT.open = c.classList.contains("on") ? id : null; }
+    }
+  });
+  var ntX0 = null;
+  document.addEventListener("touchstart", function(e){ ntX0 = e.target.closest && e.target.closest("#ntSl") ? e.touches[0].clientX : null; }, { passive: true });
+  document.addEventListener("touchend", function(e){ if (ntX0 == null) return; var d = e.changedTouches[0].clientX - ntX0; ntX0 = null; if (Math.abs(d) > 40){ ntGo(NT.k + (d < 0 ? 1 : -1)); clearInterval(NT.tm); } });
   function ntPubs(){
     return rkToken().then(function(){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "pub" }], limit: 50 } }); }).then(function(res){
       var L = []; (res || []).forEach(function(r){ if (!r.document) return; var d = fsOut(r.document.fields); d.id = r.document.name.split("/").pop(); L.push(d); }); NT.P = L; return L;
@@ -7375,12 +7498,12 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     Promise.all([ntQuien().catch(function(){ return null; }), Promise.race([ntCargar(true).catch(function(e){ return e; }), new Promise(function(ok){ setTimeout(function(){ ok({ lento: 1 }); }, 8000); })])]).then(function(r){
       var me = r[0], L = r[1], h2 = masHead("Noticias", "");
       if (masSub !== "noticias") return; store.set("ntVista", Date.now());
-      if (me && !me.adm && !me.u) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Elige tu clave personal</p><p class="note">El código que te entregaron es provisorio. Elige una clave que solo tú conozcas (mínimo 8 letras o números). Al guardarla, el código anterior deja de funcionar. Si la olvidas, el administrador te creará una nueva.</p><label class="ed-l">Tu nueva clave<input class="ed-i" id="ntK1" type="password" autocomplete="new-password"></label><label class="ed-l">Repite la clave<input class="ed-i" id="ntK2" type="password" autocomplete="new-password"></label><div class="pr-ac"><button type="button" data-nt="clave">Guardar mi clave</button></div></div>'; else if (me) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>' + (me.adm ? "" : " (" + esc(me.k) + ")") + '. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Publicar una noticia</p><label class="ed-l">Título<input class="ed-i" id="ntT" maxlength="90"></label><label class="ed-l">Mensaje<textarea class="ed-t" id="ntX" rows="6" maxlength="1500" spellcheck="true" lang="es"></textarea></label><label class="ed-l">Se muestra durante<select class="ed-i" id="ntD"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label><div class="pr-ac"><button type="button" data-nt="pub">📣 Publicar</button></div><p class="note">Se publica en la app de todos, pero no envía notificación.</p></div>';
+      if (me && !me.adm && !me.u) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Elige tu clave personal</p><p class="note">El código que te entregaron es provisorio. Elige una clave que solo tú conozcas (mínimo 8 letras o números). Al guardarla, el código anterior deja de funcionar. Si la olvidas, el administrador te creará una nueva.</p><label class="ed-l">Tu nueva clave<input class="ed-i" id="ntK1" type="password" autocomplete="new-password"></label><label class="ed-l">Repite la clave<input class="ed-i" id="ntK2" type="password" autocomplete="new-password"></label><div class="pr-ac"><button type="button" data-nt="clave">Guardar mi clave</button></div></div>'; else if (me) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>' + (me.adm ? "" : " (" + esc(me.k) + ")") + '. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p>' + ntEditor() + '';
       var ntEsp = '<div class="pr-card"><p class="pr-lab">📰 Estamos trabajando en las noticias</p><p class="note">Por favor, paciencia. Muy pronto verás aquí los avisos oficiales de la iglesia y del IBDL.</p></div>';
-      if (Array.isArray(L)) { if (!L.length) h2 += ntEsp; L.forEach(function(d){ h2 += ntTarjeta(d); }); }
+      if (Array.isArray(L)) { NT.L = L; h2 += ntVista(L, ntEsp); }
       else h2 += ntEsp;
-      if (me && me.adm){ el.innerHTML = h2 + '<p class="note">Cargando publicadores…</p>'; ntPubs().then(function(){ if (masSub === "noticias") el.innerHTML = h2 + ntPubsHtml(); }, function(){ if (masSub === "noticias") el.innerHTML = h2 + '<p class="note">No se pudieron cargar los publicadores.</p>'; }); NT.h2 = h2; }
-      else { NT.h2 = null; h2 += '<details class="pr-card"><summary>Soy publicador autorizado</summary><label class="ed-l">Tu código personal<input class="ed-i" id="ntC" autocapitalize="characters" autocomplete="off" placeholder="XXXXX-XXXXX"></label><div class="pr-ac"><button type="button" data-nt="entrar">Entrar</button></div></details>'; el.innerHTML = h2; }
+      if (me && me.adm){ el.innerHTML = h2 + '<p class="note">Cargando publicadores…</p>'; ntPubs().then(function(){ if (masSub === "noticias") el.innerHTML = h2 + ntPubsHtml(); ntInit(); }, function(){ if (masSub === "noticias") el.innerHTML = h2 + '<p class="note">No se pudieron cargar los publicadores.</p>'; }); NT.h2 = h2; }
+      else { NT.h2 = null; h2 += '<details class="pr-card"><summary>Soy publicador autorizado</summary><label class="ed-l">Tu código personal<input class="ed-i" id="ntC" autocapitalize="characters" autocomplete="off" placeholder="XXXXX-XXXXX"></label><div class="pr-ac"><button type="button" data-nt="entrar">Entrar</button></div></details>'; el.innerHTML = h2; ntInit(); }
     });
   }
   document.addEventListener("click", function(e){
@@ -7402,7 +7525,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       if (!me){ toast("Entra con tu código"); return; } if (!me.adm && !me.u){ toast("Primero elige tu clave personal"); return; } if (t.length < 3 || x.length < 5){ toast("Escribe el título y el mensaje"); return; }
       if (typeof rkMala === "function" && (rkMala(t) || rkMala(x))){ toast("Revisa las palabras del mensaje"); return; }
       b.disabled = true; b.textContent = "Publicando…";
-      rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); return fsSet("/noticias/" + nid, { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h }, true); }).then(function(){ NT.L = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
+      rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); return fsSet("/noticias/" + nid, { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h, s: ntEnc(NT.ed || { p: 4, t: 0, l: 0, c: 2, i: 0, e: 0, y: 0 }) }, true); }).then(function(){ NT.L = null; NT.ed = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
       return;
     }
     if (a === "del"){ if (!confirm("¿Borrar esta noticia para todos?")) return; fsReq("DELETE", "/noticias/" + id).then(function(){ NT.L = null; toast("Noticia borrada"); renderNoticias(); }, pfError); return; }
