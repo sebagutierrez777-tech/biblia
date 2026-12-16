@@ -1244,6 +1244,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .du-card b{display:block;font-size:19px}.du-card small{display:block;opacity:.92;font-size:14px;margin-top:2px;line-height:1.35}.du-card>i{margin-left:auto;font-style:normal;font-size:26px;opacity:.85}
 .du-card .rt-fire{font-size:26px}
 .nt-tk{background:#7a4a28;color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;padding:8px 0;border-radius:12px;margin:0 0 12px}
+.nt-tk.r1{background:#172172}.nt-tk.r2{background:#4B2787}.nt-tk.r3{background:#c4121a}:root[data-modo="noche"] .nt-tk.r1{background:#f5f5f5;color:#172172}:root[data-modo="noche"] .nt-tk.r2{background:#f5f5f5;color:#4B2787}:root[data-modo="noche"] .nt-tk.r1 span:before{color:#172172}:root[data-modo="noche"] .nt-tk.r2 span:before{color:#4B2787}.nt-tk.r3 span:before{color:#fff}:root[data-modo="noche"] .nt-tk.r3{background:#e5252d}
 .nt-tk div{display:inline-block;animation:ntTick 30s linear infinite}.nt-tk span{margin:0 26px}.nt-tk span:before{content:"●";font-size:9px;margin-right:10px;color:#EDC732}
 @keyframes ntTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .nt-fl{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.nt-fl button{border:1.5px solid var(--line);background:var(--surface);color:inherit;border-radius:99px;padding:6px 14px;font-size:14px}.nt-fl button.on{background:#2e4a87;border-color:#2e4a87;color:#fff}
@@ -7513,14 +7514,14 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       ["📖 Versículo", { p: 7, t: 2, l: 0, c: 0, i: 0, b: 0, f: 0, m: 7, y: 2, v: 0 }, ""]
     ];
   function ntDec(s){
-    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0, v: 1, b: 0, f: 0, m: 0 }, tf = /f\d/.test(String(s || ""));
-    String(s || "").replace(/([ptlcieyvbfm])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
+    var o = { p: 4, t: 0, l: 0, c: 3, i: 0, e: 0, y: 0, v: 1, b: 0, f: 0, m: 0, r: 0 }, tf = /f\d/.test(String(s || ""));
+    String(s || "").replace(/([ptlcieyvbfmr])(\d)/g, function(m, k, v){ o[k] = +v; return m; });
     if (!tf && o.e) o.f = 1;
     if (o.b >= NT_BG.length) o.b = 0; if (o.f >= NT_FX.length) o.f = 0; if (o.m >= NT_IC.length) o.m = 0;
-    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 3) o.y = 0; if (o.v > 2) o.v = 1; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
+    if (o.p >= NT_PAL.length) o.p = 4; if (o.t >= NT_TX.length) o.t = 0; if (o.l >= NT_LG.length) o.l = 0; if (o.y > 3) o.y = 0; if (o.v > 2) o.v = 1; if (o.r > 3) o.r = 0; o.i = o.i ? 1 : 0; o.e = o.e ? 1 : 0;
     return o;
   }
-  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + (o.f === 1 ? 1 : 0) + "y" + o.y + "v" + (o.v == null ? 1 : o.v) + "b" + (o.b || 0) + "f" + (o.f || 0) + "m" + (o.m || 0); }
+  function ntEnc(o){ return "p" + o.p + "t" + o.t + "l" + o.l + "c" + o.c + "i" + o.i + "e" + (o.f === 1 ? 1 : 0) + "y" + o.y + "v" + (o.v == null ? 1 : o.v) + "b" + (o.b || 0) + "f" + (o.f || 0) + "m" + (o.m || 0) + "r" + (o.r || 0); }
   function ntLogo(o){ var f = NT_LG[o.l][1]; if (f === "logo-emblema-claro.png" && o.p === 8) f = "logo-emblema.png"; return f; }
   function ntEv(ev){
     var a = String(ev || "").split("|"), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a[0] || ""); if (!m) return null;
@@ -7604,7 +7605,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function ntVista(L, vacio){
     if (!L.length) return vacio;
     var im = L.filter(function(d){ return ntDec(d.s).i; }), h = "";
-    if (im.length){ var tt = im.map(function(d){ return '<span>' + esc(d.t) + '</span>'; }).join(""); var vm = Math.max.apply(null, im.map(function(d){ return ntDec(d.s).v; })), du = [40, 24, 12][vm]; h += '<div class="nt-tk" role="status"><div style="animation-duration:' + du + 's">' + tt + tt + '</div></div>'; }
+    if (im.length){ var tt = im.map(function(d){ return '<span>' + esc(d.t) + '</span>'; }).join(""); var vm = Math.max.apply(null, im.map(function(d){ return ntDec(d.s).v; })), du = [40, 24, 12][vm]; var rc = im.some(function(d){ return ntDec(d.s).r === 3; }) ? 3 : ntDec(im[0].s).r; h += '<div class="nt-tk r' + rc + '" role="status"><div style="animation-duration:' + du + 's">' + tt + tt + '</div></div>'; }
     h += '<div class="nt-fl" id="ntFl"><button type="button" class="on" data-nt="flt" data-v="">Todas</button>' + NT_CAT.map(function(c, i){ return '<button type="button" data-nt="flt" data-v="' + i + '">' + c + '</button>'; }).join("") + '</div>';
     h += '<div class="nt-sl" id="ntSl"></div><div class="nt-dots" id="ntDots"></div><div id="ntCards"></div>';
     return h;
@@ -7627,7 +7628,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
   function ntEditor(){
-    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 0, y: 0, v: 1, b: 0, f: 1, m: 0, d: 30, ti: "", mx: "", im: "", evf: "", evh: "", evl: "", vr: "", vd: "" };
+    if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 0, y: 0, v: 1, b: 0, f: 1, m: 0, r: 0, d: 30, ti: "", mx: "", im: "", evf: "", evh: "", evl: "", vr: "", vd: "" };
     var e = NT.ed;
     function fila(campo, arr, cls){ return '<div class="nt-row">' + arr.map(function(n, i){ return '<button type="button" class="' + (cls || "nt-o") + '" data-ns="' + campo + '" data-v="' + i + '">' + (n || "Ninguno") + '</button>'; }).join("") + '</div>'; }
     function gr(id, tit, cuerpo, ab){ return '<details class="nt-g"' + (id ? ' id="' + id + '"' : "") + (ab ? " open" : "") + '><summary>' + tit + '</summary>' + cuerpo + '</details>'; }
@@ -7646,7 +7647,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         '<p class="nt-lb">Imagen de fondo</p><div class="nt-row"><label class="nt-o nt-fb">📷 Elegir imagen<input type="file" accept="image/*" id="ntIm" hidden></label><button type="button" class="nt-o" data-nt="imq" id="ntImQ" style="display:none">✕ Quitar imagen</button></div><p class="note" id="ntImN">La imagen se achica sola para que la app siga rápida.</p>' +
         '<p class="nt-lb">Logo</p><div class="nt-row">' + NT_LG.map(function(g, i){ return '<button type="button" class="nt-lgb" data-ns="l" data-v="' + i + '" title="' + g[0] + '" aria-label="' + g[0] + '">' + (g[1] ? '<img src="' + g[1] + '" alt="">' : "Sin logo") + '</button>'; }).join("") + '</div>' +
         '<p class="nt-lb">Ícono</p>' + fila("m", NT_IC)) +
-      gr("", "✨ Efectos y velocidad", '<p class="nt-lb">Efecto animado</p>' + fila("f", NT_FX) + '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div>') +
+      gr("", "✨ Efectos y velocidad", '<p class="nt-lb">Efecto animado</p>' + fila("f", NT_FX) + '<p class="nt-lb">Velocidad del banner</p>' + fila("v", ["🐢 Lenta", "Normal", "🐇 Rápida"]) + '<p class="nt-lb">Extras</p><div class="nt-row"><button type="button" class="nt-o" data-ns="i" data-v="x">❗ Marcar como importante</button></div><p class="nt-lb">Color de la cinta de avisos (solo si es importante)</p>' + fila("r", ["🟤 Café", "🔵 Azul", "🟣 Morado", "🚨 Emergencia"])) +
       gr("", "🎬 Video y duración",
         '<label class="ed-l">Video (opcional)<input class="ed-i" type="url" maxlength="300" data-ns="vd" placeholder="Pega el enlace de YouTube, Vimeo, Facebook o un .mp4" value="' + esc(e.vd) + '"></label><p class="note">El video se reproduce dentro de la noticia, sin salir de la app.</p>' +
         '<label class="ed-l">Se muestra durante<select class="ed-i" id="ntD">' + (NT.edId ? '<option value="0" selected>Dejar como está</option>' : "") + '<option value="15">15 días</option><option value="30"' + (NT.edId ? "" : " selected") + '>30 días</option><option value="60">60 días</option></select></label>') +
@@ -7711,7 +7712,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     else if (a === "abrir"){
       if (!id) return; var c = $("nt-" + id); if (!c) return;
       if (f.classList.contains("nt-sd")){ c.classList.add("on"); NT.open = id; c.scrollIntoView({ behavior: "smooth", block: "center" }); }
-      else if (!e.target.closest("[data-nt=del]")){ c.classList.toggle("on"); NT.open = c.classList.contains("on") ? id : null; }
+      else if (!e.target.closest("[data-nt=del]") && !e.target.closest(".nt-qr")){ c.classList.toggle("on"); NT.open = c.classList.contains("on") ? id : null; }
     }
   });
   var ntX0 = null;
@@ -7777,7 +7778,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (a === "edit"){
       var dn = (NT.L || []).filter(function(q){ return q.id === id; })[0], m3 = NT.me; if (!dn || !m3 || !(m3.adm || m3.h === dn.h)) return;
       var o3 = ntDec(dn.s), pe = String(dn.ev || "").split("|");
-      NT.ed = { p: o3.p, t: o3.t, l: o3.l, c: o3.c, i: o3.i, e: o3.e, y: o3.y, v: o3.v, b: o3.b, f: o3.f, m: o3.m, d: 30, ti: dn.t || "", mx: dn.x || "", im: dn.im || "", evf: o3.y === 3 ? pe[0] || "" : "", evh: o3.y === 3 ? pe[1] || "" : "", evl: o3.y === 3 ? pe.slice(2).join("|") : "", vr: o3.y === 2 ? dn.ev || "" : "", vd: dn.vd || "" };
+      NT.ed = { p: o3.p, t: o3.t, l: o3.l, c: o3.c, i: o3.i, e: o3.e, y: o3.y, v: o3.v, b: o3.b, f: o3.f, m: o3.m, r: o3.r, d: 30, ti: dn.t || "", mx: dn.x || "", im: dn.im || "", evf: o3.y === 3 ? pe[0] || "" : "", evh: o3.y === 3 ? pe[1] || "" : "", evl: o3.y === 3 ? pe.slice(2).join("|") : "", vr: o3.y === 2 ? dn.ev || "" : "", vd: dn.vd || "" };
       NT.edId = id; NT.abrirEd = 1; renderNoticias(); return;
     }
     if (a === "edcancel"){ NT.ed = null; NT.edId = null; renderNoticias(); return; }
