@@ -7625,7 +7625,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function ntInit(){
     clearTimeout(NT.tm); clearInterval(NT.tm); NT.pH1 = NT.pH2 = null; ntLista(); ntEdSync(); ntPrev(); ntReac();
     if (NT.abrirEd){ NT.abrirEd = 0; var edw = $("ntEd"); if (edw){ edw.open = true; try{ edw.scrollIntoView({ block: "start" }); }catch(er){} } }
-    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [7500, 4800, 2800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
+    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(){ var cur = (NT.S || [])[NT.k || 0], ms = [9000, 4500, 1800][cur ? ntDec(cur.s).v : 1]; NT.tm = setTimeout(function(){ if (!$("ntSl")) return; if (!document.hidden) ntGo(NT.k + 1); tick(); }, ms); })();
   }
   function ntEditor(){
     if (!NT.ed) NT.ed = { p: 4, t: 0, l: 1, c: 0, i: 0, e: 0, y: 0, v: 1, b: 0, f: 1, m: 0, r: 0, d: 30, ti: "", mx: "", im: "", evf: "", evh: "", evl: "", vr: "", vd: "" };
