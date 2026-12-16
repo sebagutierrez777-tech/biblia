@@ -1261,7 +1261,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .nt-cd:active{transform:scale(.99)}.nt-cd b{display:block;font-size:16px;margin:4px 0 2px}.nt-cd small{display:block;opacity:.75;font-size:13px}
 .nt-ch{min-height:0}.nt-ch .nt-chip{font-size:11px;padding:1px 8px;margin:0 6px 0 0}.nt-imp2{background:#b3261e;border-color:#b3261e!important;color:#fff}
 .nt-c0{color:#1c3a78}.nt-c1{color:#8a4a12}.nt-c2{color:#555}
-.nt-rx{display:flex;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.25)}.nt-rb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;border:1px solid rgba(128,128,128,.3);background:rgba(128,128,128,.08);color:inherit;font:inherit;cursor:pointer}.nt-rb b{font-size:24px;line-height:1.1;font-weight:400;transition:transform .15s}.nt-rb small{font-size:11px;opacity:.8}.nt-rb.on{background:rgba(64,120,220,.18);border-color:rgba(64,120,220,.6)}.nt-rb.on b{transform:scale(1.2)}.nt-rb small{white-space:nowrap}.nt-rn{font-weight:600;font-size:12px!important;opacity:1!important}.nt-ar .btn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;width:auto}.nt-ar{display:flex;gap:10px;align-items:center;margin-top:10px}.nt-ar small{opacity:.7;font-size:12px}
+.nt-rx{display:flex;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.25)}.nt-rb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;border:1px solid rgba(128,128,128,.3);background:rgba(128,128,128,.08);color:inherit;font:inherit;cursor:pointer}.nt-rb b{font-size:24px;line-height:1.1;font-weight:400;transition:transform .15s}.nt-rb small{font-size:11px;opacity:.8}.nt-rb.on{background:rgba(64,120,220,.18);border-color:rgba(64,120,220,.6)}.nt-rb.on b{transform:scale(1.2)}.nt-rb small{white-space:nowrap}.nt-rn{font-weight:600;font-size:12px!important;opacity:1!important}.nt-ar .btn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;width:auto}.nt-qr{margin-top:10px;font-size:13px}.nt-qr summary{cursor:pointer;opacity:.85}.nt-ar{display:flex;gap:10px;align-items:center;margin-top:10px}.nt-ar small{opacity:.7;font-size:12px}
 .nt-x{display:none;margin-top:10px;line-height:1.55;font-size:15px}.nt-cd.on .nt-x{display:block;animation:ntUp .3s}
 @keyframes ntUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .nt-pv{height:170px;margin:8px 0 14px}.nt-pv .nt-sd{pointer-events:none}
@@ -7559,20 +7559,31 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function ntArchMap(){ var m = store.get("ntArch", {}); return m && typeof m === "object" ? m : {}; }
   function ntRxHtml(id){
     var R = (NT.R || {})[id] || {}, mi = (store.get("ntMy", {}) || {})[id] || 0;
-    return '<div class="nt-rx" data-rx="' + esc(id) + '">' + NT_RX.map(function(r, i){ var k = i + 1; return '<button type="button" class="nt-rb' + (mi === k ? " on" : "") + '" data-nt="rx" data-id="' + esc(id) + '" data-k="' + k + '" aria-label="' + r[1] + '"><b aria-hidden="true">' + r[0] + '</b><small>' + r[1] + '</small><small class="nt-rn">' + (R[k] || "&nbsp;") + '</small></button>'; }).join("") + '</div>';
+    return '<div class="nt-rx" data-rx="' + esc(id) + '">' + NT_RX.map(function(r, i){ var k = i + 1; return '<button type="button" class="nt-rb' + (mi === k ? " on" : "") + '" data-nt="rx" data-id="' + esc(id) + '" data-k="' + k + '" aria-label="' + r[1] + '"><b aria-hidden="true">' + r[0] + '</b><small>' + r[1] + '</small><small class="nt-rn">' + (R[k] || "&nbsp;") + '</small></button>'; }).join("") + '</div>' + ntQuienRx(id);
   }
-  function ntRxPintar(){ document.querySelectorAll("[data-rx]").forEach(function(el){ el.outerHTML = ntRxHtml(el.getAttribute("data-rx")); }); }
+  function ntQuienRx(id){
+    if (!NT.me) return ""; var N = (NT.N || {})[id] || [], tot = N.length; if (!tot) return "";
+    var h = NT_RX.map(function(r, i){ var L = N.filter(function(x){ return x.k === i + 1; }).map(function(x){ return esc(x.nm || "Anónimo"); }); return L.length ? '<p class="note" style="margin:4px 0">' + r[0] + ' <b>' + r[1] + ':</b> ' + L.join(", ") + '</p>' : ""; }).join("");
+    return '<details class="nt-qr" data-qr="' + esc(id) + '"' + (NT.qrAb === id ? " open" : "") + '><summary>👁 Quién reaccionó (' + tot + ') · solo lo ves tú</summary>' + h + '</details>';
+  }
+  function ntRxPintar(){ document.querySelectorAll("[data-qr]").forEach(function(el){ if (el.open) NT.qrAb = el.getAttribute("data-qr"); el.remove(); }); document.querySelectorAll("[data-rx]").forEach(function(el){ el.outerHTML = ntRxHtml(el.getAttribute("data-rx")); }); }
   function ntReac(){
     return rkToken().then(function(a){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "nreac" }], limit: 5000 } }).then(function(res){
-      var R = {}, my = {}; (res || []).forEach(function(r){ if (!r.document) return; var f = fsOut(r.document.fields), n = f.n, k = +f.r; if (!n || !(k >= 1 && k <= 4)) return; (R[n] = R[n] || {})[k] = (R[n][k] || 0) + 1; if (r.document.name.slice(-a.uid.length - 1) === "_" + a.uid) my[n] = k; });
-      NT.R = R; var m0 = store.get("ntMy", {}) || {}, m1 = {}; Object.keys(my).forEach(function(n){ m1[n] = my[n]; }); store.set("ntMy", m1); ntRxPintar(); return R;
+      var R = {}, my = {}, N = {}; (res || []).forEach(function(r){ if (!r.document) return; var f = fsOut(r.document.fields), n = f.n, k = +f.r; if (!n || !(k >= 1 && k <= 4)) return; (N[n] = N[n] || []).push({ k: k, nm: f.nm || "" }); (R[n] = R[n] || {})[k] = (R[n][k] || 0) + 1; if (r.document.name.slice(-a.uid.length - 1) === "_" + a.uid) my[n] = k; });
+      NT.R = R; NT.N = N; var m0 = store.get("ntMy", {}) || {}, m1 = {}; Object.keys(my).forEach(function(n){ m1[n] = my[n]; }); store.set("ntMy", m1); ntRxPintar(); return R;
     }); }).catch(function(){});
   }
   function ntReaccionar(id, k){
+    var nm = String(store.get("nombre", "") || "").replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, "").trim().slice(0, 30);
+    if (!nm){
+      var r0 = window.prompt("¿Cómo te llamas? Solo los publicadores de la iglesia verán tu nombre cuando reaccionas. Déjalo vacío para reaccionar como anónimo.", ""); if (r0 === null) return;
+      nm = String(r0).replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, "").trim().slice(0, 30); if (nm.length >= 2) store.set("nombre", nm); else nm = "";
+    }
     var m = store.get("ntMy", {}) || {}, ant = m[id] || 0, nuevo = ant === k ? 0 : k, R = NT.R = NT.R || {}, c = R[id] = R[id] || {};
     function aplica(de, a){ if (de) c[de] = Math.max(0, (c[de] || 1) - 1); if (a) c[a] = (c[a] || 0) + 1; if (a) m[id] = a; else delete m[id]; store.set("ntMy", m); ntRxPintar(); }
     aplica(ant, nuevo);
-    rkToken().then(function(a){ var path = "/nreac/" + id + "_" + a.uid; return nuevo ? fsReq("PATCH", path + "?updateMask.fieldPaths=n&updateMask.fieldPaths=r&updateMask.fieldPaths=c", { fields: { n: fsVal(id), r: fsVal(nuevo), c: fsVal(Date.now()) } }) : fsReq("DELETE", path); }).catch(function(){ aplica(nuevo, ant); toast("No se pudo guardar tu reacción. Intenta de nuevo."); });
+    NT.N = NT.N || {}; var LN = (NT.N[id] = (NT.N[id] || []).filter(function(x){ return !x.yo; })); if (nuevo) LN.push({ k: nuevo, nm: nm, yo: 1 }); ntRxPintar();
+    rkToken().then(function(a){ var path = "/nreac/" + id + "_" + a.uid; return nuevo ? fsReq("PATCH", path + "?updateMask.fieldPaths=n&updateMask.fieldPaths=r&updateMask.fieldPaths=c&updateMask.fieldPaths=nm", { fields: { n: fsVal(id), r: fsVal(nuevo), c: fsVal(Date.now()), nm: fsVal(nm) } }) : fsReq("DELETE", path); }).catch(function(){ aplica(nuevo, ant); toast("No se pudo guardar tu reacción. Intenta de nuevo."); });
   }
   function ntArchivar(id){
     var A = ntArchMap(), L = NT.L || [], d = null; L.forEach(function(x){ if (x.id === id) d = x; });
