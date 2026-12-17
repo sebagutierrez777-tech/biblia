@@ -7357,7 +7357,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     var sc = 0, vocab = (extraToks || []).slice();
     (frases || []).forEach(function(f){ var nf = norm(f).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim(); if (nf && nq.indexOf(" " + nf + " ") >= 0) sc = Math.max(sc, 2.5 + nf.length / 200); vocab = vocab.concat(iToks(f)); });
     var m = qt.filter(function(w){ return vocab.some(function(v){ return iSame(v, w); }); }).length;
-    if (m >= 2) sc = Math.max(sc, 1.6 + 0.2 * m); else if (m === 1) sc = Math.max(sc, qt.length === 1 ? 1.5 : 1);
+    var m6 = qt.filter(function(w){ return vocab.some(function(v){ return w === v || (w.length >= 6 && v.length >= 6 && w.slice(0, 6) === v.slice(0, 6)); }); }).length;
+    if (m >= 2) sc = Math.max(sc, 1.6 + 0.2 * m); else if (m === 1) sc = Math.max(sc, qt.length === 1 && m6 ? 1.5 : 1);
     return sc;
   }
   function needRank(q){
