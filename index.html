@@ -6530,7 +6530,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   });
 
   /* Devocional con imagen (pastores y líderes) */
-  var DV = { img: null, est: 1, fo: 55, logo: store.get("dvLogo", "b"), fmt: "sq", b: 42, c: 2, v1: 15, v2: 15, txt: "", msg: "", firma: "", ver: "rvr1960", fd: "amb", am: 1, mk: store.get("dvMarca", true) !== false, col: 0, tx: 0, sr: true, fr: false };
+  var DV = { img: null, est: 1, fo: 55, logo: store.get("dvLogo", "n"), fmt: "sq", b: 42, c: 2, v1: 15, v2: 15, txt: "", msg: "", firma: "", ver: "rvr1960", fd: "amb", am: 1, mk: store.get("dvMarca", true) !== false, col: 0, tx: 0, sr: true, fr: false };
   var DVCOL = [["#12306b", "Azul noche"], ["#0f3b57", "Azul petróleo"], ["#3b2a9e", "Violeta"], ["#5a1f2e", "Vino"], ["#1f4d3a", "Verde bosque"], ["#22252b", "Grafito"], ["#7a5524", "Bronce"], ["#8a1c1c", "Rojo"]];
   function dvCaps(){ return META.books[DV.b][1].length; }
   function dvTexto(){
@@ -6551,7 +6551,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     h += '<div class="dv-cols" id="dvCols" role="group" aria-label="Color de fondo">' + DVCOL.map(function(c, i){ return '<button type="button" data-c="' + i + '" aria-label="' + c[1] + '" aria-pressed="' + (DV.col === i) + '" style="background:' + c[0] + '"></button>'; }).join("") + '</div>';
     h += '<div class="dv-seg" id="dvTx" role="group" aria-label="Textura"><button type="button" data-t="0" aria-pressed="' + (DV.tx === 0) + '">Puntos</button><button type="button" data-t="1" aria-pressed="' + (DV.tx === 1) + '">Ondas</button><button type="button" data-t="2" aria-pressed="' + (DV.tx === 2) + '">Rayos</button></div>';
     h += '<label class="ed-l">Fondo del texto: <span id="dvOv">' + (DV.fo < 35 ? "muy transparente" : DV.fo < 70 ? "transparente suave" : "más sólido") + '</span><input type="range" id="dvO" min="0" max="100" step="5" value="' + DV.fo + '" aria-label="Transparencia del fondo del texto"></label>';
-    h += '<p class="dv-lgt">Logo o ícono de arriba</p><small class="dv-mc" style="display:block;margin:-4px 0 8px">Con la franja activada, el emblema oficial ya va abajo y no se repite arriba. Los otros íconos sí salen arriba.</small><div class="dv-lg" id="dvLg" role="group" aria-label="Logo de la imagen">';
+    h += '<p class="dv-lgt">Logo o ícono de arriba</p><div class="dv-lg" id="dvLg" role="group" aria-label="Logo de la imagen">';
     DVLG.forEach(function(L){ h += '<button type="button" data-l="' + L[0] + '" aria-pressed="' + (DV.logo === L[0]) + '" aria-label="' + L[1] + '"><span class="dv-t' + (L[0] === "n" ? " no" : "") + '">' + (L[2] ? '<img src="' + L[2] + '" alt="" loading="lazy">' : "✕") + '</span><small>' + L[3] + '</small></button>'; });
     h += '</div>';
     h += '<label class="dv-chk" id="dvMkL"><input type="checkbox" id="dvMk"' + (DV.mk ? " checked" : "") + '> Franja con el logo de la Biblia Multiversión</label>';
@@ -6612,7 +6612,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function dvLn(ctx, l, x, y, c){ var ta = ctx.textAlign; ctx.textAlign = "left"; var x0 = c ? x - l.w / 2 : x; l.r.forEach(function(a){ ctx.font = a.f; ctx.fillText(a.t, x0 + a.x, y); }); ctx.textAlign = ta; }
   function dvRgba(h, a){ var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
   function dvMK(){ return DV.mk ? (DV.fmt === "st" ? 210 : 160) : 0; }
-  function dvLgOn(){ return DV.logo !== "n" && !(DV.mk && /^(b|r|s)$/.test(DV.logo)); }
+  function dvLgOn(){ return DV.logo !== "n"; }
   var DVEMB = null;
   function dvEmb(){ if (DVEMB) return DVEMB.complete && DVEMB.naturalWidth ? DVEMB : null; DVEMB = new Image(); DVEMB.onload = function(){ if (masSub === "devoimg" && $("dvCv")) dvDibujar(); }; DVEMB.src = "logo-emblema-claro.png"; return null; }
   function dvAmbCv(ctx, W, H){
