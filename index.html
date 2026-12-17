@@ -1515,10 +1515,27 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 .ini-pie button:active{background:#3730a3}
 @media (prefers-reduced-motion:reduce){.ini-logo::after{animation:none;opacity:0}.ini-tit h1{animation:none;filter:none}.ini-load i{animation:none;width:100%}.ini-splash,.ini-bien{transition:none}}
 #shSize .rem-box{margin-top:14px}#shSize .prom-row+.rem-box{margin-top:16px}
+
+#iniIntro{position:fixed;inset:0;z-index:9100;background:#1f2a7a;display:flex;align-items:center;justify-content:center;--s:min(61vw,300px);animation:iiOut .6s ease-in 1.5s forwards;pointer-events:none}
+#iniIntro .ii-w{position:relative;width:var(--s);height:var(--s)}
+#iniIntro .ii-w>*{position:absolute;left:50%;top:50%;border-radius:50%}
+#iniIntro .ii-g{width:calc(var(--s)*1.78);height:calc(var(--s)*1.78);margin:calc(var(--s)*-.89) 0 0 calc(var(--s)*-.89);background:radial-gradient(circle,rgba(255,214,120,0) 52%,rgba(255,190,100,.34) 62%,transparent 72%);animation:iiIn .8s ease-out both,iiPu 2.2s ease-in-out infinite}
+#iniIntro .ii-h{width:calc(var(--s)*1.6);height:calc(var(--s)*1.6);margin:calc(var(--s)*-.8) 0 0 calc(var(--s)*-.8);background:conic-gradient(from 0deg,transparent 0deg,#ffd27a 70deg,#ff7a4a 150deg,transparent 220deg,#ffe9a8 300deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 68%,#000 72%,transparent 74%);mask:radial-gradient(circle,transparent 66%,#000 68%,#000 72%,transparent 74%);animation:iiRo 2s linear infinite,iiIn .6s ease-out both}
+#iniIntro .ii-h2{width:calc(var(--s)*1.78);height:calc(var(--s)*1.78);margin:calc(var(--s)*-.89) 0 0 calc(var(--s)*-.89);background:conic-gradient(from 90deg,transparent 0deg,rgba(160,190,255,.9) 60deg,transparent 140deg,rgba(255,255,255,.7) 250deg,transparent 320deg);-webkit-mask:radial-gradient(circle,transparent 70%,#000 72%,#000 74%,transparent 76%);mask:radial-gradient(circle,transparent 70%,#000 72%,#000 74%,transparent 76%);animation:iiRo2 3.2s linear infinite,iiIn .8s ease-out .15s both}
+#iniIntro .ii-i{width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);border-radius:21.5%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
+#iniIntro .ii-p{width:calc(var(--s)*1.6);height:calc(var(--s)*1.6);margin:calc(var(--s)*-.8) 0 0 calc(var(--s)*-.8);border:2px solid rgba(255,220,150,.8);opacity:0;animation:iiPl .9s ease-out 1.4s forwards}
+@keyframes iiRo{to{transform:rotate(360deg)}}@keyframes iiRo2{to{transform:rotate(-360deg)}}
+@keyframes iiIn{from{opacity:0}to{opacity:1}}@keyframes iiPu{0%,100%{transform:scale(.96)}50%{transform:scale(1.05)}}
+@keyframes iiPl{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes iiOut{to{opacity:0}}
+.ini-hold,.ini-hold *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){#iniIntro{display:none}.ini-hold,.ini-hold *{animation-play-state:running!important}}
 </style>
 </head>
 <body>
-<div class="ini ini-splash" id="iniSplash" role="status" aria-label="Cargando Biblia Multiversión">
+<div id="iniIntro" aria-hidden="true"><div class="ii-w"><div class="ii-g"></div><div class="ii-h"></div><div class="ii-h2"></div><img class="ii-i" src="icon-512.png" alt=""><div class="ii-p"></div></div></div>
+<script>(function(){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.__iniDelay=rm?2200:3700;var sp=document.getElementById("iniSplash"),it=document.getElementById("iniIntro");if(rm){sp&&sp.classList.remove("ini-hold");return;}setTimeout(function(){sp&&sp.classList.remove("ini-hold");},1500);setTimeout(function(){it&&it.remove();},2200);})();</script>
+<div class="ini ini-splash ini-hold" id="iniSplash" role="status" aria-label="Cargando Biblia Multiversión">
 <canvas class="ini-cv" id="iniCv" aria-hidden="true"></canvas>
 <div class="ini-c">
 <span class="ini-logo"><img src="logo-iglesia.png" alt="Iglesia de Dios de la Profecía"></span>
@@ -1561,7 +1578,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
       bi.hidden=false;
       document.getElementById("iniIr").focus();
     });
-  }, 2200);
+  }, window.__iniDelay || 2200);
   function simple(v){ try{ localStorage.setItem("biblia.sencillo", v ? "true" : "false"); window.dispatchEvent(new Event("biblia-sencillo")); }catch(e){} quitar(bi, listo); }
   document.getElementById("iniSi").addEventListener("click", function(){ simple(true); });
   document.getElementById("iniNo").addEventListener("click", function(){ simple(false); });
