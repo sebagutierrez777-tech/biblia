@@ -6757,9 +6757,11 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (DV.fd !== "amb"){ toast("El video se mueve con los fondos Ambiente. Elige uno en Fondo."); return; }
     if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){ toast("Este navegador no puede crear videos"); return; }
     var mt = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"].filter(function(m){ return MediaRecorder.isTypeSupported(m); })[0] || "";
-    var cv = document.createElement("canvas"), ch = [], rec, t0, fin = false, wd; DV.vk = 0.667; DV.an = 1; DV.t = 0; DV.drag = 0;
+    var cv = document.createElement("canvas"), ch = [], rec, t0, fin = false, wd, bps = 3000000; DV.vk = 1; DV.an = 1; DV.t = 0; DV.drag = 0;
+    try{ var tb = performance.now(); for (var tk = 0; tk < 5; tk++){ DV.t = tk * 0.2; dvDibujar(cv); } if ((performance.now() - tb) / 5 <= 18) bps = 6000000; else { DV.vk = 0.667; cv.width = 1; } }catch(e0){ DV.vk = 0.667; }
+    DV.t = 0;
     function fallo(m){ if (fin) return; fin = true; clearTimeout(wd); DV.rec = null; DV.an = 0; DV.vk = 0; DV.t = 0; try{ dvDibujar(); }catch(e){} dvVidUI(0); toast(m); }
-    try{ dvDibujar(cv); rec = new MediaRecorder(cv.captureStream(30), mt ? { mimeType: mt, videoBitsPerSecond: 3000000 } : { videoBitsPerSecond: 3000000 }); }catch(er){ fallo("No se pudo crear el video"); return; }
+    try{ dvDibujar(cv); rec = new MediaRecorder(cv.captureStream(30), mt ? { mimeType: mt, videoBitsPerSecond: bps } : { videoBitsPerSecond: bps }); }catch(er){ fallo("No se pudo crear el video"); return; }
     DV.rec = rec; dvVidUI(1);
     rec.ondataavailable = function(ev){ if (ev.data && ev.data.size) ch.push(ev.data); };
     rec.onerror = function(){ fallo("No se pudo crear el video en este teléfono"); };
