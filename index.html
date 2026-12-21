@@ -1016,6 +1016,11 @@ header #btnRef svg{color:#7a6334}
   .shr-bg{align-items:center}.shr{border-radius:18px;padding-bottom:16px}
   .sheet-body{padding-left:max(16px,calc((100% - 1040px)/2));padding-right:max(16px,calc((100% - 1040px)/2))}
 }
+/* ---------- PC ancho ---------- */
+@media (min-width:1100px){
+  #vRead,#vSearch,#vFavs{padding-left:max(40px,calc((100% - 1160px)/2));padding-right:max(40px,calc((100% - 1160px)/2))}
+  .verses{max-width:none}
+}
 @media (min-width:1000px){
   .mas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   #vFavs{padding-left:max(28px,calc((100% - 1040px)/2));padding-right:max(28px,calc((100% - 1040px)/2))}
@@ -1828,7 +1833,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   var cur = store.get("pos", {v:"rvr1960", b:42, c:2});
   var favs = store.get("favs", []);
   var cmpSet = store.get("cmp", ["rvr1960","ntv","nblh","dhh"]);
-  var fs = store.get("fs", Math.min(screen.width, screen.height) >= 700 ? 21 : 19);
+  var fs = store.get("fs", innerWidth >= 1100 ? 22 : Math.min(screen.width, screen.height) >= 700 ? 21 : 19);
   var PROM = {}; ["39.4.2", "39.4.3", "39.4.4", "39.4.5", "39.4.6", "39.4.7", "39.4.8", "39.4.9", "39.4.10", "39.4.11", "39.5.32", "39.6.6", "39.6.7", "39.9.31", "39.10.27", "39.10.28", "39.15.17", "39.17.18", "39.17.19", "39.18.28", "39.20.21", "39.27.19", "40.8.22", "40.10.23", "40.15.15", "41.5.37", "41.10.8", "41.10.9", "41.10.12", "41.11.31", "41.23.48", "42.2.15", "42.3.13", "42.4.23", "42.5.34", "42.5.36", "42.5.39", "42.5.46", "42.7.11", "42.7.30", "42.7.31", "42.9.9", "42.9.26", "42.9.27", "42.10.24", "42.10.25", "42.11.25", "42.11.45", "42.13.0", "42.13.1", "42.13.2", "42.13.11", "42.13.12", "42.13.13", "42.13.15", "42.13.16", "42.13.17", "42.13.20", "42.13.22", "42.13.25", "42.13.26", "42.14.6", "42.14.15", "42.15.6", "42.15.12", "42.15.21", "42.15.22", "42.15.23", "42.15.32", "43.0.7", "65.1.9", "65.2.4", "65.2.19", "65.2.20", "65.21.11", "65.21.19"].forEach(function(k){ PROM[k] = 1; });
   var promOn = store.get("promesas", true);
   var sel = null, cmpVerse = 0, scope = "all", lastHits = null, shown = 0, lastTerms = [];
