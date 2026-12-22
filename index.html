@@ -253,6 +253,7 @@ header #btnMic,:root[data-tone="piedra"] header #btnMic{background:var(--nt-bg);
 .tm{margin:0 0 16px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid color-mix(in srgb,#185fa5 30%,var(--line));border-top:5px solid #185fa5}
 .tm-h{display:flex;flex-direction:column}.tm-h small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,#185fa5 80%,var(--ink))}.tm-h b{font-family:var(--read);font-size:22px;font-weight:600;margin:2px 0}.tm-h span{font-size:14px;color:var(--muted);font-weight:700}
 .tm-d{margin:8px 0 12px;font-size:16px;line-height:1.6}
+.bh .bh-c{padding:10px 0 12px;border-top:1px solid var(--line)}.bh .tm-l{margin-top:0}.bh .tm-l+.bh-c{border-top:0;padding-top:2px}.bh-b{display:block;width:100%;text-align:left}.bh-b img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;border-radius:12px;margin-bottom:8px;background:var(--line)}.bh-t{display:block}.bh-t b{display:block;font-size:17px;line-height:1.3}.bh-t small{display:inline-block;margin:5px 0;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;color:var(--on-t)}.bh-t small.at{background:var(--at-bg)}.bh-t small.nt{background:var(--nt-bg)}.bh-t>span{display:block;font-family:var(--read);font-size:15.5px;line-height:1.45;color:var(--muted)}.bh .chip{margin-top:8px}#bqSug:empty{display:none}#bqSug{margin:2px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}#bqSug button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 14px;text-align:left;border-top:1px solid var(--line)}#bqSug button:first-child{border-top:0}#bqSug b{font-size:15.5px;font-weight:600}#bqSug small{flex:none;font-size:13px;color:var(--muted)}
 .tm-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tm-btns .btn{min-height:44px;padding:0 16px;background:#185fa5}
 .tm-l{margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tm-hz{display:flex;flex-direction:column;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border-radius:12px;border-left:4px solid #a8660f;background:color-mix(in srgb,#a8660f 8%,var(--surface))}.tm-hz b{font-size:15.5px}.tm-hz small{font-size:13px;color:var(--muted)}
@@ -1622,17 +1623,18 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     <section class="view" id="vSearch" aria-label="Buscar">
       <h2 class="sec">Buscar</h2><div class="seg" role="group" aria-label="Tipo de búsqueda"><button type="button" data-go="vSearch" aria-pressed="true">Versículos</button><button type="button" data-go="vConc" aria-pressed="false">Contar una palabra</button></div>
       <form class="search-row" id="searchForm">
-        <input id="q" type="search" placeholder="Palabra o cita, ej. Juan 3:16" autocomplete="off" enterkeyhint="search" aria-label="Buscar en la Biblia">
+        <input id="q" type="search" placeholder="Historia, palabra o cita" autocomplete="off" enterkeyhint="search" aria-label="Buscar en la Biblia">
         <button class="mic-in" type="button" data-mic="search" aria-label="Buscar por voz" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
         <button class="btn" type="submit">Buscar</button>
       </form>
+      <div id="bqSug" aria-label="Sugerencias"></div>
       <div class="chips" id="scope" role="group" aria-label="Dónde buscar">
         <button type="button" class="chip" data-s="all" aria-pressed="true">Toda la Biblia</button>
         <button type="button" class="chip" data-s="ot" aria-pressed="false">Antiguo Testamento</button>
         <button type="button" class="chip" data-s="nt" aria-pressed="false">Nuevo Testamento</button>
         <button type="button" class="chip" data-s="book" aria-pressed="false">Este libro</button>
       </div>
-      <div id="results"><p class="note">Busca en la versión que tienes abierta. No importan las tildes ni las mayúsculas, y con comillas busca la frase exacta. Si escribes una cita como <b>Salmos 23</b> o <b>Juan 3:16</b>, te lleva directo. Con el micrófono también puedes decirla en voz alta.</p></div>
+      <div id="results"><p class="note">Escribe lo que recuerdes, por ejemplo <b>José vendido</b> o <b>Jesús camina sobre el agua</b>, y te muestro la historia. También busca palabras en la versión que tienes abierta. No importan las tildes ni las mayúsculas, y con comillas busca la frase exacta. Si escribes una cita como <b>Salmos 23</b> o <b>Juan 3:16</b>, te lleva directo. Con el micrófono también puedes decirla en voz alta.</p></div>
     </section>
 
     <section class="view" id="vConc" aria-label="Contar una palabra">
@@ -2454,6 +2456,101 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     $("exitYes").onclick = function(){ leaving = true; $("exitAsk").hidden = true; history.go(-(depth + 1)); setTimeout(function(){ try{ window.close(); }catch(e){} }, 300); };
   })();
 
+/*BUSQ*/
+  /* ---------- Buscador de historias: entiende la idea, no solo la palabra exacta ---------- */
+  var PAS = null, BI = null;
+  function loadPas(){ return PAS ? Promise.resolve(PAS) : getJSON("pasajes.json").then(function(j){ BI = null; return PAS = j; }); }
+  var BQ_STOP = {};
+  ("a al ante aquel aquella asi aun aunque cada como con contra cual cuales cuando cuanto de del desde donde dos e el ella ellas ellos en entonces era eran es esa ese eso esta estaba estan este esto fue fueron ha habia hacia hasta hay iba la las le les lo los mas me mi mis mientras muy ni no nos o os otra otro para pero por porque pues que quien quienes se sea ser si siendo sido sin sobre son su sus tambien te tiene tienen todo todos tras tu tus un una unas uno unos y ya yo " +
+   "historia historias relato relatos pasaje pasajes versiculo versiculos biblia biblico biblica capitulo libro parte cuento habla hablan hablar dice dicen decir cuenta cuentan aparece sale salen busco buscar quiero saber encontrar cosa cosas algo alguien paso pasa ocurrio sucedio hizo hace hacen hacer hecho cuales parabola parabolas milagro milagros acerca tema tengo estoy siento necesito quisiera ayuda ayudame").split(" ").forEach(function(w){ BQ_STOP[w] = 1; });
+  /* Palabras que en la práctica buscan lo mismo */
+  var BQ_SIN = ["vender vendido vendieron vendio venden vende venta compran comprar","barco barca nave navio embarcacion bote","burro burra asno asna pollino","bebe nino nina muchacho criatura crio","mama madre","papa padre","plata dinero moneda monedas piezas denarios","carcel prision preso presa encarcelado calabozo mazmorra encarcelan","cadenas grillos","sanar sana sano curar cura curo sanidad sanacion curacion sanado curado","enfermo enferma enfermedad dolencia","leproso lepra leprosos","ciego ciega ceguera ciegos vista","cojo paralitico invalido lisiado","casar casamiento boda bodas matrimonio esposos","esposa mujer senora","esposo marido","hambre comida comer alimentar alimento alimentacion alimentan comen","pez peces pescado pescados pececillos ballena","pescar pesca pescador pescadores red redes","tormenta tempestad borrasca viento vientos","culebra serpiente vibora","pelo cabello cabellos","morir muere murio muerte muerto muertos fallece","matar mata mato asesinar asesinato homicidio","resucitar resucita resucito resurreccion resucitado revivir revive","llorar llora lloro llanto lagrimas lagrima","miedo temor temer temas asustado","guerra batalla pelea combate","soldado soldados ejercito guardia guardias centurion","caminar camina camino anda andar andando caminando","agua aguas","mar lago","cruz crucifixion crucificado crucificar crucifican crucificaron","sepulcro tumba sepultura sepultar entierro","traicionar traiciona traicion traidor entrega entregar","negar niega nego negacion","perdonar perdona perdon perdono","orar ora oro oracion rezar reza rezo clamar oraba","ayunar ayuno ayuna","bautizar bautiza bautismo bautizo bautizado bautizan","satanas diablo demonio demonios tentador","milagro senal","profeta profetas profecia profetizar","rey reyes monarca","reina reinas","gigante filisteo","pastor pastores","oveja ovejas rebano cordero corderos","fuego llamas llama arder ardiente horno","cielo cielos","diez 10","cinco 5","siete 7","doce 12","tres 3","cuarenta 40","trescientos 300","sueno suenos sonar sono","tunica manto vestido ropa capa","muro muros muralla murallas pared","derribar derrumbar caida cae caen caer cayo derrumbe derrumba","casa hogar","hermano hermanos","hermana hermanas","hijo hijos","hija hijas","anciano viejo vieja anciana","joven muchacho","pobre pobres mendigo limosna","rico ricos riqueza riquezas","construir construye edificar edifica edifico reconstruir reconstruye reconstruccion reedificar","caminos sendero","arbol sicomoro","espiritu santo","lenguas lengua","diluvio inundacion lluvia","arcoiris arco iris","ascension asciende ascendio subio sube","nacer nace nacio nacimiento natividad navidad","embarazo embarazada encinta concebir","ladron ladrones malhechor malhechores","jesus jesucristo cristo","jehova dios senor","pablo saulo","abraham abram","sara sarai","pedro simon cefas","israel israelitas hebreos","egipto egipcios","romano romanos","hagar agar","adulterio adultera","prostituta ramera","comprar compra","robar roba robo hurto hurtar","mentir mentira miente","escapar escapa huir huye huida huyo fuga","esconder esconde escondio","predicar predica predico anunciar","angel angeles","esclavo esclava esclavos siervo","pozo cisterna","abrir abre abrio partir parte dividir divide separa separar","cruzar cruza cruce pasar atraviesa","lavar lava lavado lavamiento","pies","cena cenar","huerto jardin","manzana fruto","pastorear apacentar","dedo mano manos","ahogar ahogado hundir hunde hundirse","fantasma","bruja adivina","luna sol","cerdo cerdos puercos chanchos","leon leones","apedrear apedreado apedrean piedras piedra","ungir unge ungido ungio aceite","volver vuelve regresa regresar regreso retorno","castigar castigo castiga","suegra","azotar azotes azotado latigo","levantar levanta levantado","escuchar escucha escucho oir oye oyo oido","cortar corta cortan corto decapitar decapitado degollar decapitan","morder mordido mordidos picar picado muerde mordio","voz llama llamado","mirar mira ver ve vio vista","dar da dio ofrecer ofrenda","tocar toca toco"];
+  var BQ_ST = Object.assign(Object.create(null), { creacion: "creac", crear: "creac", crea: "creac", creo: "creac", creador: "creac", caida: "caid", vida: "vid", vino: "vino", vinos: "vino", oracion: "orac", nacion: "nacion", naciones: "nacion", corazon: "corazon", corazones: "corazon" }), BQ_GR = null;
+  function bqStem(w){
+    if (w in BQ_ST) return BQ_ST[w];
+    var s = w, n;
+    if (s.length > 4){
+      s = s.replace(/(amente|mente)$/, "");
+      n = s.replace(/(aciones|acion|iciones|icion|amientos|amiento|imientos|imiento)$/, ""); if (n.length >= 3) s = n;
+      if (s === w){ n = s.replace(/(andolos|andoles|andolo|andole|andola|iendolo|iendole|iendola|andose|iendose|arlos|erlos|irlos|arles|arlo|erlo|irlo|arla|erla|irla|arle|erle|irle|arse|erse|irse|ariamos|eriamos|iriamos|abamos|ieramos|aramos|asteis|isteis|arian|erian|irian|ieron|ieran|ieras|iesen|aremos|eremos|iremos|aron|aran|aban|abas|iendo|yendo|ando|iera|iese|aria|eria|iria|amos|emos|imos|aste|iste|aras|eras|iras|ados|adas|idos|idas|aba|ado|ada|ido|ida|ian|ias|ara|era|ira|aré|ar|er|ir|ia|io)$/, ""); if (n.length >= 3) s = n; }
+      if (s === w){ n = s.replace(/(es|as|os|an|en|a|e|o|s|i)$/, ""); if (n.length >= 3) s = n; }
+    } else if (s.length === 4 && !/^(jose|noe|juan|lucas|elias|jonas|dios|judas)$/.test(s)){ n = s.replace(/(os|as|es|s)$/, ""); if (n.length >= 3) s = n; }
+    s = s.replace(/qu$/, "c").replace(/gu$/, "g");
+    return BQ_ST[w] = s;
+  }
+  function bqToks(t){ return norm(t).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean); }
+  function bqGrupos(){
+    if (BQ_GR) return BQ_GR; BQ_GR = Object.create(null);
+    BQ_SIN.forEach(function(l, i){ l.split(" ").forEach(function(w){ var s = bqStem(w); (BQ_GR[s] = BQ_GR[s] || []); if (BQ_GR[s].indexOf(i) < 0) BQ_GR[s].push(i); }); });
+    BQ_SIN.x = BQ_SIN.map(function(l){ var o = {}; l.split(" ").forEach(function(w){ o[bqStem(w)] = 1; }); return Object.keys(o); });
+    return BQ_GR;
+  }
+  function bqUtiles(q){ var t = bqToks(q), u = t.filter(function(w){ return !BQ_STOP[w] && (w.length > 1); }); return u.length ? u : t; }
+  function bqTerm(w){ /* raíz + parecidas, con su peso */
+    var G = bqGrupos(), s = bqStem(w), o = {}; (G[s] || []).forEach(function(i){ BQ_SIN.x[i].forEach(function(x){ o[x] = .72; }); }); o[s] = 1; return o;
+  }
+  function bqIndice(){
+    if (BI) return BI;
+    var inv = Object.create(null), docs = [], pares = Object.create(null);
+    function add(id, text, w){ bqToks(text).forEach(function(t){ if (BQ_STOP[t]) return; var s = bqStem(t), m = inv[s] || (inv[s] = {}); if (!(m[id] >= w)) m[id] = w; }); }
+    PAS.s.forEach(function(x){ var id = docs.length, P = null; for (var i = 0; i < PAS.p.length; i++){ var p = PAS.p[i], k = x[1] * 1000 + x[2]; if (p[0] === x[0] && k >= p[1] * 1000 + p[2] && k <= p[3] * 1000 + p[4]){ P = i; break; } }
+      docs.push({ s: 1, b: x[0], c: x[1], v: x[2], t: x[3], p: P }); add(id, x[3], 6); add(id, x[4], 5); add(id, bname(x[0]), 2); if (P != null){ add(id, PAS.p[P][5], 1.6); add(id, PAS.p[P][6], .8); } });
+    PAS.p.forEach(function(p, i){ var id = docs.length; docs.push({ b: p[0], c: p[1], v: p[2], c2: p[3], v2: p[4], t: p[5], p: i }); add(id, p[5], 6); add(id, p[6], 2.6); add(id, p[8], 2); add(id, bname(p[0]), 2); });
+    var df = {}; for (var s in inv) df[s] = Object.keys(inv[s]).length;
+    return BI = { inv: inv, docs: docs, df: df, N: docs.length };
+  }
+  function bqArregla(w, I){ /* nombres mal escritos: nabucodonozor, jerico, getsemany */
+    var s = bqStem(w), T = bqTerm(w), k; for (k in T) if (I.inv[k]) return w; if (w.length < 5) return w;
+    for (k in I.inv) if (s.length > 3 && k.indexOf(s) === 0) return k;
+    var best = w, bd = 99, max = s.length < 6 ? 1 : 2, ss = suena(s); for (k in I.inv){ if (Math.abs(k.length - s.length) > max) continue; var d = Math.min(distancia(s, k, max), ss === suena(k) ? .5 : 99); if (k[0] !== s[0]) d += .4; if (d < bd){ bd = d; best = k; } }
+    return bd <= max ? best : w;
+  }
+  /* Devuelve pasajes ordenados por cercanía a lo que se escribió */
+  function buscaHistorias(q, max, pre){
+    if (!PAS) return []; var I = bqIndice(), us = bqUtiles(q), sc = {}, cov = {}, tot = 0, dir = {}; if (!us.length) return [];
+    us.forEach(function(w, n){
+      if (!(pre && n === us.length - 1)) w = bqArregla(w, I);
+      var T = bqTerm(w), idf = 0, m = {}, k, id; if (I.inv[w] && !T[w]) T[w] = 1;
+      if (pre && n === us.length - 1 && w.length > 1) for (k in I.inv) if (k.indexOf(w) === 0 || (w.length > 3 && w.indexOf(k) === 0 && k.length > 3)) T[k] = Math.max(T[k] || 0, .9);
+      var ids = {}; for (k in T) if (I.inv[k]) for (id in I.inv[k]){ var x = I.inv[k][id] * T[k]; if (!(m[id] >= x)) m[id] = x; ids[id] = 1; }
+      var n2 = Object.keys(ids).length; idf = Math.log(1 + I.N / (1 + n2)); if (!n2){ tot += 1.2; return; } tot += idf;
+      for (id in m){ sc[id] = (sc[id] || 0) + m[id] * idf; cov[id] = (cov[id] || 0) + idf; if (m[id] >= 3.4) dir[id] = (dir[id] || 0) + 1; }
+    });
+    var L = [], nq = us.length > 1 ? norm(q).replace(/[^a-z0-9 ]/g, "").trim() : ""; for (var id in sc){ var c = cov[id] / tot, D = I.docs[id]; if (c < .42) continue; var lt = bqToks(D.t).length; L.push({ d: D, s: sc[id] / tot * Math.pow(c, 1.6) * (1 + (dir[id] || 0) * .06) - lt * .012 + (D.s ? .25 : 0) + (nq && norm(D.t).indexOf(nq) >= 0 ? .8 : 0), n: dir[id] || 0 }); }
+    L.sort(function(a, b){ return b.s - a.s; });
+    var out = [], visto = {}; for (var i = 0; i < L.length && out.length < max; i++){ var x = L[i], kk = x.d.p == null ? "s" + i : "p" + x.d.p; if (visto[kk]){ if (x.d.s && visto[kk].d.s && x.s > visto[kk].s * .8 && x.s >= 3.2){ out.push(x); } continue; } if (x.s < 1.5 || (out.length && x.s < out[0].s * .55)) break; visto[kk] = x; out.push(x); }
+    return out;
+  }
+  /* Versículos más parecidos cuando ninguno tiene todas las palabras */
+  function buscaCerca(q, all, filtro, max, hs){
+    function cerca(x){ for (var i = 0; hs && i < Math.min(2, hs.length); i++){ var D = hs[i].d, P = D.p != null ? PAS.p[D.p] : [D.b, D.c, D.v, D.c, D.v], k = (x[1] + 1) * 1000 + x[2] + 1; if (x[0] === P[0] && k >= P[1] * 1000 + P[2] && k <= P[3] * 1000 + P[4]) return .3 + (D.s && k === D.c * 1000 + D.v ? .3 : 0); } return 0; }
+    var us = bqUtiles(q), n = us.length; if (!n) return [];
+    var R = us.map(function(w){ if (PAS) w = bqArregla(w, bqIndice()); var T = bqTerm(w), a = [], b = [], s = bqStem(w); for (var k in T) (k === s ? a : b).push(k + (k.length < 4 ? "[a-z]{0,2}(?![a-z])" : k.length < 5 ? "[a-z]{0,5}(?![a-z])" : "")); return [new RegExp("(^|[^a-z0-9])(" + a.join("|") + ")"), b.length ? new RegExp("(^|[^a-z0-9])(" + b.join("|") + ")") : null, 0]; });
+    var H = []; for (var i = 0; i < all.length; i++){ var x = all[i], m = null; for (var j = 0; j < n; j++){ var g = R[j][0].test(x[3]) ? 1 : R[j][1] && R[j][1].test(x[3]) ? .7 : 0; if (g){ R[j][2]++; (m = m || [])[j] = g; } } if (m && filtro(x)) H.push([x, m]); }
+    var idf = R.map(function(r){ return Math.log(1 + all.length / (1 + r[2])); }), tot = 0; idf.forEach(function(v, j){ if (R[j][2]) tot += v; });
+    H = H.map(function(h){ var s = 0, c = 0, k = 0; for (var j = 0; j < n; j++) if (h[1][j]){ s += idf[j] * h[1][j]; c += idf[j]; k++; } return [h[0], s / (tot || 1) - h[0][3].length / 6000 + cerca(h[0]), c / (tot || 1), k]; });
+    var need = n > 1 ? .55 : 0; H = H.filter(function(h){ return cerca(h[0]) > .5 || h[2] >= need && (n < 2 || h[3] > 1 || n === 1); });
+    H.sort(function(a, b){ return b[1] - a[1] || a[0][0] - b[0][0]; });
+    return H.slice(0, max).map(function(h){ return h[0]; });
+  }
+  function bqResalta(q){ var o = {}; bqUtiles(q).forEach(function(w){ if (PAS) w = bqArregla(w, bqIndice()); for (var k in bqTerm(w)) if (k.length > 3) o[k] = 1; }); return Object.keys(o); }
+  function bqFiltra(hs){ return hs.filter(function(x){ var b = x.d.b; return scope === "ot" ? b < 39 : scope === "nt" ? b > 38 : scope === "book" ? b === cur.b : true; }); }
+  function bqRef(D){ return refText(D.b, D.c - 1, D.s ? D.v - 1 : null) + (!D.s && D.c2 > D.c ? "–" + D.c2 : ""); }
+  function bqConoce(w){ var I = bqIndice(), T = bqTerm(w); for (var k in T) if (I.inv[k]) return true; return false; }
+  function histPanel(hs){
+    if (!hs.length) return "";
+    var nt = document.documentElement.getAttribute("data-modo") === "noche" ? "-n" : "-d", ya = {};
+    return '<section class="tm bh"><div class="tm-l">Historias y pasajes</div>' + hs.map(function(x){ var D = x.d, P = D.p != null ? PAS.p[D.p] : null, r = D.b + "." + (D.c - 1) + "." + (D.v - 1), t = D.s ? vtxt(D.b, D.c, D.v) || (P ? P[6] : "") : P[6]; t = t.replace(/\s+/g, " "); if (t.length > 120) t = t.slice(0, 116).replace(/\s\S*$/, "") + "…";
+      return '<div class="bh-c"><button type="button" class="bh-b" data-nv="' + r + '">' + (P && P[7] && !ya[P[7]] && (ya[P[7]] = 1) ? '<img src="img/esc/' + P[7] + nt + '.webp" alt="" loading="lazy">' : '') + '<span class="bh-t"><b>' + esc(D.t) + '</b><small class="' + (D.b < 39 ? "at" : "nt") + '">' + esc(bqRef(D)) + '</small><span>' + esc(t) + '</span></span></button>' + (P ? '<button type="button" class="chip" data-bhe="' + r + '">' + (P[7] ? "Ver escena y estudio" : "Ver estudio") + '</button>' : '') + '</div>'; }).join("") + '</section>';
+  }
+  /* Sugerencias mientras se escribe */
+  function bqSug(){
+    var box = $("bqSug"), q = $("q").value.trim(); if (!box) return;
+    if (!PAS || norm(q).replace(/[^a-z0-9]/g, "").length < 3 || parseRef(q)){ box.innerHTML = ""; return; }
+    var hs = bqFiltra(buscaHistorias(q, 12, 1)), v = {}, L = hs.filter(function(x){ var k = norm(x.d.t); if (v[k]) return false; return v[k] = 1; }).slice(0, 5);
+    box.innerHTML = L.map(function(x){ var D = x.d; return '<button type="button" data-nv="' + D.b + "." + (D.c - 1) + "." + (D.v - 1) + '"><b>' + esc(D.t) + '</b><small>' + esc(bqRef(D)) + '</small></button>'; }).join("");
+  }
+  /*BUSQ*/
   /* ---------- Buscar ---------- */
   function parseRef(q){
     var m = /^\s*(.+?)\s+(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?\s*$/.exec(q); if (!m) return null;
@@ -2484,10 +2581,10 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   /* ---------- Búsqueda enlazada: temas, fichas y hallazgos ---------- */
   var TEMAS = null;
   function loadTemas(){ return TEMAS ? Promise.resolve(TEMAS) : getJSON("temas.json").then(function(j){ return TEMAS = j.temas; }); }
-  function temaPanel(q){
+  function temaPanel(q, hs){
     var nq = " " + norm(q).replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim() + " ", core = nq.trim(), best = null, bs = 0;
     if (core.length < 3) return "";
-    (TEMAS || []).forEach(function(t){ t.k.forEach(function(k){ var sc = k === core ? 3 : (k.length >= 4 && nq.indexOf(" " + k + " ") >= 0) ? 2 + k.length / 100 : (core.length >= 4 && k.indexOf(core) === 0) ? 1 : 0; if (sc > bs){ bs = sc; best = t; } }); });
+    (TEMAS || []).forEach(function(t){ t.k.forEach(function(k){ var sc = k === core ? 3 : (k.length >= 4 && nq.indexOf(" " + k + " ") >= 0) ? 2 + k.length / 100 : (core.length >= 4 && core.length * 2 >= k.length && k.indexOf(core) === 0) ? 1 : 0; if (sc > bs){ bs = sc; best = t; } }); });
     var fis = [];
     function addF(name){ if (!FICHAS) return; var n = norm(name); for (var i = 0; i < FICHAS.length; i++){ var f = FICHAS[i]; if (norm(f.n.split(",")[0]) === n || (f.a || []).some(function(x){ return norm(x) === n; })){ if (fis.indexOf(i) < 0) fis.push(i); return; } } }
     if (best) best.f.forEach(addF);
@@ -2495,9 +2592,10 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     fis = fis.slice(0, 4);
     var hz = best ? best.h.slice() : [];
     if (HIST) HIST.hallazgos.forEach(function(x, i){ if (core.length >= 4 && norm(x.t).indexOf(core) >= 0 && hz.indexOf(i) < 0) hz.push(i); });
-    if (!best && !fis.length && !hz.length) return "";
+    var hd = best; if (best && hs && hs.length && best.c[2] - best.c[1] < 4 && hs.some(function(x){ return x.d.b === best.c[0] && x.d.c >= best.c[1] && x.d.c <= best.c[2]; })) hd = null;
+    if (!hd && !fis.length && !hz.length) return "";
     var h = '<section class="tm">';
-    if (best){ var b = best.c[0], cap = refText(b, best.c[1] - 1) + (best.c[2] > best.c[1] ? "–" + best.c[2] : "");
+    if (hd){ var b = best.c[0], cap = refText(b, best.c[1] - 1) + (best.c[2] > best.c[1] ? "–" + best.c[2] : "");
       h += '<div class="tm-h"><small>Lo que pasó</small><b>' + esc(best.t) + '</b><span>' + esc(cap) + '</span></div><p class="tm-d">' + esc(best.d) + '</p>';
       h += '<div class="tm-btns"><button type="button" class="btn" data-tmr="' + b + "." + (best.c[1] - 1) + '">Leer ' + esc(cap) + '</button><button type="button" class="chip" data-tms="' + b + '">Resumen de ' + esc(bname(b)) + '</button></div>'; }
     if (fis.length){ h += '<div class="tm-l">Personajes y lugares</div><div class="fl">'; fis.forEach(function(i){ var f = FICHAS[i]; h += '<button type="button" class="fch ' + f.t + '" data-fi="' + i + '">' + icoF(f) + esc(f.n) + '</button>'; }); h += '</div>'; }
@@ -2507,6 +2605,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   $("results").addEventListener("click", function(e){ var t = e.target, x;
     if ((x = t.closest("[data-dicgo]"))){ e.stopPropagation(); tab("vMore"); renderMore("dic", x.dataset.dicgo); return; }
     if ((x = t.closest("[data-nv]"))){ e.stopPropagation(); var q3 = x.dataset.nv.split("."); go(+q3[0], +q3[1], +q3[2]); return; }
+    if ((x = t.closest("[data-bhe]"))){ e.stopPropagation(); var qe = x.dataset.bhe.split("."); openEst(+qe[0], +qe[1], +qe[2]); return; }
     if ((x = t.closest("[data-nec]"))){ e.stopPropagation(); tab("vMore"); renderMore("nec", x.dataset.nec); return; }
     if ((x = t.closest("[data-go]"))){ e.stopPropagation(); tab("vMore"); renderMore(x.dataset.go); return; }
     if ((x = t.closest("[data-fi]"))){ e.stopPropagation(); openFicha(+x.dataset.fi); return; }
@@ -2550,7 +2649,8 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (r){ go(r.b, r.c, r.v); return; }
     if (norm(q).replace(/[^a-z0-9]/g,"").length < 2){ box.innerHTML = '<p class="note">Escribe al menos dos letras.</p>'; return; }
     box.innerHTML = '<p class="note">Buscando en ' + esc(ver(cur.v).name) + '…</p>';
-    Promise.all([load(cur.v), loadTemas().catch(function(){}), loadNec().catch(function(){}), loadFichas().catch(function(){}), HIST ? 0 : getJSON("historia.json").then(function(j){ HIST = j; }, function(){}), DIC ? 0 : getJSON("diccionario.json").then(function(j){ DIC = j.terminos; }, function(){})]).then(function(){
+    if ($("bqSug")) $("bqSug").innerHTML = "";
+    Promise.all([load(cur.v), loadPas().catch(function(){}), loadTemas().catch(function(){}), loadNec().catch(function(){}), loadFichas().catch(function(){}), HIST ? 0 : getJSON("historia.json").then(function(j){ HIST = j; }, function(){}), DIC ? 0 : getJSON("diccionario.json").then(function(j){ DIC = j.terminos; }, function(){})]).then(function(){
       var phrase = /^".+"$/.test(q) || /^«.+»$/.test(q);
       var nq = norm(q.replace(/["«»]/g,"")).replace(/\s+/g," ").trim();
       var terms = phrase ? [nq] : nq.split(" ").filter(Boolean);
@@ -2567,15 +2667,28 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         }
         return out;
       }
-      hits = buscaT(terms);
-      if (!hits.length && !phrase){
-        var ct = terms.map(function(t){ return corrige(t, cur.v); });
-        if (ct.join(" ") !== terms.join(" ")){ corr = ct.map(function(t, i){ return t === terms[i] ? t : comoSeEscribe(t, cur.v); }).join(" "); terms = ct; hits = buscaT(ct); q = corr; }
+      hits = buscaT(terms); var cerca = false, hs = [], solo = bqUtiles(q).length < 2;
+      if (!phrase && PAS){ hs = bqFiltra(buscaHistorias(q, 12)); if (solo) hs = hs.filter(function(h){ return h.n; }); hs = hs.slice(0, solo ? 3 : 4); }
+      if (!hits.length && !phrase){ // sin las palabras de relleno («siendo», «cuando», «historia de»)
+        var ut = bqUtiles(q); if (ut.length < terms.length){ hits = buscaT(ut); if (hits.length) terms = ut; }
       }
-      var sug = ''; if (!corr && hits.length && hits.length < 4 && terms.length === 1 && !phrase){ var g1 = corrige(terms[0], cur.v, 1); if (g1 !== terms[0] && distancia(g1, terms[0], 1) < 2) sug = comoSeEscribe(g1, cur.v); }
-      lastHits = hits; lastTerms = terms; shown = 0; lastDef = defPanel(q); var pn = needPanel(q) + temaPanel(q) + appPanel(q); box.innerHTML = pn || hits.length ? pn : quizaPanel();
+      if (!hits.length && !phrase && (!hs.length || (solo && !(PAS && bqConoce(bqUtiles(q)[0]))))){
+        var ct = terms.map(function(t){ return corrige(t, cur.v); });
+        if (ct.join(" ") !== terms.join(" ")){ corr = ct.map(function(t, i){ return t === terms[i] ? t : comoSeEscribe(t, cur.v); }).join(" "); terms = ct; hits = buscaT(ct); q = corr;
+          if (PAS) hs = bqFiltra(buscaHistorias(q, 12)).filter(function(h){ return !solo || h.n; }).slice(0, solo ? 3 : 4); }
+      }
+      if (hits.length > 1 && terms.length === 1){ // la palabra completa primero (amor antes que amorreo)
+        var ent = new RegExp("(^|[^a-z0-9])" + terms[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(es|s)?([^a-z0-9]|$)"), h1 = [], h2 = []; hits.forEach(function(a){ (ent.test(a[3]) ? h1 : h2).push(a); }); hits = h1.concat(h2);
+      }
+      var exactos = hits.length;
+      if (!phrase && (!exactos || (!solo && exactos < 6))){
+        var mas = buscaCerca(q, all, function(a){ return scope === "ot" ? a[0] < 39 : scope === "nt" ? a[0] > 38 : scope === "book" ? a[0] === cur.b : true; }, exactos ? 15 : 40, hs).filter(function(a){ return hits.indexOf(a) < 0; });
+        if (mas.length){ cerca = true; hits = hits.concat(mas); terms = bqResalta(q); }
+      }
+      var sug = ''; if (!corr && !cerca && hits.length && hits.length < 4 && terms.length === 1 && !phrase){ var g1 = corrige(terms[0], cur.v, 1); if (g1 !== terms[0] && distancia(g1, terms[0], 1) < 2) sug = comoSeEscribe(g1, cur.v); }
+      lastHits = hits; lastTerms = terms; shown = 0; lastDef = defPanel(q); var fuerte = hs.length && hs[0].n > 1, pn = (fuerte ? histPanel(hs) : needPanel(q) + histPanel(hs)) + temaPanel(q, hs) + appPanel(q); box.innerHTML = pn || hits.length ? pn : quizaPanel();
       var c = document.createElement("p"); c.className = "count";
-      c.textContent = hits.length ? hits.length.toLocaleString("es-CL") + (hits.length === 1 ? " versículo" : " versículos") + " en " + ver(cur.v).code : "Sin resultados en " + ver(cur.v).code + ". Prueba con otra palabra o con otra versión.";
+      c.textContent = cerca ? (exactos ? exactos + (exactos === 1 ? " versículo con esas palabras" : " versículos con esas palabras") + ", y otros parecidos, en " + ver(cur.v).code : "Versículos parecidos en " + ver(cur.v).code + (solo ? "" : ". Ninguno tiene todas esas palabras juntas") + ".") : hits.length ? hits.length.toLocaleString("es-CL") + (hits.length === 1 ? " versículo" : " versículos") + " en " + ver(cur.v).code : "Sin resultados en " + ver(cur.v).code + ". " + (hs.length ? "Mira las historias de arriba." : "Prueba con otra palabra o con otra versión.");
       if (corr) box.insertAdjacentHTML("afterbegin", '<p class="note" role="status">No aparece «' + esc(q0) + '». ' + (hits.length ? 'Te muestro los resultados de ' : '¿Quisiste decir ') + '<b>' + esc(corr) + '</b>' + (hits.length ? '.' : '? Prueba buscándolo en toda la Biblia.') + '</p>');
       if (sug){ box.insertAdjacentHTML("afterbegin", '<p class="note">¿Quisiste decir <button type="button" class="chip">' + esc(sug) + '</button>?</p>'); box.querySelector(".note .chip").onclick = function(e){ e.stopPropagation(); $("q").value = sug; doSearch(); }; }
       box.appendChild(c); moreResults();
@@ -2590,6 +2703,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (shown < lastHits.length){ var m = document.createElement("button"); m.className = "more"; m.textContent = "Mostrar 100 más"; m.onclick = moreResults; box.appendChild(m); }
     if (lastDef) box.insertAdjacentHTML("beforeend", lastDef);
   }
+  $("q").addEventListener("focus", function(){ loadPas().then(function(){ setTimeout(bqIndice, 60); }).catch(function(){}); });
+  $("q").addEventListener("input", function(){ clearTimeout(bqSug.t); bqSug.t = setTimeout(bqSug, 160); });
+  $("bqSug").addEventListener("click", function(e){ var b = e.target.closest("[data-nv]"); if (!b) return; var p = b.dataset.nv.split("."); $("bqSug").innerHTML = ""; go(+p[0], +p[1], +p[2]); });
   $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); $("q").blur(); doSearch(); });
   $("scope").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return; scope = b.dataset.s;
