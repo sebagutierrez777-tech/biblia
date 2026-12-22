@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v376";
+var SHELL = "biblia-shell-v377";
 var DATA = "biblia-data-v1";
 var FONTS = "biblia-fonts-v1";
 var FOTOS = "biblia-fotos-v1";
@@ -64,12 +64,20 @@ function networkFirst(req, name) {
 // El audio pide el archivo por partes (Range); se responde con la parte pedida para que suene también desde lo guardado.
 function rangeResp(req) {
   return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    // Las escenas animadas se bajan completas la primera vez y quedan guardadas para verlas sin internet.
+    if (!hit && /\/img\/esc\/.+\.mp4$/.test(new URL(req.url).pathname)) return fetch(req.url).then(function (res) {
+      if (!res || res.status !== 200) return res;
+      return caches.open(DATA).then(function (c) { return c.put(req.url, res.clone()).then(function () { return parte(res); }, function () { return parte(res); }); });
+    });
     if (!hit) return fetch(req);
+    return parte(hit);
+    function parte(hit) {
     return hit.arrayBuffer().then(function (buf) {
       var m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || ""), n = buf.byteLength;
       var s = m && m[1] ? +m[1] : 0, f = m && m[2] ? Math.min(+m[2], n - 1) : n - 1;
       return new Response(buf.slice(s, f + 1), { status: 206, headers: { "Content-Type": hit.headers.get("Content-Type") || "audio/mpeg", "Content-Range": "bytes " + s + "-" + f + "/" + n, "Content-Length": String(f - s + 1), "Accept-Ranges": "bytes" } });
     });
+    }
   });
 }
 
