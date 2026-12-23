@@ -1,0 +1,18 @@
+# 42 tandas (33–74): escena propia para cada pasaje
+Kit: kit.py (escenarios ext/cal/inte/pal/desi/cost/patio_templo/campamento, P() personajes, coro() gente, utilería) · auto.py (capas+globos) · scNN.py + dNN.py (META, PAS, DLG) · tNN.py = "from auto import *; import dNN; TG={};TIT={}; S3,MAP=arma(dNN,N)" (N único: 400+16*(tanda-33)).
+Flujo: escribir sc41+n y d41+n → sed import en run.py/pases.py → bash pres.sh k:d … → ver v.png → nombres a cola.txt → esp.sh → publ.sh tNN "[...]" → pub.sh NNN.
+sc41=t33 · d41 · t56 | sc42=t34 · d42 · t57 | sc43=t35 · d43 · t58 | sc44=t36 · d44 · t59 | sc45=t37 · d45 · t60 | sc46=t38 · d46 · t61 (todas escritas y revisadas; en cola)
+Publicado: t56 (v416), t57+t58 (v417). publ.sh acepta "t59,t60". Escritas y en cola: sc48..sc53 (t63..t68, tandas 40-45). nubep.py = nubes suaves (bancos()).
+Lista de escenas compartidas: script en el historial (estudio/*.json per[].l.i menos PAS de los dNN).
+Publicado hasta t65 (v423). Escritas y en cola: hasta sc63/d63/t78 (tanda 55). Siguiente: sc64/d64/t79 N=768. Ojo con nombres repetidos: comprobar con grep antes (arresto3 ya existía → yosoyhuerto3). restantes.txt = lista de pasajes con títulos y diálogos.
+Escritas y en cola hasta sc78/d78/t93 (tanda 70). Siguiente sc79/d79/t94 N=1008. python3 quedan.py = qué falta.
+Tandas 71-76 escritas (sc79..sc84, t94..t99): YA NO QUEDAN PASAJES COMPARTIDOS. Solo falta render+integrar+publicar desde t66.
+Trabajadores nuevos: rend.sh (final+pases juntos, 18 muestras) y animq.sh (anima en paralelo). ~3 min por escena. pubt.sh 66,67 [ver] = integra y prueba tandas.
+Publicado hasta t67 (v424).
+Publicado hasta t69 (v425). GitHub Actions anima (rama taller, resultados en ramas salida-N; bash trae.sh los baja). Al terminar: borrar ramas taller y salida-*.
+Publicado hasta t73 (v426).
+Publicado hasta t77 (v427).
+Publicado hasta t81 (v428).
+Publicado hasta t85 (v429).
+Publicado hasta t93 (v430). tapa.py = quita llamas detrás de figuras.
+TERMINADO: las 42 tandas publicadas (v431, 621 pasajes con escena propia, 17 con foto). Ramas salida-* no se pueden borrar desde aquí (403): las borra Sebastián en GitHub. Rama taller = respaldo del taller 3D.
