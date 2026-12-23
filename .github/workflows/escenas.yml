@@ -1,0 +1,41 @@
+name: Escenas
+on:
+  push:
+    branches: [taller]
+    paths: ['lotes/**', '.github/workflows/escenas.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xz-utils libxkbcommon0 libsm6 libice6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libgomp1 >/dev/null
+          pip install -q "bpy==5.3.1" "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" "pillow" "scipy==1.18.1" scikit-image || pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/ "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" pillow "scipy==1.18.1" scikit-image
+          sudo mkdir -p /home/claude/b3 && sudo chown -R $USER /home/claude
+          cat parte.* | tar -xJ -C /home/claude/b3
+          mkdir -p /home/claude/b3/web/img/esc /home/claude/b3/pas /home/claude/b3/out
+      - name: Animar
+        run: |
+          L=$PWD/lotes/${{ matrix.n }}.txt
+          git clone -q --depth 1 --branch taller "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/s --no-checkout
+          cd /tmp/s; git checkout -q --orphan salida-${{ matrix.n }}; git rm -rfq --cached . || true
+          git config user.name escenas; git config user.email escenas@users.noreply.github.com
+          cd /home/claude/b3
+          while read -r k; do [ -z "$k" ] && continue
+            python rp.py 26 $k:dn > /tmp/rp.log 2>&1 || true; grep "^PASE\|^MAL\|Error" /tmp/rp.log || tail -5 /tmp/rp.log
+            python anim.py $k:dn || true
+            for m in d n; do [ -f web/img/esc/$k-$m.mp4 ] && cp web/img/esc/$k-$m.mp4 out/${k}_$m.png out/${k}_$m.json /tmp/s/; done
+            rm -f pas/$k*
+            (cd /tmp/s && git add *.mp4 *.png *.json && git commit -qm "$k" && git push -qf origin HEAD:salida-${{ matrix.n }}) || true
+          done < $L
