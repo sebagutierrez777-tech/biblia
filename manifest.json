@@ -11,13 +11,13 @@
   "theme_color": "#f8f9fb",
   "icons": [
     {
-      "src": "icon-mas-biblia-192.png",
+      "src": "icon-biblia-r-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-mas-biblia-512.png",
+      "src": "icon-biblia-r-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
