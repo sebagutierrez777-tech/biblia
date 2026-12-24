@@ -1,4 +1,4 @@
-isaia20c
-isaia45c
-jerem9c
-jerem32c
+ezequ16c
+ezequ42c
+job16c
+job40c

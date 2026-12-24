@@ -1,5 +1,4 @@
-isaia12c
-isaia35c
-isaia64c
-jerem24c
-jerem46c
+ezequ8c
+ezequ30c
+job8c
+job31c

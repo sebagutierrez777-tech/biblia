@@ -1,0 +1,33 @@
+job 2 | desierto | job:sienta! mujer:da@1.3,1.7 hombre:llora viejo:llora hombre:suelo | jarra@.8,.9 | Job, herido, se sienta en ceniza y sus amigos lloran con él | ¿Recibiremos de Dios el bien, y el mal no? | Job 2:10;La mujer de Job 2:9
+job 4 | tiendas | job:suelo@-.6,1.1! viejo:explica@1.0,1.7 hombre:mira hombre:sienta | fogata@.5,.9 | Elifaz habla a Job junto al fuego | Una visión en la noche | Elifaz 4:3;Elifaz 4:17
+job 5 | campo | viejo:habla! job:sienta@-1.2,1.5 hombre:mira hombre:mira | gavilla@1.3,1.0 lluvia | Elifaz aconseja a Job que busque a Dios, que da la lluvia | Yo buscaría a Dios | Elifaz 5:8;Elifaz 5:17
+job 6 | desierto | job:abre! viejo:mira hombre:mira | camello@-3.2,3.0 rocas@2.5,1.8 | Job compara a sus amigos con arroyos secos del desierto | Como un torrente que se seca | Job 6:14;Job 6:24
+job 7 | casa solo | job:sienta! | lampara@1.4,1.8 rayo@0,1.8 | Job no puede dormir y sus días corren como lanzadera | Mis días fueron más veloces | Job 7:4;Job 7:17
+job 8 | rio | hombre:explica! job:sienta@-1.3,1.5 viejo:mira | rocas@2.4,1.7 | Bildad enseña con el junco que se seca sin agua | ¿Crece el junco sin lodo? | Bildad 8:11;Bildad 8:20
+job 9 | estrellas | job:alza! viejo:mira hombre:suelo | rocas@2.4,1.9 | Job contempla las estrellas que Dios hizo | Él hizo la Osa y el Orión | Job 9:9;Job 9:33
+job 10 | casa solo | job:suplica! | barro@1.2,1.0 rayo@0,1.8 | Job recuerda que las manos de Dios lo formaron como a barro | Tus manos me hicieron | Job 10:8;Job 10:12
+job 11 | monte | hombre:habla! job:llora@-1.2,1.6 viejo:mira | sol@5,0 | Zofar habla de la profundidad de Dios, más alta que los cielos | ¿Descubrirás los secretos de Dios? | Zofar 11:7;Zofar 11:18
+job 12 | campo | job:explica! viejo:mira hombre:mira | asno@-3.0,2.7 buey@3.2,2.9 palomas@1.0,2.8 | Job dice que hasta las bestias enseñan que Dios hizo todo | Pregunta ahora a las bestias | Job 12:7;Job 12:10
+job 13 | puerta | job:habla! viejo:mira hombre:mira hombre:sienta | rollo@1.1,1.0 | Job quiere defender su causa delante de Dios | Aunque él me matare, en él esperaré | Job 13:15;Job 13:5
+job 14 | flores | job:sienta! viejo:mira niño:x | flores@1.2,1.2 seco@-3.4,4.4 | El hombre brota como una flor, pero el árbol cortado vuelve a retoñar | Como una flor que es cortada | Job 14:1;Job 14:7
+job 16 | desierto | job:llora! hombre:mira hombre:mira viejo:mira | saco@1.1,.9 rayo@0,1.8 | Job llama a sus amigos consoladores molestos y mira a su testigo en los cielos | Mi testigo en los cielos | Job 16:2;Job 16:19
+job 17 | roca | job:suelo@-.2,1.2! hombre:mira viejo:mira | lampara@1.4,1.6 | Job se siente cerca del sepulcro y pregunta por su esperanza | ¿Dónde, pues, estará mi esperanza? | Job 17:9;Job 17:15
+job 18 | casa | hombre:habla! job:llora@-1.3,1.6 viejo:mira | lampara@1.4,1.7 red@2.2,1.0 | Bildad dice que la lámpara del impío se apagará | La luz de los impíos será apagada | Bildad 18:5;Bildad 18:21
+job 19 | peña | job:alza! hombre:mira hombre:mira mujer:mira | rayo@0,1.8 rollo@1.2,1.0 | Job proclama que su Redentor vive | Yo sé que mi Redentor vive | Job 19:25;Job 19:27
+job 20 | palacio | hombre:habla! job:sienta@-1.4,1.6 rico:mira | mesa@1.5,2.0 oro@.9,.8 | Zofar habla de la breve alegría de los malos | La alegría de los malos es breve | Zofar 20:5;Zofar 20:28
+job 21 | calle | job:explica! rico:sienta mujer:baila niño:x hombre:mira | arpa@1.4,1.0 | Job pregunta por qué viven los impíos y crecen en riquezas | ¿Por qué viven los impíos? | Job 21:7;Job 21:22
+job 23 | desierto solo | job:camina@-.2,1.7! | sol@4,0 rocas@2.2,2.0 | Job busca a Dios al oriente y al occidente | ¡Quién me diera el saber dónde hallar a Dios! | Job 23:3;Job 23:10
+job 24 | trigo | job:habla! pobre:carga@1.2,1.6 viuda:ora niño:x rico:mira | gavillas@2.4,2.4 | Los pobres siegan con hambre el campo ajeno | Los pobres espigan la viña del impío | Job 24:3;Job 24:12
+job 25 | estrellas | hombre:explica! job:sienta@-1.3,1.5 viejo:mira | fogata@1.2,1.0 | Bildad pregunta cómo será limpio el hombre delante de Dios | ¿Cómo será limpio el hombre? | Bildad 25:2;Bildad 25:4
+job 26 | tempestad | job:abre! hombre:mira viejo:mira | rocas@2.4,1.8 | Job habla del poder de Dios, que agita el mar | Los bordes de sus caminos | Job 26:7;Job 26:14
+job 27 | peña | job:habla! hombre:mira viejo:mira hombre:sienta | ropa@1.3,1.0 oro@-1.2,.9 | Job promete no quitar de sí su integridad | No quitaré de mí mi integridad | Job 27:5;Job 27:6
+job 30 | calle | job:suplica! joven:da@1.4,1.7 joven:mira@2.1,1.8 enemigo:mira | arpa@-1.2,1.0 | Los jóvenes se burlan de Job y su arpa se vuelve luto | Se ha cambiado mi arpa en luto | Job 30:1;Job 30:20
+job 31 | casa | job:da! viuda:ora niño:x pobre:mira siervo:mira | pan@.7,.9 balanza@-1.4,1.1 ropa@1.6,1.0 | Job recuerda que compartió su pan con el huérfano | Péseme Dios en balanzas de justicia | Job 31:6;Job 31:16
+job 33 | campo | joven:explica! job:sienta@-1.2,1.5 viejo:mira hombre:mira | rayo@0,1.8 | Eliú dice que Dios habla de muchas maneras | El soplo del Omnipotente me dio vida | Eliú 33:4;Eliú 33:14
+job 34 | puerta | joven:habla! job:mira@-1.3,1.7 viejo:sienta viejo:mira rico:mira | balanza@1.2,1.0 | Eliú defiende la justicia de Dios ante los sabios | Lejos esté de Dios la impiedad | Eliú 34:10;Eliú 34:21
+job 35 | estrellas | joven:alza! job:mira@-1.2,1.7 viejo:suelo hombre:mira | fogata@1.3,1.0 | Eliú invita a mirar los cielos y a Dios, que da cánticos en la noche | Dios da cánticos en la noche | Eliú 35:5;Eliú 35:10
+job 36 | tempestad | joven:abre! job:mira@-1.2,1.6 viejo:mira | rocas@2.5,1.8 | Eliú describe las gotas de lluvia y las nubes de Dios | He aquí, Dios es grande | Eliú 36:5;Eliú 36:26
+job 37 | tempestad | joven:alza! job:ora@-1.1,1.4 hombre:mira viejo:llora | rocas@-2.6,1.9 | Eliú escucha el trueno de la voz de Dios | Considera las maravillas de Dios | Eliú 37:5;Eliú 37:14
+job 39 | campo solo | job:mira! | ciervo@2.4,2.4 caballo@-3.0,2.8 asno@4.4,4.4 | Dios muestra a Job las cabras monteses, el asno y el caballo | ¿Diste tú al caballo la fuerza? | Jehová 39:1;Jehová 39:19
+job 40 | rio solo | job:suplica! | buey@3.0,3.0 rayo@0,1.7 | Job pone la mano sobre su boca ante la grandeza de Dios | Yo soy vil; ¿qué te responderé? | Job 40:4;Jehová 40:15
+job 41 | tempestad solo | job:postra@-.3,1.5! | rocas@2.2,2.0 rocas@-2.6,2.2 | Dios habla a Job del leviatán, rey de los soberbios | ¿Sacarás tú al leviatán con anzuelo? | Jehová 41:1;Jehová 41:11
