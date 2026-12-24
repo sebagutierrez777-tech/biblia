@@ -4,7 +4,7 @@ S='/home/claude/site/'
 m=json.load(open(S+'manifest.json'))
 m['icons']=[i for i in m['icons'] if i['purpose']=='any']+[
  {"src":"icon-lanz-250.png","sizes":"250x250","type":"image/png","purpose":"maskable"},
- {"src":"icon-carga-b-1024.png","sizes":"1024x1024","type":"image/png","purpose":"maskable"}]
+ {"src":"icon-carga-c-1024.png","sizes":"1024x1024","type":"image/png","purpose":"maskable"}]
 json.dump(m,open(S+'manifest.json','w'),ensure_ascii=False,indent=2)
 s=open(S+'sw.js').read()
 if 'icon-carga' not in s: s=s.replace('"icon-mas-biblia-maskable-512.png",','"icon-mas-biblia-maskable-512.png", "icon-lanz-250.png",',1)
