@@ -24,6 +24,7 @@ jobs:
           pip install -q "bpy==5.3.1" "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" "pillow" "scipy==1.18.1" scikit-image || pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/ "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" pillow "scipy==1.18.1" scikit-image
           sudo mkdir -p /home/claude/b3 && sudo chown -R $USER /home/claude
           cat parte.* | tar -xJ -C /home/claude/b3
+          cp fuentes/* /home/claude/b3/
           mkdir -p /home/claude/b3/web/img/esc /home/claude/b3/pas /home/claude/b3/out
       - name: Animar
         run: |

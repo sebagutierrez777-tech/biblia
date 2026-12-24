@@ -3,7 +3,7 @@ import g3
 mod=importlib.import_module(sys.argv[1]); SITE='/home/claude/site/'
 ix=open(SITE+'index.html',encoding='utf-8').read(); os.makedirs(SITE+'img/esc',exist_ok=True)
 import re
-fE=SITE+'escenas.js'; ES=json.loads(open(fE,encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); ks=list(mod.S3); al={k:('pan3d' if k=='pan' else k) for k in ks}
+fE='/home/claude/b3/escenas.js'; ES=json.loads(open(fE,encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); ks=list(mod.S3); al={k:('pan3d' if k=='pan' else k) for k in ks}
 for k in ks: ES[al[k]]=mod.S3[k]
 open(fE,'w',encoding='utf-8').write('window.ESCENAS={\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,ensure_ascii=False) for k,v in ES.items())+'\n};\n')
 mk='@media (prefers-reduced-motion:reduce){.es-rl *{animation:none!important}}'

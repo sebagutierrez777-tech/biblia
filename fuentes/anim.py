@@ -20,7 +20,7 @@ def fill(img,mask):
     i=edt(~mask,return_distances=False,return_indices=True); return img[i[0],i[1]]
 def nz(shape,s,seed):
     r=np.random.RandomState(seed); a=r.rand(int(shape[0]/s)+3,int(shape[1]/s)+3).astype(np.float32); return cv2.resize(a,(shape[1],shape[0]),interpolation=cv2.INTER_CUBIC)
-def anima(k,m,tgt=None,out=None,frames=F,amp=1.0,base_fn=None,reps=1,post=None,crf=27):
+def anima(k,m,tgt=None,out=None,frames=F,amp=1.0,base_fn=None,reps=1,post=None,crf=29):
     d=np.load(f'{B}pas/{k}_{m}.npz'); idx=d['idx']; pos=d['pos'].astype(np.float64); vm=d['vm']; f=float(d['f']); H,W=idx.shape; night=m=='n'
     S=cv2.imread(f'{B}out/{k}_{m}.png').astype(np.float32)/255; g=grade.gam(S,night,tgt); S=grade.tono(S,g); pf=f'{B}pas/{k}_{m}_plato.png'; P=grade.tono(cv2.imread(pf).astype(np.float32)/255,g) if os.path.exists(pf) else S.copy()
     zc=-(pos@vm[2,:3]+vm[2,3]); act=idx>=1000; env=(idx>0)&~act; sky=idx==0; zc[sky]=1e6

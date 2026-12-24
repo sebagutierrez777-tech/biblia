@@ -1,0 +1,56 @@
+# sonmap.py → qué suena en cada escena (día/noche). l=lluvia t=truenos m=mar a=arroyo f=fuego v=viento p=pájaros g=grillos r=rebaño
+import re,glob,json
+S='/home/claude/site/'
+src={}; 
+for f in sorted(glob.glob('sc*.py'),key=lambda f:int(re.sub(r'\D','',f) or 0)):
+    t=open(f).read()
+    for m in re.finditer(r'^def (\w+)\(.*?(?=^def |\Z)',t,re.S|re.M): src[m[1]]=m[0]
+E=json.loads(open('/home/claude/b3/escenas.js',encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';'))
+AUX={k for k in src}
+def cuerpo(k,n=0):
+    t=src.get(k,'')
+    if n<1:
+        for q in set(re.findall(r'\b(\w+)\(',t)):
+            if q in src and q!=k and q not in ('altar',): t+='\n#@'+q+'\n'+(src[q] if q in ('galilea','coast','gabriel','campamento','templogrande','ruinas','patio_','egipto_','persia_','santuario_','puerta_','desierto') else '')
+    return t
+M={};LOG={}
+for k,h in E.items():
+    t=cuerpo(k); 
+    ti=(re.search(r'aria-label="([^"]*)"',h) or [0,''])[1]; d=set();n=set(); T=ti.lower()
+    has=lambda *a:any(re.search(r'\b'+x+r'\(',t) for x in a)
+    inn=has('inte','pal','salon','cuarto','santuario_','persia_','egsala_','cint','cpal') and not has('ext','cost','desi','rio')
+    mar=has('sea','cost','coast','galilea','barca','barco','oleaje') and not inn; ar=has('rio','aguas') or 'jordan' in k; des=has('desi','desierto','ruinas','campamento','monte_sinai'); 
+    ex=not inn and (has('ext','rural','campo','trigal','rebano','olivo','tree','grass','skyday','cielo','calle_','cal','rio','jeru'))
+    flam=has('fogata','horno') or re.search(r"\bflame\(\(?[^)]*\)?,\s*(\.[5-9]|1|0\.[5-9])",t)
+    if mar: d.add('m');n.add('m')
+    elif ar: d|={'a','p'};n|={'a','g'}
+    elif des: d.add('v');n|={'v','g'}
+    elif ex: d.add('p');n.add('g')
+    if has('fogata'):
+        n.add('f'); 
+        if not re.search(r'fogata\([^\n]*if night',t): d.add('f')
+    elif flam and re.search('fuego|horno|brasas|altar|holocausto|quema|sacrificio|arde',T): d.add('f');n.add('f')
+    if re.search('lluvia|llueve|diluvio',T): d|={'l'};n|={'l'}; d.discard('p');n.discard('g')
+    if re.search(r'\btormentas?\b|relámpag|trueno|torbellino|diluvio',T): d|={'l','t'};n|={'l','t'};d.discard('p');n.discard('g')
+    if re.search('sinaí|monte.*human|truena',T): d|={'t','v'};n|={'t','v'};d.discard('p');n.discard('g')
+    if re.search(r'cruz|crucif|muert|muere|sepul|llora|ruina|batalla|juicio|destru|cautiv|lepros|sacrific|entierr|castig|centurión|calvario',T) and 'p' in d: d.discard('p'); d.add('v'); n.discard('g'); n.add('v')
+    if has('rebano') and not ar and not mar: d.add('r')
+    O='tlmafrvpg'; f=lambda s:''.join(q for q in O if q in s)[:3]
+    M[k]=[f(d),f(n)]; LOG[k]=ti
+import collections
+print(len(M),collections.Counter(tuple(v) for v in M.values()).most_common(40)); 
+json.dump(M,open('sonmap.json','w'))
+for c in 'tl': print(c,[(k,LOG[k][:60]) for k,v in M.items() if c in v[0]+v[1]])
+print('sin',[(k,LOG[k][:44]) for k,v in M.items() if not v[0] and not v[1]][:400:6])
+print('mar',[(k,LOG[k][:44]) for k,v in M.items() if 'm' in v[0]][::3])
+print('noenc',[k for k in M if k not in src])
+
+G=collections.defaultdict(list)
+for k,v in M.items():
+    if v[0] or v[1]: G['|'.join(v)].append(k)
+js='{'+','.join(json.dumps(g)+':"'+' '.join(sorted(L))+'"' for g,L in sorted(G.items()))+'}'
+src_=open('son.js',encoding='utf-8').read().replace('__MAPA__',js)
+ix=open(S+'index.html',encoding='utf-8').read(); a='<script>/*SONJS*/'; z='/*SONJS*/</script>'
+if a in ix: p=ix.index(a); q=ix.index(z,p)+len(z); ix=ix[:p]+a+src_+z+ix[q:]
+else: p=ix.rindex('</body>'); ix=ix[:p]+a+src_+z+'\n'+ix[p:]
+open(S+'index.html','w',encoding='utf-8').write(ix); print('puesto',len(js),sum(len(L) for L in G.values()))

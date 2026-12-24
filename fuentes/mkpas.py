@@ -4,7 +4,7 @@ SITE='/home/claude/site/'; from sucesos import S
 nm=lambda s:''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c))
 M=json.load(open(SITE+'meta.json')); B=[re.sub(r'[^a-z0-9]','',nm(b[0])) for b in M['books']]
 R=json.load(open(SITE+'data/rvr1960.json')); ix=open(SITE+'index.html',encoding='utf-8').read()
-ES=json.loads(open(SITE+'escenas.js',encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); K3={k:re.search(r'data-k="(\w+)',v)[1] for k,v in ES.items() if 'es-3d"' in v}
+ES=json.loads(open('/home/claude/b3/escenas.js',encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); K3={k:re.search(r'data-k="(\w+)',v)[1] for k,v in ES.items() if 'es-3d"' in v}
 P=[]; D=[]
 for b,n in enumerate(B):
     for q in json.load(open(f'{SITE}estudio/{n}.json')).get('per') or []:

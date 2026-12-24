@@ -3,6 +3,8 @@ import sys,time,os
 sys.path.insert(0,'/home/claude/b3')
 import pases as Z
 from pases import *
+import guion as _G
+[setattr(Z,k,getattr(_G,k)) for k in _G.G]
 os.makedirs('/home/claude/b3/pas',exist_ok=True)
 for a in sys.argv[2:]:
     k,md=a.split(':')

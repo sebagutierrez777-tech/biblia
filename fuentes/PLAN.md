@@ -16,3 +16,9 @@ Publicado hasta t81 (v428).
 Publicado hasta t85 (v429).
 Publicado hasta t93 (v430). tapa.py = quita llamas detrás de figuras.
 TERMINADO: las 42 tandas publicadas (v431, 621 pasajes con escena propia, 17 con foto). Ramas salida-* no se pueden borrar desde aquí (403): las borra Sebastián en GitHub. Rama taller = respaldo del taller 3D.
+PROPUESTAS (23 dic 20:30): 656 capítulos sin escena propia = 82 tandas nuevas (77-158). Prueba de juego 3D, sonidos y 3 inicios en propuestas/web; esperar que Sebastián elija A/B/C, juegos y sonidos antes de tocar la app. Las escenas sí están preaprobadas.
+APROBADO 23 dic 20:42: 82 tandas + juegos en 3D + sonidos. INICIO NO (no tocar). Orden: sonidos y David (v432), resto de juegos, tandas 77+.
+PEDIDO 23 dic 20:43: usar GitHub para render; arranque: se ve cuadrado y luego círculo → arreglar. PENDIENTE: mudar la app a servidor más privado/seguro sin su correo asociado.
+v432: sonidos (son.js + sonmap.py; correr sonmap.py tras cada integración) y arranque sin iniIntro.
+v433: gmCedro 3D (cedro.js), escenas partidas en site/esc/*.html (fuente b3/escenas.js, partir.py). P.l.c={cap:{i,t,dl}} = escena propia por capítulo (escCap). juego.py prueba juegos. FALTAN juegos: rebano,pesca,jonas,torre,muros,arpa + cartas.
+v434: 7 juegos de acción en 3D (juegos3d.py/jb.py ya aplicados; arte sprites.py, sprites2.py). FALTA: cartas/memorias/preguntas; tandas por capítulo con motor de guion corto.

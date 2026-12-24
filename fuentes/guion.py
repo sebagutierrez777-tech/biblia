@@ -1,0 +1,218 @@
+"""Motor de guion corto: una línea por capítulo → escena 3D completa (día/noche).
+libro cap | escenario | personajes | utilería | descripción | título | diálogo
+personaje: rol:pose[@x,y[,rz]][!]   ! = figura principal (luz)   utilería: cosa[@x,y]"""
+from sc84 import *
+import zlib
+ROL={'david':('V','t=blanco a=azul h=osc b=oro'),'davidv':('V','t=blanco a=azul h=cano b=oro'),'salmista':('V','t=blanco a=azul h=cano'),'asaf':('V','t=crema a=mora h=cano'),'core':('V','t=lino a=verde h=gcan'),'profeta':('V','t=tierra a=pardo h=cano'),'isaias':('V','t=blanco a=azul h=gcan'),'jeremias':('V','t=lino a=azul h=osc'),'ezequiel':('V','t=blanco a=ocre h=gcan'),'job':('V','t=gris h=gcan'),'moises':('V','t=blanco a=rojo h=cano'),'josue':('V','t=rub a=pardo h=osc'),'salomon':('V','t=blanco a=mora h=osc b=oro'),'rey':('V','t=mora a=rojo h=osc b=oro'),'reym':('V','t=negro a=vino h=osc b=oro'),'reina':('W','womA','t=mora v=blanco b=oro'),'jesus':('J',''),
+'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
+POS={'ora':'kneelpray','alza':'raise','habla':'orator','mira':'manC','llora':'publican','postra':'bow','lee':'jread','sienta':'sitspeak','toca':'sitharp','da':'jreach','bendice':'jbless','abre':'jopen','corre':'run','camina':'walk','abraza':'abrazo','baila':'dance','trabaja':'pull','siembra':'siembra','escribe':'sitwrite','suplica':'jpray','explica':'jspeak','carga':'manB','suelo':'sitblind','trompa':'trompa','piensa':'manB','trono':'sitspeak'}
+WPOS={'ora':'womkneel','suplica':'womkneel','postra':'womkneel','llora':'womkneel','alza':'raise','baila':'dance','sienta':'womsit','abraza':'abrazo','siembra':'siembra','da':'jreach'}
+BAJO=('kneelpray','womkneel','bow','sitblind','childsit')
+CT=['t=crema a=verde','t=arena a=ocre','t=lino a=mora','t=blanco a=rojo','t=tierra a=azul','t=crema a=pardo','t=arena a=vino','t=lino a=agua','t=mostaza a=pardo','t=gris a=rojo']
+CW=['t=rosa v=blanco','t=ocre v=blanco','t=cel v=blanco','t=mostaza v=blanco','t=gris v=crema','t=agua v=blanco','t=mora v=crema','t=rojo v=blanco']
+def _h(night): return 'osc'
+# ---------------- escenarios ----------------
+def cueva_(night,sd):
+    reset(); (skynight(moon=(20,22),mst=1.1,low='#2a4877',high='#060b1f',stars=2) if night else cielo(night,20,-60,.4,3.3+sd%7,'#e8d0a8',a=240)); HAZE[0]=None; rk=rock('#5a4a3c','#9a846a',1.4,.25); V=[];na,ny=160,70; q=sd%9
+    for j in range(ny):
+        yy=-1.8+7.2*j/(ny-1)
+        for i in range(na): a=-.12+(math.pi+.24)*i/(na-1); n_=float(vnoise(np.array(math.cos(a)*2.4+15+q),np.array(yy*.8),3))*.5+float(vnoise(np.array(math.cos(a)*8+q),np.array(yy*3+math.sin(a)*4),5))*.18; V.append(((5.0-n_)*math.cos(a),yy,(3.7-n_)*max(0,math.sin(a))**.62-.05))
+    mesh('fosa',V,[(j*na+i,j*na+i+1,(j+1)*na+i+1,(j+1)*na+i) for j in range(ny-1) for i in range(na-1)],rk); f=lambda X,Y:(fbm(X*.8,Y*.8,4,5)-.5)*.10; grid(-6,6,-6,5.6,240,240,f,earth('#5a4a3c','#8a7458','#5a4e3c',0,.9)); z=seat(f); grid(-20,20,4.6,60,200,240,lambda X,Y:(fbm(X*.2+4,Y*.2,3,6)-.5)*1.2*np.clip((Y-5)/3,0,1)-.06-.14*np.clip((Y-5)/3,0,1),earth('#8a6a4a','#c09a70','#7a7048',.2,.9)); montes(('#7a5e4a','#b08c6c','#6a5a48'),.1,26,y0=40,z0=-4); return z
+def carcel_(night,sd):
+    reset(); (skynight(moon=(-26,26),mst=.9,low='#2a4877',high='#060b1f',stars=1.4) if night else cielo(night,18,-60,.4,6.1,'#e8cca0',a=240)); HAZE[0]=None; st=ashlar('#8a785e',.9,.42,.02,.5,var=.2); grid(-12,12,-7,12,120,120,lambda X,Y:X*0,ashlar('#7a6a54',.8,.8,.014,.5,axis='xy',var=.18)); box((-5.2,3.7,2.2),(7.4,.8,4.4),st,.04); box((4.4,3.7,2.2),(6.0,.8,4.4),st,.04); box((-.05,3.7,.75),(3.1,.8,1.5),st,.04); box((-.05,3.7,3.9),(3.1,.8,1.0),st,.04); ir=simple('#3a3a40',.42,.9); [lathe([(.026,0),(.026,2.0)],(x,3.5,1.45),ir,8) for x in np.arange(-1.45,1.5,.3)]; paja((-2.6,1.2,.05),.9,900,3); return None
+def arr(z): return (lambda x,y:0) if z is None else z
+def SET(n,night,sd):
+    r=np.random.RandomState(sd); el=[10,16,22,28,34][sd%5]; di=['#e0d0a8','#ecd0a4','#d6d2b2','#e8c8a0','#d2d4bc'][sd%5]; cl=.3+.1*(sd%5); A=lambda k,ys:[(float((-1)**(i+sd)*r.uniform(4.6,8)),float(r.uniform(*ys)),float(r.uniform(1.1,1.7))) for i in range(k)]; f=float(sd%97)+.3
+    if n=='campo': return ext(night,f,el,cl,di,.5+.06*(sd%4),36+sd%14,flo=(0,500,1500)[sd%3],arb=A(2+sd%2,(5.5,10))),'ext'
+    if n=='flores': return ext(night,f,el,cl,di,.7,34+sd%12,flo=3000,arb=A(2,(6,10))),'ext'
+    if n=='pasto': z=ext(night,f,el,cl,di,.65,38,flo=700,arb=A(2,(6,11)),reb=[(float(r.uniform(-6,6)),float(r.uniform(3.4,7)))for _ in range(5+sd%4)]); return z,'ext'
+    if n=='trigo': z=ext(night,f,el,cl,di,.35,42,arb=A(1,(8,11))); trigal(z,4600,-8,8,3.6,9.5,.9,'#d8b050',sd%20); return z,'ext'
+    if n=='viña':
+        z=ext(night,f,el,cl,di,.6,42,am=.8); wd=rock('#5a4030','#8a6a4a',5,.3)
+        for yy,x0,x1 in ((3.6,-6,6.4),(5.8,-7.6,8),(8.2,-9,9.2)):
+            for x in np.arange(x0,x1,1.6): zz=z(x,yy); lathe([(.05,0),(.045,1.4)],(x,yy+.1,zz),wd,8); tubo3([(x+.06,yy,zz),(x,yy-.03,zz+.45),(x+.1,yy,zz+1.1)],lambda t:.07*(1-.45*t),wd,8)
+            [planta(x,yy,z(x,yy)+1.0,.30,int(abs(x)*7)%30,700,('#5a8a34','#6f9a3c')[int(abs(x)*3)%2],('#6a2a5a','#8a3a6a','#7aa04a')) for x in np.arange(x0,x1,.6)]
+        return z,'ext'
+    if n=='desierto': return desi(night,sd%90+1,el,cl,di,40+sd%14,(('#8a6a4a','#b8956c'),('#a08258','#ceb07c'),('#8a5a42','#b88a68'))[sd%3]),'ext'
+    if n=='tiendas': z=desi(night,sd%90+1,el,cl,di,44); [tent(x,y,a,fabric(c),z(x,y),1.05) for x,y,a,c in ((-5.2,6.4,14,'#8a6a48'),(-1.2,9.6,-4,'#a88a60'),(3.4,8.0,8,'#6a4a34'),(7.0,7.2,-14,'#b89a70'))]; return z,'ext'
+    if n=='campamento': reset(); w,h,z=campamento(night,f); return z,'ext'
+    if n=='rio': z,_=rio(night,sd%90+1,float((-1)**sd*(3.0+sd%3*.5)),.9,1.3,el,di,.65,46,[(a,b,c) for a,b,c in A(2,(5.5,9))]); return z,'ext'
+    if n=='mar': return cost(night,1.5+sd%9,el,((-4.8,7.4,30,1),(5.6,9.0,-24,1))[:1+sd%2]),'mar'
+    if n=='tempestad':
+        z=cost(night,1.5+sd%9,14,())
+        if not night: cielo(False,16,-126,1.0,sd%9+.6,'#7c8894',a=160); HAZE[0]=HZ(False,'#8a949c',a=200,s=.8)
+        return z,'mar'
+    if n=='roca': z=desi(night,sd%90+1,el,cl,di,44); rk=rock('#7a6250','#b89a7c',1.1,.3); [boulder((x,y,z(x,y)+h*.35),(w,w*.7,h),rk,int(abs(x)*3)+3,int(x*5),6,.6) for x,y,w,h in ((-4.4,4.6,2.0,2.2),(4.9,5.2,2.4,2.8),(.6,7.6,2.8,2.0))]; return z,'ext'
+    if n=='peña': z=ext(night,f,el,cl,di,.5,44); rk=rock('#7a6a58','#b8a48a',1.1,.3); [boulder((x,y,z(x,y)+h*.4),(w,w*.75,h),rk,int(abs(x)*3)+3,int(x*5),6,.6) for x,y,w,h in ((-4.6,4.9,2.2,2.6),(5.2,5.0,2.0,2.0),(-.6,8.6,3.2,3.4))]; return z,'ext'
+    if n=='monte': reset(); cielo_noche(night,(28,28),12,-150,f); HAZE[0]=HZ(night,'#f0c8a0',a=240,s=.8); fz=lambda X,Y:4.4*np.exp(-(((X-1.5)/9)**2+((Y-27)/10)**2))+(fbm(X*.25+4,Y*.25,3,6)-.5)*.5; grid(-60,60,-9,90,560,500,fz,earth('#7a684c','#a89068','#66703c',.5,.85)); z=seat(fz); wl=ashlar('#e6d0a4',1.2,.6,.03,.5,var=.1); box((1.5,26,z(1.5,26)+1.5),(3.0,2.4,3.4),wl,.04); box((1.5,24.75,z(1.5,24.8)+1.4),(.8,.06,1.9),simple('#e0b040',.3,.9,'#ffc860',.3),.01); [box((1.5+4.6*math.cos(a),25+3.2*math.sin(a),z(1.5+4.6*math.cos(a),25+3.2*math.sin(a))+.6),(1.6,.5,1.6),wl,.03,rz=a+1.57) for a in np.linspace(3.3,6.1,9)]; return z,'ext'
+    if n=='cueva': return cueva_(night,sd),'ext'
+    if n=='calle': cal(night,f,'pl'[sd%2],'lp'[sd%2],di); return None,'ext'
+    if n=='puerta': z,_=puerta_(night,3.1+sd%7,di); return z,'ext'
+    if n=='atrio': patio(night,f); return None,'ext'
+    if n=='templo': templogrande(night,f%20,cl,di,el); return None,'ext'
+    if n=='palacio': pal(night,('#5c2a62','#2f4a6a','#7a2f3a','#3a4a2a')[sd%4],('#e0d2b2','#d8c4a0','#e4d8bc')[sd%3],False); return None,'int'
+    if n=='trono': pal(night,('#5c2a62','#2f4a6a','#7a2f3a')[sd%3],'#e0d2b2',False); tronooro(.55,3.05,.42,1.0,-8); return None,'int'
+    if n=='casa': inte(night,('#cdb48c','#c8ae86','#d2bc94')[sd%3],('#7a3a2a','#4a5a6a','#5a6a3a','#6a3a5a')[sd%4],rep=(-1.6,1.4,None)[sd%3],lam=((-1.4,1.4),(-2.2,1.6))[sd%2]); return None,'int'
+    if n=='azotea': reset(); ciudad(night,seed=3.3+sd%7,rot=-124,day=di); jeru(night,16,90,-34,34,-4.5,110,sd%40+2,muro=False,templo=False); st=ashlar('#c8aa7c',.5,.25,.02,.5,var=.18); box((0,.8,-.2),(9.6,6.4,.4),plaster('#c9b088'),.03); box((0,3.75,.34),(9.6,.36,.68),st,.02); [box((s*4.6,.8,.34),(.36,6.2,.68),st,.02) for s in (-1,1)]; return None,'ext'
+    if n=='ciudad': reset(); ciudad(night,seed=4.1+sd%5,rot=-124,day=di); z=None; h,z=campo(earth('#a88a60','#d0b688','#77783e',.04,.8),amp=.05,piedras=60,hier=120); jeru(night,18,120,-40,40,-1.2,150,sd%40+2,templo=False); return z,'ext'
+    if n=='ruinas': return ruinas(night,sd%60+1,12,.7,di,False),'ext'
+    if n=='carcel': return carcel_(night,sd),'int'
+    if n=='egipto': return egipto_(night,sd%60+1,el,di),'ext'
+    if n=='santuario': santuario_(night,sd%2==0); return None,'int'
+    if n=='estrellas': z=ext(True,f,el,.2,di,.5,30,flo=300,arb=A(2,(7,11))) if night else ext(night,f,8,.4,'#f0c090',.5,30,flo=300,arb=A(2,(7,11))); return z,'ext'
+    if n=='nubes': reset(); (skynight(moon=(24,26),mst=.8,low='#2a4877',high='#070e26',stars=2.4) if night else cielo(night,18,-150,.6,f,'#f0d4b0',a=300)); HAZE[0]=HZ(night,'#f0d8b8',a=200,s=.6); marnubes(night,4,160,-.35,1.5,sd%20,.22,'#f4e4d0' if not night else '#8a94c8','#6a72b4' if not night else '#2a3366'); return None,'ext'
+    raise KeyError(n)
+# ---------------- utilería ----------------
+def cosa(n,x,y,zz,night,sd):
+    r=np.random.RandomState(sd+int(abs(x)*10)); gd=lambda:simple('#d8a83a',.26,.97)
+    if n=='fogata': fogata(x,y,zz,.9,130)
+    elif n=='altar': altar(x,y,zz,1.0,True,200)
+    elif n=='altarfrio': altar(x,y,zz,1.0,False)
+    elif n=='mesa': mesa(x,y,1.5,.66,.62,None); panes(x-.35,y,zz+.67,2); copa(x+.25,y,zz+.67,gd(),1.0); fruta((x+.52,y,zz+.70),12,('#6a2a4a','#c8372e'),.042,3,(.08,.08,.03))
+    elif n=='mesarollo': mesa(x,y,1.3,.62,.62,None); rolloab(x-.1,y-.05,zz+.70,.8); lam(x+.42,y+.08,zz+.67,26,1.5)
+    elif n=='rollo': rolloab(x,y,zz+.05,.7,r.uniform(-20,20))
+    elif n=='lampara': lathe([(.16,0),(.10,.05),(.035,.12),(.03,1.0),(.09,1.06)],(x,y,zz),simple('#a8702e',.35,.9),20); lam(x,y,zz+1.06,70,2.0)
+    elif n=='jarra': jar(x,y,zz,.8)
+    elif n=='jarras': [jar(x+.34*i,y+.1*(i%2),zz,.8-.12*i,('#a5633a','#8a6a4a','#b8784a')[i]) for i in range(3)]
+    elif n=='cesta': cesta(x,y,zz,s=.9)
+    elif n=='pan': cesta(x,y,zz,'pan',.9)
+    elif n=='gavilla': gavilla(x,y,zz,1.0,sd%7)
+    elif n=='gavillas': [gavilla(x+.6*i,y+.3*(i%2),zz,.95,i) for i in range(3)]
+    elif n=='saco': saco(x,y,zz,.6); saco(x+.32,y+.1,zz,.5,'#a88a5a')
+    elif n=='oro': monedas(x,y,zz+.02,34); [copa(x+.3+.16*i,y+.1,zz,gd(),1.1) for i in range(2)]
+    elif n=='arpa':
+        wd=rock('#8a5a2c','#b8804a',6,.2); tubo3([(x-.25,y,zz+.1),(x-.30,y,zz+.8),(x-.05,y,zz+1.05),(x+.30,y,zz+.95)],lambda t:.035,wd,8); tubo3([(x-.25,y,zz+.1),(x+.30,y,zz+.95)],lambda t:.045,wd,8); [tubo3([(x-.29+.09*i,y,zz+.35+.14*i if i<4 else zz+.95),(x-.17+.10*i,y,zz+.22+.155*i)],lambda t:.004,simple('#e8d8a8',.4),4) for i in range(5)]
+    elif n=='cruz': cruz(x,y,zz,3.2)
+    elif n=='arca': box((x,y,zz+.25),(1.9,1.1,.5),ashlar('#a8987e',.6,.28,.02,.5,var=.15),.02); arkmodel((x,y,zz+.5),0,1.0); mark('arca9',(x,y-.1,zz+1.3))
+    elif n=='menora': menora_(x,y,gd())
+    elif n=='idolo': box((x,y,zz+.25),(.9,.8,.5),ashlar('#a89070',.5,.3,.012,.4),.02); idolo_(x,y,zz+.5,-20 if x>0 else 20,1.05)
+    elif n=='idolocaido': o=ashlar('#a89070',.5,.3,.012,.4); box((x+.5,y+.3,zz+.18),(.8,.7,.36),o,.03,rz=.4); [boulder((x-.4+.22*i,y-.1*(i%2),zz+.08),(.16,.10,.10),simple('#a8702e',.4,.85),i,i,4,.5) for i in range(6)]
+    elif n=='asno': animal('asno',x,y,zz,-60 if x>0 else 60,.95,'#8a7a6a',.3,'#2a2420')
+    elif n=='caballo': animal('caballo',x,y,zz,-60 if x>0 else 60,1.0,('#5a3a24','#8a7a6a','#2e2420')[sd%3],.5)
+    elif n=='buey': animal('buey',x,y,zz,-60 if x>0 else 60,1.0,'#8a5a3a',.2)
+    elif n=='camello': fiera('camello',x,y,zz,-64 if x>0 else 64,.9,.4)
+    elif n=='leon': fiera('leon',x,y,zz,-50 if x>0 else 50,1.0,.5)
+    elif n=='oso': fiera('oso',x,y,zz,-50 if x>0 else 50,1.0,.3)
+    elif n=='ciervo': fiera('ciervo',x,y,zz,-62 if x>0 else 62,1.05,.4)
+    elif n=='ovejas': rebano([(x,y,40,1,0),(x+.9,y+.5,-30,1,1),(x-.8,y+.7,70,1,1),(x+.2,y+1.2,10,1,0)],lambda X,Y:X*0+zz)
+    elif n=='oveja': rebano([(x,y,-30 if x>0 else 40,1,0)],lambda X,Y:X*0+zz)
+    elif n=='palomas': [paloma((x+.7*i,y+.3*i,zz+2.1+.25*i),.42,(-1)**i*50,.4) for i in range(3)]
+    elif n=='tienda': tent(x,y,-14 if x>0 else 14,fabric(('#8a6a48','#a88a60','#6a4a34')[sd%3]),zz,1.1)
+    elif n=='arbol': olivo(x,y,zz,1.5,sd%20)
+    elif n=='seco': tree((x,y,zz),4.4,2.6,sd%20,leaf='#66734e',leaf2='#98a27c',bark='#3a302a',leaves=30,ls=.05,tw=.4,gnarl=.95,lw=.2)
+    elif n=='palma': palm3(x,y,4.6,zz-.1)
+    elif n=='rocas': rk=rock('#7a6a58','#b8a48a',1.6,.3); [boulder((x+a,y+b,zz+c*.4),(c,c*.8,c*.75),rk,i+2,i,5,.5) for i,(a,b,c) in enumerate(((0,0,.55),(.6,.2,.36),(-.55,.15,.32)))]
+    elif n=='asiento': boulder((x,y,zz+.12),(.55,.45,.32),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35)
+    elif n=='muro': wl=ashlar('#c2a77a',1.05,.48,.024,.5,var=.2); [box((x-1.6+.8*i,y,zz+.3*(1+(i+sd)%3)),(.8,.6,.6*(1+(i+sd)%3)),wl,.03) for i in range(5)]
+    elif n=='bloques': wl=ashlar('#c8b48e',.9,.5,.02,.5,var=.15); [box((x+.62*(i%2)+.2*(i//2),y+.1*i,zz+.18+.36*(i//2)),(.58,.4,.34),wl,.03) for i in range(3)]
+    elif n=='cadenas': cadenas(x-.4,y,zz,11)
+    elif n=='espadas': st=simple('#c8ccd2',.25,.95); [box((x+.3*i,y+.05*i,zz+.03),(.9,.05,.02),st,.004,rz=.5+.5*i) for i in range(3)]; lathe([(.001,0),(.34,.02),(.30,.10),(.001,.14)],(x-.5,y+.2,zz),simple('#a8702e',.35,.9),36)
+    elif n=='carro': carro(x,y,zz,-60 if x>0 else 60,.9,gente=False)
+    elif n=='red': red3(x-1,y-.4,arr(None),2.0,.9,22,10,sd%9)
+    elif n=='barca': barca(x,y,-30 if x>0 else 30,.5,night,zz-.05,True)
+    elif n=='ropa': c=[fabric(q) for q in ('#8a2f2a','#e8dcc0','#3f5a8a')]; [boulder((x+.2*i,y+.06*i,zz+.06),(.30,.22,.08),c[i],i,i,4,.5) for i in range(3)]
+    elif n=='balanza': g=gd(); lathe([(.14,0),(.03,.04),(.022,1.1)],(x,y,zz),g,18); tubo3([(x-.42,y,zz+1.02),(x,y,zz+1.12),(x+.42,y,zz+1.06)],lambda t:.014,g,6); [(tubo3([(x+s*.42,y,zz+1.04),(x+s*.42+d,y,zz+.66)],lambda t:.004,g,4),) for s in (-1,1) for d in (-.12,.12)]; [lathe([(.001,0),(.10,.01),(.15,.05),(.14,.055),(.001,.02)],(x+s*.42,y,zz+.62),g,24) for s in (-1,1)]
+    elif n=='corona': crown_=gd(); lathe([(.12,0),(.13,.02),(.14,.12),(.12,.12),(.11,.02)],(x,y,zz+.02),crown_,30)
+    elif n=='flores': florj_=None; [boulder((x+r.normal(0,.4),y+r.normal(0,.2),zz+.22),(.05,.05,.04),simple(('#d8505a','#f0d060','#e8d0e8')[i%3],.5),i,0,3,.4) for i in range(26)]; planta(x,y,zz+.12,.42,sd%9,900,'#5a8a34',('#e8d0e8','#d8505a','#f0d060'))
+    elif n=='rayo': light('AREA',(x-.6,y+1.6,6.4),(x,y,1.0),620,(1,.90,.64) if not night else (.84,.92,1),1.1); mark('luz9',(x,y+6,7.4))
+    elif n=='sol': mark('sol9',(x,60,9)); light('AREA',(x*1.2,10,6),(0,1.5,1.2),760 if not night else 260,(1,.80,.50) if not night else (.7,.82,1),2.4)
+    elif n=='nube': mark('nube9',(x,9,4.6)); bancos(night,sd%50,5,X=(x-3,x+3),Y=(9,12),Z=(3.6,5.6))
+    elif n=='lluvia': mark('lluvia9',(0,1,1))
+    elif n=='pozo': pozo_(x,y,zz)
+    elif n=='horno': fogata(x,y,zz+.05,1.6,220)
+    elif n=='barro': [jar(x+.3*i,y+.12*(i%2),zz,.5,('#b8784a','#a5633a','#c08a5a')[i]) for i in range(3)]; boulder((x-.35,y,zz+.12),(.22,.18,.16),plaster('#9a5a3a'),3,0,4,.4)
+    elif n=='yugo': wd=rock('#5a3d26','#8a6440',6,.2); tubo3([(x-.7,y,zz+.1),(x-.3,y,zz+.2),(x,y,zz+.12),(x+.3,y,zz+.2),(x+.7,y,zz+.1)],lambda t:.06,wd,10); [aro((x+s*.35,y,zz+.08),.16,.02,wd,'y') for s in (-1,1)]
+    elif n=='piedrarod': boulder((x,y,zz+.6),(.7,.35,.7),rock('#7a6a58','#b8a48a',1.4,.25),4,0,5,.15)
+    else: raise KeyError(n)
+def pozo_(x,y,zz):
+    st=ashlar('#a8987e',.34,.22,.02,.5,var=.2); [box((x+.62*math.cos(a),y+.52*math.sin(a),zz+.30),(.36,.24,.6),st,.03,rz=a+1.57) for a in np.linspace(0,6.283,13)[:-1]]; lathe([(.001,.34),(.55,.34)],(x,y,zz),simple('#1c2c34',.1),30)
+def figura(tok,i,sd,z,night,slot,main):
+    pos=None; t=tok.rstrip('!')
+    if '@' in t: t,p=t.split('@'); pos=[float(q) for q in p.split(',')]
+    rol,_,po=t.partition(':'); po=po or ('mira' if ROL[rol][0]!='N' else 'x'); R0=ROL[rol]; r=np.random.RandomState(sd+i*17)
+    x,y=(pos[0],pos[1]) if pos else slot; rz=pos[2] if pos and len(pos)>2 else (max(-60,min(60,-x*30+r.uniform(-6,6))) if not main else max(-14,min(14,-x*12)))
+    if len(pos or ())<3 and po in ('postra','ora') and not main and r.rand()<.0: rz+=180
+    k=int(r.randint(0,12)); s=1.06 if main else 1.0; zz=z(x,y)
+    if R0[0]=='G':
+        guerrero(x,y,zz,rz,1.03,k,'#8a8f98' if sd%2 else '#b0843a',tun=('#8a2a22','#3a4a6a','#6a4a2a')[sd%3],lanza=po=='lanza',escudo=po in('lanza','escudo'),grebas=True); return None
+    if R0[0]=='A':
+        e=who(POS.get(po,'jbless'),x,y,rz,zz+.06,0,1.12,tunic='#fff6e4',aba='#f0dcae',belt='#ffd98a',haircol='#a87a40',tone='#dcae84',hd=.95); alas(e,'#fff8ec','#ffe2b0',.3,1.05,0); light('POINT',(x,y-.8,zz+2.2),None,70,(1,.90,.62),.4); mark('p%d'%i,(x,y-.05,zz+1.85)); return e
+    col=R0[-1].replace('%w',CW[(sd+i*3)%8]).replace('%',CT[(sd+i*3)%10]+('' if 'h=' in R0[-1] else ' h='+('osc','cast','osc','gcan')[(sd+i)%4]))
+    if R0[0]=='W': pz=WPOS.get(po,R0[1]); pre=''
+    elif R0[0]=='N': pz={'sienta':'childsit'}.get(po,R0[1]); pre=''; col='t='+('crema','lino','blanco','tierra','arena')[(sd+i)%5]
+    elif R0[0]=='M': pz=POS.get(po,'manB') if po!='mira' else 'manB'; pre=''
+    else: pz=POS[po]; pre={'V':'V:','S':'S:','J':'J:'}[R0[0]]
+    dz=0
+    if po=='trono': dz=.44; x,y,rz=.55,2.98,-8
+    elif pz in ('sitspeak','sitharp','sitwrite','womsit') and pz!='sitwrite': (boulder((x,y+.30,zz+.12),(.55,.42,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.28,.8)); dz=.05
+    elif pz=='sitwrite': (boulder((x,y+.30,zz+.12),(.5,.4,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.30,.7))
+    d=P(f'p{i}={pre}{pz} {x:.2f} {y:.2f} {rz:.0f} {k} {col} s={s} z={dz}',z if z is not Z0 else None); e=d[f'p{i}']
+    if rol in ('rey','reym','salomon') : crown(e)
+    if rol=='reina': crown(e,s=.85)
+    if po=='lee': scroll(e)
+    if po=='toca': lira(e)
+    if rol=='madre' and pz=='womA': bebe(e)
+    if rol in ('pastor',) or po=='baston': staff(e,'L')
+    if po=='carga': cargar(e,.65)
+    if po in ('da',) and rol in ('mujer','hombre','joven','viejo') and sd%2: q=mano(e,'R',(0,-.05,0)); pegado(e,lambda:boulder((q.x,q.y-.04,q.z+.03),(.12,.11,.05),plaster('#c89a58'),3,1,4,.3))
+    return e
+Z0=lambda x,y:0
+SL=[(-.15,1.8),(-1.15,1.55),(1.05,1.6),(-2.0,1.75),(1.9,1.75),(-.6,.95),(.75,.9),(-2.85,1.4),(2.75,1.4),(-1.6,.75),(1.7,.7),(-3.6,1.65),(3.5,1.65)]
+RELL=('mujer:mira','hombre:mira','anciana:mira','joven:suelo','mujer:ora','viejo:mira','niño:x','hombre:suplica','niña:x','mujer:mira','siervo:mira','viuda:mira')
+def monta(E,night):
+    sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or [0]; r=np.random.RandomState(sd); us=0; ocup=[]; esp=-1 if sd%2 else 1
+    for i,q in enumerate(F):
+        if '@' in q: ocup.append([float(v) for v in q.rstrip('!').split('@')[1].split(',')[:2]])
+    for q in E['cos'].split():
+        if '@' in q and q.split('@')[0] not in ('rayo','sol','nube','lluvia','palomas'): ocup.append([float(v) for v in q.split('@')[1].split(',')])
+    libre=[(x*esp,y) for x,y in SL if all((x*esp-a[0])**2+(y-a[1])**2*.8>.30 for a in ocup)]
+    def slot(baja=False):
+        L=[s for s in libre if (s[1]<1.0)==baja] or libre or [(float(r.uniform(-4,4)),1.9)]; s=L[0]; (libre.remove(s) if s in libre else None); return s[0]+float(r.uniform(-.07,.07)),s[1]+float(r.uniform(-.05,.05))
+    N=E.get('sol',0)
+    for i,q in enumerate(F):
+        po=q.rstrip('!').split('@')[0].partition(':')[2]; figura(q,i,sd,zf,night,(0,0) if '@' in q else slot(po in ('suelo','ora','suplica','postra','x') and i not in m),i in m)
+    if not N:
+        n=max(0,min(5,9-len(F)-len(E['cos'].split())//2)); a=sd%len(RELL); ni='niñ' in E['per']
+        for j in range(n):
+            q=RELL[(a+j*5)%len(RELL)]
+            if q[:2]=='ni':
+                if ni: q=('mujer:mira','hombre:mira','viejo:suplica')[(sd+j)%3]
+                ni=1
+            b=q.split(':')[1] in ('suelo','ora','suplica','x'); figura(q,40+j,sd+j,zf,night,slot(b),False)
+    for i,q in enumerate(E['cos'].split()):
+        n,_,p=q.partition('@'); x,y=[float(v) for v in p.split(',')] if p else (esp*(-1)**i*(2.4+.8*i),2.7); cosa(n,x,y,zf(x,y),night,sd+i)
+    mx=None
+    for a in m: k='p%d'%a; mx=MK[k][0] if k in MK else mx
+    mx=mx or (0,1.7,1.5)
+    if 'monedas' in E['cos']: pass
+    llave((mx[0]-1.6,-1.5,4.7),(mx[0],mx[1]+.05,1.2),180); light('AREA',(mx[0]+1.2,mx[1]+2.6,4.2),(mx[0],mx[1],1.4),120 if not night else 70,(1,.88,.62) if not night else (.75,.86,1),.8)
+    it=E['tp']=='int'
+    if night and not it and not any(q in E['cos'] for q in ('fogata','altar','horno')) and E['set'] not in ('nubes','estrellas','mar'): [torchpole(x,2.9,zf(x,2.9),2.1,150) for x in (-2.7,2.8)]
+    D=6.8-(.5 if N else 0)+.1*(sd%3); y=1.42+.04*(sd%3)
+    if it: luces_salon(night,300); frente(night,120,60); camara(.0,D-.2,y,(-.4,.0,.4)[sd%3],1.72)
+    else: frente(night,270,175,((1,.94,.84),(1,.92,.80),(1,.95,.88))[sd%3]); camara(.0,D,y+(.12 if E['set'] in('monte','nubes','estrellas') else 0),(-.4,.0,.4)[sd%3] if not N else 0,1.68+.06*(sd%3))
+G={}
+INT=('palacio','trono','casa','carcel','santuario'); MAR=('mar','tempestad')
+def lee(txt):
+    for l in txt.strip().split('\n'):
+        l=l.strip()
+        if not l or l[0]=='#': continue
+        a=[q.strip() for q in l.split('|')]; b,c=a[0].split(); k=re.sub(r'\W','',b)[:5]+c+'c'; s=a[1].split(); E=dict(b=b,c=int(c),k=k,set=s[0],sol='solo' in s,sd=zlib.crc32(k.encode())%9973,per=a[2],cos=a[3],alt=a[4],tit=a[5],dl=a[6] if len(a)>6 else '',tp='int' if s[0] in INT else 'mar' if s[0] in MAR else 'ext')
+        for q in s[1:]:
+            if q[0]=='#': E['sd']=int(q[1:])
+        G[k]=E; globals()[k]=(lambda E:lambda night=False:monta(E,night))(E)
+import re,glob as _g
+for _f in sorted(_g.glob('/home/claude/b3/gu_*.txt')): lee(open(_f,encoding='utf-8').read())
+def meta(k):
+    E=G[k]; o={}; H=[]; C=E['cos']; ms=[i for i,q in enumerate(E['per'].split()) if q.endswith('!')] or [0]
+    j=json_(k); H+=[(f'p{i}',46) for i in ms if f'p{i}' in j]
+    if 'arca9' in j: H.append(('arca9',60))
+    if 'luz9' in j: o['cielo']='luz9'
+    if 'sol9' in j: o['rayos']=[('sol9',240)]; o['sinsol']=1; o['ys']=100
+    if 'nube9' in j: H.append(('nube9',110))
+    if 'lluvia9' in j or E['set']=='tempestad': o['lluvia']=1; o['sinsol']=1; o['ys']=80
+    if E['set']=='cueva': o['sinsol']=1; o['ys']=60
+    if 'altar' in C.split('@')[0] or ' altar@' in ' '+C or 'horno' in C: o['humo']=1.0
+    o['halo']=H; o['sx']=(110,240,330,480)[E['sd']%4]; return E['tp'],E['alt'],o
+def json_(k):
+    import json; return json.load(open(f'/home/claude/b3/out/{k}_d.json'))
