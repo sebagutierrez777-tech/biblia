@@ -1,4 +1,4 @@
-ezequ10c
-ezequ32c
-job10c
-job34c
+genes28c
+exodo17c
+levit9c
+numer9c

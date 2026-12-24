@@ -6,7 +6,11 @@ for f in sorted(glob.glob('sc*.py'),key=lambda f:int(re.sub(r'\D','',f) or 0)):
     t=open(f).read()
     for m in re.finditer(r'^def (\w+)\(.*?(?=^def |\Z)',t,re.S|re.M): src[m[1]]=m[0]
 E=json.loads(open('/home/claude/b3/escenas.js',encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';'))
-AUX={k for k in src}
+GU={}
+for g in glob.glob('gu_*.txt'):
+    for l in open(g):
+        a=[q.strip() for q in l.split('|')]
+        if len(a)==7: b,c=a[0].split(); GU[re.sub(r'\W','',b)[:5]+c+'c']=(a[1].split()[0],a[3],a[4])
 def cuerpo(k,n=0):
     t=src.get(k,'')
     if n<1:
@@ -36,6 +40,17 @@ for k,h in E.items():
     if re.search(r'cruz|crucif|muert|muere|sepul|llora|ruina|batalla|juicio|destru|cautiv|lepros|sacrific|entierr|castig|centurión|calvario',T) and 'p' in d: d.discard('p'); d.add('v'); n.discard('g'); n.add('v')
     if has('rebano') and not ar and not mar: d.add('r')
     O='tlmafrvpg'; f=lambda s:''.join(q for q in O if q in s)[:3]
+    if k in GU:
+        st,co,ti2=GU[k]; d=set();n=set(); T=ti2.lower()
+        if st in ('mar',): d={'m'};n={'m'}
+        elif st=='tempestad': d={'m','l','t'};n={'m','l','t'}
+        elif st=='rio': d={'a','p'};n={'a','g'}
+        elif st in ('desierto','tiendas','campamento','roca','ruinas','egipto','nubes'): d={'v'};n={'v'}|({'g'} if st!='nubes' else set())
+        elif st in ('campo','flores','pasto','trigo','viña','peña','monte','calle','puerta','atrio','azotea','ciudad','estrellas','templo'): d={'p'};n={'g'}
+        if re.search(r'fogata|horno|\baltar\b(?!frio)',co): n.add('f'); d.add('f')
+        if re.search('ovejas|oveja@',co) or st=='pasto': d.add('r')
+        if 'lluvia' in co: d={'l'};n={'l'}
+        if re.search('llora|ruina|cautiv|luto|muert',T) and 'p' in d: d.discard('p');d.add('v')
     M[k]=[f(d),f(n)]; LOG[k]=ti
 import collections
 print(len(M),collections.Counter(tuple(v) for v in M.values()).most_common(40)); 
