@@ -6,8 +6,15 @@ M=json.load(open(SITE+'meta.json')); B=[re.sub(r'[^a-z0-9]','',nm(b[0])) for b i
 R=json.load(open(SITE+'data/rvr1960.json')); ix=open(SITE+'index.html',encoding='utf-8').read()
 ES=json.loads(open('/home/claude/b3/escenas.js',encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); K3={k:re.search(r'data-k="(\w+)',v)[1] for k,v in ES.items() if 'es-3d"' in v}
 P=[]; D=[]
+def cortos(q):  # un pasaje con estudios cortos entra al buscador por partes, cada una con su escena
+    if not q.get('e'): return [q]
+    l=q.get('l',{}); o=[]
+    for c,v,c2,v2,t,tx,*_ in q['e']:
+        V=[x[3] for x in l.get('v') or [] if x[0]==c and v<=x[1]<=(v2 if c==c2 else 999)] or [x[3] for x in l.get('v') or [] if x[0]==c and x[1]<=v<=x[2]]; k=V[0] if V else (l.get('c') or {}).get(str(c)) or l
+        o.append(dict(d=[c,v,c2,v2],t=t,c=tx,l=k))
+    return o
 for b,n in enumerate(B):
-    for q in json.load(open(f'{SITE}estudio/{n}.json')).get('per') or []:
+    for q in [z for y in json.load(open(f'{SITE}estudio/{n}.json')).get('per') or [] for z in cortos(y)]:
         c1,v1,c2,v2=q['d']; ws=Counter()
         for c in range(c1,c2+1):
             for v,t in enumerate(R[b][c-1],1):

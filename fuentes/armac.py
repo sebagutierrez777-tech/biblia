@@ -37,7 +37,7 @@ for b,c,k,a in L:
     PL=PC[-1]['l']; e_=dict(i=k,t=a[5],dl=D_)
     if a[0] in FT:   # capítulos que mostraban una foto repetida: la escena nueva va arriba y la que ya tenían queda debajo (s)
         assert PL.get('f'),a[0]; del e_['t']; e_['f']=''
-        if a[0] not in ('marcos 4','lucas 4','juan 18') and os.path.exists(S+f"img/esc/{PL['i']}-d.webp"): e_['s']=dict(i=PL['i'],dl=[q for q in PL.get('dl') or [] if q[1].split(':')[0]==str(c)])
+        if 0 and a[0] not in ('marcos 4','lucas 4','juan 18') and os.path.exists(S+f"img/esc/{PL['i']}-d.webp"): e_['s']=dict(i=PL['i'],dl=[q for q in PL.get('dl') or [] if q[1].split(':')[0]==str(c)])
     if ':' not in a[0]: PL.setdefault('c',{})[str(c)]=e_
     for m in 'dn':
         for e in ('mp4','webp'):

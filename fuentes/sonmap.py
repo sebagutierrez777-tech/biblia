@@ -10,7 +10,7 @@ GU={}
 for g in glob.glob('gu_*.txt'):
     for l in open(g):
         a=[q.strip() for q in l.split('|')]
-        if len(a)==7: b,c=a[0].split(); GU[re.sub(r'\W','',b)[:5]+c+'c']=(a[1].split()[0],a[3],a[4])
+        if len(a)==7: b,c=a[0].split(); q=re.match(r'(\d+)(?::(\d+))?',c); GU[re.sub(r'\W','',b)[:5]+q[1]+('v'+q[2] if q[2] else '')+'c']=(a[1].split()[0],a[3],a[4],'solo' in a[1].split())
 def cuerpo(k,n=0):
     t=src.get(k,'')
     if n<1:
@@ -39,18 +39,42 @@ for k,h in E.items():
     if re.search('sinaí|monte.*human|truena',T): d|={'t','v'};n|={'t','v'};d.discard('p');n.discard('g')
     if re.search(r'cruz|crucif|muert|muere|sepul|llora|ruina|batalla|juicio|destru|cautiv|lepros|sacrific|entierr|castig|centurión|calvario',T) and 'p' in d: d.discard('p'); d.add('v'); n.discard('g'); n.add('v')
     if has('rebano') and not ar and not mar: d.add('r')
-    O='tlmafrvpg'; f=lambda s:''.join(q for q in O if q in s)[:3]
+    O='tlmycsokafruvpgh'; f=lambda s:''.join(q for q in O if q in s)[:3]
     if k in GU:
-        st,co,ti2=GU[k]; d=set();n=set(); T=ti2.lower()
+        st,co,ti2,solo=GU[k]; d=set();n=set(); T=ti2.lower()
         if st in ('mar','marsolo'): d={'m'};n={'m'}
         elif st=='tempestad': d={'m','l','t'};n={'m','l','t'}
         elif st=='rio': d={'a','p'};n={'a','g'}
-        elif st in ('desierto','tiendas','campamento','roca','ruinas','egipto','nubes','sinai'): d={'v'};n={'v'}|({'g'} if st!='nubes' else set())
+        elif st in ('desierto','tiendas','campamento','roca','ruinas','egipto','nubes','gloria','sinai'): d={'v'};n={'v'}|({'g'} if st!='nubes' else set())
         elif st in ('campo','flores','pasto','trigo','viña','peña','monte','cerro','calle','puerta','atrio','azotea','ciudad','estrellas','templo'): d={'p'};n={'g'}
+        elif st in ('casa','palacio','trono','santuario'): d={'h'};n={'h'}
+        elif st=='carcel': d={'h','v'};n={'h','v'}
+        elif st=='cueva': d={'v'};n={'v','g'}
+        if not solo and st in ('casa','palacio','trono','santuario','calle','puerta','atrio','templo','ciudad','campamento','gloria'): d.add('u');n.add('u')
         if re.search(r'fogata|horno|\baltar\b(?!frio)',co): n.add('f'); d.add('f')
         if re.search('ovejas|oveja@',co) or st=='pasto': d.add('r')
         if 'lluvia' in co: d={'l'};n={'l'}
         if re.search('llora|ruina|cautiv|luto|muert',T) and 'p' in d: d.discard('p');d.add('v')
+    if not d and not n:   # interiores y escenas hechas a mano: murmullo si hay gente, y el aire del lugar
+        try: gente=len(json.load(open(f'out/{k}_d.json')).get('cab',[]))
+        except Exception: gente=4
+        if re.search(r'cruz|crucif|calvario|corona de espinas|azot|burl',T) and not inn: d={'v'};n={'v'}
+        elif inn or not ex: d={'h'};n={'h'}
+        else: d={'p'};n={'g'}
+        if gente>=4: d.add('u');n.add('u')
+    if k in ('ladroncruz3','piecruz3','calvario3','centurion3','crucvacia3'): d={'v','u'};n={'v','u'}
+    if k=='crucvacia3': d={'v','p'};n={'v','g'}
+    if re.search(r'\bllora|lament|lágrima|\bluto|gemid|endech|plañ',T): X='y'
+    elif re.search(r'barrab|crucif[ií]c|hosanna|aclama|alborot|multitud qué|grita|gritan|vítor|motín|celebra|he aquí el hombre',T) and not re.search('en la cruz|sepulcr',T): X='c'
+    elif re.search(r'arpa|canta|cántico|cantan|\bsalmo\b|alaba|música|músic|címbal|pandero|danza',T): X='k'
+    elif re.search(r'trompeta|bocina|cuerno',T): X='o'
+    elif re.search(r'soldado|arrest|prend(en|er)|ejército|marcha|capitán|caballería|carros de|escarn|burlan|guardias',T): X='s'
+    else: X=''
+    for z in (d,n):
+        if X: z.add(X)
+        if X in ('c','y'): z.discard('u'); z.discard('p')
+    if k=='lucas23c': d|={'s'};n|={'s'}
+    if k=='lucas23v26c': d={'y','s','v'};n={'y','s','v'}
     M[k]=[f(d),f(n)]; LOG[k]=ti
 import collections
 print(len(M),collections.Counter(tuple(v) for v in M.values()).most_common(40)); 
