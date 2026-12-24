@@ -18,7 +18,7 @@
 1samuel 27 | puerta | david:habla! rey:mira mujer:mira soldado hombre:carga | camello@-3.0,2.8 saco@1.1,.9 | David pide a Aquis un lugar donde vivir | David en Siclag | David 27:1;David 27:5
 1samuel 29 | campamento | rey:habla! david:mira@-.9,1.8 soldado soldado:mira | espadas@1.1,1.0 tienda@3.6,4.0 | Aquis despide a David de la batalla | Bueno ante mis ojos, como un ángel de Dios | Aquis 29:6;Aquis 29:9
 1samuel 30 | ruinas | david:ora! hombre:llora levita:mira soldado:llora hombre:suelo | fogata@1.9,1.8 ropa@1.0,.9 | David se fortalece en Jehová entre las ruinas de Siclag | David se fortaleció en Jehová | David 30:8;David 30:24
-1samuel 31 | peña | hombre:carga! soldado:llora hombre:llora | corona@.9,.9 espadas@-1.1,1.0 seco@3.4,3.8 nube@1,0 | Los valientes de Jabes honran a Saúl y a sus hijos | Los valientes de Jabes de Galaad | Saúl 31:4;Samuel 31:12
+1samuel 31 | peña | hombre:carga! soldado:llora hombre:llora | corona@.9,.9 espadas@-1.1,1.0 seco@3.4,3.8 nube@1,0 | Los valientes de Jabes honran a Saúl y a sus hijos | Los valientes de Jabes de Galaad | Natán 31:11;Natán 31:12
 2samuel 2 | ciudad | david:ora! viejo:bendice@-.8,1.9 hombre:mira mujer:mira soldado | jarra@1.1,1.0 corona@.8,.8 | Los varones de Judá ungen a David en Hebrón | Esfuércense vuestras manos | David 2:5;David 2:7
 2samuel 3 | calle | david:llora! soldado:mira hombre:llora mujer:llora | ropa@1.1,1.0 | David llora delante del féretro de Abner | Un príncipe y grande ha caído hoy | David 3:33;David 3:38
 2samuel 4 | casa | mujer:corre! niño:x@.9,1.4 siervo:mira | lampara@1.5,1.8 ropa@-1.2,1.0 | La nodriza huye con el pequeño Mefi-boset | Jehová ha redimido mi alma | David 4:9;Natán 4:4
@@ -32,7 +32,7 @@
 2samuel 17 | campo | mujer:mira! hombre:suelo joven:suelo siervo:mira | pozo@1.2,1.7 ropa@.7,1.0 gavilla@-1.2,1.0 | Una mujer esconde a los mensajeros de David en un pozo | El pozo de Bahurim | Husai 17:7;La mujer 17:20
 2samuel 18 | puerta | david:llora! soldado:mira siervo:suelo | corona@.9,.9 lampara@1.7,1.7 | David llora a su hijo Absalón | ¡Hijo mío Absalón! | David 18:5;David 18:33
 2samuel 20 | puerta | mujer:habla! soldado:mira soldado hombre:mira | muro@2.6,2.8 espadas@1.0,.9 | Una mujer sabia salva la ciudad de Abel | Yo soy de las pacíficas y fieles de Israel | La mujer sabia 20:19;Joab 20:20
-2samuel 21 | peña | mujer:sienta! david:mira hombre:mira | palomas@1.0,2.9 ropa@.9,1.0 rocas@2.5,1.8 | Rizpa vela día y noche sobre la peña | El amor de Rizpa | David 21:3;Samuel 21:10
+2samuel 21 | peña | mujer:sienta! david:mira hombre:mira | palomas@1.0,2.9 ropa@.9,1.0 rocas@2.5,1.8 | Rizpa vela día y noche sobre la peña | El amor de Rizpa | David 21:3;Natán 21:10
 2samuel 22 | roca | david:toca! soldado:mira hombre:ora | arpa@.9,1.0 rayo@0,1.9 rocas@2.5,1.9 | David canta a Jehová, su roca y su fortaleza | Jehová es mi roca y mi fortaleza | David 22:2;David 22:33
 2samuel 23 | cueva | soldado:da@.5,1.6! david:alza@-.6,1.8 soldado:mira soldado | jarra@.1,.9 espadas@1.4,1.0 fogata@-1.8,1.4 | Tres valientes traen a David agua del pozo de Belén | El agua del pozo de Belén | David 23:2;David 23:15
 2samuel 24 | trigo | david:ora! viejo:abre hombre:mira angel:bendice@2.4,3.2 | altar@1.5,2.2 buey@-2.9,2.7 | David levanta un altar en la era de Arauna | No ofreceré holocaustos que no me cuesten nada | David 24:10;David 24:24
@@ -45,7 +45,7 @@
 1reyes 11 | campo | profeta:da@-.5,1.8! joven:mira@.6,1.7 | ropa@.2,.9 rocas@2.4,1.7 | Ahías rompe su capa en doce pedazos y da diez a Jeroboam | Toma para ti los diez pedazos | Jehová 11:11;Ahías 11:31
 1reyes 13 | atrio | profeta:habla! rey:abre@1.0,1.8 levita:mira hombre:mira | altar@1.9,2.4 rocas@2.7,1.6 | El varón de Dios clama contra el altar de Bet-el | Altar, altar | El varón de Dios 13:2;El rey 13:6
 1reyes 14 | casa | profeta:sienta! mujer:llora@.9,1.7 siervo:mira | lampara@-1.6,1.9 pan@1.1,.9 | Ahías, ciego, reconoce a la mujer de Jeroboam | Entra, mujer de Jeroboam | Ahías 14:6;Ahías 14:7
-1reyes 16 | ciudad | rey:mira! reina:mira hombre:trabaja siervo:carga | idolo@1.7,2.1 bloques@-1.6,1.4 | Acab levanta un altar a Baal en Samaria | Acab y Jezabel | Jehová 16:2;Jehová 16:3
+1reyes 16 | ciudad | rey:mira! reina:mira hombre:trabaja siervo:carga | idolo@1.7,2.1 bloques@-1.6,1.4 | Acab levanta un altar a Baal en Samaria | Acab y Jezabel | Jeremías 16:30;Jeremías 16:33
 1reyes 18 | monte | profeta:alza! hombre:postra rey:mira mujer:postra viejo:postra | altar@1.3,2.0 rayo@1.2,2.0 jarras@-1.3,1.1 | Cae fuego del cielo sobre el altar de Elías | ¡Jehová es el Dios! | Elías 18:37;El pueblo 18:39
 1reyes 21 | viña | profeta:habla! rey:llora@1.0,1.6 siervo:mira | gavilla@-1.2,1.0 cesta@1.9,1.1 | Elías enfrenta a Acab en la viña de Nabot | La viña de Nabot | Nabot 21:3;Elías 21:20
 1reyes 22 | puerta | profeta:habla! rey:mira@1.3,1.8 rey:mira@2.1,1.9 soldado hombre:mira | espadas@-1.3,1.0 oro@1.6,.9 | Micaías habla la verdad delante de dos reyes | Lo que Jehová me hablare, eso diré | Micaías 22:14;Micaías 22:17

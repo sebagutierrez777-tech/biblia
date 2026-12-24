@@ -1,7 +1,4 @@
-deute8c
-deute34c
-juece8c
-1samu14c
-2samu12c
-1reye14c
-2reye23c
+1cron6c
+2cron2c
+2cron26c
+nehem8c
