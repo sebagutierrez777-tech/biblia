@@ -1,9 +1,18 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v446";
+var SHELL = "biblia-shell-v447";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
 var RENUEVA = /\/img\/esc\/(salmo104c|salmo110c|salmo112c|salmo114c|salmo118c|salmo124c|salmo136c|salmo137c|salmo36c|salmo66c|salmo67c)-[dn]\./;
+// Servidor de las escenas (Cloudflare). La copia guardada conserva la dirección de siempre, así no se pierde lo ya descargado.
+var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
+function pide(req) {
+  var u = typeof req === "string" ? req : req.url, i = u.indexOf("/img/esc/");
+  if (!ESC_SRV || i < 0) return fetch(req);
+  return fetch(ESC_SRV + u.slice(i).split("?")[0], { mode: "cors", credentials: "omit" }).then(function (res) {
+    if (!res || res.status !== 200) throw 0; return res;
+  }).catch(function () { return fetch(u); });
+}
 var SHELL_FILES = ["./", "index.html", "meta.json", "manifest.json", "icon-192.png", "icon-512.png", "icon-biblia-r-192.png", "icon-biblia-r-512.png", "icon-mas-biblia-192.png", "icon-mas-biblia-512.png", "icon-mas-biblia-maskable-512.png", "icon-lanz-250.png", "apple-touch-icon.png", "logo-iglesia.png", "logo-emblema.png", "logo-emblema-claro.png", "logo-emblema-blanco.png", "logo-dev-blanco.png", "logo-dev-color.png", "logo-dev-simbolos.png", "logo-dev-v1.png", "logo-dev-v2.png", "logo-dev-v3.png", "logo-dev-v4.png", "logo-dev-v5.png", "qr-app.png", "intros.json", "fichas.json", "mapas.json", "mapabase.json", "mapas_tema.json", "mapas_detalle.json", "genealogias.json", "diccionario.json", "resumen.json", "curiosidades.json", "juegos.json", "historia.json", "necesidades.json", "intenciones.json", "inicio.mp3", "devocionales.json", "temas.json", "pasajes.json"];
 
 self.addEventListener("install", function (e) {
@@ -31,7 +40,7 @@ function cacheFirst(req, name) {
   return caches.open(name).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
-      return fetch(req).then(function (res) {
+      return pide(req).then(function (res) {
         if (res && (res.ok || res.type === "opaque")) { c.put(req, res.clone()); talVezPoda(req.url); }
         return res;
       });
@@ -76,7 +85,7 @@ function networkFirst(req, name) {
 function rangeResp(req) {
   return caches.match(req, { ignoreSearch: true }).then(function (hit) {
     // Las escenas animadas se bajan completas la primera vez y quedan guardadas para verlas sin internet.
-    if (!hit && /\/img\/esc\/.+\.mp4$/.test(new URL(req.url).pathname)) return fetch(req.url).then(function (res) {
+    if (!hit && /\/img\/esc\/.+\.mp4$/.test(new URL(req.url).pathname)) return pide(req.url).then(function (res) {
       if (!res || res.status !== 200) return res;
       talVezPoda(req.url); return caches.open(DATA).then(function (c) { return c.put(req.url, res.clone()).then(function () { return parte(res); }, function () { return parte(res); }); });
     });

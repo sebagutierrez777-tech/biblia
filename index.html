@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#f8f9fb">
 <meta name="description" content="12 versiones de la Biblia en español, para leer y comparar sin internet.">
 <link rel="manifest" href="manifest.json">
+<script>/* Escenas: con la app ya instalada las sirve sw.js (que las guarda para verlas sin internet); en la primera visita se piden directo al servidor de escenas. */
+var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
+var ESC_OK = false; if (ESC_SRV && !(navigator.serviceWorker && navigator.serviceWorker.controller)){ var escT = new Image(); escT.onload = function(){ ESC_OK = true; }; escT.src = ESC_SRV + "/img/esc/pesebre3-d.webp"; }
+function escB(){ return ESC_OK && !(navigator.serviceWorker && navigator.serviceWorker.controller) ? ESC_SRV + "/img/esc/" : "img/esc/"; }</script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1464,7 +1468,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .jx-v.on img{animation:jxR .8s cubic-bezier(.2,.8,.2,1) both,jxZ 9s ease-out .8s both}.jx-v.on i{animation:jxO .4s both}
 @keyframes jxR{to{filter:none;transform:scale(1.03)}}@keyframes jxZ{from{filter:none;transform:scale(1.03)}to{filter:none;transform:scale(1.12)}}@keyframes jxP{50%{transform:scale(1.1);opacity:.8}}@keyframes jxO{to{opacity:0;transform:scale(1.8)}}
 .pz-svg{filter:drop-shadow(0 12px 18px rgba(40,16,4,.4))}.pz-por{transition:fill .5s}
-.ca-road{height:340px;background:#4a4743 url(img/jg/camino.webp) center 0/119% auto;box-shadow:inset 0 0 0 1.5px rgba(243,200,75,.35),0 8px 22px rgba(30,18,6,.3)}
+.ca-road{height:340px;background:#4a4743 url(img/jg/camino2.webp) center 0/119% auto;box-shadow:inset 0 0 0 1.5px rgba(243,200,75,.35),0 8px 22px rgba(30,18,6,.3)}
 .ca-road::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,12,8,.5),transparent 34%);pointer-events:none}
 .ca-gates{z-index:2}.ca-gate{margin:0 5px;border-radius:9px;background:linear-gradient(#1f7a4c,#155c38);color:#fff;border:2px solid #f4f7f2;box-shadow:0 7px 12px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .ca-gate.ok{background:linear-gradient(#ffd968,#e5a21e);color:#3a2400;text-shadow:none;animation:gPop .45s}.ca-gate.no{background:linear-gradient(#d8432c,#a3200f);animation:gShake .4s}
@@ -1472,6 +1476,40 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .ca-au i,.pe-sir{animation:none}.ca-au i{position:absolute;left:4%;right:4%;top:2%;height:34%;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle at 24% 50%,rgba(255,50,40,.95),transparent 46%);animation:caSir .7s steps(1) infinite}
 @keyframes caSir{50%{background:radial-gradient(circle at 76% 50%,rgba(50,110,255,.95),transparent 46%)}}@keyframes caVib{50%{transform:translateY(-1px)}}
 .ca-car.gl .ca-au{animation:caGl .28s ease-out}.ca-car.gr .ca-au{animation:caGr .28s ease-out}@keyframes caGl{40%{transform:rotate(-13deg)}}@keyframes caGr{40%{transform:rotate(13deg)}}
+/* Garaje, carretera, ¿Quién soy? y sopa: diseño nuevo */
+.gj{position:relative;overflow:hidden;border-radius:22px;padding:16px;background:#10182b;color:#f4f6fb;box-shadow:0 12px 30px rgba(10,16,34,.35)}.gj-t{display:flex;align-items:center;gap:12px}.gj-t h3{flex:1;margin:0;font-size:21px;font-weight:800;color:#f4f6fb}.gj-t span{padding:7px 13px;border-radius:16px;font-size:14px;font-weight:700;color:#ffd36b;background:#1a2540;border:1px solid #38456a}
+.gj-n{margin-top:10px;text-align:center}.gj-n b{display:block;font-size:27px;line-height:1.15;font-weight:800}.gj-n small{display:block;margin-top:5px;font-size:15px;color:#b9c4de}
+.gj-p{position:relative;height:178px;margin:0 -16px}.gj-l{position:absolute;left:0;right:0;top:36px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--cl),.46),rgba(16,24,43,0))}.gj-b{position:absolute;left:34px;right:34px;bottom:12px;height:58px;border-radius:50%;border:2px solid #46557f;background:linear-gradient(#22304f,#141d34);box-shadow:0 0 26px rgba(var(--cl),.35)}
+.gj-p img{position:absolute;left:50%;bottom:26px;width:min(86%,390px);height:148px;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);animation:gjIn .45s cubic-bezier(.2,.9,.3,1)}.gj-p.cerr img{filter:brightness(.42) saturate(.6)}@keyframes gjIn{from{transform:translateX(-20%);opacity:0}}
+.gj-f{position:absolute;z-index:2;top:50%;width:46px;height:46px;margin-top:-52px;border:0;border-radius:50%;background:rgba(26,37,64,.72);color:#f4f6fb;display:grid;place-items:center}.gj-f:first-of-type{left:8px}.gj-f:last-of-type{right:8px}.gj-f svg{width:22px;height:22px}
+.gj-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.gj-d div{padding:11px;border-radius:14px;background:#1a2540}.gj-d span{font-size:13px;font-weight:600;color:#b9c4de}.gj-d i,.gj-av{display:block;height:8px;margin-top:9px;border-radius:4px;background:#33405f;overflow:hidden}.gj-d u,.gj-av u{display:block;height:100%;border-radius:4px;background:#ffc53d}
+.gj-m{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}.gj-m button{height:74px;padding:5px 2px;border-radius:14px;border:2px solid #2c395a;background:#1a2540;color:#d5ddf0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.gj-m button[aria-pressed=true]{border-color:#ffc53d;background:#26345a}.gj-m img{width:92%;height:32px;object-fit:contain}.gj-m small{font-size:12px;font-weight:700}.gj-m .cerr img{opacity:.5}.gj-m .cerr small{color:#ffd36b}
+.gj-a{margin:11px 0 10px;text-align:center;font-size:15px;line-height:1.45;color:#b9c4de}.gj-av{margin:0 0 14px}.gj-go{width:100%;min-height:56px;border:0;border-radius:16px;background:#ffc53d;color:#10182b;font-size:18.5px;font-weight:800}.gj-go:active{transform:scale(.98)}
+.ca-top{display:flex;align-items:center;gap:16px;margin:0 0 10px}.ca-top>div{flex:1}.ca-top span{font-size:14px;font-weight:700;color:var(--muted)}.ca-ps{display:flex;gap:4px;margin-top:7px}.ca-ps i{flex:1;height:7px;border-radius:4px;background:var(--line)}.ca-ps .si{background:#e5a21e}.ca-ps .no{background:#c8412c}.ca-ps .ya{background:var(--ink)}.ca-top p{margin:0;text-align:right;line-height:1}.ca-top p b{display:block;font-size:26px;color:var(--ink)}.ca-top p small{font-size:12px;font-weight:600;color:var(--muted)}
+#vMore[data-sec=juego] .ca-q{min-height:2.6em;margin:0 0 10px}
+.ca-road{height:clamp(300px,calc(100vh - 484px),540px);margin:0 0 12px;border-radius:22px;background-color:#4a4743;user-select:none;-webkit-user-select:none}
+.ca-lv{position:absolute;z-index:3;left:12px;top:12px;display:flex;gap:5px}.ca-lv svg{fill:#ff5a4d;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.ca-lv .x{fill:none;stroke:#dfe4ee;stroke-width:1.8}.ca-ra{position:absolute;z-index:3;right:12px;top:12px;padding:6px 12px;border-radius:14px;font-size:14px;font-weight:800;background:#ffc53d;color:#10182b;animation:gPop .4s}
+.ca-gates{top:0;height:auto;align-items:stretch;will-change:transform}.ca-gate{min-height:70px;font-size:16.5px;line-height:1.18;padding:6px 5px;overflow-wrap:anywhere;hyphens:auto;border-width:3px;border-radius:12px}.ca-gate.lg{font-size:13.5px}
+.ca-m{position:absolute;z-index:3;left:12px;right:12px;top:52px;margin:0;text-align:center;font-size:19px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);opacity:0;pointer-events:none}.ca-m.on{opacity:1;animation:gPop .35s}.ca-m.mal{color:#ffd9d0}
+.ca-car{height:118px;bottom:10px;transition:left var(--gi,.2s) cubic-bezier(.3,.9,.4,1);pointer-events:none}.ca-au{width:104px;max-width:92%}.ca-au::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:34px;border-radius:50%;background:rgba(var(--cl),.6);filter:blur(14px)}.ca-au img{position:relative}.ca-car.tu .ca-au{animation:caTu .6s ease-out}@keyframes caTu{35%{transform:translateY(-34px)}}
+.ca-ctl{gap:12px}.ca-ctl button{min-height:60px;border-radius:16px;display:grid;place-items:center}.ca-ctl button:active{transform:scale(.97)}
+.ca-fin>img{display:block;width:min(100%,320px);height:132px;margin:0 auto 4px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(var(--cl),.45));animation:gjIn .5s cubic-bezier(.2,.9,.3,1)}#vMore .ca-fin>img{animation-name:caFin}@keyframes caFin{from{transform:translateX(-60%);opacity:0}}.ca-fin .ca-gn{font-size:18px;font-weight:800;color:#a16207}
+.qs-e{position:relative;aspect-ratio:2/1;max-height:300px;width:100%;margin:0 0 14px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#4b3423,#1d2740)}.qs-e img,.qs-e video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.qs-e img{transition:filter .9s ease,transform .9s ease}.qs-e.v3 img{filter:blur(20px) saturate(1.2);transform:scale(1.22)}.qs-e.v2 img{filter:blur(10px) saturate(1.1);transform:scale(1.12)}.qs-e.v1 img{filter:blur(4.5px);transform:scale(1.05)}.qs-e video{opacity:0;transition:opacity .7s}.qs-e video.on{opacity:1}
+.qs-e i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:84px;font-weight:800;color:rgba(255,255,255,.88);text-shadow:0 4px 22px rgba(0,0,0,.5)}.qs-va,.qs-re{position:absolute;bottom:12px;border-radius:16px;font-weight:800}.qs-va{left:12px;padding:8px 15px;font-size:16px;background:#ffc53d;color:#10182b}.qs-re{right:12px;padding:8px 12px;font-size:13px;background:rgba(16,18,28,.68);color:#fff}
+.qs-l{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.qs-l li{display:flex;gap:12px;font-size:17.5px;line-height:1.42}.qs-l span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;background:var(--sc,#9a6b3f);color:#fff}.qs-l .nue{animation:gIn .45s}
+.qs-m{min-height:46px;margin:0 0 16px;padding:0 18px;border-radius:23px;border:1.5px solid var(--sc,#9a6b3f);background:var(--surface);color:color-mix(in srgb,var(--sc,#9a6b3f) 80%,var(--ink));font-size:15.5px;font-weight:700}
+.qs-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.qs-b{min-height:72px;padding:8px 10px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);text-align:center}.qs-b b{display:block;font-size:18.5px;line-height:1.2}.qs-b small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}.qs-b:active{transform:scale(.97)}.qs-b.good{background:#16663f;border-color:#16663f;color:#fff;animation:gPop .45s}.qs-b.bad{background:#a8321f;border-color:#a8321f;color:#fff;animation:gShake .4s}.qs-b.good small,.qs-b.bad small{color:#fff}.qs-b.no{opacity:.55}
+.qs-mal{margin:0 0 14px;padding:16px;border-radius:16px;background:var(--surface);border:2px solid #a8321f;text-align:center}.qs-mal b{font-size:20px}.qs-mal p{margin:6px 0 12px;font-size:15.5px;line-height:1.5}.qs-mal .btn{min-height:48px;padding:0 22px}.qs-mal .fi-r,.g-win .fi-r{justify-content:center;margin-bottom:12px}
+.so-e{position:relative;height:138px;display:flex;align-items:flex-end;gap:10px;padding:12px 14px 34px;border-radius:20px 20px 0 0;overflow:hidden;background:linear-gradient(135deg,#2e4d8c,#1b2a4d);color:#fff}.so-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.so-e::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,18,34,.78),rgba(12,18,34,.12))}.so-e b,.so-e button{position:relative;z-index:1}.so-e b{flex:1;font-size:21px;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6)}.so-e button{min-height:42px;padding:0 15px;border:0;border-radius:21px;background:#fff;color:#1b2030;font-size:15px;font-weight:700}
+.so-temas{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin:-22px 0 12px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);animation:gIn .3s}.so-temas+.so-caja{margin-top:0}
+.so-caja{position:relative;z-index:1;margin-top:-22px;padding:8px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 22px rgba(27,32,48,.13)}.so-g{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:520px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}.so-g svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.so-g path{fill:none;stroke-width:8;stroke-linecap:round;opacity:.42}.so-g .vv{opacity:.6}.so-g .nue{stroke-dasharray:160;animation:soCap .5s ease-out}@keyframes soCap{from{stroke-dashoffset:160}}
+.so-c{position:relative;aspect-ratio:1;min-height:0;padding:0;border:0;background:none;color:var(--ink);font-size:clamp(15px,5vw,22px);font-weight:700;display:grid;place-items:center;border-radius:50%;pointer-events:none}.so-c.sel{background:var(--sc,#4a6496);color:#fff}.so-c.pista{box-shadow:inset 0 0 0 2.5px #e5a21e;animation:mjTw 1.1s ease-in-out infinite}
+.so-st{display:flex;justify-content:space-between;gap:12px;margin:14px 2px 10px;font-size:16px;font-weight:700}.so-st span{color:color-mix(in srgb,var(--sc,#4a6496) 80%,var(--ink));font-variant-numeric:tabular-nums}
+.so-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.so-w span{min-height:44px;padding:4px;display:grid;place-items:center;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:clamp(11.5px,3.4vw,15px);font-weight:700;overflow-wrap:anywhere;text-align:center}.so-w .on{border-color:transparent;background:color-mix(in srgb,var(--w) 30%,var(--surface));text-decoration:line-through;animation:gPop .4s}
+.so-bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}.so-bt .btn{min-height:52px}#vMore[data-sec=juego] .g-win .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--sc)}.so-n{text-align:center}
+.gj button:focus-visible,.qs-b:focus-visible,.so-c:focus-visible{outline:3px solid #ffc53d;outline-offset:2px}
+:root[data-modo=noche] #vMore[data-sec=juego] .g-win b{color:color-mix(in srgb,var(--sc) 35%,#fff)}:root[data-modo=noche] .ca-fin .ca-gn{color:#ffd36b}:root[data-modo=noche] .so-st span{color:var(--ink)}:root[data-modo=noche] .qs-m{color:var(--ink)}#vMore .qs-mal .btn{background:var(--sc,#9a6b3f);border-color:var(--sc,#9a6b3f);color:#fff}.gj{border:1px solid #2c395a}
+@media (prefers-reduced-motion:reduce){.gj-p img,.ca-car.tu .ca-au,.so-g .nue,.so-c.pista,.ca-fin>img{animation:none}}
 .pe-track{height:96px;background:linear-gradient(#f0b878 0,#f7dcae 34%,#c99455 35%,#b57f45 46%,#4a4743 47%,#3a3835);box-shadow:0 6px 16px rgba(40,24,8,.25)}
 .pe-track::before{content:"";position:absolute;left:0;right:0;top:15px;height:22px;background:radial-gradient(60px 20px at 40px 100%,#b98a58 98%,transparent),radial-gradient(90px 26px at 150px 100%,#a97b4c 98%,transparent);background-size:220px 22px;animation:peD 9s linear infinite}
 .pe-track:after{top:auto;bottom:21px;border-top:0;height:4px;background:repeating-linear-gradient(90deg,#f2efe4 0 26px,transparent 26px 52px);animation:peR .5s linear infinite}@keyframes peR{to{background-position-x:-52px}}@keyframes peD{to{background-position-x:-220px}}
@@ -2579,7 +2617,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (!hs.length) return "";
     var nt = document.documentElement.getAttribute("data-modo") === "noche" ? "-n" : "-d", ya = {};
     return '<section class="tm bh"><div class="tm-l">Historias y pasajes</div>' + hs.map(function(x){ var D = x.d, P = D.p != null ? PAS.p[D.p] : null, r = D.b + "." + (D.c - 1) + "." + (D.v - 1), t = D.s ? vtxt(D.b, D.c, D.v) || (P ? P[6] : "") : P[6]; t = t.replace(/\s+/g, " "); if (t.length > 120) t = t.slice(0, 116).replace(/\s\S*$/, "") + "…";
-      return '<div class="bh-c"><button type="button" class="bh-b" data-nv="' + r + '">' + (P && P[7] && !ya[P[7]] && (ya[P[7]] = 1) ? '<img src="img/esc/' + P[7] + nt + '.webp" alt="" loading="lazy">' : '') + '<span class="bh-t"><b>' + esc(D.t) + '</b><small class="' + (D.b < 39 ? "at" : "nt") + '">' + esc(bqRef(D)) + '</small><span>' + esc(t) + '</span></span></button>' + (P ? '<button type="button" class="chip" data-bhe="' + r + '">' + (P[7] ? "Ver escena y estudio" : "Ver estudio") + '</button>' : '') + '</div>'; }).join("") + '</section>';
+      return '<div class="bh-c"><button type="button" class="bh-b" data-nv="' + r + '">' + (P && P[7] && !ya[P[7]] && (ya[P[7]] = 1) ? '<img src="' + escB() + P[7] + nt + '.webp" alt="" loading="lazy">' : '') + '<span class="bh-t"><b>' + esc(D.t) + '</b><small class="' + (D.b < 39 ? "at" : "nt") + '">' + esc(bqRef(D)) + '</small><span>' + esc(t) + '</span></span></button>' + (P ? '<button type="button" class="chip" data-bhe="' + r + '">' + (P[7] ? "Ver escena y estudio" : "Ver estudio") + '</button>' : '') + '</div>'; }).join("") + '</section>';
   }
   /* Sugerencias mientras se escribe */
   function bqSug(){
@@ -3360,7 +3398,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     ["pizza", "Pizza de ocho porciones", "Elige una porción y hornéala con una pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12L5.6 18.4M12 12H3M12 12h9"/>', "#c8321f", "a"],
     ["ruleta", "Ruleta pizzera", "Gira la pizza: la porción que salga trae tu pregunta", '<circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 12l5-3M12 12l-4 4"/>', "#d97a1f", "p"],
     ["armapizza", "Arma la pizza", "Ordena ocho hechos del más antiguo al más reciente", '<path d="M4 8h16l-8 13z"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="11" r="1"/>', "#a8321f", "e"],
-    ["carretera", "Carretera de tres carriles", "Maneja la patrulla hasta la respuesta correcta", '<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>', "#3b4a63", "e"],
+    ["carretera", "Carretera de tres carriles", "Elige tu auto deportivo y llega a la respuesta correcta", '<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>', "#3b4a63", "e"],
     ["persecucion", "Persecución", "Alcanza al auto que huye: diez segundos por pregunta", '<path d="M3 15l2-5h9l3 5M3 15h16v3H3zM7 18v2M15 18v2"/>', "#b02a37", "e"],
     ["ruta", "Ruta de las ciudades", "Recorre un viaje bíblico parada por parada", '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>', "#2f6f6a", "e"],
     ["memo", "Memorizar versículos", "Esconde palabras por niveles hasta saberlo de memoria", '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', "#9b5c72", "ae", "Practica hasta el nivel 4 y repásalos"],
@@ -4057,6 +4095,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       else if (n === "agua"){ R(.32, "bandpass", 600, 1700, .16); T(420, 760, .12, .04); }
       else if (n === "rayo"){ R(.3, "lowpass", 2600, 300, .2); R(2.4, "lowpass", 260, 50, .6, .12); }
       else if (n === "oveja"){ var o = AC.createOscillator(), F = AC.createBiquadFilter(), G = AC.createGain(), L = AC.createOscillator(), LG = AC.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(390, t); o.frequency.linearRampToValueAtTime(330, t + .5); L.frequency.value = 10; LG.gain.value = 18; L.connect(LG); LG.connect(o.frequency); F.type = "bandpass"; F.frequency.value = 1100; F.Q.value = 1.3; G.gain.setValueAtTime(.0001, t); G.gain.exponentialRampToValueAtTime(.06, t + .05); G.gain.exponentialRampToValueAtTime(.0001, t + .52); o.connect(F); F.connect(G); G.connect(AC.destination); o.start(t); L.start(t); o.stop(t + .55); L.stop(t + .55); }
+      else if (n === "motor"){ T(58, 176, .75, .09, "sawtooth"); T(116, 350, .75, .03, "square"); R(.9, "lowpass", 300, 1300, .22); }
       else if (n === "rugido"){ R(.7, "lowpass", 420, 110, .5); T(96, 62, .6, .12, "sawtooth"); }
     }catch(e){}
   }
@@ -4329,7 +4368,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var EST_ANIM = {}, escPid = {};
   function escPide(k){
     if (escPid[k]) return; escPid[k] = 1;
-    fetch("esc/" + k + ".html").then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){ EST_ANIM[k] = h; escPone(k, h); }).catch(function(x){ escPid[k] = 0; if (typeof x === "number") escPone(k, EST_SVG[k] || ""); });
+    fetch("esc/" + k + ".html").then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){ h = h.replace(/img\/esc\//g, escB()); EST_ANIM[k] = h; escPone(k, h); }).catch(function(x){ escPid[k] = 0; if (typeof x === "number") escPone(k, EST_SVG[k] || ""); });
   }
   function escPone(k, h){ [].forEach.call(document.querySelectorAll('i[data-esc="' + k + '"]'), function(e){ if (h) e.outerHTML = h; else { var b = e.closest(".es-s"); e.remove(); if (b && /La escena/.test((b.querySelector(".es-lab") || b).textContent)) b.remove(); } }); }
   window.addEventListener("online", function(){ [].forEach.call(document.querySelectorAll("i[data-esc]"), function(e){ escPide(e.getAttribute("data-esc")); }); });
@@ -7061,7 +7100,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   /* ---------- Escenas, racha y celebración en los juegos de preguntas y cartas ---------- */
   var JXR = 0;
   function jxK(ref){ var m = JUEGOS && JUEGOS.esc; return (ref && m && m[ref.join(".")]) || ""; }
-  function jxSrc(k){ return "img/esc/" + k + (document.documentElement.getAttribute("data-modo") === "noche" ? "-n" : "-d") + ".webp"; }
+  function jxSrc(k){ return escB() + k + (document.documentElement.getAttribute("data-modo") === "noche" ? "-n" : "-d") + ".webp"; }
   function jxVelo(ref, on, id){ var k = jxK(ref); if (!k) return ""; return '<div class="jx-v' + (on ? " on" : "") + '" data-jx="' + esc(String(id)) + '" aria-hidden="true"><img src="' + jxSrc(k) + '" alt="" onerror="this.parentNode.remove()"><i>?</i></div>'; }
   function jxMini(ref){ var k = jxK(ref); return k ? '<img class="jx-m" src="' + jxSrc(k) + '" alt="" loading="lazy" onerror="this.remove()">' : ""; }
   function jxHecho(n){ var H = (JUEGOS && JUEGOS.hechos) || [], P = (JUEGOS && JUEGOS.parRef) || {}; if (P[n]) return P[n]; for (var i = 0; i < H.length; i++) if (H[i][0] === n) return H[i][2]; return null; }
@@ -7103,36 +7142,67 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     });
     var AB = "ABCDEFGHIJLMNOPRSTUVZ";
     for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) if (!G[r2][c2]) G[r2][c2] = AB[Math.floor(Math.random() * AB.length)];
-    SOPA = { tema: tema, N: N, G: G, words: placed, found: {}, sel: null, t0: Date.now() };
+    SOPA = { tema: tema, N: N, G: G, words: placed, found: {}, sel: null, t0: Date.now(), sg: 0, ayu: 0, pista: null, ult: 0 };
   }
+  var SO_COL = ["#4a86e8", "#35a865", "#e5a21e", "#d9548b", "#8e5bd6", "#18a3b0", "#e2702a", "#7a9a1f", "#c0392b", "#5b6fd8", "#a0633a", "#2f8f83"], soTm = 0;
+  function soReloj(s){ return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function soCap(a, b, col, cls){ var N = SOPA.N, x = function(k){ return (k % N) * 10 + 5; }, y = function(k){ return Math.floor(k / N) * 10 + 5; }; return '<path class="' + (cls || "") + '" style="stroke:' + col + '" d="M' + x(a) + ' ' + y(a) + 'L' + (x(b) + .01) + ' ' + y(b) + '"/>'; }
+  function soCol(i){ return SO_COL[SOPA.found[i] - 1]; }
   function renderSopa(){
     if (!gReady()) return gLoading("Sopa de letras", renderSopa);
     var temas = Object.keys(JUEGOS.sopa).filter(function(t){ return (JUEGOS.sopaNivel[t] || "a") === JLVL; });
     if (!SOPA || temas.indexOf(SOPA.tema) < 0) sopaNueva(temas[0]);
-    var S = SOPA, done = Object.keys(S.found).length, foundCells = {};
-    S.words.forEach(function(p, i){ if (S.found[i]) p.cells.forEach(function(c){ foundCells[c] = 1; }); });
-    var h = gHead("Sopa de letras") + gRec("sopa", SOPA.pts != null ? SOPA.pts : Object.keys(SOPA.found).length * 10) + '<div class="sp-temas">';
-    temas.forEach(function(t){ h += '<button type="button" class="chip" data-st="' + esc(t) + '" aria-pressed="' + (t === S.tema) + '">' + esc(t) + '</button>'; });
-    h += '</div><p class="mp-hint" style="margin:0 0 10px">Toca la primera letra y luego la última de cada palabra.</p><div class="sp-g" style="grid-template-columns:repeat(' + S.N + ',1fr)">';
-    for (var r = 0; r < S.N; r++) for (var c = 0; c < S.N; c++){ var k = r * S.N + c; h += '<button type="button" class="sp-c' + (foundCells[k] ? " f" : "") + (S.sel === k ? " s" : "") + '" data-sc="' + k + '">' + S.G[r][c] + '</button>'; }
-    h += '</div><div class="sp-w">';
-    S.words.forEach(function(p, i){ h += '<span class="' + (S.found[i] ? "ok" : "") + '">' + p.w + '</span>'; });
-    h += '</div>';
-    if (done === S.words.length) h += '<div class="g-win"><b>¡Encontraste todas! ' + S.pts + ' puntos</b><p>' + S.seg + ' segundos. ' + (S.rec ? "¡Nuevo récord!" : "Cada palabra vale 10 puntos y la rapidez suma un bono.") + '</p><button type="button" class="btn" data-snew>Jugar otra</button></div>';
-    else h += '<button type="button" class="chip" data-snew style="margin-top:10px">Nueva sopa</button>';
-    $("vMore").innerHTML = h;
+    var S = SOPA, E = (JUEGOS.so || {})[S.tema], fin = Object.keys(S.found).length === S.words.length;
+    var h = gHead("Sopa de letras") + '<div class="so-e">' + (E ? '<img src="' + jxSrc(E[0]) + '" alt="" onerror="this.remove()">' : '') + '<b>' + esc(S.tema) + '</b><button type="button" data-sotema aria-expanded="' + !!S.abre + '">Otro tema</button></div>';
+    if (S.abre){ h += '<div class="so-temas">'; temas.forEach(function(t){ h += '<button type="button" class="chip" data-st="' + esc(t) + '" aria-pressed="' + (t === S.tema) + '">' + esc(t) + '</button>'; }); h += '</div>'; }
+    h += '<div class="so-caja"><div class="so-g" id="soG" style="--n:' + S.N + '"><svg viewBox="0 0 ' + S.N * 10 + ' ' + S.N * 10 + '" aria-hidden="true"><g id="soF"></g><g id="soV"></g></svg>';
+    for (var r = 0; r < S.N; r++) for (var c = 0; c < S.N; c++) h += '<button type="button" class="so-c" data-sc="' + (r * S.N + c) + '">' + S.G[r][c] + '</button>';
+    h += '</div></div><div class="so-st"><b id="soQ" aria-live="polite"></b><span id="soT"></span></div><div class="so-w" id="soW"></div><div id="soB"></div>';
+    $("vMore").innerHTML = h; soPinta();
+    clearInterval(soTm); if (!fin) soTm = setInterval(function(){ var t = $("soT"); if (masSub !== "sopa" || !t){ clearInterval(soTm); return; } if (SOPA.pts == null && !document.hidden){ SOPA.sg++; t.textContent = soReloj(SOPA.sg); } }, 1000);
   }
-  function sopaTap(k){
-    var S = SOPA; if (S.sel == null){ S.sel = k; renderSopa(); return; }
-    var a = S.sel, N = S.N; S.sel = null;
-    var r1 = Math.floor(a / N), c1 = a % N, r2 = Math.floor(k / N), c2 = k % N, dr = Math.sign(r2 - r1), dc = Math.sign(c2 - c1), len = Math.max(Math.abs(r2 - r1), Math.abs(c2 - c1)) + 1;
-    if ((r1 !== r2 && c1 !== c2 && Math.abs(r2 - r1) !== Math.abs(c2 - c1)) || a === k){ renderSopa(); return; }
-    var cells = []; for (var i = 0; i < len; i++) cells.push((r1 + dr*i) * N + c1 + dc*i);
-    var key = cells.join(","), rev = cells.slice().reverse().join(",");
-    S.words.forEach(function(p, i){ var pk = p.cells.join(","); if (!S.found[i] && (pk === key || pk === rev)){ S.found[i] = 1; toast(p.w + " ✓"); } });
-    if (Object.keys(S.found).length === S.words.length && S.pts == null){ S.seg = Math.round((Date.now() - S.t0) / 1000); S.pts = S.words.length * 10 + Math.max(0, 30 - Math.floor(S.seg / 10)); S.rec = jSave(RK("sopa"), S.pts); }
-    renderSopa();
+  /* Actualiza sin volver a dibujar el tablero, para que las cápsulas se animen y el dedo no pierda el hilo */
+  function soPinta(){
+    var S = SOPA, g = $("soG"); if (!g) return; var n = Object.keys(S.found).length, fin = n === S.words.length, F = "", W = "", R = JSCORE[RK("sopa")], f = {}, E = (JUEGOS.so || {})[S.tema];
+    S.words.forEach(function(p, i){ var on = S.found[i]; if (on){ F += soCap(p.cells[0], p.cells[p.cells.length - 1], soCol(i), on === S.ult ? "nue" : ""); p.cells.forEach(function(c){ f[c] = 1; }); }
+      W += '<span class="' + (on ? "on" : "") + '"' + (on ? ' style="--w:' + soCol(i) + '"' : '') + '>' + p.w + '</span>'; });
+    $("soF").innerHTML = F; $("soW").innerHTML = W;
+    g.querySelectorAll(".so-c").forEach(function(b){ var k = +b.dataset.sc; b.classList.toggle("found", !!f[k]); b.classList.toggle("sel", S.sel === k); b.classList.toggle("pista", S.pista === k); });
+    $("soQ").textContent = fin ? "¡Las encontraste todas!" : n ? "Te faltan " + (S.words.length - n) + " de " + S.words.length : "Desliza el dedo sobre cada palabra"; $("soT").textContent = soReloj(S.sg);
+    var leer = E && ver(cur.v).books[E[1]] !== false ? '<button type="button" class="btn ghost" data-b="' + E[1] + '" data-c="' + (E[2] - 1) + '" data-v="' + (E[3] - 1) + '">Leer ' + esc(refText(E[1], E[2] - 1, E[3] - 1)) + '</button>' : "";
+    $("soB").innerHTML = fin ? '<div class="g-win"><b>¡' + S.pts + ' puntos!</b><p>' + 'Tiempo ' + soReloj(S.seg) + (S.ayu ? ", con " + S.ayu + (S.ayu === 1 ? " pista" : " pistas") : ", sin pistas") + '. ' + (S.rec ? "¡Nuevo récord!" : "Tu récord es " + (R || S.pts) + ".") + '</p><button type="button" class="btn" data-snew>Jugar otra</button></div>' + (leer ? '<div class="so-bt">' + leer + '</div>' : '')
+      : '<div class="so-bt"><button type="button" class="btn ghost" data-sopis>Dame una pista</button>' + leer + '</div><p class="note so-n">Récord ' + (R || 0) + '. Cada pista resta 5 puntos.</p>';
   }
+  function soLinea(a, k){ var N = SOPA.N, r1 = Math.floor(a / N), c1 = a % N, dy = Math.floor(k / N) - r1, dx = k % N - c1; if (!dx && !dy) return a;
+    var an = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), sx = Math.round(Math.cos(an * Math.PI / 4)), sy = Math.round(Math.sin(an * Math.PI / 4)), L = Math.max(Math.abs(dx), Math.abs(dy));
+    while (L && (r1 + sy * L < 0 || r1 + sy * L >= N || c1 + sx * L < 0 || c1 + sx * L >= N)) L--;
+    return (r1 + sy * L) * N + c1 + sx * L; }
+  function soPrueba(a, k){
+    var S = SOPA, N = S.N, r1 = Math.floor(a / N), c1 = a % N, r2 = Math.floor(k / N), c2 = k % N, dr = Math.sign(r2 - r1), dc = Math.sign(c2 - c1), len = Math.max(Math.abs(r2 - r1), Math.abs(c2 - c1)) + 1, cells = [], hay = false;
+    S.sel = null;
+    if (a !== k && (r1 === r2 || c1 === c2 || Math.abs(r2 - r1) === Math.abs(c2 - c1))){
+      for (var i = 0; i < len; i++) cells.push((r1 + dr*i) * N + c1 + dc*i);
+      /* Vale aunque la palabra también se haya formado por casualidad en otro lugar */
+      var tx = cells.map(function(q){ return S.G[Math.floor(q / N)][q % N]; }).join(""), xt = tx.split("").reverse().join("");
+      S.words.forEach(function(p, i){ if (!hay && !S.found[i] && (p.w === tx || p.w === xt)){ hay = true; p.cells = p.w === tx ? cells : cells.slice().reverse(); S.ult = S.found[i] = Object.keys(S.found).length + 1; S.pista = null; } });
+      if (hay){ var g = $("soG"), z = g.clientWidth / N; burst(g, (c1 + c2 + 1) / 2 * z, (r1 + r2 + 1) / 2 * z, 12, SO_COL[S.ult - 1]); }
+      else { try{ sfx("next"); }catch(e){} }
+    }
+    if (Object.keys(S.found).length === S.words.length && S.pts == null){ S.seg = S.sg; S.pts = Math.max(10, S.words.length * 10 + Math.max(0, 30 - Math.floor(S.seg / 10)) - (S.ayu || 0) * 5); S.rec = jSave(RK("sopa"), S.pts); clearInterval(soTm); }
+    soPinta();
+    if (S.pts != null) setTimeout(function(){ var b = $("soB"); if (b && masSub === "sopa") b.scrollIntoView({ block: "nearest", behavior: jxQuieto() ? "auto" : "smooth" }); }, 700);
+  }
+  function sopaTap(k){ var S = SOPA; if (S.pts != null) return; if (S.sel == null || S.sel === k){ S.sel = S.sel === k ? null : k; soPinta(); return; } soPrueba(S.sel, k); }
+  function sopaPista(){ var S = SOPA, L = S.words.filter(function(p, i){ return !S.found[i]; }); if (!L.length) return; var k = L[0].cells[0]; if (S.pista !== k){ S.pista = k; S.ayu = (S.ayu || 0) + 1; } soPinta(); toast(L[0].w + " empieza en la letra marcada"); }
+  (function(){
+    var D = null;
+    function celda(e){ var g = $("soG"), r = g.getBoundingClientRect(), N = SOPA.N, c = Math.floor((e.clientX - r.left) / r.width * N), f = Math.floor((e.clientY - r.top) / r.height * N); c = Math.max(0, Math.min(N - 1, c)); f = Math.max(0, Math.min(N - 1, f)); return f * N + c; }
+    var m = $("vMore");
+    m.addEventListener("pointerdown", function(e){ var g = e.target.closest("#soG"); if (!g || e.button || SOPA.pts != null) return; e.preventDefault(); D = { a: celda(e), k: null, id: e.pointerId }; D.k = D.a; try{ g.setPointerCapture(e.pointerId); }catch(x){} });
+    m.addEventListener("pointermove", function(e){ if (!D || e.pointerId !== D.id || !$("soV")) return; var k = soLinea(D.a, celda(e)); if (k === D.k) return; D.k = k; $("soV").innerHTML = k === D.a ? "" : soCap(D.a, k, SO_COL[Object.keys(SOPA.found).length], "vv"); try{ sfx("tick"); }catch(x){} });
+    function fin(e){ if (!D || e.pointerId !== D.id) return; var d = D; D = null; if ($("soV")) $("soV").innerHTML = ""; if (e.type === "pointercancel" || masSub !== "sopa") return; if (d.k === d.a) sopaTap(d.a); else soPrueba(d.a, d.k); }
+    m.addEventListener("pointerup", fin); m.addEventListener("pointercancel", fin);
+  })();
 
   /* Puzzle de versículos */
   var PZ = null;
@@ -7169,20 +7239,25 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     names.forEach(function(n){ oculto = oculto.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "___"); });
     var pistas = oculto.match(/[^.!?]+[.!?]+/g) || [oculto];
     var otros = shuffle(P.filter(function(x){ return x.n.split(",")[0] !== nm && x.s === f.s; })).slice(0, 3).map(function(x){ return x.n; });
-    QS = { f: f, pistas: pistas.map(function(s){ return s.trim(); }), n: 1, ops: shuffle([f.n].concat(otros)), res: null, pts: QS ? QS.pts : 0, ronda: QS ? QS.ronda : 0 };
+    QS = { f: f, pistas: pistas.map(function(s){ return s.trim(); }), n: 1, ops: shuffle([f.n].concat(otros)), res: null, pts: QS ? QS.pts : 0, ronda: QS ? QS.ronda : 0, rach: QS ? QS.rach || 0 : 0 };
   }
   function renderQuien(){
     if (!gReady()) return gLoading("¿Quién soy?", renderQuien);
     if (!QS) qsNuevo();
-    var h = gHead("¿Quién soy?") + gRec("quien", QS.pts) + '<div class="pz-top"><b>Vale ' + Math.max(1, 4 - QS.n) + (Math.max(1, 4 - QS.n) === 1 ? " punto" : " puntos") + '</b><span>Pista ' + Math.min(QS.n, QS.pistas.length) + ' de ' + QS.pistas.length + '</span></div><div class="qs-p">';
-    QS.pistas.slice(0, QS.res ? QS.pistas.length : QS.n).forEach(function(p, i){ h += '<p><span>' + (i + 1) + '</span>' + esc(p) + '</p>'; });
+    var Q = QS, k = (JUEGOS.qs || {})[Q.f.n], vale = Math.max(1, 4 - Q.n), ok = Q.res && Q.res === Q.f.n, nv = Q.res ? 0 : Math.max(1, 4 - Q.n), ant = Q.vb == null ? nv : Q.vb, mas = !Q.res && Q.n < Math.max(3, Q.pistas.length), R = JSCORE[JK("quien")] || 0;
+    Q.vb = nv;
+    var h = gHead("¿Quién soy?") + '<div class="qs-e v' + ant + '" id="qsE" data-k="' + (k || "") + '">' + (k ? '<img src="' + jxSrc(k) + '" alt="" onerror="this.remove()">' : '') + (Q.res ? '' : '<i aria-hidden="true">?</i>') +
+      '<span class="qs-va">' + (Q.res ? (ok ? "+" + Q.gan + (Q.gan === 1 ? " punto" : " puntos") : "Sin puntos") : "Vale " + vale + (vale === 1 ? " punto" : " puntos")) + '</span><span class="qs-re">' + Q.pts + ' puntos · récord ' + Math.max(R, Q.pts) + '</span></div>';
+    if (Q.res) h += '<div class="' + (ok ? "g-win" : "qs-mal") + '"><b>' + (ok ? "¡Correcto! " + (Q.rach > 1 ? Q.rach + " seguidas" : "Es " + esc(Q.f.n.split(",")[0])) : "Era " + esc(Q.f.n.split(",")[0])) + '</b><p>' + esc(Q.f.d) + '</p>' + (Q.f.r && Q.f.r.length ? refChips(Q.f.r.slice(0, 2)) : "") + '<button type="button" class="btn" data-qnew>Otro personaje</button></div>';
+    else { h += '<ol class="qs-l">'; Q.pistas.slice(0, Q.n).forEach(function(p, i){ h += '<li' + (i && i === Q.n - 1 ? ' class="nue"' : '') + '><span>' + (i + 1) + '</span>' + esc(p) + '</li>'; }); h += '</ol>';
+      if (mas) h += '<button type="button" class="qs-m" data-qmas>' + (Q.n < Q.pistas.length ? (k && Q.n < 3 ? "Aclarar la imagen y dar otra pista" : "Dame otra pista") : "Aclarar más la imagen") + '</button>'; }
+    h += '<div class="qs-o">';
+    Q.ops.forEach(function(o, i){ var cls = Q.res ? (o === Q.f.n ? " good" : o === Q.res ? " bad" : " no") : "", c = o.split(", "); h += '<button type="button" class="qs-b' + cls + '" data-qo="' + i + '"' + (Q.res ? " disabled" : "") + '><b>' + esc(c[0]) + '</b>' + (c[1] ? '<small>' + esc(c.slice(1).join(", ")) + '</small>' : '') + '</button>'; });
     h += '</div>';
-    if (!QS.res && QS.n < QS.pistas.length) h += '<button type="button" class="chip" data-qmas style="margin-bottom:12px">Otra pista (vale menos)</button>';
-    h += '<div class="tv-o">';
-    QS.ops.forEach(function(o, i){ var cls = QS.res ? (o === QS.f.n ? " good" : o === QS.res ? " bad" : "") : ""; h += '<button type="button" class="tv-b' + cls + '" data-qo="' + i + '"' + (QS.res ? " disabled" : "") + '>' + esc(o) + '</button>'; });
-    h += '</div>';
-    if (QS.res){ var ok = QS.res === QS.f.n; h += '<div class="g-win"><b>' + (ok ? "¡Correcto!" : "Era " + esc(QS.f.n.split(",")[0])) + '</b><p>' + esc(QS.f.d) + '</p><button type="button" class="btn" data-qnew>Otro personaje</button></div>'; }
-    $("vMore").innerHTML = h;
+    $("vMore").innerHTML = h; var ev = $("qsE");
+    if (ant !== nv) setTimeout(function(){ ev.classList.remove("v" + ant); ev.classList.add("v" + nv); }, 40);
+    /* Al acertar o fallar, la escena se aclara y cobra movimiento */
+    if (Q.res && k && !jxQuieto() && !(navigator.connection && navigator.connection.saveData)) setTimeout(function(){ if (!ev.isConnected) return; var v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.addEventListener("playing", function(){ v.classList.add("on"); }); v.addEventListener("error", function(){ v.remove(); }); v.src = jxSrc(k).replace(".webp", ".mp4"); ev.insertBefore(v, ev.querySelector(".qs-va")); var p = v.play(); if (p && p.catch) p.catch(function(){}); }, 900);
   }
 
   /* Trivia */
@@ -7223,15 +7298,17 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (!/^(sopa|puzzle|quien|trivia|libros)$/.test(masSub || "")) return;
     var b;
     if ((b = t.closest("[data-st]"))){ sopaNueva(b.dataset.st); renderSopa(); }
-    else if ((b = t.closest("[data-sc]"))) sopaTap(+b.dataset.sc);
+    else if ((b = t.closest("[data-sc]"))){ if (!e.detail) sopaTap(+b.dataset.sc); }
+    else if (t.closest("[data-sotema]")){ SOPA.abre = !SOPA.abre; renderSopa(); }
+    else if (t.closest("[data-sopis]")) sopaPista();
     else if (t.closest("[data-snew]")){ sopaNueva(SOPA.tema); renderSopa(); }
     else if ((b = t.closest("[data-pp]"))){ PZ.put.push(+b.dataset.pp); pzCheck(); renderPuzzle(); }
     else if ((b = t.closest("[data-pu]"))){ if (!PZ.ok){ PZ.put.splice(+b.dataset.pu, 1); PZ.ok = null; renderPuzzle(); } }
     else if (t.closest("[data-pclr]")){ PZ.put = []; PZ.ok = null; renderPuzzle(); }
     else if (t.closest("[data-pnew]")){ pzNuevo(); renderPuzzle(); }
     else if (t.closest("[data-qmas]")){ QS.n++; renderQuien(); }
-    else if ((b = t.closest("[data-qo]"))){ if (!QS.res){ QS.res = QS.ops[+b.dataset.qo]; if (QS.res === QS.f.n){ QS.pts += Math.max(1, 4 - QS.n); jSave(JK("quien"), QS.pts); } renderQuien(); } }
-    else if (t.closest("[data-qnew]")){ qsNuevo(); renderQuien(); }
+    else if ((b = t.closest("[data-qo]"))){ if (!QS.res){ QS.res = QS.ops[+b.dataset.qo]; if (QS.res === QS.f.n){ QS.gan = Math.max(1, 4 - QS.n); QS.pts += QS.gan; QS.rach++; jSave(JK("quien"), QS.pts); } else QS.rach = 0; renderQuien(); $("main").scrollTop = 0; } }
+    else if (t.closest("[data-qnew]")){ qsNuevo(); renderQuien(); $("main").scrollTop = 0; }
     else if ((b = t.closest("[data-to]"))){ if (!TV.res){ var q = TV.qs[TV.i]; TV.res = q.o[+b.dataset.to]; if (TV.res === q.a) TV.pts++; renderTrivia(); } }
     else if (t.closest("[data-tnext]")){ TV.i++; TV.res = null; renderTrivia(); $("main").scrollTop = 0; }
     else if (t.closest("[data-tnew]")){ tvNueva(); renderTrivia(); }
@@ -7399,41 +7476,72 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   /* Carretera de tres carriles */
   function caStop(){ if (CA){ CA.run = false; cancelAnimationFrame(CA.raf); } }
   function caNuevo(){ var B = pzBanco(), ids = jDeck("carretera", 8, jIdx(B)); CA = { qs: ids.map(function(i){ return pzPreg(B[i], 3); }), i: 0, lives: 2, ok: 0, lane: 1, y: -70, speed: 90, run: false, raf: 0, last: 0, fin: false, rec: null, msg: "", started: false }; }
+  /* Garaje: autos de diseño propio con nombres de la Biblia. Los dos últimos se ganan sumando puntos en este juego. */
+  var CAA = [
+    { k: "fuego", n: "Carro de Fuego", l: "Como el que vio Eliseo", r: [11, 2, 11], c: "255,96,48", d: [92, 74, 80], p: 0 },
+    { k: "aguila", n: "Águila", l: "Levantarán alas", r: [22, 40, 31], c: "90,140,255", d: [80, 88, 78], p: 0 },
+    { k: "gacela", n: "Gacela", l: "Ligero de pies como Asael", r: [9, 2, 18], c: "50,200,120", d: [84, 94, 66], p: 0 },
+    { k: "leon", n: "León de Judá", l: "Ha vencido", r: [65, 5, 5], c: "255,190,50", d: [88, 78, 96], p: 60 },
+    { k: "relampago", n: "Relámpago", l: "Sale del oriente", r: [39, 24, 27], c: "60,210,255", d: [98, 86, 82], p: 100 }], caV = null;
+  var CA_IZ = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', CA_DE = CA_IZ.replace("M15 5l-7 7 7 7", "M9 5l7 7-7 7");
+  function caSuma(){ var s = store.get("caSum", null); return s == null ? Math.max(0, JSCORE[RK("carretera")] || 0, JSCORE.carretera || 0, JSCORE.carretera_e || 0) : s; }
+  function caAuto(){ var k = store.get("caAuto", "fuego"), a = CAA.filter(function(x){ return x.k === k; })[0]; return a && a.p <= caSuma() ? a : CAA[0]; }
+  function caGaraje(){
+    var S = caSuma(), a = CAA.filter(function(x){ return x.k === caV; })[0] || caAuto(), cerr = a.p > S, i = CAA.indexOf(a), R = JSCORE[RK("carretera")] || 0; caV = a.k;
+    var h = gHead("Carretera de tres carriles") + '<section class="gj" style="--cl:' + a.c + '"><div class="gj-t"><h3>Elige tu auto</h3><span>Récord ' + R + '</span></div><div class="gj-n"><b>' + a.n + '</b><small>' + a.l + ' · ' + esc(refText(a.r[0], a.r[1] - 1, a.r[2] - 1)) + '</small></div>' +
+      '<div class="gj-p' + (cerr ? " cerr" : "") + '"><i class="gj-l"></i><i class="gj-b"></i><button type="button" class="gj-f" data-gjd="-1" aria-label="Auto anterior">' + CA_IZ + '</button><img src="img/jg/au_' + a.k + '.webp" alt="' + a.n + '"><button type="button" class="gj-f" data-gjd="1" aria-label="Auto siguiente">' + CA_DE + '</button></div><div class="gj-d">';
+    ["Velocidad", "Giro", "Fuerza"].forEach(function(t, q){ h += '<div><span>' + t + '</span><i><u style="width:' + a.d[q] + '%"></u></i></div>'; });
+    h += '</div><div class="gj-m" role="group" aria-label="Autos">';
+    CAA.forEach(function(x){ var z = x.p > S; h += '<button type="button" data-gj="' + x.k + '" aria-pressed="' + (x === a) + '" class="' + (z ? "cerr" : "") + '" aria-label="' + x.n + (z ? ", se gana con " + x.p + " puntos" : "") + '"><img src="img/jg/au_' + x.k + '.webp" alt=""><small>' + (z ? x.p + " pts" : "Listo") + '</small></button>'; });
+    h += '</div><p class="gj-a">' + (cerr ? "Suma " + a.p + " puntos en tus carreras y es tuyo. Llevas " + S + "." : "Todos tienen las mismas posibilidades. Elige el que más te guste.") + '</p>' + (cerr ? '<div class="gj-av"><u style="width:' + Math.round(S / a.p * 100) + '%"></u></div>' : '') + '<button type="button" class="gj-go" data-cago>' + (cerr ? "Correr para ganarlo" : "Salir a la carretera") + '</button></section>';
+    $("vMore").innerHTML = h; CAA.forEach(function(x){ (new Image()).src = "img/jg/au_" + x.k + "a.webp"; });
+  }
+  function caElige(k){ if (k === caV) return; caV = k; var a = CAA.filter(function(x){ return x.k === k; })[0]; if (a.p <= caSuma()) store.set("caAuto", k); try{ sfx("pop"); }catch(e){} caGaraje(); }
+  function caPasos(){ var C = CA, h = ""; for (var i = 0; i < C.qs.length; i++) h += '<i class="' + (i < C.i ? (C.log[i] ? "si" : "no") : i === C.i ? "ya" : "") + '"></i>'; return h; }
+  function caVidas(){ var h = "", C = CA; for (var i = 0; i < 2; i++) h += '<svg viewBox="0 0 24 24" width="24" height="24" class="' + (i < C.lives ? "" : "x") + '" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.2C1.8 7 4.3 4.500 7.200 4.500c2 0 3.700 1.100 4.800 2.900 1.100-1.800 2.800-2.900 4.800-2.900 2.900 0 5.400 2.500 4.200 6.300C19.500 15.400 12 20 12 20z"/></svg>'; return h; }
+  function caMarca(){ var C = CA; $("caP").innerHTML = caPasos(); $("caN").textContent = "Pregunta " + Math.min(C.i + 1, C.qs.length) + " de " + C.qs.length; $("caS").textContent = C.ok * 10; var v = $("caLv"); v.innerHTML = caVidas(); v.setAttribute("aria-label", "Vidas: " + C.lives); var q = $("caR"); q.textContent = C.ra + " seguidas"; q.hidden = C.ra < 2; }
   function renderCarretera(){
     if (!gReady()) return gLoading("Carretera de tres carriles", renderCarretera);
-    caStop(); if (!CA) caNuevo();
-    var C = CA, h = gHead("Carretera de tres carriles") + gRec("carretera", C.ok * 10);
+    caStop(); if (!CA) caNuevo(); if (!CA.log){ CA.log = []; CA.ra = 0; }
+    var C = CA, a = caAuto(); if (!C.started) return caGaraje();
     if (C.fin){
-      var pts = C.ok * 10 + (C.lives > 0 ? C.lives * 5 : 0); if (C.rec == null) C.rec = jSave(RK("carretera"), pts); try{ sfx(C.lives > 0 ? "win" : "no"); }catch(e){}
-      $("vMore").innerHTML = h + '<div class="g-win big"><b>' + pts + ' puntos</b><p>' + (C.lives > 0 ? "¡Llegaste al final!" : "Se acabaron las vidas.") + ' Acertaste ' + C.ok + ' de ' + C.qs.length + '.' + (C.rec ? " ¡Nuevo récord!" : "") + '</p><button type="button" class="btn" data-canew>Jugar otra vez</button></div>'; return; }
-    h += '<div class="pz-top"><b id="caLv">Vidas ' + pzCorazones(C.lives, 2) + '</b><span id="caN">Pregunta ' + (C.i + 1) + ' de ' + C.qs.length + '</span></div><p class="tv-q" id="caQ">' + (C.started ? esc(C.qs[C.i].q) : "Cambia de carril con ◀ ▶ o tocando la carretera. Choca con la respuesta correcta.") + '</p>' +
-      '<div class="ca-road" id="caRoad"><div class="ca-gates" id="caG"></div><div class="ca-car" id="caC" style="left:' + (C.lane * 33.333) + '%"><span class="ca-au"><img src="img/jg/patrullaa.webp" alt=""><i></i></span></div></div><div class="ca-ctl"><button type="button" data-cal aria-label="Carril a la izquierda">◀</button><button type="button" data-car aria-label="Carril a la derecha">▶</button></div><p class="tv-f" id="caM" aria-live="polite"></p>' +
-      (C.started ? '' : '<button type="button" class="btn mp-ok" data-cago>Empezar</button>');
-    $("vMore").innerHTML = h; if (C.started) caPuerta();
+      var pts = C.ok * 10 + (C.lives > 0 ? C.lives * 5 : 0);
+      if (C.rec == null){ var antes = caSuma(); C.rec = jSave(RK("carretera"), pts); store.set("caSum", antes + pts); C.gana = CAA.filter(function(x){ return x.p > antes && x.p <= antes + pts; }).pop() || null; }
+      try{ sfx(C.lives > 0 ? "win" : "no"); }catch(e){}
+      var prox = CAA.filter(function(x){ return x.p > caSuma(); })[0];
+      $("vMore").innerHTML = gHead("Carretera de tres carriles") + '<div class="g-win big ca-fin" style="--cl:' + (C.gana || a).c + '"><img src="img/jg/au_' + (C.gana || a).k + '.webp" alt=""><b>' + pts + ' puntos</b><p>' + (C.lives > 0 ? "¡Llegaste al final!" : "Se acabaron las vidas.") + ' Acertaste ' + C.ok + ' de ' + C.qs.length + '.' + (C.rec ? " ¡Nuevo récord!" : "") + '</p>' + (C.gana ? '<p class="ca-gn">¡Ganaste el auto ' + C.gana.n + '!</p>' : prox ? '<p>Te faltan ' + (prox.p - caSuma()) + ' puntos para ganar el auto ' + prox.n + '.</p>' : '') +
+        '<div class="so-bt"><button type="button" class="btn" data-canew>Correr otra vez</button><button type="button" class="btn ghost" data-cagar>' + (C.gana ? "Verlo en el garaje" : "Cambiar de auto") + '</button></div></div>'; return; }
+    $("vMore").innerHTML = gHead("Carretera de tres carriles") + '<div class="ca-top"><div><span id="caN"></span><div class="ca-ps" id="caP"></div></div><p><b id="caS"></b><small>puntos</small></p></div><p class="tv-q ca-q" id="caQ"></p>' +
+      '<div class="ca-road" id="caRoad" style="--cl:' + a.c + ';--gi:' + (.36 - a.d[1] / 500).toFixed(2) + 's"><div class="ca-lv" id="caLv" role="img"></div><span class="ca-ra" id="caR" hidden></span><div class="ca-gates" id="caG"></div><p class="ca-m" id="caM" aria-live="polite"></p><div class="ca-car" id="caC" style="left:' + (C.lane * 33.333) + '%"><span class="ca-au"><img src="img/jg/au_' + a.k + 'a.webp" alt="Tu auto: ' + a.n + '"></span></div></div><div class="ca-ctl"><button type="button" data-cal aria-label="Mover a la izquierda">' + CA_IZ + '</button><button type="button" data-car aria-label="Mover a la derecha">' + CA_DE + '</button></div>';
+    caPuerta();
   }
   function caPuerta(){
-    var C = CA, q = C.qs[C.i]; $("caQ").textContent = q.q; $("caN").textContent = "Pregunta " + (C.i + 1) + " de " + C.qs.length; $("caG").innerHTML = q.o.map(function(o){ return '<div class="ca-gate">' + esc(o) + '</div>'; }).join("");
-    C.speed = 38 + 9 * C.i; C.y = -70; $("caG").style.top = C.y + "px"; C.run = true; C.last = performance.now(); C.raf = requestAnimationFrame(caLoop);
+    var C = CA, q = C.qs[C.i], R = $("caRoad"), G = $("caG"); $("caQ").textContent = q.q; caMarca(); G.innerHTML = q.o.map(function(o){ return '<div class="ca-gate' + (o.length > 16 ? " lg" : "") + '">' + esc(o) + '</div>'; }).join("");
+    C.gh = G.offsetHeight; C.hasta = R.clientHeight - 116 - C.gh; C.y = -C.gh - 12; C.speed = (C.hasta - C.y) / 292 * (38 + 9 * C.i); C.v = .85 + caAuto().d[0] / 330; G.style.transform = "translateY(" + C.y + "px)"; C.run = true; C.last = performance.now(); C.raf = requestAnimationFrame(caLoop);
   }
   function caLoop(ts){
     var C = CA; if (!C || !C.run) return; if (masSub !== "carretera" || !$("caRoad")){ C.run = false; return; }
-    var dt = Math.min(.05, (ts - C.last) / 1000); C.last = ts; C.y += C.speed * dt; C.sc = (C.sc || 0) + C.speed * dt * 1.0; $("caG").style.top = C.y + "px"; $("caRoad").style.backgroundPositionY = C.sc + "px";
-    if (C.y >= $("caRoad").clientHeight - 10 - 50 - 58){ C.run = false; caResolver(); } else C.raf = requestAnimationFrame(caLoop);
+    var dt = Math.max(0, Math.min(.05, (ts - C.last) / 1000)); C.last = ts; C.y += C.speed * dt; C.sc = (C.sc || 0) + C.speed * dt * C.v; $("caG").style.transform = "translateY(" + C.y + "px)"; $("caRoad").style.backgroundPositionY = C.sc + "px";
+    if (C.y >= C.hasta){ C.run = false; caResolver(); } else C.raf = requestAnimationFrame(caLoop);
   }
   function caResolver(){
-    var C = CA, q = C.qs[C.i], g = $("caG").children, ok = q.o[C.lane] === q.a;
+    var C = CA, q = C.qs[C.i], g = $("caG").children, ok = q.o[C.lane] === q.a, W = $("caRoad").clientWidth, H = $("caRoad").clientHeight;
     [].forEach.call(g, function(el, i){ if (q.o[i] === q.a) el.classList.add("ok"); else if (i === C.lane) el.classList.add("no"); });
-    if (ok){ C.ok++; try{ sfx("ok"); buzz(20); }catch(e){} burst($("caRoad"), (C.lane + .5) * $("caRoad").clientWidth / 3, $("caRoad").clientHeight - 90, 14, "#ffe08a"); $("caM").textContent = "¡Carril correcto!"; }
-    else { C.lives--; try{ gmFx("golpe"); buzz([30, 40, 30]); }catch(e){} burst($("caRoad"), (C.lane + .5) * $("caRoad").clientWidth / 3, $("caRoad").clientHeight - 90, 14, "#e2622a"); $("caM").textContent = "Chocaste. Era: " + q.a; var c = $("caC"); c.classList.add("crash"); setTimeout(function(){ c.classList.remove("crash"); }, 450); }
-    $("caLv").textContent = "Vidas " + pzCorazones(C.lives, 2); C.i++;
-    setTimeout(function(){ if (masSub !== "carretera" || !CA || CA !== C) return; if (C.lives <= 0 || C.i >= C.qs.length){ C.fin = true; renderCarretera(); } else { $("caM").textContent = ""; caPuerta(); } }, 1300);
+    C.log[C.i] = ok ? 1 : 0; C.ra = ok ? C.ra + 1 : 0; var c = $("caC"), M = $("caM"); M.className = "ca-m on" + (ok ? "" : " mal");
+    if (ok){ C.ok++; try{ sfx(C.ra >= 3 ? "star" : "ok"); buzz(20); }catch(e){} burst($("caRoad"), (C.lane + .5) * W / 3, H - 100, 16, "#ffe08a"); M.textContent = "¡Carril correcto!"; c.classList.remove("tu"); void c.offsetWidth; c.classList.add("tu"); }
+    else { C.lives--; try{ gmFx("golpe"); buzz([30, 40, 30]); }catch(e){} burst($("caRoad"), (C.lane + .5) * W / 3, H - 100, 16, "#e2622a"); M.textContent = "Era: " + q.a; c.classList.add("crash"); setTimeout(function(){ c.classList.remove("crash"); }, 450); }
+    C.i++; caMarca(); if (C.i < C.qs.length) $("caN").textContent = "Pregunta " + C.i + " de " + C.qs.length;
+    setTimeout(function(){ if (masSub !== "carretera" || !CA || CA !== C) return; if (C.lives <= 0 || C.i >= C.qs.length){ C.fin = true; renderCarretera(); $("main").scrollTop = 0; } else if ($("caRoad")){ $("caM").className = "ca-m"; caPuerta(); } }, ok ? 1100 : 2000);
   }
   function caMover(d){ if (!CA || CA.fin) return; var la = CA.lane; CA.lane = Math.max(0, Math.min(2, CA.lane + d)); var c = $("caC"); if (c){ c.style.left = (CA.lane * 33.333) + "%"; if (la !== CA.lane){ c.classList.remove("gl", "gr"); void c.offsetWidth; c.classList.add(d < 0 ? "gl" : "gr"); try{ sfx("tick"); }catch(e){} } } }
+  function caSale(){ caNuevo(); CA.started = true; renderCarretera(); try{ gmFx("motor"); }catch(e){} var m = $("main"), h = m.querySelector(".mas-h"); m.scrollTop = 0; }
   $("vMore").addEventListener("click", function(e){ if (masSub !== "carretera") return; var b;
     if (e.target.closest("[data-cal]")) caMover(-1); else if (e.target.closest("[data-car]")) caMover(1);
-    else if ((b = e.target.closest("#caRoad"))){ var r = b.getBoundingClientRect(); caMover(e.clientX < r.left + r.width / 2 ? -1 : 1); }
-    else if (e.target.closest("[data-cago]")){ CA.started = true; renderCarretera(); }
-    else if (e.target.closest("[data-canew]")){ caNuevo(); CA.started = true; renderCarretera(); } });
+    else if ((b = e.target.closest("#caRoad"))){ var r = b.getBoundingClientRect(), L = Math.max(0, Math.min(2, Math.floor((e.clientX - r.left) / r.width * 3))); if (CA && L !== CA.lane) caMover(L - CA.lane); }
+    else if ((b = e.target.closest("[data-gj]"))) caElige(b.dataset.gj);
+    else if ((b = e.target.closest("[data-gjd]"))){ var ix = CAA.map(function(x){ return x.k; }).indexOf(caV); caElige(CAA[(ix + +b.dataset.gjd + CAA.length) % CAA.length].k); }
+    else if (e.target.closest("[data-cago],[data-canew]")) caSale();
+    else if (e.target.closest("[data-cagar]")){ caV = CA && CA.gana ? CA.gana.k : null; if (caV) store.set("caAuto", caV); caNuevo(); renderCarretera(); $("main").scrollTop = 0; } });
   document.addEventListener("keydown", function(e){ if (masSub === "carretera" && CA && CA.run){ if (e.key === "ArrowLeft") caMover(-1); else if (e.key === "ArrowRight") caMover(1); } });
 
   /* Persecución: diez segundos por pregunta */
@@ -10133,7 +10241,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var R = document.documentElement, io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target.querySelector(".e3-v"); e.target.dataset.vis = e.isIntersecting ? 1 : ""; if (!v){ if (e.isIntersecting) pon(e.target); return; } if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { rootMargin: "120px" }) : null;
   function noche(el){ return el.closest(".noche") || R.getAttribute("data-modo") === "noche"; }
   function pon(el){
-    var old = el.querySelector(".e3-v"), v = document.createElement("video"), src = "img/esc/" + el.dataset.k + (noche(el) ? "-n" : "-d") + ".mp4";
+    var old = el.querySelector(".e3-v"), v = document.createElement("video"), src = escB() + el.dataset.k + (noche(el) ? "-n" : "-d") + ".mp4";
     if (old){ if (old.getAttribute("src") === src) return; old.remove(); }
     v.className = "e3-v"; v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; v.disablePictureInPicture = true;
     v.addEventListener("playing", function(){ v.classList.add("on"); }); v.addEventListener("error", function(){ v.remove(); });
