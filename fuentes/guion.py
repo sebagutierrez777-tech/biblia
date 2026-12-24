@@ -237,7 +237,7 @@ def lee(txt):
     for l in txt.strip().split('\n'):
         l=l.strip()
         if not l or l[0]=='#': continue
-        a=[q.strip() for q in l.split('|')]; b,c=a[0].split(); k=re.sub(r'\W','',b)[:5]+c+'c'; s=a[1].split(); E=dict(b=b,c=int(c),k=k,set=s[0],sol='solo' in s,sd=zlib.crc32(k.encode())%9973,per=a[2],cos=a[3],alt=a[4],tit=a[5],dl=a[6] if len(a)>6 else '',tp='int' if s[0] in INT else 'mar' if s[0] in MAR else 'ext')
+        a=[q.strip() for q in l.split('|')]; b,c=a[0].split(); c,_,rg=c.partition(':'); k=re.sub(r'\W','',b)[:5]+c+('v'+rg.split('-')[0] if rg else '')+'c'; s=a[1].split(); E=dict(b=b,c=int(c),k=k,set=s[0],sol='solo' in s,sd=zlib.crc32(k.encode())%9973,per=a[2],cos=a[3],alt=a[4],tit=a[5],dl=a[6] if len(a)>6 else '',tp='int' if s[0] in INT else 'mar' if s[0] in MAR else 'ext')
         for q in s[1:]:
             if q[0]=='#': E['sd']=int(q[1:])
         G[k]=E; globals()[k]=(lambda E:lambda night=False:monta(E,night))(E)
