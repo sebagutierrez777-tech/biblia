@@ -1,7 +1,6 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v437";
+var SHELL = "biblia-shell-v438";
 var DATA = "biblia-data-v1";
-var FONTS = "biblia-fonts-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
 var RENUEVA = /\/img\/esc\/(salmo104c|salmo110c|salmo112c|salmo114c|salmo118c|salmo124c|salmo136c|salmo137c|salmo36c|salmo66c|salmo67c)-[dn]\./;
@@ -12,7 +11,7 @@ self.addEventListener("install", function (e) {
 });
 
 self.addEventListener("activate", function (e) {
-  var keep = [SHELL, DATA, FONTS, "biblia-meta", "biblia-voz", FOTOS];
+  var keep = [SHELL, DATA, "biblia-meta", "biblia-voz", FOTOS];
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return keep.indexOf(k) < 0; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return caches.open(DATA).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (r) { return RENUEVA.test(r.url); }).map(function (r) { return c.delete(r); })); }); }).catch(function () {}); }).then(function () { return self.clients.claim(); }));
@@ -92,10 +91,6 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(cacheFirst(req, "biblia-voz"));
     return;
   }
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(cacheFirst(req, FONTS));
-    return;
-  }
   if (url.hostname === "commons.wikimedia.org" || url.hostname === "upload.wikimedia.org") {
     if (url.pathname.indexOf("Special:FilePath") >= 0 || url.hostname === "upload.wikimedia.org") e.respondWith(fotoFirst(req));
     return;
@@ -103,7 +98,7 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return;
   if (/\/data\/(rvr1960|rvg|rvc|bj|bl95|bls|dhh|lbla|nblh|ntv|pdt|tla)(\/|\.json)/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
   if (url.pathname.indexOf("/esc/") >= 0 && /\.html$/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
-  if (url.pathname.indexOf("/img/") >= 0 || url.pathname.indexOf("/data/") >= 0) {
+  if (url.pathname.indexOf("/img/") >= 0 || url.pathname.indexOf("/letra/") >= 0 || url.pathname.indexOf("/data/") >= 0) {
     e.respondWith(cacheFirst(req, DATA));
     return;
   }
