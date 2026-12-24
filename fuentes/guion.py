@@ -123,7 +123,7 @@ def cosa(n,x,y,zz,night,sd):
         for i in range(90):
             q=(x+r.normal(0,.42),y+.05+r.normal(0,.17),0); q=(q[0],q[1],zz+.05+.20*r.rand()*max(0,1-abs(q[0]-x)/1.0)); o=lathe([(.001,-.17),(.022,-.12),(.047,-.02),(.045,.05),(.028,.11),(.012,.145),(.045,.20),(.001,.17)],(0,0,0),pz[i%3],10); o.data.transform(Matrix.Translation(Vector(q))@Matrix.Rotation(r.uniform(0,6.28),4,'Z')@Matrix.Rotation(1.57+r.normal(0,.25),4,'X')@Matrix.Diagonal((.55,1,1,1))@Matrix.Scale(r.uniform(.8,1.3),4)); o.name='pez'
     elif n=='barca': barca(x,y,-30 if x>0 else 30,.5,night,zz-.05,True)
-    elif n=='ropa': c=[fabric(q) for q in ('#8a2f2a','#e8dcc0','#3f5a8a')]; [boulder((x+.2*i,y+.06*i,zz+.06),(.30,.22,.08),c[i],i,i,4,.5) for i in range(3)]
+    elif n=='ropa': c=[fabric(q) for q in ('#8c6f4a','#e2d4b4','#a07f55')]; [boulder((x+.2*i,y+.06*i,zz+.06),(.30,.22,.08),c[i],i,i,4,.5) for i in range(3)]
     elif n=='balanza': g=gd(); lathe([(.14,0),(.03,.04),(.022,1.1)],(x,y,zz),g,18); tubo3([(x-.42,y,zz+1.02),(x,y,zz+1.12),(x+.42,y,zz+1.06)],lambda t:.014,g,6); [(tubo3([(x+s*.42,y,zz+1.04),(x+s*.42+d,y,zz+.66)],lambda t:.004,g,4),) for s in (-1,1) for d in (-.12,.12)]; [lathe([(.001,0),(.10,.01),(.15,.05),(.14,.055),(.001,.02)],(x+s*.42,y,zz+.62),g,24) for s in (-1,1)]
     elif n=='corona': crown_=gd(); lathe([(.12,0),(.13,.02),(.14,.12),(.12,.12),(.11,.02)],(x,y,zz+.02),crown_,30)
     elif n=='flores': florj_=None; [boulder((x+r.normal(0,.4),y+r.normal(0,.2),zz+.22),(.05,.05,.04),simple(('#d8505a','#f0d060','#e8d0e8')[i%3],.5),i,0,3,.4) for i in range(26)]; planta(x,y,zz+.12,.42,sd%9,900,'#5a8a34',('#e8d0e8','#d8505a','#f0d060'))

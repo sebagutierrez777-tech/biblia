@@ -41,7 +41,8 @@ for b,c,k,a in L:
     if ':' not in a[0]: PL.setdefault('c',{})[str(c)]=e_
     for m in 'dn':
         for e in ('mp4','webp'):
-            if e=='webp': grade.grade(f'out/{k}_{m}.png',f'web/img/esc/{k}-{m}.webp',m=='n',None)
+            pn,wb=f'out/{k}_{m}.png',f'web/img/esc/{k}-{m}.webp'
+            if e=='webp' and os.path.exists(pn) and not (os.path.exists(wb) and os.path.getmtime(wb)>os.path.getmtime(pn)): grade.grade(f'out/{k}_{m}.png',f'web/img/esc/{k}-{m}.webp',m=='n',None)
             shutil.copy(f'web/img/esc/{k}-{m}.{e}',S+'img/esc/')
 open(fE,'w',encoding='utf-8').write('window.ESCENAS={\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,ensure_ascii=False) for k,v in ES.items())+'\n};\n')
 for b,d in EST.items():
