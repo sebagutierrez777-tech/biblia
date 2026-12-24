@@ -4,7 +4,7 @@ personaje: rol:pose[@x,y[,rz]][!]   ! = figura principal (luz)   utilería: cosa
 from sc84 import *
 import zlib
 ROL={'david':('V','t=blanco a=azul h=osc b=oro'),'davidv':('V','t=blanco a=azul h=cano b=oro'),'salmista':('V','t=blanco a=azul h=cano'),'asaf':('V','t=crema a=mora h=cano'),'core':('V','t=lino a=verde h=gcan'),'profeta':('V','t=tierra a=pardo h=cano'),'isaias':('V','t=blanco a=azul h=gcan'),'jeremias':('V','t=lino a=azul h=osc'),'ezequiel':('V','t=blanco a=ocre h=gcan'),'job':('V','t=gris h=gcan'),'moises':('V','t=blanco a=rojo h=cano'),'josue':('V','t=rub a=pardo h=osc'),'salomon':('V','t=blanco a=mora h=osc b=oro'),'rey':('V','t=mora a=rojo h=osc b=oro'),'reym':('V','t=negro a=vino h=osc b=oro'),'reina':('W','womA','t=mora v=blanco b=oro'),'jesus':('J',''),
-'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
+'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'novia':('W','womA','t=blanco v=blanco b=oro'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
 POS={'ora':'kneelpray','alza':'raise','habla':'orator','mira':'manC','llora':'publican','postra':'bow','lee':'jread','sienta':'sitspeak','toca':'sitharp','da':'jreach','bendice':'jbless','abre':'jopen','corre':'run','camina':'walk','abraza':'abrazo','baila':'dance','trabaja':'pull','siembra':'siembra','escribe':'sitwrite','suplica':'jpray','explica':'jspeak','carga':'manB','suelo':'sitblind','trompa':'trompa','piensa':'manB','trono':'sitspeak'}
 WPOS={'ora':'womkneel','suplica':'womkneel','postra':'womkneel','llora':'womkneel','alza':'womalza','baila':'dance','sienta':'womsit','abraza':'womabraza','siembra':'siembra','da':'womda'}
 BAJO=('kneelpray','womkneel','bow','sitblind','childsit')
@@ -174,7 +174,7 @@ LEJOS=('campo','flores','desierto','ruinas','peña','monte','tiendas','campament
 GLO=[0]
 def monta(E,night):
     GLO[0]=E['set']=='gloria'
-    sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or [0]; r=np.random.RandomState(sd); esp=-1 if sd%2 else 1; DD=6.6; O=[]
+    sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or ([0] if F else []); r=np.random.RandomState(sd); esp=-1 if sd%2 else 1; DD=6.6; O=[]
     BJ=('suelo','ora','suplica','postra','x','sienta','toca','escribe'); px=lambda x,y:x/(y+DD)*8.0
     def pose_(q): t=q.rstrip('!').split('@')[0].partition(':'); return t[2] or ('x' if t[0][:2]=='ni' else 'mira')
     def pon(x,y,po): O.append((px(x,y),y,po in BJ,ANCHO.get(po,.74),0))
