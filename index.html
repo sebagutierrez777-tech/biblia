@@ -1365,7 +1365,7 @@ html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,bo
 .es-v{font-family:var(--read);font-size:18px;line-height:1.6;margin:0}.es-ver{margin:2px 0 12px;font-size:12px;color:var(--muted)}
 .es-seg{margin-bottom:6px}
 .es-s{padding:14px 0;border-top:1px solid var(--line)}.es-s>p{margin:0;line-height:1.6;font-size:16px}
-.es-lab{font-size:12.5px!important;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin:0 0 8px!important}.es-lab span{text-transform:none;letter-spacing:0;font-weight:500}
+.es-pan{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.es-pan summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer;list-style:none}.es-pan summary::-webkit-details-marker{display:none}.es-pan summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--muted);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.es-pan[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}.es-pan summary small{display:block;font-size:13px;font-weight:600;color:var(--muted)}.es-pan>p{margin:0 14px 12px!important}.es-pan button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left}.es-pan button b{font-size:15.5px;line-height:1.3}.es-pan button small{flex:none;font-size:13.5px;color:var(--muted)}.es-pan button[aria-current]{background:color-mix(in srgb,var(--rubric) 10%,var(--surface))}.es-lab{font-size:12.5px!important;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin:0 0 8px!important}.es-lab span{text-transform:none;letter-spacing:0;font-weight:500}
 .es-k{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
 .es-k .g,.es-w .g,.es-det .g{font-family:"Literata",Georgia,serif;color:var(--ink)}
 .es-k .g{font-size:21px;flex:0 0 auto;max-width:100%;line-height:1.3;overflow-wrap:anywhere}.es-k>div{flex:1 1 150px;min-width:0}.es-k b{display:block;font-size:15px}.es-k p{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -4542,6 +4542,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return Promise.all([p1, p2]);
   }
   function estPer(D, c, v){ c++; v++; return (D.per || []).filter(function(p){ var a = p.d[0] * 1000 + p.d[1], z = p.d[2] * 1000 + p.d[3], x = c * 1000 + v; return x >= a && x <= z; })[0]; }
+  // Estudio corto por tema: P.e = [[cap, v, cap2, v2, título, texto, para meditar]]. El pasaje completo queda en P0.
+  function estCorto(P, c, v){ if (!P || !P.e) return P; var x = (c + 1) * 1000 + v + 1, e = P.e.filter(function(q){ return x >= q[0] * 1000 + q[1] && x <= q[2] * 1000 + q[3]; })[0]; return e ? Object.assign({}, P, { d: e.slice(0, 4), t: e[4], c: e[5], m: e[6] || P.m, P0: P }) : P; }
+  function estRango(d){ return d[0] + ":" + d[1] + "-" + (d[2] !== d[0] ? d[2] + ":" : "") + d[3]; }
+  function estPanorama(P){ var Q = P.P0, k = P.d.join("."); if (!Q) return ""; return '<details class="es-pan"><summary><span><small>Panorama de ' + estRango(Q.d) + '</small>' + esc(Q.t) + '</span></summary><p>' + esc(Q.c) + '</p><p class="es-lab">Estudios de esta parte</p>' + Q.e.map(function(e){ return '<button type="button" data-esir="' + e[0] + "." + e[1] + '"' + (e.slice(0, 4).join(".") === k ? ' aria-current="true"' : '') + '><b>' + esc(e[4]) + '</b><small>' + estRango(e) + '</small></button>'; }).join("") + '</details>'; }
   function refsJuntar(L){
     var ord = [], m = {};
     L.forEach(function(r){ r.replace(/^Cf\.\s*/, "").replace(/\.$/, "").split("; ").forEach(function(e){
@@ -4577,7 +4581,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function dlHtml(P, b){
     var L = P.l.dl; if (!L || !L.length) return "";
-    var BC = bookData(cur.v, b); BC = BC && BC[P.d[0] - 1]; if (!BC) return "";
+    var BC = bookData(cur.v, b); BC = BC && BC[(P.P0 || P).d[0] - 1]; if (!BC) return "";
     var off = store.get("dialogos", true) === false, h = "", n = 0;
     L.forEach(function(x){ var cv = String(x[1]).split(":"), C = BC; if (cv.length > 1){ C = bookData(cur.v, b); C = C && C[+cv[0] - 1]; if (!C) return; } var t = dlTxt(C[+cv[cv.length - 1] - 1], x[5], x[4]); if (!t) return; if (x[6] && t.length > 66) t = dlCorta(t.slice(0, t.lastIndexOf(" ", 61))); var tf = dlTxt(C[+cv[cv.length - 1] - 1], x[5], x[4], 1);
       h += '<div class="es-gl ' + x[2] + (n++ ? '' : ' on') + '" style="' + x[3] + '" data-f="' + esc(tf) + '"><i>' + esc(x[0]) + '</i><span>' + esc(t) + '</span></div>'; });
@@ -4620,7 +4624,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   document.addEventListener("click", function(e){ var bt = e.target.closest && e.target.closest(".seg button"); if (!bt) return; var sg = bt.parentNode, k = sg.getAttribute("aria-label") || "", cls = sg.className.replace(/\bhas-ind\b/, "").trim();
     setTimeout(function(){ if (sg.isConnected) return; var nw = Array.prototype.filter.call(document.querySelectorAll(".seg"), function(x){ return (x.getAttribute("aria-label") || "") === k && x.className.replace(/\bhas-ind\b/, "").trim() === cls && x.offsetWidth; })[0]; if (nw && nw.parentNode) segFade(nw.parentNode); }, 0); }, true);
   function estRender(){
-    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b], G = (EST.G[b + ":" + c] || {})[String(v + 1)] || [], n = (D.n || {})[(c + 1) + ":" + (v + 1)], P = escCap(estPer(D, c, v), c, v);
+    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b], G = (EST.G[b + ":" + c] || {})[String(v + 1)] || [], n = (D.n || {})[(c + 1) + ":" + (v + 1)], P = estCorto(escCap(estPer(D, c, v), c, v), c, v);
     var nv = META.books[b][1][c];
     $("estRef").textContent = refText(b, c, v);
     $("estPrev").disabled = b === 0 && c === 0 && v === 0; $("estNext").disabled = b === 65 && c === META.books[65][1].length - 1 && v >= nv - 1;
@@ -4645,7 +4649,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
         if (n.k && n.k.length){ h += '<div class="es-s"><p class="es-lab">🔤 Palabras en ' + estLeng() + '</p>'; n.k.forEach(function(k){ h += '<div class="es-k"><span class="g">' + esc(k[0]) + '</span><div><b>' + esc(k[1]) + '</b><p>' + esc(k[2]) + '</p></div></div>'; }); h += '</div>'; }
       }
       if (P){
-        h += '<div class="es-s"><p class="es-lab">📜 El pasaje · ' + esc(P.t) + ' <span>(' + P.d[0] + ':' + P.d[1] + '-' + (P.d[2] !== P.d[0] ? P.d[2] + ':' : '') + P.d[3] + ')</span></p><p>' + esc(P.c) + '</p></div>'; if (P.f) REFS.push(P.f);
+        h += '<div class="es-s"><p class="es-lab">📜 El pasaje · ' + esc(P.t) + ' <span>(' + P.d[0] + ':' + P.d[1] + '-' + (P.d[2] !== P.d[0] ? P.d[2] + ':' : '') + P.d[3] + ')</span></p><p>' + esc(P.c) + '</p>' + estPanorama(P) + '</div>'; if (P.f) REFS.push(P.f);
         if (P.l) h += '<div class="es-s"><p class="es-lab">📍 Lugar y contexto</p><div class="es-img" data-t="' + esc(P.t) + '" data-r="' + esc(bname(b) + " " + P.d[0] + ":" + P.d[1] + "-" + (P.d[2] !== P.d[0] ? P.d[2] + ":" : "") + P.d[3]) + '">' + (P.l.f ? '<img src="' + P.l.f + '" alt="' + esc(P.l.t) + '" loading="lazy" class="es-foto"><small class="es-cr">Foto: ' + esc(P.l.cr || "") + '</small>' : escDe(P.l.i) + dlHtml(P, b)) + '</div><p class="es-lt">' + esc(P.l.t) + '</p><p class="es-ld">' + esc(P.l.d) + '</p></div>';
         if (P.l && P.l.s && P.l.s.i) h += '<div class="es-s"><p class="es-lab">🎬 La escena</p><div class="es-img" data-t="' + esc(P.t) + '" data-r="' + esc(bname(b) + " " + P.d[0] + ":" + P.d[1] + "-" + (P.d[2] !== P.d[0] ? P.d[2] + ":" : "") + P.d[3]) + '">' + escDe(P.l.s.i) + dlHtml(Object.assign({}, P, { l: Object.assign({}, P.l, { dl: P.l.s.dl }) }), b) + '</div></div>';
         if (P.l && P.l.f && escDe(P.l.i) && ((P.l.dl && P.l.dl.length) || P.l.e)) h += '<div class="es-s"><p class="es-lab">🎬 La escena</p><div class="es-img" data-t="' + esc(P.t) + '" data-r="' + esc(bname(b) + " " + P.d[0] + ":" + P.d[1] + "-" + (P.d[2] !== P.d[0] ? P.d[2] + ":" : "") + P.d[3]) + '">' + escDe(P.l.i) + dlHtml(P, b) + '</div></div>';
@@ -4664,6 +4668,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   $("estBody").addEventListener("click", function(e){
     var t = e.target, b;
     if (t.closest("[data-pred]")){ predAbrir(); return; }
+    if ((b = t.closest("[data-esir]"))){ var ei = b.dataset.esir.split("."); EST.sel = null; openEst(EST.b, +ei[0] - 1, +ei[1] - 1); $("estBody").scrollTop = 0; return; }
     if ((b = t.closest("[data-espdf]"))){ estPDF(b); return; }
     if ((b = t.closest("[data-est]"))){ if (EST.tab === b.dataset.est) return; EST.tab = b.dataset.est; EST.w = null; estRender(); segFade($("estBody")); return; }
     if ((b = t.closest("[data-esw]"))){ var i = +b.dataset.esw; EST.w = EST.w === i ? null : i; estRender(); var d = $("estBody").querySelector(".es-det"); if (d) d.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
@@ -4708,7 +4713,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function predDe(b, P){ var j = PRED[b]; return j && P ? (j.s || {})[P.d[0] + ":" + P.d[1]] || null : null; }
   function predRango(P){ return P.d[0] + ":" + P.d[1] + "-" + (P.d[2] !== P.d[0] ? P.d[2] + ":" : "") + P.d[3]; }
   function predBoton(b, P){
-    var s = predDe(b, P); if (!s) return "";
+    P = P && P.P0 || P; var s = predDe(b, P); if (!s) return "";
     return '<button type="button" class="pr-open" data-pred><span class="pr-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6"/><path d="M11 7l6 6-2.5 2.5-6-6z"/><path d="M8.5 9.5L3 15v3h3l5.5-5.5"/></svg></span><span class="pr-tx"><b>Prepara tu prédica</b><small>Sermón listo, clase y exégesis de ' + esc(META.books[b][0] + " " + predRango(P)) + '</small></span><i aria-hidden="true">›</i></button>';
   }
   function pf(t){ return esc(String(t == null ? "" : t)).replace(/\*\*([^*\n]+?)\*\*/g, "<b>$1</b>").replace(/__([^_\n]+?)__/g, "<u>$1</u>").replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<i>$2</i>"); }
@@ -5488,7 +5493,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   window.__docPDF = docPDF;
   function estPDF(btn){
-    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b] || {}, P = escCap(estPer(D, c, v), c, v), lib = META.books[b][0], vc = ver(cur.v).code, BD = bookData(cur.v, b) || [];
+    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b] || {}, P = estCorto(escCap(estPer(D, c, v), c, v), c, v), lib = META.books[b][0], vc = ver(cur.v).code, BD = bookData(cur.v, b) || [];
     var c0 = P ? P.d[0] - 1 : c, v0 = P ? P.d[1] - 1 : v, c1 = P ? P.d[2] - 1 : c, v1 = P ? P.d[3] - 1 : v;
     var rango = lib + " " + (c0 + 1) + ":" + (v0 + 1) + (c1 !== c0 || v1 !== v0 ? "-" + (c1 !== c0 ? (c1 + 1) + ":" : "") + (v1 + 1) : "");
     var titulo = P ? P.t : refText(b, c, v), h = "", n = 0;
