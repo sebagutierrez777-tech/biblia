@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v444";
+var SHELL = "biblia-shell-v445";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
@@ -14,15 +14,25 @@ self.addEventListener("activate", function (e) {
   var keep = [SHELL, DATA, "biblia-meta", "biblia-voz", FOTOS];
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return keep.indexOf(k) < 0; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return caches.open(DATA).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (r) { return RENUEVA.test(r.url); }).map(function (r) { return c.delete(r); })); }); }).catch(function () {}); }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return caches.open(DATA).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (r) { return RENUEVA.test(r.url); }).map(function (r) { return c.delete(r); })); }); }).catch(function () {}); }).then(podaEsc).then(function () { return self.clients.claim(); }));
 });
+
+// Las escenas se guardan al verlas, con tope: quedan las últimas 500 (unos 65 MB) y las más antiguas se borran solas.
+var TOPE_ESC = 500;
+function podaEsc() {
+  return caches.open(DATA).then(function (c) { return c.keys().then(function (ks) {
+    var e = ks.filter(function (r) { return r.url.indexOf("/img/esc/") >= 0; });
+    return Promise.all(e.slice(0, Math.max(0, e.length - TOPE_ESC)).map(function (r) { return c.delete(r); }));
+  }); }).catch(function () {});
+}
+function talVezPoda(url) { if (url.indexOf("/img/esc/") >= 0 && Math.random() < .06) podaEsc(); }
 
 function cacheFirst(req, name) {
   return caches.open(name).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
       return fetch(req).then(function (res) {
-        if (res && (res.ok || res.type === "opaque")) c.put(req, res.clone());
+        if (res && (res.ok || res.type === "opaque")) { c.put(req, res.clone()); talVezPoda(req.url); }
         return res;
       });
     });
@@ -68,7 +78,7 @@ function rangeResp(req) {
     // Las escenas animadas se bajan completas la primera vez y quedan guardadas para verlas sin internet.
     if (!hit && /\/img\/esc\/.+\.mp4$/.test(new URL(req.url).pathname)) return fetch(req.url).then(function (res) {
       if (!res || res.status !== 200) return res;
-      return caches.open(DATA).then(function (c) { return c.put(req.url, res.clone()).then(function () { return parte(res); }, function () { return parte(res); }); });
+      talVezPoda(req.url); return caches.open(DATA).then(function (c) { return c.put(req.url, res.clone()).then(function () { return parte(res); }, function () { return parte(res); }); });
     });
     if (!hit) return fetch(req);
     return parte(hit);
