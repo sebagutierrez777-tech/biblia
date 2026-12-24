@@ -157,6 +157,7 @@ def figura(tok,i,sd,z,night,slot,main):
     elif R0[0]=='M': pz=POS.get(po,'manB') if po!='mira' else 'manB'; pre=''
     else: pz=POS.get(po,POS['mira']); pre={'V':'V:','S':'S:','J':'J:'}[R0[0]]
     dz=0
+    if po=='trompa': rz=62 if x<=0 else -62
     if po=='trono': dz=.44; x,y,rz=(.55,2.98,-8) if not GLO[0] else (.05,2.28,0)
     elif pz in ('sitspeak','sitharp','sitwrite','womsit') and pz!='sitwrite': (boulder((x,y+.30,zz+.12),(.55,.42,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.28,.8)); dz=.05
     elif pz=='sitwrite': (boulder((x,y+.30,zz+.12),(.5,.4,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.30,.7))
@@ -165,6 +166,9 @@ def figura(tok,i,sd,z,night,slot,main):
     if rol=='reina': crown(e,s=.85)
     if po=='lee': scroll(e)
     if po=='toca': lira(e)
+    if po=='trompa':
+        from sc12 import cuerno as _cu
+        _cu(e,1.25)
     if rol=='madre' and pz=='womA': bebe(e)
     if rol in ('pastor',) or po=='baston': staff(e,'L')
     if po=='carga': cargar(e,.65)

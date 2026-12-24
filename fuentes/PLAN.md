@@ -46,3 +46,8 @@ v447 PUBLICADA (24 dic): garaje+carretera, ¿Quién soy?, sopa nuevos; ESC_SRV c
 FALTA confirmar desde un teléfono que workers.dev responde (aquí la red no lo permite). img/esc sigue en el repo público como respaldo: NO borrar aún. Escenas nuevas: agregarlas TAMBIÉN a biblia-escenas/public/img/esc y push.
 SIGUIENTE: tandas por tema Juan, Hechos, Génesis, Isaías, cartas.
 workers.dev CONFIRMADO por el usuario desde el teléfono (24 dic 14:35)
+gu_17juahec.txt (57: 26-27 Juan, 30 Hechos) mandada a GitHub 24 dic ~14:55; al terminar: trae.sh → revisar → mmeta.py/armac (todos gu_*)/manual/partir/tapag/repes/app.sh → copiar a biblia-escenas → pub 448. qsmapa: Lidia=hecho16v13c
+24 dic ~14:58: PLAN DE ORACIÓN Y AYUNO: artifact XNdP7VgRYfyKH8iQQmbFpY (slug f5f7331f…, fuentes /home/claude/oyp/project, objetos 3D: b3/objetos_oyp.py → lámpara on/off y 4 piedras). ESPERAR su OK, no tocar la app. Idea: la escena redentor3 pasa de noche a día según el avance; memorial Eben-ezer; cadena 24 h. Usa lo que ya hay: colección /oracion (ok:1) y retos de grupo.
+Menú Más C y buscador: se agregan al artifact de propuestas 97eb8a14 (fuentes /home/claude/prop/project).
+v448: TANDA 3 (57: Juan y Hechos) publicada y copiada a biblia-escenas. Ortografía revisada en todos los textos propios (orto/saca.py, rev.mjs, gram.py): sin faltas; solo unificado «se rio» y «Nippur».
+gu_18gencar.txt (50: 22 Génesis, 8 Isaías, 20 cartas) escrita; previas en /tmp/pg.
