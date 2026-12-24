@@ -1,4 +1,5 @@
-1cron15c
-2cron12c
-2cron35c
-ester6c
+prove20c
+lamen2c
+amos4c
+zacar4c
+2cori2c

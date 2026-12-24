@@ -1,3 +1,5 @@
-1cron24c
-2cron20c
-esdra10c
+prove29c
+oseas2c
+mique2c
+zacar14c
+1timo3c

@@ -1,4 +1,6 @@
-1cron8c
-2cron4c
-2cron28c
-nehem10c
+prove12c
+ecles11c
+oseas10c
+sofon2c
+1cori3c
+apoca13c

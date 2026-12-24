@@ -1,4 +1,6 @@
-1cron12c
-2cron9c
-2cron32c
-ester2c
+prove17c
+canta5c
+oseas14c
+zacar2c
+1cori9c
+apoca18c
