@@ -4321,8 +4321,9 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function escPone(k, h){ [].forEach.call(document.querySelectorAll('i[data-esc="' + k + '"]'), function(e){ if (h) e.outerHTML = h; else { var b = e.closest(".es-s"); e.remove(); if (b && /La escena/.test((b.querySelector(".es-lab") || b).textContent)) b.remove(); } }); }
   window.addEventListener("online", function(){ [].forEach.call(document.querySelectorAll("i[data-esc]"), function(e){ escPide(e.getAttribute("data-esc")); }); });
   function escDe(k){ if (!k) return ""; if (EST_ANIM[k]) return EST_ANIM[k]; setTimeout(function(){ escPide(k); }, 0); return '<i class="esc-esp" data-esc="' + k + '"></i>'; }
+  // Escena del tema: P.l.v = [[cap, desde, hasta, { i, t, dl }]]. Si el versículo cae en un tema, manda esa escena.
   // Escena propia del capítulo dentro de un pasaje de varios capítulos: P.l.c = { "4": { i, t, dl } }
-  function escCap(P, c){ var q = P && P.l && P.l.c && P.l.c[c + 1]; return q ? Object.assign({}, P, { l: Object.assign({}, P.l, { dl: null }, q) }) : P; }
+  function escCap(P, c, v){ var q = P && P.l && P.l.c && P.l.c[c + 1], T = v == null ? null : ((P && P.l && P.l.v) || []).filter(function(x){ return x[0] === c + 1 && x[1] <= v + 1 && v + 1 <= x[2]; })[0]; if (T) return Object.assign({}, P, { l: Object.assign({}, P.l, { dl: null, f: "", s: null }, T[3]) }); return q ? Object.assign({}, P, { l: Object.assign({}, P.l, { dl: null }, q) }) : P; }
   var EST_POS = { N: "sustantivo", V: "verbo", A: "adjetivo", T: "artículo", P: "pronombre personal", R: "pronombre relativo", D: "demostrativo", I: "interrogativo", X: "indefinido", Q: "correlativo", K: "correlativo", S: "posesivo", F: "reflexivo", C: "recíproco", ADV: "adverbio", CONJ: "conjunción", PREP: "preposición", PRT: "partícula", INJ: "interjección", COND: "conjunción condicional", ARAM: "palabra aramea", HEB: "palabra hebrea" };
   function estMorfo(m){
     if (!m) return ""; var p = m.split("-"), t = EST_POS[p[0]] || p[0], out = [t];
@@ -4420,7 +4421,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   document.addEventListener("click", function(e){ var bt = e.target.closest && e.target.closest(".seg button"); if (!bt) return; var sg = bt.parentNode, k = sg.getAttribute("aria-label") || "", cls = sg.className.replace(/\bhas-ind\b/, "").trim();
     setTimeout(function(){ if (sg.isConnected) return; var nw = Array.prototype.filter.call(document.querySelectorAll(".seg"), function(x){ return (x.getAttribute("aria-label") || "") === k && x.className.replace(/\bhas-ind\b/, "").trim() === cls && x.offsetWidth; })[0]; if (nw && nw.parentNode) segFade(nw.parentNode); }, 0); }, true);
   function estRender(){
-    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b], G = (EST.G[b + ":" + c] || {})[String(v + 1)] || [], n = (D.n || {})[(c + 1) + ":" + (v + 1)], P = escCap(estPer(D, c, v), c);
+    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b], G = (EST.G[b + ":" + c] || {})[String(v + 1)] || [], n = (D.n || {})[(c + 1) + ":" + (v + 1)], P = escCap(estPer(D, c, v), c, v);
     var nv = META.books[b][1][c];
     $("estRef").textContent = refText(b, c, v);
     $("estPrev").disabled = b === 0 && c === 0 && v === 0; $("estNext").disabled = b === 65 && c === META.books[65][1].length - 1 && v >= nv - 1;
@@ -5288,7 +5289,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   window.__docPDF = docPDF;
   function estPDF(btn){
-    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b] || {}, P = escCap(estPer(D, c, v), c), lib = META.books[b][0], vc = ver(cur.v).code, BD = bookData(cur.v, b) || [];
+    var b = EST.b, c = EST.c, v = EST.v, D = EST.D[b] || {}, P = escCap(estPer(D, c, v), c, v), lib = META.books[b][0], vc = ver(cur.v).code, BD = bookData(cur.v, b) || [];
     var c0 = P ? P.d[0] - 1 : c, v0 = P ? P.d[1] - 1 : v, c1 = P ? P.d[2] - 1 : c, v1 = P ? P.d[3] - 1 : v;
     var rango = lib + " " + (c0 + 1) + ":" + (v0 + 1) + (c1 !== c0 || v1 !== v0 ? "-" + (c1 !== c0 ? (c1 + 1) + ":" : "") + (v1 + 1) : "");
     var titulo = P ? P.t : refText(b, c, v), h = "", n = 0;
