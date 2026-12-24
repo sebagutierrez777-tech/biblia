@@ -36,3 +36,13 @@ v443 (24 dic): TANDA 1 de escenas por TEMA de versículos: Mateo (gu_15mateo.txt
 Repo privado biblia-escenas lleno (clon /home/claude/biblia-escenas, mismas rutas img/esc, _headers con CORS). Falta: usuario conecta Cloudflare Pages (sin build, salida /), luego apuntar la app.
 v445: vuelve #iniIntro (icono REDONDO + aureola dorada; le gusta, NO sacarla), icon-carga-c-1024 (círculo blanco sobre azul), premio espera al splash, tope 500 archivos de escenas en el teléfono (podaEsc en sw.js).
 TANDA 2 en curso: gu_16marluc.txt (59: Marcos y Lucas), claves /tmp/kv.
+v446: TANDA 2 publicada: 59 (16 Marcos, 43 Lucas). Correr siempre manual.py después de armac.py. SIGUE: Juan, Hechos, Génesis, Isaías, cartas (pasajes largos). Al terminar cada tanda: copiar img/esc nuevos a /home/claude/biblia-escenas y push. Tamaño 858 MB (tope 1000).
+PROPUESTAS (24 dic, artifact Km4m7y8rz3fWMtH9CM8Fdw, ESPERAR su elección): 1-2 Carretera con garaje de 5 autos originales (coches.py, coches/*.png; sin marcas reales), 3 ¿Quién soy? con escena que se aclara, 4 Sopa con colores, 5A menú Más con escenas / 5B lista. Recomendé 5A.
+CLOUDFLARE: va por Workers (no Pages): repo biblia-escenas con wrangler.jsonc y archivos en public/. Dirección *.workers.dev. Sin Range (206): el service worker ya responde por partes, pero hay que extender rangeResp al dominio nuevo.
+24 dic 14:04: Sebastián APROBÓ Carretera+garaje, ¿Quién soy? y Sopa (propuestas 1-4). Menú Más NO: lo pulirán después, no tocar.
+ESC_SRV ya preparado (vacío) en index.html y sw.js, probado en local (/home/claude/pcf/t.py): 1a visita directo al servidor, después por sw.js con copia guardada; si falla vuelve a GitHub. Falta poner la dirección workers.dev.
+DIRECCIÓN escenas: https://biblia-escenas.sebastian-a59.workers.dev (24 dic 14:07, puesta en ESC_SRV de index.html y sw.js)
+v447 PUBLICADA (24 dic): garaje+carretera, ¿Quién soy?, sopa nuevos; ESC_SRV con Cloudflare. qsmapa.py (escena por personaje/tema, corre en pub.sh), jnuevos.py y todos.py (pruebas). Autos: puntos ACUMULADOS (store caSum) 60 y 100.
+FALTA confirmar desde un teléfono que workers.dev responde (aquí la red no lo permite). img/esc sigue en el repo público como respaldo: NO borrar aún. Escenas nuevas: agregarlas TAMBIÉN a biblia-escenas/public/img/esc y push.
+SIGUIENTE: tandas por tema Juan, Hechos, Génesis, Isaías, cartas.
+workers.dev CONFIRMADO por el usuario desde el teléfono (24 dic 14:35)
