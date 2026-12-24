@@ -22,3 +22,4 @@ PEDIDO 23 dic 20:43: usar GitHub para render; arranque: se ve cuadrado y luego c
 v432: sonidos (son.js + sonmap.py; correr sonmap.py tras cada integración) y arranque sin iniIntro.
 v433: gmCedro 3D (cedro.js), escenas partidas en site/esc/*.html (fuente b3/escenas.js, partir.py). P.l.c={cap:{i,t,dl}} = escena propia por capítulo (escCap). juego.py prueba juegos. FALTAN juegos: rebano,pesca,jonas,torre,muros,arpa + cartas.
 v434: 7 juegos de acción en 3D (juegos3d.py/jb.py ya aplicados; arte sprites.py, sprites2.py). FALTA: cartas/memorias/preguntas; tandas por capítulo con motor de guion corto.
+- MEMORIA: Sebastián pidió NO cambiar el diseño de las cartas (era espectacular); solo se admiten efectos nuevos.

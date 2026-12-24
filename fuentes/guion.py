@@ -69,7 +69,7 @@ def SET(n,night,sd):
     if n=='egipto': return egipto_(night,sd%60+1,el,di),'ext'
     if n=='santuario': santuario_(night,sd%2==0); return None,'int'
     if n=='estrellas': z=ext(True,f,el,.2,di,.5,30,flo=300,arb=A(2,(7,11))) if night else ext(night,f,8,.4,'#f0c090',.5,30,flo=300,arb=A(2,(7,11))); return z,'ext'
-    if n=='nubes': reset(); (skynight(moon=(24,26),mst=.8,low='#2a4877',high='#070e26',stars=2.4) if night else cielo(night,18,-150,.6,f,'#f0d4b0',a=300)); HAZE[0]=HZ(night,'#f0d8b8',a=200,s=.6); marnubes(night,4,160,-.35,1.5,sd%20,.22,'#f4e4d0' if not night else '#8a94c8','#6a72b4' if not night else '#2a3366'); return None,'ext'
+    if n in ('nubes','gloria'): reset(); (skynight(moon=(24,26),mst=.8,low='#2a4877',high='#070e26',stars=2.4) if night else cielo(night,18,-150,.6,f,'#f0d4b0',a=300)); HAZE[0]=HZ(False,'#f0d8b8' if not night else '#3a4f8e',a=200,s=.6); (tronooro(.05,2.35,.42,1.0,0) if n=='gloria' else None); marnubes(night,4,160,-.35,1.5,sd%20,.22,'#f4e4d0' if not night else '#8a94c8','#6a72b4' if not night else '#8a94d8',.06 if not night else .10,'#ffe0b0' if not night else '#4a62c8'); return None,'ext'
     raise KeyError(n)
 # ---------------- utilería ----------------
 def cosa(n,x,y,zz,night,sd):
@@ -152,7 +152,7 @@ def figura(tok,i,sd,z,night,slot,main):
     elif R0[0]=='M': pz=POS.get(po,'manB') if po!='mira' else 'manB'; pre=''
     else: pz=POS[po]; pre={'V':'V:','S':'S:','J':'J:'}[R0[0]]
     dz=0
-    if po=='trono': dz=.44; x,y,rz=.55,2.98,-8
+    if po=='trono': dz=.44; x,y,rz=(.55,2.98,-8) if not GLO[0] else (.05,2.28,0)
     elif pz in ('sitspeak','sitharp','sitwrite','womsit') and pz!='sitwrite': (boulder((x,y+.30,zz+.12),(.55,.42,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.28,.8)); dz=.05
     elif pz=='sitwrite': (boulder((x,y+.30,zz+.12),(.5,.4,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.30,.7))
     d=P(f'p{i}={pre}{pz} {x:.2f} {y:.2f} {rz:.0f} {k} {col} s={s} z={dz}',z if z is not Z0 else None); e=d[f'p{i}']
@@ -170,7 +170,9 @@ SL=[(-.15,1.8),(-1.15,1.55),(1.05,1.6),(-2.0,1.75),(1.9,1.75),(-.6,.95),(.75,.9)
 RELL=('mujer:mira','hombre:mira','anciana:mira','joven:suelo','mujer:ora','viejo:mira','niño:x','hombre:suplica','niña:x','mujer:mira','siervo:mira','viuda:mira')
 ANCHO={'alza':.95,'abre':.98,'habla':.86,'bendice':.86,'suplica':.8,'baila':.9,'corre':.85,'trompa':.85,'postra':.95,'suelo':.95,'explica':.86,'lanza':1.0,'escudo':1.1,'baston':.85,'carga':.85}
 LEJOS=('campo','flores','desierto','ruinas','peña','monte','tiendas','campamento','pasto','egipto','cerro','sinai')
+GLO=[0]
 def monta(E,night):
+    GLO[0]=E['set']=='gloria'
     sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or [0]; r=np.random.RandomState(sd); esp=-1 if sd%2 else 1; DD=6.6; O=[]
     BJ=('suelo','ora','suplica','postra','x','sienta','toca','escribe'); px=lambda x,y:x/(y+DD)*8.0
     def pose_(q): t=q.rstrip('!').split('@')[0].partition(':'); return t[2] or ('x' if t[0][:2]=='ni' else 'mira')
@@ -186,12 +188,13 @@ def monta(E,night):
         ys=((1.15,) if not bj else (1.0,)) if main else ((.95,1.15,1.35) if bj else (1.5,1.8,2.15) if not extra else (1.7,2.1,2.5)+((3.3,4.2) if E['set'] in LEJOS else ()))
         for y in ys:
             for x_ in np.arange(-3.15,3.16,.15) if not main else np.arange(-.45,.46,.15):
+                if E['set']=='rio' and min(zf(x_*(y+DD)/8.0+q_,y) for q_ in (-.3,0,.3))<zf(0,1.2)-.22: continue
                 hol=9
                 for (a,yy,b,ww,co) in O:
                     d=abs(x_-a); ne=(w+ww)/2*(.80 if b!=bj and (yy<y if b else y<yy) else 1.0)*(.8 if y>3 else 1); hol=min(hol,d-ne)
                 c=(min(hol,0)*30)-abs(x_)*(.55 if not extra else .1)-abs(y-ys[0])*(.25 if not extra else 0)+float(r.uniform(-.25,.25))-(.25 if x_*esp<0 else 0)
                 if best is None or c>best[0]: best=(c,x_*(y+DD)/8.0,y,hol)
-        return best
+        return best or (None if extra else (0,-.2,ys[0],0))
     lug={}
     for i in m+[i for i in range(len(F)) if i not in m]:
         q=F[i]; po=pose_(q)
@@ -208,7 +211,7 @@ def monta(E,night):
                 if ni: q=('mujer:mira','hombre:mira','viejo:mira')[(sd+j)%3]
                 ni=1
             po=pose_(q); b=busca(po,False,True)
-            if b[3]<-.06: continue
+            if b is None or b[3]<-.06: continue
             pon(b[1],b[2],po); figura(q,40+j,sd+j,zf,night,(b[1],b[2]),False); h+=1
     for i,q in enumerate(E['cos'].split()):
         n,_,p=q.partition('@'); x,y=[float(v) for v in p.split(',')] if p else (esp*(-1)**i*(2.4+.8*i),2.7); cosa(n,x,y,zf(x,y),night,sd+i)
@@ -218,7 +221,7 @@ def monta(E,night):
     if 'monedas' in E['cos']: pass
     llave((mx[0]-1.6,-1.5,4.7),(mx[0],mx[1]+.05,1.2),180); light('AREA',(mx[0]+1.2,mx[1]+2.6,4.2),(mx[0],mx[1],1.4),120 if not night else 70,(1,.88,.62) if not night else (.75,.86,1),.8)
     it=E['tp']=='int'
-    if night and not it and not any(q in E['cos'] for q in ('fogata','altar','horno')) and E['set'] not in ('nubes','estrellas','mar','marsolo'): [torchpole(x,2.9,zf(x,2.9),2.1,150) for x in (-2.7,2.8)]
+    if night and not it and not any(q in E['cos'] for q in ('fogata','altar','horno')) and E['set'] not in ('nubes','gloria','estrellas','mar','marsolo'): [torchpole(x,2.9,zf(x,2.9),2.1,150) for x in (-2.7,2.8)]
     D=6.6-(.5 if N else 0)+.1*(sd%3); y=1.30+.03*(sd%3)
     if N and any(pose_(F[i]) in BJ for i in m): D-=1.0; y-=.22
     if it: luces_salon(night,300); frente(night,240,95); camara(.0,D-.2,y,(-.4,.0,.4)[sd%3],1.72)

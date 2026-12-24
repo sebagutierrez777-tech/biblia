@@ -1,7 +1,7 @@
 # chk.py gu_X.txt … : valida nombres, capítulos y citas sin abrir Blender
 import re,sys,json; sys.path.insert(0,'/home/claude/b3'); import mapa
 s=open('guion.py').read(); ns={}
-exec(s[s.index("ROL={"):s.index("BAJO=")],ns); COS=set(re.findall(r"n=='([\wáéíóúñ]+)'",s[s.index('def cosa('):s.index('def pozo_(')])); SETS={'sinai','cerro'}|set(re.findall(r"n=='([\wáéíóúñ]+)'",s[s.index('def SET('):s.index('# ---------------- utilería')])); MB=json.load(open('../site/meta.json'))['books']; e=0
+exec(s[s.index("ROL={"):s.index("BAJO=")],ns); COS=set(re.findall(r"n=='([\wáéíóúñ]+)'",s[s.index('def cosa('):s.index('def pozo_(')])); SETS={'sinai','cerro','gloria'}|set(re.findall(r"n=='([\wáéíóúñ]+)'",s[s.index('def SET('):s.index('# ---------------- utilería')])); MB=json.load(open('../site/meta.json'))['books']; e=0
 for f in [q for q in sys.argv[1:] if q!='-v']:
     C={}
     for l in open(f):

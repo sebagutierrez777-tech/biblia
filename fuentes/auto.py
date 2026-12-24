@@ -21,12 +21,13 @@ def globo(k,txt,quien=None):
     H=[]; 
     for m in 'dn':
         j=J(k,m); H+=[(a[0],a[1],a[2],1) for a in j.get('cab',[]) if -10<a[0]<610]+[(v[0][0],v[0][1]-a_*0,v[0][2],3.5) for n,v in j.items() for a_ in (1,) if n not in('cab','fh','fuego','humo','columna','agua','agua2','nube','columnafuego','llama','antorcha')]
+    if quien: H=[(a[0],a[1],a[2],1) for m in 'dn' for a in J(k,m).get('cab',[]) if -10<a[0]<610]+[(v[0][0],v[0][1],v[0][2],60 if n in quien else 4 if int(n[1:])<40 else 1.2) for m in 'dn' for n,v in J(k,m).items() if re.fullmatch(r'p\d+',n)]
     B=None
-    for w in (82,76,70,64,58,52,46,40):
+    for w in (82,76,70,64,58,52,50,49,48,47,46,40):
         cpl=w*.60; n=math.ceil(len(txt)*1.05/cpl)
         if n>3 or w<46 and n>3: continue
         W=min(w,len(txt)/.58+6) if n==1 else w; bot=(13.5+9.7*n)*2.4
-        for x in range(1,int(99-W)+1,3):
+        for x in (range(1,int(99-W)+2) if quien else range(1,int(99-W)+1,3)):
             c=.25*n+abs(x-8)*.004+(82-w)*.002
             for a,b,s,p in H:
                 if x*6-6<a<(x+W)*6+6 and b-s*.10<bot: c+=p*min(1.4,s/70)*min(1,(bot-b+s*.10)/12)

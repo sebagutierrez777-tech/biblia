@@ -45,7 +45,7 @@ salmos 102 | azotea solo | enfermo:llora! | palomas@1.8,3.4 flores@-1.6,1.8 | El
 salmos 103 | flores | david:alza! niño:x viejo:abraza@1.2,1.8,30 joven:abraza@1.75,1.8,-30 mujer:mira | sol@4,0 | David bendice a Dios, que se compadece como un padre | Bendice, alma mía, a Jehová | David 103:2;David 103:13
 salmos 108 | azotea | david:toca! mujer:mira joven:mira | sol@-4,0 | David canta al alba con salterio y arpa | Mi corazón está dispuesto, oh Dios | David 108:1;David 108:4
 salmos 109 | casa | david:suplica! enemigo:da@2.0,1.9 mujer:ora pobre:mira | lampara@-1.8,2.2 | David responde con oración a los que lo acusan | Mas yo oraba | David 109:4;David 109:31
-salmos 110 | nubes solo | jesus:sienta@0,1.8! | sol@0,0 | El Señor sentado a la diestra de Dios | Siéntate a mi diestra | David 110:1;David 110:4
+salmos 110 | gloria solo | jesus:trono! angel:mira@-2.0,2.6 angel:mira@2.1,2.6 | rayo@.05,2.2 | El Señor sentado a la diestra de Dios | Siéntate a mi diestra | David 110:1;David 110:4
 salmos 112 | casa | hombre:da! pobre:mira@1.1,1.5 viuda:ora niño:x mujer:da | mesa@-1.7,2.2 lampara@2.6,2.4 | El hombre que teme a Dios reparte y da a los pobres | Reparte, da a los pobres | El salmista 112:1;El salmista 112:9
 salmos 113 | calle | salmista:bendice! pobre:alza@1.0,1.5 madre:mira mujer:mira | sol@-4,0 | Dios levanta del polvo al pobre y alegra a la madre | Él levanta del polvo al pobre | El salmista 113:3;El salmista 113:7
 salmos 114 | rio | moises:alza! hombre:camina mujer:camina niño:x viejo:mira | rocas@2.6,2.2 oveja@-2.4,2.6 | El Jordán se vuelve atrás cuando sale Israel de Egipto | El mar lo vio, y huyó | El salmista 114:3;El salmista 114:7

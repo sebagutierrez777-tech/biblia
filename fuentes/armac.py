@@ -16,13 +16,18 @@ META=json.load(open('/home/claude/b3/metac.json'))
 class D: pass
 L=[x for x in leer(sys.argv[1:]) if x[2] in META and all(os.path.exists(f'fin/{x[2]}.{m}.a') for m in 'dn')]; F='/home/claude/b3/numc.json'; NUM=json.load(open(F)) if os.path.exists(F) else {}; S='/home/claude/site/'
 fE='/home/claude/b3/escenas.js'; ES=json.loads(open(fE,encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); EST={}
+CT=[]
 for b,c,k,a in L:
     NUM.setdefault(k,2000+len(NUM)); d=D(); tp,alt,o=META[k]; d.META={k:(tp,alt,{**o,'halo':[tuple(q) for q in o['halo']],**({'rayos':[tuple(q) for q in o['rayos']]} if 'rayos' in o else {})})}; d.PAS={}; d.DLG={}
     S3,_=arma(d,NUM[k]); ES[k]=S3[k]
     if b not in EST: EST[b]=json.load(open(f'{S}estudio/{b}.json',encoding='utf-8'))
     P=[p for p in EST[b]['per'] if p['d'][0]<=c<=p['d'][2]]; assert P,(b,c); D_=[]
     for q in a[6].split(';'):
-        w,r=q.strip().rsplit(' ',1); m=re.match(r'(\d+):(\d+)(#(\d+))?(@(\d*))?$',r); assert m,r; nt=int(m[4] or m[6] or 1); en=int(bool(m[5])); t=mapa.g(b,int(m[1]),int(m[2])); assert t,(b,r); tx=dltxt(t,nt,en); sd,css,_p=globo(k,tx); D_.append([w,m[1]+':'+m[2],sd,css]+([nt,en] if en else [nt] if nt>1 else []))
+        w,r=q.strip().rsplit(' ',1); m=re.match(r'(\d+):(\d+)(#(\d+))?(@(\d*))?$',r); assert m,r; nt=int(m[4] or m[6] or 1); en=int(bool(m[5])); t=mapa.g(b,int(m[1]),int(m[2])); assert t,(b,r); tx=dltxt(t,nt,en); sd,css,_p=globo(k,tx,[q[0] for q in META[k][2]['halo']]); co=0
+        if _p>20 and len(tx)>66:
+            t2=tx[:tx.rfind(' ',0,62)].rstrip(',;:')+'…'; r2=globo(k,t2,[q[0] for q in META[k][2]['halo']])
+            if r2[2]<_p-5: sd,css,_p=r2; co=1
+        CT.append((k,_p)); D_.append([w,m[1]+':'+m[2],sd,css]+([nt,en,1] if co else [nt,en] if en else [nt] if nt>1 else []))
     P[-1]['l'].setdefault('c',{})[str(c)]=dict(i=k,t=a[5],dl=D_)
     for m in 'dn':
         for e in ('mp4','webp'):
@@ -31,4 +36,4 @@ for b,c,k,a in L:
 open(fE,'w',encoding='utf-8').write('window.ESCENAS={\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,ensure_ascii=False) for k,v in ES.items())+'\n};\n')
 for b,d in EST.items():
     fp=f'{S}estudio/{b}.json'; raw=open(fp,encoding='utf-8').read(); open(fp,'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')) if '\n' not in raw[:400] else json.dumps(d,ensure_ascii=False,indent=1))
-json.dump(NUM,open(F,'w')); print('integradas',len(L))
+json.dump(NUM,open(F,'w')); print('integradas',len(L),'globos sobre el principal',sum(p>20 for _,p in CT),[k for k,p in CT if p>20][:12])
