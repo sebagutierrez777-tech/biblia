@@ -1,7 +1,5 @@
-salmo4c
-salmo34c
-salmo59c
-salmo83c
-salmo110c
-salmo132c
-salmo150c
+isaia4c
+isaia30c
+isaia58c
+jerem19c
+jerem42c

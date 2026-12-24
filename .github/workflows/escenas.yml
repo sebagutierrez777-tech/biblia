@@ -30,7 +30,7 @@ jobs:
         run: |
           L=$PWD/lotes/${{ matrix.n }}.txt
           git clone -q --depth 1 --branch taller "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/s --no-checkout
-          cd /tmp/s; git checkout -q --orphan salida-${{ matrix.n }}; git rm -rfq --cached . || true
+          cd /tmp/s; git checkout -q --orphan salida-r${{ github.run_number }}-${{ matrix.n }}; git rm -rfq --cached . || true
           git config user.name escenas; git config user.email escenas@users.noreply.github.com
           cd /home/claude/b3
           while read -r k; do [ -z "$k" ] && continue
@@ -38,5 +38,5 @@ jobs:
             python anim.py $k:dn || true
             for m in d n; do [ -f web/img/esc/$k-$m.mp4 ] && cp web/img/esc/$k-$m.mp4 out/${k}_$m.png out/${k}_$m.json /tmp/s/; done
             rm -f pas/$k*
-            (cd /tmp/s && git add *.mp4 *.png *.json && git commit -qm "$k" && git push -qf origin HEAD:salida-${{ matrix.n }}) || true
+            (cd /tmp/s && git add *.mp4 *.png *.json && git commit -qm "$k" && git push -qf origin HEAD:salida-r${{ github.run_number }}-${{ matrix.n }}) || true
           done < $L

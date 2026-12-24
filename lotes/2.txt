@@ -1,6 +1,5 @@
-salmo5c
-salmo36c
-salmo60c
-salmo85c
-salmo112c
-salmo133c
+isaia5c
+isaia31c
+isaia59c
+jerem20c
+jerem43c

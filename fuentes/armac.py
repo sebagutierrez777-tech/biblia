@@ -1,0 +1,34 @@
+# armac.py gu_01salmos.txt … : integra escenas por capítulo (P.l.c) → escenas.js + estudio/*.json + img/esc
+import sys,json,re,shutil,os
+from auto import *
+from auto import dltxt,globo
+import grade,mapa
+T='/home/claude/b3/tz.json'
+def leer(fs):
+    o=[]
+    for f in fs:
+        for l in open(f,encoding='utf-8'):
+            a=[q.strip() for q in l.split('|')]
+            if len(a)<7: continue
+            b,c=a[0].split(); o.append((b,int(c),re.sub(r'\W','',b)[:5]+c+'c',a))
+    return o
+META=json.load(open('/home/claude/b3/metac.json'))
+class D: pass
+L=[x for x in leer(sys.argv[1:]) if x[2] in META and all(os.path.exists(f'fin/{x[2]}.{m}.a') for m in 'dn')]; F='/home/claude/b3/numc.json'; NUM=json.load(open(F)) if os.path.exists(F) else {}; S='/home/claude/site/'
+fE='/home/claude/b3/escenas.js'; ES=json.loads(open(fE,encoding='utf-8').read()[len('window.ESCENAS='):].rstrip().rstrip(';')); EST={}
+for b,c,k,a in L:
+    NUM.setdefault(k,2000+len(NUM)); d=D(); tp,alt,o=META[k]; d.META={k:(tp,alt,{**o,'halo':[tuple(q) for q in o['halo']],**({'rayos':[tuple(q) for q in o['rayos']]} if 'rayos' in o else {})})}; d.PAS={}; d.DLG={}
+    S3,_=arma(d,NUM[k]); ES[k]=S3[k]
+    if b not in EST: EST[b]=json.load(open(f'{S}estudio/{b}.json',encoding='utf-8'))
+    P=[p for p in EST[b]['per'] if p['d'][0]<=c<=p['d'][2]]; assert P,(b,c); D_=[]
+    for q in a[6].split(';'):
+        w,r=q.strip().rsplit(' ',1); m=re.match(r'(\d+):(\d+)(#(\d+))?(@(\d*))?$',r); assert m,r; nt=int(m[4] or m[6] or 1); en=int(bool(m[5])); t=mapa.g(b,int(m[1]),int(m[2])); assert t,(b,r); tx=dltxt(t,nt,en); sd,css,_p=globo(k,tx); D_.append([w,m[1]+':'+m[2],sd,css]+([nt,en] if en else [nt] if nt>1 else []))
+    P[-1]['l'].setdefault('c',{})[str(c)]=dict(i=k,t=a[5],dl=D_)
+    for m in 'dn':
+        for e in ('mp4','webp'):
+            if e=='webp': grade.grade(f'out/{k}_{m}.png',f'web/img/esc/{k}-{m}.webp',m=='n',None)
+            shutil.copy(f'web/img/esc/{k}-{m}.{e}',S+'img/esc/')
+open(fE,'w',encoding='utf-8').write('window.ESCENAS={\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,ensure_ascii=False) for k,v in ES.items())+'\n};\n')
+for b,d in EST.items():
+    fp=f'{S}estudio/{b}.json'; raw=open(fp,encoding='utf-8').read(); open(fp,'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')) if '\n' not in raw[:400] else json.dumps(d,ensure_ascii=False,indent=1))
+json.dump(NUM,open(F,'w')); print('integradas',len(L))

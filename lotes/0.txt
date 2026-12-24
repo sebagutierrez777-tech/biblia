@@ -1,7 +1,5 @@
-salmo2c
-salmo33c
-salmo58c
-salmo82c
-salmo109c
-salmo131c
-salmo141c
+isaia3c
+isaia29c
+isaia57c
+jerem17c
+jerem41c
