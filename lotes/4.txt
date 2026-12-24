@@ -1,5 +1,7 @@
-genes21c
-exodo10c
-levit5c
-numer4c
-numer33c
+deute8c
+deute34c
+juece8c
+1samu14c
+2samu12c
+1reye14c
+2reye23c
