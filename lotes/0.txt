@@ -1,8 +1,1 @@
-genes5v28c
-exodo16v1c
-numer14v11c
-juece9v7c
-1reye1v28c
-2reye9v1c
-job33v14c
-prove8v12c
+juece16v4c

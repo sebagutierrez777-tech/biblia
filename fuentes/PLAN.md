@@ -60,3 +60,5 @@ REVISIÓN FINAL (anotado al mirar): 1) la prop «ropa» se ve roja, blanca y azu
 v452: plan compartido del grupo (reto /x con d="Plan del grupo. …"; días de cada persona en a[id].q, ayunos en .y, respuesta en .ok/.te de quien lo creó); prueba tgr.py. Historial propio NAV en tab()/renderMore(): Atrás y ‹ vuelven a la pantalla anterior con la altura; prueba tnav.py. Textos hablan de días, no de lámparas (pedido suyo).
 CUENTA 24 dic 17:15: 621 pasajes y 1.189 capítulos con escena propia (1.520 escenas, 198 de tema). Tramos de 30+ versículos con una sola escena: 301 (Génesis–Ester 188, Job/Sal/Prov 41, profetas 43, NT 29) = 6 tandas de ~50. Sitio 902 MB de 1.000: caben ~2 tandas antes de tener que sacar img/esc del repo público.
 v453: buscador flotante PC (flb.py, prueba tfl.py); parseRef entiende abreviaturas.
+v454: TANDA 5 (81: Isaías a Daniel y NT, gu_19). chkv valida lugares. armac exige que el rango esté dentro de un pasaje y no pise otro tema. Corrida 21: gu_20 (Gén–Jue 59) y gu_21 (Sam–Prov 82) + 1cori14v6c (agregar a la tanda). El Mateo 5:41 decía «vecon». 
+v455: buscador flotante también en tablet (html.fl-on: ancho>=700 y lado menor de pantalla>=600).

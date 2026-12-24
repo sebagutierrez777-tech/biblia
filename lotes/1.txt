@@ -1,8 +1,1 @@
-genes19v17c
-exodo16v13c
-numer15v37c
-juece16v4c1samu2v12c
-1reye2v1c
-2reye18v1c
-job38v1c
-prove8v22c
+1samu2v12c
