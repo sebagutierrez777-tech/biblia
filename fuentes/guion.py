@@ -4,7 +4,7 @@ personaje: rol:pose[@x,y[,rz]][!]   ! = figura principal (luz)   utilería: cosa
 from sc84 import *
 import zlib
 ROL={'david':('V','t=blanco a=azul h=osc b=oro'),'davidv':('V','t=blanco a=azul h=cano b=oro'),'salmista':('V','t=blanco a=azul h=cano'),'asaf':('V','t=crema a=mora h=cano'),'core':('V','t=lino a=verde h=gcan'),'profeta':('V','t=tierra a=pardo h=cano'),'isaias':('V','t=blanco a=azul h=gcan'),'jeremias':('V','t=lino a=azul h=osc'),'ezequiel':('V','t=blanco a=ocre h=gcan'),'job':('V','t=gris h=gcan'),'moises':('V','t=blanco a=rojo h=cano'),'josue':('V','t=rub a=pardo h=osc'),'salomon':('V','t=blanco a=mora h=osc b=oro'),'rey':('V','t=mora a=rojo h=osc b=oro'),'reym':('V','t=negro a=vino h=osc b=oro'),'reina':('W','womA','t=mora v=blanco b=oro'),'jesus':('J',''),
-'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'novia':('W','womA','t=blanco v=blanco b=oro'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
+'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'pedro':('V','t=blanco a=azul h=gcan'),'pilato':('V','t=blanco a=rojo h=gcan'),'novia':('W','womA','t=blanco v=blanco b=oro'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
 POS={'ora':'kneelpray','alza':'raise','habla':'orator','mira':'manC','llora':'publican','postra':'bow','lee':'jread','sienta':'sitspeak','toca':'sitharp','da':'jreach','bendice':'jbless','abre':'jopen','corre':'run','camina':'walk','abraza':'abrazo','baila':'dance','trabaja':'pull','siembra':'siembra','escribe':'sitwrite','suplica':'jpray','explica':'jspeak','carga':'manB','suelo':'sitblind','trompa':'trompa','piensa':'manB','trono':'sitspeak'}
 WPOS={'ora':'womkneel','suplica':'womkneel','postra':'womkneel','llora':'womkneel','alza':'womalza','baila':'dance','sienta':'womsit','abraza':'womabraza','siembra':'siembra','da':'womda'}
 BAJO=('kneelpray','womkneel','bow','sitblind','childsit')
@@ -118,6 +118,10 @@ def cosa(n,x,y,zz,night,sd):
     elif n=='espadas': st=simple('#c8ccd2',.25,.95); [box((x+.3*i,y+.05*i,zz+.03),(.9,.05,.02),st,.004,rz=.5+.5*i) for i in range(3)]; lathe([(.001,0),(.34,.02),(.30,.10),(.001,.14)],(x-.5,y+.2,zz),simple('#a8702e',.35,.9),36)
     elif n=='carro': carro(x,y,zz,-60 if x>0 else 60,.9,gente=False)
     elif n=='red': red3(x-1,y-.4,arr(None),2.0,.9,22,10,sd%9)
+    elif n=='pesca':
+        red3(x-1.1,y-.4,arr(None) if not zz else (lambda X,Y:zz+.02),2.2,.95,24,11,sd%9); pz=[simple(c,.22,.55) for c in ('#b9c4c9','#8fa3ad','#d0cdb8')]
+        for i in range(90):
+            q=(x+r.normal(0,.42),y+.05+r.normal(0,.17),0); q=(q[0],q[1],zz+.05+.20*r.rand()*max(0,1-abs(q[0]-x)/1.0)); o=lathe([(.001,-.17),(.022,-.12),(.047,-.02),(.045,.05),(.028,.11),(.012,.145),(.045,.20),(.001,.17)],(0,0,0),pz[i%3],10); o.data.transform(Matrix.Translation(Vector(q))@Matrix.Rotation(r.uniform(0,6.28),4,'Z')@Matrix.Rotation(1.57+r.normal(0,.25),4,'X')@Matrix.Diagonal((.55,1,1,1))@Matrix.Scale(r.uniform(.8,1.3),4)); o.name='pez'
     elif n=='barca': barca(x,y,-30 if x>0 else 30,.5,night,zz-.05,True)
     elif n=='ropa': c=[fabric(q) for q in ('#8a2f2a','#e8dcc0','#3f5a8a')]; [boulder((x+.2*i,y+.06*i,zz+.06),(.30,.22,.08),c[i],i,i,4,.5) for i in range(3)]
     elif n=='balanza': g=gd(); lathe([(.14,0),(.03,.04),(.022,1.1)],(x,y,zz),g,18); tubo3([(x-.42,y,zz+1.02),(x,y,zz+1.12),(x+.42,y,zz+1.06)],lambda t:.014,g,6); [(tubo3([(x+s*.42,y,zz+1.04),(x+s*.42+d,y,zz+.66)],lambda t:.004,g,4),) for s in (-1,1) for d in (-.12,.12)]; [lathe([(.001,0),(.10,.01),(.15,.05),(.14,.055),(.001,.02)],(x+s*.42,y,zz+.62),g,24) for s in (-1,1)]
@@ -243,7 +247,7 @@ def meta(k):
     E=G[k]; o={}; H=[]; C=E['cos']; ms=[i for i,q in enumerate(E['per'].split()) if q.endswith('!')] or [0]
     j=json_(k); H+=[(f'p{i}',46) for i in ms if f'p{i}' in j]
     if 'arca9' in j: H.append(('arca9',60))
-    if 'luz9' in j: o['cielo']='luz9'
+    if 'luz9' in j and 'novia' not in E['per']: o['cielo']='luz9'
     if 'sol9' in j: o['rayos']=[('sol9',240)]; o['sinsol']=1; o['ys']=100
     if 'nube9' in j: H.append(('nube9',110))
     if 'lluvia9' in j or E['set']=='tempestad': o['lluvia']=1; o['sinsol']=1; o['ys']=80
@@ -252,3 +256,17 @@ def meta(k):
     o['halo']=H; o['sx']=(110,240,330,480)[E['sd']%4]; return E['tp'],E['alt'],o
 def json_(k):
     import json; return json.load(open(f'/home/claude/b3/out/{k}_d.json'))
+
+# ---------------- escenas con decorado propio (la línea de gu_ da textos; aquí va el armado) ----------------
+def marco4c(night=False):
+    reset(); HAZE[0]=('#a9b4bc' if not night else '#1b2c4e',200,.75,.62 if not night else .5)
+    if night: w=skynight(moon=(24,-140),mst=1.0,low='#2a4877',high='#070e22',stars=1.0,cloud=.4); moon(w,(.18,1,.17),.99988,5); glow(w,(.18,1,.17),'#a9c4f2',300,.6)
+    else: w,*_=skyday(elev=16,rot=-160,cloud=.75,cs=.7,sun=3.6,scol=(1,.82,.56),grad=[(0,'#f0cfa0'),(.10,'#c9b8a8'),(.34,'#7f93ac'),(1,'#3f5878')],ccol='#d8c8b8',cdark='#5a6474',seed=4.4,cloudst=.8); glow(w,(.18,1,.10),'#ffe0a8',14,.7)
+    mark('luna',(180,1000,150)); oleaje(night,.42,'#2a6470',9,z=0,crest=False)
+    hm=lambda X,Y:-4+fbm(X*.007+9,Y*.007,5,8)**1.5*95*np.clip((Y-420)/120,0,1); grid(-700,700,400,800,340,110,hm,earth('#6d7a5a','#9aa078','#5a6a44',.4,.03))
+    barca(.1,1.0,7,.62,night,-.02,False); zc=-.02+.62*1.09
+    who('jopen',1.55,.72,-14,zc+.02,0,1.06,**JES); mark('p0',(1.55,.7,zc+1.75)); mark('jesus',(1.55,.7,2.4))
+    for n,x,y,rz,k,q in [('kneelpray',.55,.55,58,8,dict(tunic='#e8e0cc',aba='#3a5a8a',haircol='#6a6055')),('raise',-.35,1.15,40,4,{}),('sitblind',-.75,.42,50,2,{}),('manC',-1.35,.95,50,7,{}),('manB',-2.15,.85,56,5,{}),('bowup',2.35,1.15,-40,9,{})]: who(n,x,y,rz,zc,k,**q)
+    if night: light('POINT',(.2,-.2,zc+1.1),e=70,col=(1,.68,.34),size=.12)
+    light('AREA',(0,-7,3.8),(.2,.6,1.4),230 if not night else 150,(1,.92,.80) if not night else (.76,.86,1),3.4); light('AREA',(3.6,4.6,5.2),(1.5,.7,1.7),320 if not night else 170,(1,.88,.62) if not night else (.75,.86,1),1.2)
+    cam((.05,-8.0,1.95),(.05,0,1.52),41,8.4,6.3)

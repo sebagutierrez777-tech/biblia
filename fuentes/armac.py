@@ -21,7 +21,7 @@ for b,c,k,a in L:
     NUM.setdefault(k,2000+len(NUM)); d=D(); tp,alt,o=META[k]; d.META={k:(tp,alt,{**o,'halo':[tuple(q) for q in o['halo']],**({'rayos':[tuple(q) for q in o['rayos']]} if 'rayos' in o else {})})}; d.PAS={}; d.DLG={}
     S3,_=arma(d,NUM[k]); ES[k]=S3[k]
     if b not in EST: EST[b]=json.load(open(f'{S}estudio/{b}.json',encoding='utf-8'))
-    P=[p for p in EST[b]['per'] if p['d'][0]<=c<=p['d'][2]]; assert P,(b,c); D_=[]
+    P=[p for p in EST[b]['per'] if p['d'][0]<=c<=p['d'][2]]; assert P,(b,c); D_=[]; PC=[p for p in P if p['d'][0]<c==p['d'][2]][:1] or [p for p in P if p['d'][0]==c<p['d'][2]][-1:] or P[-1:]  # el pasaje que cruza de capítulo
     for q in a[6].split(';'):
         w,r=q.strip().rsplit(' ',1); m=re.match(r'(\d+):(\d+)(#(\d+))?(@(\d*))?$',r); assert m,r; nt=int(m[4] or m[6] or 1); en=int(bool(m[5])); t=mapa.g(b,int(m[1]),int(m[2])); assert t,(b,r); tx=dltxt(t,nt,en); sd,css,_p=globo(k,tx,[q[0] for q in META[k][2]['halo']]); co=0
         if _p>20 and len(tx)>66:
@@ -29,7 +29,9 @@ for b,c,k,a in L:
             if r2[2]<_p-5: sd,css,_p=r2; co=1
         CT.append((k,_p)); D_.append([w,m[1]+':'+m[2],sd,css]+([nt,en,1] if co else [nt,en] if en else [nt] if nt>1 else []))
     if k=='1samu17c': D_=[[q[0],q[1],q[2],'left:1%;top:1%;max-width:31%',1,0,1] for q in D_]
-    P[-1]['l'].setdefault('c',{})[str(c)]=dict(i=k,t=a[5],dl=D_)
+    FJ={'genes2c':'left:43%;top:2%;max-width:52%','1pedr2c':'left:1%;top:2%;max-width:36%'}
+    if k in FJ: D_=[[q[0],q[1],'l',FJ[k]]+list(q[4:]) for q in D_]
+    PC[-1]['l'].setdefault('c',{})[str(c)]=dict(i=k,t=a[5],dl=D_)
     for m in 'dn':
         for e in ('mp4','webp'):
             if e=='webp': grade.grade(f'out/{k}_{m}.png',f'web/img/esc/{k}-{m}.webp',m=='n',None)
