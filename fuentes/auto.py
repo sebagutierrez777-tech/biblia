@@ -5,6 +5,10 @@ import re,math,json,sys,mapa
 NAR=r'(?:le|les|lo|dijo|respondió|contestó|preguntó|exclamó|insistió|añadió|replicó|siguió|agregó)'
 C2=lambda k,p,s=1.4:''.join(smoke(p,c[0],max(c[1],10),5,s) for c in J(k,'d')['columna'] if 0<c[0]<600)
 br=lambda s:motes(20,60,560,20,130,s,'#ffae5a',(.5,1.0),(-30,40),(-60,-24),(3,6))
+def corta(t):
+    t=re.sub(r'[,;:…\s]+$','',t); m=re.search(r'[,;:](?=[^,;:]*$)',t); q=t[m.start()+1:] if m else ''
+    if m and m.start()>=34 and (len(q)<=24 or re.search(r'(^|\s)(no|ni|nunca|nadie|ningún|ninguno|sin)(\s|$)',q,re.I)): t=t[:m.start()]
+    return t+'…'
 def dltxt(t,nth=1,ent=0):
     t=re.sub(r'\s+',' ',re.sub(r'^\(\d+(?:-\d+)?\)\s*','',t or '')).strip()
     if not ent:
@@ -14,7 +18,7 @@ def dltxt(t,nth=1,ent=0):
     elif nth>1: ps=re.split(r'(?<=[.?!])\s+',t); t=' '.join(ps[nth-1:]) if len(ps)>=nth else t
     t=re.sub(r'["”»“«\']','',t); t=re.sub(r'[,;:]+$','',t).strip(); f=next((m.start() for m in re.finditer(r'[.?!](?=\s|$)',t) if m.start()>=10),-1)
     if 0<f<=92: return t[:f+1]
-    if len(t)>78: c=t.rfind(' ',0,75); return t[:c if c>30 else 74]+'…'
+    if len(t)>78: c=t.rfind(' ',0,75); return corta(t[:c if c>30 else 74])
     return t
 def globo(k,txt,quien=None):
     """busca dónde poner el globo sin tapar caras"""

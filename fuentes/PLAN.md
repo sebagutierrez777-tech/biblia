@@ -23,3 +23,10 @@ v432: sonidos (son.js + sonmap.py; correr sonmap.py tras cada integración) y ar
 v433: gmCedro 3D (cedro.js), escenas partidas en site/esc/*.html (fuente b3/escenas.js, partir.py). P.l.c={cap:{i,t,dl}} = escena propia por capítulo (escCap). juego.py prueba juegos. FALTAN juegos: rebano,pesca,jonas,torre,muros,arpa + cartas.
 v434: 7 juegos de acción en 3D (juegos3d.py/jb.py ya aplicados; arte sprites.py, sprites2.py). FALTA: cartas/memorias/preguntas; tandas por capítulo con motor de guion corto.
 - MEMORIA: Sebastián pidió NO cambiar el diseño de las cartas (era espectacular); solo se admiten efectos nuevos.
+
+## v437 (24 dic): 656 escenas por capítulo integradas (guion.py nuevo reparto de figuras, sets sinai/cerro/marsolo/gloria, cofre, gigante, poses womda/womabraza/womalza); sw RENUEVA lista de escenas rehechas; dlCorta. PENDIENTE: servidor privado sin su correo; borrar ramas salida-*
+
+## v438 (24 dic): letras propias en /letra (sin Google Fonts; la caché mezclaba Literata con Figtree), pizza/autos/carretera 3D (autos.py), jx2.py, duelo probado con duelo.py (Firestore simulado, 9 modos). Curiosidades: recomendé sacarla, ESPERAR su OK.
+v439 (24 dic): CURIOSIDADES sacada del menú (OK del usuario): 17 datos como «¿Sabías que…?» al terminar juegos (función sabias, curiosidades.json), arqueología en Hallazgos (54). 
+ARRANQUE: la pantalla azul con cuadrado la dibuja Chrome con el icono MASKABLE (no el "any"; por eso v432 no sirvió). Ahora icon-carga-1024 (azul #1f2a7a, icono/splash.py) + icon-lanz-250 (blanco, lanzador). Tamaños: carga ideal 128dp, lanzador ideal 83dp. Se actualiza solo con app cerrada + cargando + wifi, o reinstalando. NO probado en teléfono real.
+v440: él pidió MANTENER el fondo blanco del logo en la carga → tarjeta blanca redondeada sobre azul (icono/splash2.py, icon-carga-b-1024.png). No volver a la versión sin fondo.

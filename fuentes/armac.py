@@ -1,7 +1,7 @@
 # armac.py gu_01salmos.txt … : integra escenas por capítulo (P.l.c) → escenas.js + estudio/*.json + img/esc
 import sys,json,re,shutil,os
 from auto import *
-from auto import dltxt,globo
+from auto import dltxt,globo,corta
 import grade,mapa
 T='/home/claude/b3/tz.json'
 def leer(fs):
@@ -25,9 +25,10 @@ for b,c,k,a in L:
     for q in a[6].split(';'):
         w,r=q.strip().rsplit(' ',1); m=re.match(r'(\d+):(\d+)(#(\d+))?(@(\d*))?$',r); assert m,r; nt=int(m[4] or m[6] or 1); en=int(bool(m[5])); t=mapa.g(b,int(m[1]),int(m[2])); assert t,(b,r); tx=dltxt(t,nt,en); sd,css,_p=globo(k,tx,[q[0] for q in META[k][2]['halo']]); co=0
         if _p>20 and len(tx)>66:
-            t2=tx[:tx.rfind(' ',0,62)].rstrip(',;:')+'…'; r2=globo(k,t2,[q[0] for q in META[k][2]['halo']])
+            t2=corta(tx[:tx.rfind(' ',0,62)]); r2=globo(k,t2,[q[0] for q in META[k][2]['halo']])
             if r2[2]<_p-5: sd,css,_p=r2; co=1
         CT.append((k,_p)); D_.append([w,m[1]+':'+m[2],sd,css]+([nt,en,1] if co else [nt,en] if en else [nt] if nt>1 else []))
+    if k=='1samu17c': D_=[[q[0],q[1],q[2],'left:1%;top:1%;max-width:31%',1,0,1] for q in D_]
     P[-1]['l'].setdefault('c',{})[str(c)]=dict(i=k,t=a[5],dl=D_)
     for m in 'dn':
         for e in ('mp4','webp'):
