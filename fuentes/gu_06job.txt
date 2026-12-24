@@ -6,7 +6,7 @@ job 7 | casa solo | job:sienta! | lampara@1.4,1.8 rayo@0,1.8 | Job no puede dorm
 job 8 | rio | hombre:explica! job:sienta@-1.3,1.5 viejo:mira | rocas@2.4,1.7 | Bildad enseña con el junco que se seca sin agua | ¿Crece el junco sin lodo? | Bildad 8:11;Bildad 8:20
 job 9 | estrellas | job:alza! viejo:mira hombre:suelo | rocas@2.4,1.9 | Job contempla las estrellas que Dios hizo | Él hizo la Osa y el Orión | Job 9:9;Job 9:33
 job 10 | casa solo | job:suplica! | barro@1.2,1.0 rayo@0,1.8 | Job recuerda que las manos de Dios lo formaron como a barro | Tus manos me hicieron | Job 10:8;Job 10:12
-job 11 | monte | hombre:habla! job:llora@-1.2,1.6 viejo:mira | sol@5,0 | Zofar habla de la profundidad de Dios, más alta que los cielos | ¿Descubrirás los secretos de Dios? | Zofar 11:7;Zofar 11:18
+job 11 | cerro | hombre:habla! job:llora@-1.2,1.6 viejo:mira | sol@5,0 | Zofar habla de la profundidad de Dios, más alta que los cielos | ¿Descubrirás los secretos de Dios? | Zofar 11:7;Zofar 11:18
 job 12 | campo | job:explica! viejo:mira hombre:mira | asno@-3.0,2.7 buey@3.2,2.9 palomas@1.0,2.8 | Job dice que hasta las bestias enseñan que Dios hizo todo | Pregunta ahora a las bestias | Job 12:7;Job 12:10
 job 13 | puerta | job:habla! viejo:mira hombre:mira hombre:sienta | rollo@1.1,1.0 | Job quiere defender su causa delante de Dios | Aunque él me matare, en él esperaré | Job 13:15;Job 13:5
 job 14 | flores | job:sienta! viejo:mira niño:x | flores@1.2,1.2 seco@-3.4,4.4 | El hombre brota como una flor, pero el árbol cortado vuelve a retoñar | Como una flor que es cortada | Job 14:1;Job 14:7

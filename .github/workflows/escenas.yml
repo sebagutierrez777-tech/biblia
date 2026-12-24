@@ -25,6 +25,7 @@ jobs:
           sudo mkdir -p /home/claude/b3 && sudo chown -R $USER /home/claude
           cat parte.* | tar -xJ -C /home/claude/b3
           cp fuentes/* /home/claude/b3/
+          cp libnueva/*.blend /home/claude/b3/lib/
           mkdir -p /home/claude/b3/web/img/esc /home/claude/b3/pas /home/claude/b3/out
       - name: Animar
         run: |

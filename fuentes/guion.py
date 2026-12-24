@@ -45,6 +45,15 @@ def SET(n,night,sd):
     if n=='roca': z=desi(night,sd%90+1,el,cl,di,44); rk=rock('#7a6250','#b89a7c',1.1,.3); [boulder((x,y,z(x,y)+h*.35),(w,w*.7,h),rk,int(abs(x)*3)+3,int(x*5),6,.6) for x,y,w,h in ((-4.4,4.6,2.0,2.2),(4.9,5.2,2.4,2.8),(.6,7.6,2.8,2.0))]; return z,'ext'
     if n=='peña': z=ext(night,f,el,cl,di,.5,44); rk=rock('#7a6a58','#b8a48a',1.1,.3); [boulder((x,y,z(x,y)+h*.4),(w,w*.75,h),rk,int(abs(x)*3)+3,int(x*5),6,.6) for x,y,w,h in ((-4.6,4.9,2.2,2.6),(5.2,5.0,2.0,2.0),(-.6,8.6,3.2,3.4))]; return z,'ext'
     if n=='monte': reset(); cielo_noche(night,(28,28),12,-150,f); HAZE[0]=HZ(night,'#f0c8a0',a=240,s=.8); fz=lambda X,Y:4.4*np.exp(-(((X-1.5)/9)**2+((Y-27)/10)**2))+(fbm(X*.25+4,Y*.25,3,6)-.5)*.5; grid(-60,60,-9,90,560,500,fz,earth('#7a684c','#a89068','#66703c',.5,.85)); z=seat(fz); wl=ashlar('#e6d0a4',1.2,.6,.03,.5,var=.1); box((1.5,26,z(1.5,26)+1.5),(3.0,2.4,3.4),wl,.04); box((1.5,24.75,z(1.5,24.8)+1.4),(.8,.06,1.9),simple('#e0b040',.3,.9,'#ffc860',.3),.01); [box((1.5+4.6*math.cos(a),25+3.2*math.sin(a),z(1.5+4.6*math.cos(a),25+3.2*math.sin(a))+.6),(1.6,.5,1.6),wl,.03,rz=a+1.57) for a in np.linspace(3.3,6.1,9)]; return z,'ext'
+    if n in ('sinai','cerro'):
+        reset(); alto=n=='sinai'; (skynight(moon=(28,28),mst=.8,low='#2a4877',high='#060b1f',stars=2) if night else cielo(night,(12,20,28)[sd%3],-140,cl,f,('#e8c49c','#d8ccb0','#e6d0a8')[sd%3],a=230)); HAZE[0]=HZ(night,'#e8cda8',a=230,s=.7); cx=(-3,2,6)[sd%3]; H=17 if alto else 7.5; W_=13 if alto else 15
+        def fz(X,Y):
+            d=np.sqrt(((X-cx)/W_)**2+((Y-38)/14)**2); n1=fbm(X*.13+f,Y*.13,5,sd%9+1); rg=1-np.abs(2*fbm(X*.10+f+7,Y*.10,5,sd%7+2)-1); k=np.clip((Y-7)/14,0,1)
+            return H*np.clip(1-d,0,1)**1.15*(.55+.75*rg)*k+(H*.32)*np.clip(1-np.sqrt(((X+cx*2+13)/12)**2+((Y-44)/12)**2),0,1)*rg*k*1.6+(H*.3)*np.clip(1-np.sqrt(((X-cx-19)/12)**2+((Y-46)/12)**2),0,1)*rg*k*1.6+(n1-.5)*(.45+.9*k)
+        cc=('#7a5a42','#b48c66','#8a6a4a') if alto else ('#6f6a44','#a89a68','#5f7238'); grid(-60,60,-9,90,620,640,fz,earth(*cc,.35 if not alto else .1,.9)); z=seat(fz); rk=rock('#6f5a46','#b0906c',1.2,.3)
+        for i in range(9): x=float(r.uniform(-9,9)); y=float(r.uniform(4,11)); q=float(r.uniform(.25,.9)); boulder((x,y,z(x,y)+q*.25),(q,q*.8,q*.7),rk,i,i,5,.5)
+        return z,'ext'
+    if n=='marsolo': return cost(night,1.5+sd%9,el,()),'mar'
     if n=='cueva': return cueva_(night,sd),'ext'
     if n=='calle': cal(night,f,'pl'[sd%2],'lp'[sd%2],di); return None,'ext'
     if n=='puerta': z,_=puerta_(night,3.1+sd%7,di); return z,'ext'
@@ -129,7 +138,7 @@ def pozo_(x,y,zz):
 def figura(tok,i,sd,z,night,slot,main):
     pos=None; t=tok.rstrip('!')
     if '@' in t: t,p=t.split('@'); pos=[float(q) for q in p.split(',')]
-    rol,_,po=t.partition(':'); po=po or ('mira' if ROL[rol][0]!='N' else 'x'); R0=ROL[rol]; r=np.random.RandomState(sd+i*17)
+    rol,_,po=t.partition(':'); po='alza' if po=='baila' and ROL[rol][0]!='W' else po; po=po or ('mira' if ROL[rol][0]!='N' else 'x'); R0=ROL[rol]; r=np.random.RandomState(sd+i*17)
     x,y=(pos[0],pos[1]) if pos else slot; rz=pos[2] if pos and len(pos)>2 else (max(-60,min(60,-x*30+r.uniform(-6,6))) if not main else max(-14,min(14,-x*12)))
     if len(pos or ())<3 and po in ('postra','ora') and not main and r.rand()<.0: rz+=180
     k=int(r.randint(0,12)); s=1.06 if main else 1.0; zz=z(x,y)
@@ -159,40 +168,63 @@ def figura(tok,i,sd,z,night,slot,main):
 Z0=lambda x,y:0
 SL=[(-.15,1.8),(-1.15,1.55),(1.05,1.6),(-2.0,1.75),(1.9,1.75),(-.6,.95),(.75,.9),(-2.85,1.4),(2.75,1.4),(-1.6,.75),(1.7,.7),(-3.6,1.65),(3.5,1.65)]
 RELL=('mujer:mira','hombre:mira','anciana:mira','joven:suelo','mujer:ora','viejo:mira','niño:x','hombre:suplica','niña:x','mujer:mira','siervo:mira','viuda:mira')
+ANCHO={'alza':.95,'abre':.98,'habla':.86,'bendice':.86,'suplica':.8,'baila':.9,'corre':.85,'trompa':.85,'postra':.95,'suelo':.95,'explica':.86,'lanza':1.0,'escudo':1.1,'baston':.85,'carga':.85}
+LEJOS=('campo','flores','desierto','ruinas','peña','monte','tiendas','campamento','pasto','egipto','cerro','sinai')
 def monta(E,night):
-    sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or [0]; r=np.random.RandomState(sd); us=0; ocup=[]; esp=-1 if sd%2 else 1
+    sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or [0]; r=np.random.RandomState(sd); esp=-1 if sd%2 else 1; DD=6.6; O=[]
+    BJ=('suelo','ora','suplica','postra','x','sienta','toca','escribe'); px=lambda x,y:x/(y+DD)*8.0
+    def pose_(q): t=q.rstrip('!').split('@')[0].partition(':'); return t[2] or ('x' if t[0][:2]=='ni' else 'mira')
+    def pon(x,y,po): O.append((px(x,y),y,po in BJ,ANCHO.get(po,.74),0))
     for i,q in enumerate(F):
-        if '@' in q: ocup.append([float(v) for v in q.rstrip('!').split('@')[1].split(',')[:2]])
+        if '@' in q: v=[float(w) for w in q.rstrip('!').split('@')[1].split(',')]; pon(v[0],v[1],pose_(q))
+        elif pose_(q)=='trono': pon(.55,2.6,'habla')
     for q in E['cos'].split():
-        if '@' in q and q.split('@')[0] not in ('rayo','sol','nube','lluvia','palomas'): ocup.append([float(v) for v in q.split('@')[1].split(',')])
-    libre=[(x*esp,y) for x,y in SL if all((x*esp-a[0])**2+(y-a[1])**2*.8>.30 for a in ocup)]
-    def slot(baja=False):
-        L=[s for s in libre if (s[1]<1.0)==baja] or libre or [(float(r.uniform(-4,4)),1.9)]; s=L[0]; (libre.remove(s) if s in libre else None); return s[0]+float(r.uniform(-.07,.07)),s[1]+float(r.uniform(-.05,.05))
+        n,_,p=q.partition('@')
+        if p and n not in ('rayo','sol','nube','lluvia','palomas','tienda','arbol','seco','palma','muro'): v=[float(w) for w in p.split(',')]; O.append((px(*v),v[1],True,.62 if n in ('oro','pan','corona','rollo','lampara','ropa','jarra','cesta','espadas','cadenas','balanza','flores') else 1.0,1))
+    def busca(po,main=False,extra=False):
+        bj=po in BJ; w=ANCHO.get(po,.74); best=None
+        ys=((1.15,) if not bj else (1.0,)) if main else ((.95,1.15,1.35) if bj else (1.5,1.8,2.15) if not extra else (1.7,2.1,2.5)+((3.3,4.2) if E['set'] in LEJOS else ()))
+        for y in ys:
+            for x_ in np.arange(-3.15,3.16,.15) if not main else np.arange(-.45,.46,.15):
+                hol=9
+                for (a,yy,b,ww,co) in O:
+                    d=abs(x_-a); ne=(w+ww)/2*(.80 if b!=bj and (yy<y if b else y<yy) else 1.0)*(.8 if y>3 else 1); hol=min(hol,d-ne)
+                c=(min(hol,0)*30)-abs(x_)*(.55 if not extra else .1)-abs(y-ys[0])*(.25 if not extra else 0)+float(r.uniform(-.25,.25))-(.25 if x_*esp<0 else 0)
+                if best is None or c>best[0]: best=(c,x_*(y+DD)/8.0,y,hol)
+        return best
+    lug={}
+    for i in m+[i for i in range(len(F)) if i not in m]:
+        q=F[i]; po=pose_(q)
+        if '@' in q or po=='trono': continue
+        b=busca(po,i in m and i==m[0]); lug[i]=(b[1]+float(r.uniform(-.04,.04)),b[2]); pon(b[1],b[2],po)
+    for i,q in enumerate(F): figura(q,i,sd,zf,night,lug.get(i,(0,1.8)),i in m)
     N=E.get('sol',0)
-    for i,q in enumerate(F):
-        po=q.rstrip('!').split('@')[0].partition(':')[2]; figura(q,i,sd,zf,night,(0,0) if '@' in q else slot(po in ('suelo','ora','suplica','postra','x') and i not in m),i in m)
-    if not N:
-        n=max(0,min(5,9-len(F)-len(E['cos'].split())//2)); a=sd%len(RELL); ni='niñ' in E['per']
-        for j in range(n):
+    if not N and E['set']!='santuario':
+        n=max(0,min(4,8-len(F)-len(E['cos'].split())//3)); a=sd%len(RELL); ni='niñ' in E['per']; h=0
+        for j in range(n+3):
+            if h>=n: break
             q=RELL[(a+j*5)%len(RELL)]
             if q[:2]=='ni':
-                if ni: q=('mujer:mira','hombre:mira','viejo:suplica')[(sd+j)%3]
+                if ni: q=('mujer:mira','hombre:mira','viejo:mira')[(sd+j)%3]
                 ni=1
-            b=q.split(':')[1] in ('suelo','ora','suplica','x'); figura(q,40+j,sd+j,zf,night,slot(b),False)
+            po=pose_(q); b=busca(po,False,True)
+            if b[3]<-.06: continue
+            pon(b[1],b[2],po); figura(q,40+j,sd+j,zf,night,(b[1],b[2]),False); h+=1
     for i,q in enumerate(E['cos'].split()):
         n,_,p=q.partition('@'); x,y=[float(v) for v in p.split(',')] if p else (esp*(-1)**i*(2.4+.8*i),2.7); cosa(n,x,y,zf(x,y),night,sd+i)
     mx=None
-    for a in m: k='p%d'%a; mx=MK[k][0] if k in MK else mx
+    for a in m[::-1]: k='p%d'%a; mx=MK[k][0] if k in MK else mx
     mx=mx or (0,1.7,1.5)
     if 'monedas' in E['cos']: pass
     llave((mx[0]-1.6,-1.5,4.7),(mx[0],mx[1]+.05,1.2),180); light('AREA',(mx[0]+1.2,mx[1]+2.6,4.2),(mx[0],mx[1],1.4),120 if not night else 70,(1,.88,.62) if not night else (.75,.86,1),.8)
     it=E['tp']=='int'
-    if night and not it and not any(q in E['cos'] for q in ('fogata','altar','horno')) and E['set'] not in ('nubes','estrellas','mar'): [torchpole(x,2.9,zf(x,2.9),2.1,150) for x in (-2.7,2.8)]
-    D=6.8-(.5 if N else 0)+.1*(sd%3); y=1.42+.04*(sd%3)
-    if it: luces_salon(night,300); frente(night,120,60); camara(.0,D-.2,y,(-.4,.0,.4)[sd%3],1.72)
-    else: frente(night,270,175,((1,.94,.84),(1,.92,.80),(1,.95,.88))[sd%3]); camara(.0,D,y+(.12 if E['set'] in('monte','nubes','estrellas') else 0),(-.4,.0,.4)[sd%3] if not N else 0,1.68+.06*(sd%3))
+    if night and not it and not any(q in E['cos'] for q in ('fogata','altar','horno')) and E['set'] not in ('nubes','estrellas','mar','marsolo'): [torchpole(x,2.9,zf(x,2.9),2.1,150) for x in (-2.7,2.8)]
+    D=6.6-(.5 if N else 0)+.1*(sd%3); y=1.30+.03*(sd%3)
+    if N and any(pose_(F[i]) in BJ for i in m): D-=1.0; y-=.22
+    if it: luces_salon(night,300); frente(night,240,95); camara(.0,D-.2,y,(-.4,.0,.4)[sd%3],1.72)
+    else: frente(night,270,175,((1,.94,.84),(1,.92,.80),(1,.95,.88))[sd%3]); camara(.0,D,y+(.12 if E['set'] in('monte','nubes','estrellas','sinai') else 0),(-.4,.0,.4)[sd%3] if not N else 0,1.68+.06*(sd%3))
 G={}
-INT=('palacio','trono','casa','carcel','santuario'); MAR=('mar','tempestad')
+INT=('palacio','trono','casa','carcel','santuario'); MAR=('mar','tempestad','marsolo')
 def lee(txt):
     for l in txt.strip().split('\n'):
         l=l.strip()

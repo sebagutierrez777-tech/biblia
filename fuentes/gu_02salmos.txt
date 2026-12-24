@@ -53,7 +53,7 @@ salmos 115 | templo | salmista:habla! levita:bendice mujer:mira joven:mira | ido
 salmos 116 | templo | salmista:alza! levita:mira mujer:ora | altar@2.0,2.7 jarra@-.9,1.0 | El que fue librado de la muerte levanta la copa de la salvación | Tomaré la copa de la salvación | El salmista 116:1;El salmista 116:13
 salmos 117 | mar | salmista:alza! hombre:alza mujer:baila niña:x | barca@4.0,5.4 | Todas las naciones alaban a Jehová | Alabad a Jehová, naciones todas | El salmista 117:1;El salmista 117:2
 salmos 118 | puerta | salmista:habla! levita:mira hombre:trabaja mujer:alza | bloques@.9,1.0 flores@-1.8,2.2 | La piedra que desecharon los edificadores | Este es el día que hizo Jehová | El salmista 118:22;El salmista 118:24
-salmos 121 | monte | salmista:alza! mujer:camina joven:camina niño:x | asno@-3.0,2.8 | El peregrino alza sus ojos a los montes | Mi socorro viene de Jehová | El salmista 121:1;El salmista 121:2
+salmos 121 | cerro | salmista:alza! mujer:camina joven:camina niño:x | asno@-3.0,2.8 | El peregrino alza sus ojos a los montes | Mi socorro viene de Jehová | El salmista 121:1;El salmista 121:2
 salmos 122 | puerta | david:abre! mujer:mira viejo:camina joven:alza | asno@3.2,2.8 | Los peregrinos llegan alegres a las puertas de Jerusalén | A la casa de Jehová iremos | David 122:1;David 122:6
 salmos 123 | casa | salmista:alza! siervo:mira mujer:mira joven:suplica | rayo@0,1.8 mesa@-1.8,2.3 | Como los siervos miran a la mano de su señor | A ti alcé mis ojos | El salmista 123:1;El salmista 123:2
 salmos 124 | rio | david:alza! mujer:ora joven:mira niño:x | palomas@1.0,2.6 red@2.4,1.4 | El ave escapa del lazo de los cazadores | Se rompió el lazo, y escapamos nosotros | David 124:7;David 124:8

@@ -42,11 +42,11 @@ for k,h in E.items():
     O='tlmafrvpg'; f=lambda s:''.join(q for q in O if q in s)[:3]
     if k in GU:
         st,co,ti2=GU[k]; d=set();n=set(); T=ti2.lower()
-        if st in ('mar',): d={'m'};n={'m'}
+        if st in ('mar','marsolo'): d={'m'};n={'m'}
         elif st=='tempestad': d={'m','l','t'};n={'m','l','t'}
         elif st=='rio': d={'a','p'};n={'a','g'}
-        elif st in ('desierto','tiendas','campamento','roca','ruinas','egipto','nubes'): d={'v'};n={'v'}|({'g'} if st!='nubes' else set())
-        elif st in ('campo','flores','pasto','trigo','viña','peña','monte','calle','puerta','atrio','azotea','ciudad','estrellas','templo'): d={'p'};n={'g'}
+        elif st in ('desierto','tiendas','campamento','roca','ruinas','egipto','nubes','sinai'): d={'v'};n={'v'}|({'g'} if st!='nubes' else set())
+        elif st in ('campo','flores','pasto','trigo','viña','peña','monte','cerro','calle','puerta','atrio','azotea','ciudad','estrellas','templo'): d={'p'};n={'g'}
         if re.search(r'fogata|horno|\baltar\b(?!frio)',co): n.add('f'); d.add('f')
         if re.search('ovejas|oveja@',co) or st=='pasto': d.add('r')
         if 'lluvia' in co: d={'l'};n={'l'}
