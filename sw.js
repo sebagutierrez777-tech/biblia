@@ -1,9 +1,9 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v449";
+var SHELL = "biblia-shell-v450";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
-var RENUEVA = /\/img\/esc\/(salmo104c|salmo110c|salmo112c|salmo114c|salmo118c|salmo124c|salmo136c|salmo137c|salmo36c|salmo66c|salmo67c)-[dn]\./;
+var RENUEVA = /\/img\/esc\/(1cron15c|1cron16c|1cron23c|1cron25c|1cron6c|2cron13c|2cron15c|2cron20c|2cron23c|2cron5c|2samu6c|ezequ7c|isaia27c|juece7c|nehem12c|nehem4c|numer10c|numer29c|oseas5c|salmo104c|salmo110c|salmo112c|salmo114c|salmo118c|salmo124c|salmo136c|salmo137c|salmo150c|salmo33c|salmo36c|salmo47c|salmo66c|salmo67c|salmo68c|salmo81c|salmo89c|salmo98c)-[dn]\./;
 // Servidor de las escenas (Cloudflare). La copia guardada conserva la dirección de siempre, así no se pierde lo ya descargado.
 var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
 function pide(req) {
