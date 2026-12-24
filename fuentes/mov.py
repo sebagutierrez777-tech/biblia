@@ -22,6 +22,7 @@ M={'guerrero':mk(0,.05,head=1.4),'david':mk(.06,.05,head=.8,lean=2),'cruz':mk(0,
 'womsit':mk(.02,.02,head=1.6),'childA':mk(.13,.13,head=1.3,lean=3),'childB':mk(0,.12,head=1.5,lean=3),'childsit':mk(.06,.06,head=1.6,lean=2),'womkneel':mk(.04,.04,head=.8),'walk':mk(0,0,head=1.4,turn=1),'jopen':mk(.08,.08,head=.7,turn=1.5),'siembra':mk(.03,.30,head=1,turn=3,lean=2,dirR=(.3,-.6,.6)),'caido':mk(.03,.16,head=1.3),'abrazo':mk(.05,.05,head=.8,lean=2),'trompa':mk(.03,.03,head=.7,spine=1.6,lean=2),'sitking':mk(.03,.05,head=1.4),'sitraise':mk(.05,.05,head=.8,upL=.6,upR=.6),'sleep':mk(0,0,head=.3,nod=1.2,spine=1.8),'jwash':mk(.09,.10,head=.6,two=.3,dirL=(.3,.8,.2),dirR=(-.3,.8,.2)),'jfold':mk(.02,.02,head=.5),'jride':mk(.02,.10,head=1.2,lean=2),'pull':mk(.10,.10,head=.7,spine=2.4,lean=2)}
 M['womkneelb']=M['womkneel']
 M['run']=mk(.12,.12,head=.6,lean=2,turn=5); M['sitharp']=mk(.07,.16,head=1.3,turn=2,lean=2); M['sitwrite']=mk(.02,.13,head=.7,two=.9,dirR=(1,.1,.2))
+M['womda']=M['jreach'];M['womabraza']=M['abrazo'];M['womalza']=M['raise']
 if __name__=='__main__':
     for n in sys.argv[1:]:
         t=time.time()

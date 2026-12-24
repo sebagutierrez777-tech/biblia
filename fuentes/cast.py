@@ -83,6 +83,10 @@ C.update({
 'pull':dict(pose=pose(arm('L',(.25,-.72,-.68),(-.02,-1,-.12)),arm('R',(.25,-.80,-.55),(-.02,-1,.06)),leg('L',(.14,-.50,-1),(.02,.10,-1)),leg('R',(.14,.30,-1),(.02,.42,-1)),bend=18,head=6,curl=(62,62)),hair='short',beard='full',belt=True,hem=.44,sleeve=(.07,.09),sl_len=.36),
 })
 C['womkneelb']=dict(C['womkneel'],hair='short')
+_w=dict(sex='female',veil={'len':.58,'w':.28},beard='none',hair='long',age='young')
+C['womda']={k:v for k,v in {**C['jreach'],**_w}.items() if k!='aba'}
+C['womabraza']={k:v for k,v in {**C['abrazo'],**_w}.items() if k!='aba'}
+C['womalza']={**C['raise'],**_w}
 if __name__=='__main__':
     import time
     for n in sys.argv[1:]:

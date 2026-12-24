@@ -26,6 +26,7 @@ jobs:
           cat parte.* | tar -xJ -C /home/claude/b3
           cp fuentes/* /home/claude/b3/
           cp libnueva/*.blend /home/claude/b3/lib/
+          cp libnueva/*.npz /home/claude/b3/mov/
           mkdir -p /home/claude/b3/web/img/esc /home/claude/b3/pas /home/claude/b3/out
       - name: Animar
         run: |

@@ -4,9 +4,9 @@ personaje: rol:pose[@x,y[,rz]][!]   ! = figura principal (luz)   utilería: cosa
 from sc84 import *
 import zlib
 ROL={'david':('V','t=blanco a=azul h=osc b=oro'),'davidv':('V','t=blanco a=azul h=cano b=oro'),'salmista':('V','t=blanco a=azul h=cano'),'asaf':('V','t=crema a=mora h=cano'),'core':('V','t=lino a=verde h=gcan'),'profeta':('V','t=tierra a=pardo h=cano'),'isaias':('V','t=blanco a=azul h=gcan'),'jeremias':('V','t=lino a=azul h=osc'),'ezequiel':('V','t=blanco a=ocre h=gcan'),'job':('V','t=gris h=gcan'),'moises':('V','t=blanco a=rojo h=cano'),'josue':('V','t=rub a=pardo h=osc'),'salomon':('V','t=blanco a=mora h=osc b=oro'),'rey':('V','t=mora a=rojo h=osc b=oro'),'reym':('V','t=negro a=vino h=osc b=oro'),'reina':('W','womA','t=mora v=blanco b=oro'),'jesus':('J',''),
-'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
+'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
 POS={'ora':'kneelpray','alza':'raise','habla':'orator','mira':'manC','llora':'publican','postra':'bow','lee':'jread','sienta':'sitspeak','toca':'sitharp','da':'jreach','bendice':'jbless','abre':'jopen','corre':'run','camina':'walk','abraza':'abrazo','baila':'dance','trabaja':'pull','siembra':'siembra','escribe':'sitwrite','suplica':'jpray','explica':'jspeak','carga':'manB','suelo':'sitblind','trompa':'trompa','piensa':'manB','trono':'sitspeak'}
-WPOS={'ora':'womkneel','suplica':'womkneel','postra':'womkneel','llora':'womkneel','alza':'raise','baila':'dance','sienta':'womsit','abraza':'abrazo','siembra':'siembra','da':'jreach'}
+WPOS={'ora':'womkneel','suplica':'womkneel','postra':'womkneel','llora':'womkneel','alza':'womalza','baila':'dance','sienta':'womsit','abraza':'womabraza','siembra':'siembra','da':'womda'}
 BAJO=('kneelpray','womkneel','bow','sitblind','childsit')
 CT=['t=crema a=verde','t=arena a=ocre','t=lino a=mora','t=blanco a=rojo','t=tierra a=azul','t=crema a=pardo','t=arena a=vino','t=lino a=agua','t=mostaza a=pardo','t=gris a=rojo']
 CW=['t=rosa v=blanco','t=ocre v=blanco','t=cel v=blanco','t=mostaza v=blanco','t=gris v=crema','t=agua v=blanco','t=mora v=crema','t=rojo v=blanco']
@@ -128,6 +128,7 @@ def cosa(n,x,y,zz,night,sd):
     elif n=='nube': mark('nube9',(x,9,4.6)); bancos(night,sd%50,5,X=(x-3,x+3),Y=(9,12),Z=(3.6,5.6))
     elif n=='lluvia': mark('lluvia9',(0,1,1))
     elif n=='pozo': pozo_(x,y,zz)
+    elif n=='cofre': wd=ashlar('#7a4e2a',2.0,.2,.01,.5); ir=simple('#4a4038',.4,.9); box((x,y,zz+.36),(.95,.58,.62),wd,.03); box((x,y,zz+.71),(1.02,.64,.09),wd,.03); [box((x+q,y-.005,zz+.40),(.06,.62,.72),ir,.01) for q in (-.34,.34)]; box((x,y-.02,zz+.762),(.26,.05,.015),simple('#120c08',.9),.002); monedas(x,y-.02,zz+.77,9,s=.12)
     elif n=='horno': fogata(x,y,zz+.05,1.6,220)
     elif n=='barro': [jar(x+.3*i,y+.12*(i%2),zz,.5,('#b8784a','#a5633a','#c08a5a')[i]) for i in range(3)]; boulder((x-.35,y,zz+.12),(.22,.18,.16),plaster('#9a5a3a'),3,0,4,.4)
     elif n=='yugo': wd=rock('#5a3d26','#8a6440',6,.2); tubo3([(x-.7,y,zz+.1),(x-.3,y,zz+.2),(x,y,zz+.12),(x+.3,y,zz+.2),(x+.7,y,zz+.1)],lambda t:.06,wd,10); [aro((x+s*.35,y,zz+.08),.16,.02,wd,'y') for s in (-1,1)]
@@ -143,14 +144,14 @@ def figura(tok,i,sd,z,night,slot,main):
     if len(pos or ())<3 and po in ('postra','ora') and not main and r.rand()<.0: rz+=180
     k=int(r.randint(0,12)); s=1.06 if main else 1.0; zz=z(x,y)
     if R0[0]=='G':
-        guerrero(x,y,zz,rz,1.03,k,'#8a8f98' if sd%2 else '#b0843a',tun=('#8a2a22','#3a4a6a','#6a4a2a')[sd%3],lanza=po=='lanza',escudo=po in('lanza','escudo'),grebas=True); return None
+        guerrero(x,y,zz,rz,1.03 if rol!='gigante' else 1.40,k,'#8a8f98' if sd%2 else '#b0843a',tun=('#8a2a22','#3a4a6a','#6a4a2a')[sd%3],lanza=po=='lanza',escudo=po in('lanza','escudo'),grebas=True); return None
     if R0[0]=='A':
         e=who(POS.get(po,'jbless'),x,y,rz,zz+.06,0,1.12,tunic='#fff6e4',aba='#f0dcae',belt='#ffd98a',haircol='#a87a40',tone='#dcae84',hd=.95); alas(e,'#fff8ec','#ffe2b0',.3,1.05,0); light('POINT',(x,y-.8,zz+2.2),None,70,(1,.90,.62),.4); mark('p%d'%i,(x,y-.05,zz+1.85)); return e
     col=R0[-1].replace('%w',CW[(sd+i*3)%8]).replace('%',CT[(sd+i*3)%10]+('' if 'h=' in R0[-1] else ' h='+('osc','cast','osc','gcan')[(sd+i)%4]))
     if R0[0]=='W': pz=WPOS.get(po,R0[1]); pre=''
     elif R0[0]=='N': pz={'sienta':'childsit'}.get(po,R0[1]); pre=''; col='t='+('crema','lino','blanco','tierra','arena')[(sd+i)%5]
     elif R0[0]=='M': pz=POS.get(po,'manB') if po!='mira' else 'manB'; pre=''
-    else: pz=POS[po]; pre={'V':'V:','S':'S:','J':'J:'}[R0[0]]
+    else: pz=POS.get(po,POS['mira']); pre={'V':'V:','S':'S:','J':'J:'}[R0[0]]
     dz=0
     if po=='trono': dz=.44; x,y,rz=(.55,2.98,-8) if not GLO[0] else (.05,2.28,0)
     elif pz in ('sitspeak','sitharp','sitwrite','womsit') and pz!='sitwrite': (boulder((x,y+.30,zz+.12),(.55,.42,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.28,.8)); dz=.05
