@@ -223,7 +223,7 @@ def monta(E,night):
     it=E['tp']=='int'
     if night and not it and not any(q in E['cos'] for q in ('fogata','altar','horno')) and E['set'] not in ('nubes','gloria','estrellas','mar','marsolo'): [torchpole(x,2.9,zf(x,2.9),2.1,150) for x in (-2.7,2.8)]
     D=6.6-(.5 if N else 0)+.1*(sd%3); y=1.30+.03*(sd%3)
-    if N and any(pose_(F[i]) in BJ for i in m): D-=1.0; y-=.22
+    if N and 'angel' not in E['per'] and any(pose_(F[i]) in BJ for i in m): D-=1.0; y-=.22
     if it: luces_salon(night,300); frente(night,240,95); camara(.0,D-.2,y,(-.4,.0,.4)[sd%3],1.72)
     else: frente(night,270,175,((1,.94,.84),(1,.92,.80),(1,.95,.88))[sd%3]); camara(.0,D,y+(.12 if E['set'] in('monte','nubes','estrellas','sinai') else 0),(-.4,.0,.4)[sd%3] if not N else 0,1.68+.06*(sd%3))
 G={}

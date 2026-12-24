@@ -1,2 +1,1 @@
-salmo36c
-exodo8c
+genes28c
