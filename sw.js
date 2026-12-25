@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v463";
+var SHELL = "biblia-shell-v464";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
