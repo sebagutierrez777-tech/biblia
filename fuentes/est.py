@@ -1,6 +1,6 @@
 import asyncio,sys
 from playwright.async_api import async_playwright
-T=[('Juan','19',35,'e1'),('Lucas','23',28,'e2'),('Lucas','23',40,'e3'),('Juan','19',5,'e4')]
+T=[('Esdras','6',2,'e1'),('Juan','19',35,'e2'),('Salmos','23',1,'e3'),('Marcos','5',30,'e4')]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
