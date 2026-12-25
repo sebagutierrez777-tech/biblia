@@ -13,3 +13,4 @@ salmo50v1c
 isaia41v1c
 zacar1v1c
 mateo4v12c
+2cron18v18c

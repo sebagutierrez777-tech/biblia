@@ -52,6 +52,7 @@ class Gestos:
             if w['Y0']<=1: A[:,:e_]=A[:,e_:e_+1]
             A=A.astype(np.float32)/255; N=len(A); al=A[...,3:]; C=np.stack([tono(a[...,:3]) for a in A]); Q=np.concatenate([C*al,al],-1); h,wd=al.shape[1:3]; gy,gx=np.mgrid[0:h,0:wd].astype(np.float32); R=[]
             for t in range(N): R+=entre(Q[t],Q[(t+1)%N],4,gx,gy)
+            h=min(h,H_-w['Y0']); wd=min(wd,W_-w['X0']); R=[q[:h,:wd] for q in R]   # un pixel de mas en el borde dejaba la escena sin movimiento
             s.L[w['i']]=dict(w,Q=[q.astype(np.float32) for q in R],h=h,w=wd)
     def listo(s,i,zi,zc,env):
         g=s.L[i]; y,x=g['Y0'],g['X0']; e=(env[y:y+g['h'],x:x+g['w']]&(zc[y:y+g['h'],x:x+g['w']]<zi-.10)).astype(np.float32); g['v']=(1-cv2.GaussianBlur(e,(0,0),.7))[...,None]
