@@ -27,6 +27,7 @@ jobs:
           cp fuentes/* /home/claude/b3/
           cp libnueva/*.blend /home/claude/b3/lib/
           cp libnueva/*.npz /home/claude/b3/mov/
+          mkdir -p /home/claude/b3/anda /home/claude/b3/mov2; cp libanda/*.blend /home/claude/b3/lib/; cp libanda/anda*.npz /home/claude/b3/anda/; cp libmov2/*.npz /home/claude/b3/mov2/
           mkdir -p /home/claude/b3/web/img/esc /home/claude/b3/pas /home/claude/b3/out
       - name: Animar
         run: |
@@ -36,9 +37,9 @@ jobs:
           git config user.name escenas; git config user.email escenas@users.noreply.github.com
           cd /home/claude/b3
           while read -r k; do [ -z "$k" ] && continue
-            python rp.py 26 $k:dn > /tmp/rp.log 2>&1 || true; grep "^PASE\|^MAL\|Error" /tmp/rp.log || tail -5 /tmp/rp.log
+            PASEA=1 python rp.py 26 $k:dn > /tmp/rp.log 2>&1 || true; grep "^PASE\|^GESTO\|^SIN\|^MAL\|Error" /tmp/rp.log || tail -5 /tmp/rp.log
             python anim.py $k:dn || true
-            for m in d n; do [ -f web/img/esc/$k-$m.mp4 ] && cp web/img/esc/$k-$m.mp4 out/${k}_$m.png out/${k}_$m.json /tmp/s/; done
+            for m in d n; do [ -f web/img/esc/$k-$m.mp4 ] && cp web/img/esc/$k-$m.mp4 out/${k}_$m.png out/${k}_$m.json /tmp/s/; [ -f web/img/esc/$k-$m.webp ] && cp web/img/esc/$k-$m.webp /tmp/s/; done
             rm -f pas/$k*
-            (cd /tmp/s && git add *.mp4 *.png *.json && git commit -qm "$k" && git push -qf origin HEAD:salida-r${{ github.run_number }}-${{ matrix.n }}) || true
+            (cd /tmp/s && git add -A && git commit -qm "$k" && git push -qf origin HEAD:salida-r${{ github.run_number }}-${{ matrix.n }}) || true
           done < $L

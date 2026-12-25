@@ -77,20 +77,33 @@ def anima(k,m,tgt=None,out=None,frames=F,amp=1.0,base_fn=None,reps=1,post=None,c
         im=np.full(qq.shape,-1,np.int32); im[qq]=np.arange(len(ys)); im=im[I[0],I[1]]
         fall=np.clip(1-(near-26)/8,0,1).astype(np.float32)
         acts.append((zi,dict(b=(y0,y1,x0,x1),D=D2,im=im,col=col,alp=alp,blk=blk,fall=fall,inn=np.clip((edt(al)-4)/3,0,1).astype(np.float32)),q,i))
-    acts.sort(key=lambda a:-a[0])
+    acts.sort(key=lambda a:-a[0]); PS=None; GS=None
+    if os.path.exists(f'{B}pas/{k}_{m}_ges.npz'):
+        import gestos; GS=gestos.Gestos(k,m,zc,env,act,lambda q:grade.tono(q,g))
+        for z_,a_,q_,i_ in acts:
+            if i_ in GS.L: GS.listo(i_,z_,zc,env)
+    if os.path.exists(f'{B}pas/{k}_{m}_pas.npz'):
+        import pasea; PS=pasea.Paseo(k,m,d,zc,act,lambda q:grade.tono(q,g)); nr=int(round(PS.T/4.8)); frames,reps=96*nr,nr; 
+        for z_,a_,q_,i_ in acts:
+            if a_ is not None: a_['D']=np.tile(a_['D'],(nr,1,1))
     out=out or f'{B}web/img/esc/{k}-{m}.mp4'; pr=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf',str(crf),'-pix_fmt','yuv420p','-movflags','+faststart','-an',out],stdin=subprocess.PIPE)
     mx=0
     for t in range(frames):
         c=entorno((t*reps/frames)%1.)
         if base_fn: c=base_fn(t,c,g)
+        zp=1e9
         for z,a,q,i in acts:
+            if PS: c=PS.pinta(c,t/FPS,z,zp); zp=z
+            if GS and i in GS.L: c=GS.pinta(c,i,t); continue
             if a is None: qf=cv2.GaussianBlur(q.astype(np.float32),(0,0),.8)[...,None]; c=c*(1-qf)+S*qf; continue
             y0,y1,x0,x1=a['b']; dd=a['D'][t][a['im']]*a['fall'][...,None]; dd=cv2.GaussianBlur(dd,(0,0),1.6); mx=max(mx,abs(dd).max()); h,w=dd.shape[:2]; X,Y=xx[:h,:w],yy[:h,:w]; sx,sy=X.copy(),Y.copy()
             for _ in range(4): e=cv2.remap(dd,sx,sy,1,borderMode=cv2.BORDER_REPLICATE); sx=X-e[...,0]; sy=Y-e[...,1]
             e=cv2.remap(dd,sx,sy,1,borderMode=cv2.BORDER_REPLICATE); rr=np.hypot(sx+e[...,0]-X,sy+e[...,1]-Y); ok=np.clip(2.2-rr,0,1); inn=cv2.remap(a['inn'],sx,sy,1,borderValue=0); ok=np.maximum(ok,inn)
             L=cv2.remap(a['col'],sx,sy,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); al=cv2.remap(a['alp'],sx,sy,1,borderValue=0)*a['blk']*cv2.GaussianBlur(ok.astype(np.float32),(0,0),.7); al=al[...,None]; c[y0:y1,x0:x1]=c[y0:y1,x0:x1]*(1-al)+L*al
+        if PS: c=PS.pinta(c,t/FPS,0,zp)
         if post: c=post(t,c)
         c8=(np.clip(c,0,1)*255+.5).astype(np.uint8); pr.stdin.write(c8.tobytes())
+        if (PS or GS) and t==0: cv2.imwrite(f'{B}web/img/esc/{k}-{m}.webp',c8,[cv2.IMWRITE_WEBP_QUALITY,82])
         if t in (0,frames//4,frames//2): cv2.imwrite(f'/tmp/an_{t*4//frames}.png',c8)
     pr.stdin.close(); pr.wait(); return round(float(mx),1),os.path.getsize(out)//1024
 if __name__=='__main__':

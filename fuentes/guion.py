@@ -100,9 +100,9 @@ def cosa(n,x,y,zz,night,sd):
         _11.casco_arca(Matrix.Translation((x,y+7,zz+.1))@Matrix.Rotation(math.radians(-8),4,'Z'),14.5,4.0,4.5)
     elif n=='troncos':
         wd=rock('#5a3d26','#8a6440',6,.2); [tubo3([(x-1.0+.06*i,y+dy,zz+dz),(x+1.0+.05*i,y+dy+.06,zz+dz+.01)],lambda t:.13,wd,12) for i,(dy,dz) in enumerate(((0,.13),(.27,.13),(.54,.13),(.13,.36),(.41,.36),(.27,.59)))]
-    elif n=='cuervos':
+    elif n in ('cuervos','codornices'):
         import sc8 as _8
-        q=_8.simple; _8.simple=lambda c,*a_,**k_:q('#15151b',.5)
+        q=_8.simple; _8.simple=lambda c,*a_,**k_:q('#15151b' if n=='cuervos' else ('#8a6a42','#a88858')[int(abs(x)*10)%2],.6)
         try: [_8.paloma((x+.75*i,y+.3*i,zz+1.2+.28*i),.42,(-1)**i*50,0) for i in range(3)]
         finally: _8.simple=q
     elif n=='cruzhombro':   # Simón lleva la cruz: el madero apoyado en el hombro y arrastrando atrás
@@ -305,3 +305,32 @@ def marco4c(night=False):
     if night: light('POINT',(.2,-.2,zc+1.1),e=70,col=(1,.68,.34),size=.12)
     light('AREA',(0,-7,3.8),(.2,.6,1.4),230 if not night else 150,(1,.92,.80) if not night else (.76,.86,1),3.4); light('AREA',(3.6,4.6,5.2),(1.5,.7,1.7),320 if not night else 170,(1,.88,.62) if not night else (.75,.86,1),1.2)
     cam((.05,-8.0,1.95),(.05,0,1.52),41,8.4,6.3)
+
+def genes3v1c(night=False):
+    monta(G['genes3v1c'],night)
+    from sc17 import serpiente
+    x0,y0=-1.42,1.75; M_=simple('#4f6a2a',.26,.35); r_=rock('#8a7c68','#bdae92',1.6,.3); boulder((x0,y0,.28),(.46,.40,.34),r_,6,1,5,.3); boulder((x0+.05,y0+.02,.62),(.36,.32,.22),r_,9,1,5,.3)
+    P=[]; N=70
+    for i in range(N): t=i/(N-1); a=t*6.283*2.6; R=.30-.16*t; P.append((x0+R*math.cos(a),y0+R*.85*math.sin(a),.84+.14*t))
+    bx,by,bz=P[-1]
+    for k in range(1,22): t=k/21; P.append((bx+(.40*t**1.4),by-.10*math.sin(t*3.1)-.10*t,bz+.62*math.sin(min(1,t*1.12)*1.45)+.03*math.sin(t*6)))
+    serpiente(P,M_,.052)
+    e_=simple('#120c06',.2); hx,hy,hz=P[-1]; [boulder((hx+.05,hy+s*.045-.02,hz+.035),(.012,.012,.012),e_,1,0,3,0) for s in (-1,1)]
+def genes7v17c(night=False):
+    import sc11 as _11
+    reset(); HAZE[0]=('#7f8b94' if not night else '#141f38',230,.8,.62 if not night else .5)
+    if night: skynight(moon=(24,-140),mst=.9,low='#1f3456',high='#050912',stars=.25,cloud=.8)
+    else: skyday(elev=20,rot=-150,cloud=.92,cs=.9,sun=2.6,scol=(.92,.94,1),grad=[(0,'#c4c8c6'),(.12,'#8f9aa2'),(.34,'#55616e'),(1,'#2c3642')],ccol='#9aa2a8',cdark='#38424e',seed=5.2,cloudst=.95)
+    mark('luna',(180,1000,150)); mark('lluvia9',(0,4,4)); oleaje(night,1.0,'#1f4c58',5,80,-.3,.10,True)
+    _11.casco_arca(Matrix.Translation((.6,24,-1.5))@Matrix.Rotation(math.radians(-13),4,'Z')@Matrix.Rotation(math.radians(2.5),4,'X')@Matrix.Rotation(math.radians(-1.8),4,'Y'),14.5,4.0,4.5)
+    mark('p0',(.4,22,4.2)); wl=simple('#ffcf80',.3,0,'#ffb050',5 if night else 1.6)
+    light('AREA',(0,-7,4.6),(.4,20,2.6),1400 if not night else 700,(.96,.95,.96) if not night else (.76,.86,1),4); light('AREA',(-16,30,16),(.6,24,3),5200 if not night else 2600,(1,.94,.82) if not night else (.75,.86,1),6)
+    cam((0,-6.5,2.5),(.3,24,2.7),33,30,9)
+def danie3v1c(night=False):
+    monta(G['danie3v1c'],night)
+    import col
+    m0=set(bpy.data.materials); eo,ob,ce,H_=col.estatua(3.7,(4.4,40,.1),-6)
+    for o in ob: bpy.data.objects.remove(o)
+    eo.hide_render=False; eo.hide_viewport=False; oro=simple('#e0a52e',.28,1.0); haze(oro)
+    for i in range(len(eo.data.materials)): eo.data.materials[i]=oro
+    box((4.4,40,-.35),(4.4,4,1.0),ashlar('#c9b08a',1.2,.5,.02,.4),.05); light('AREA',(-8,20,16),(4.4,40,4),4200 if not night else 3000,(1,.86,.55),6)

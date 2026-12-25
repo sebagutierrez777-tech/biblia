@@ -76,6 +76,36 @@ for k,h in E.items():
     if k=='lucas23c': d|={'s'};n|={'s'}
     if k=='lucas23v26c': d={'y','s','v'};n={'y','s','v'}
     M[k]=[f(d),f(n)]; LOG[k]=ti
+# ---- revisión a mano (escena por escena) y reglas finas para las del guion
+MANO={}
+for l in open('sonmano.txt',encoding='utf-8'):
+    if ':' in l and l[0]!='#':
+        c,_,ks=l.partition(':')
+        for k in ks.split(): MANO[k]=c.strip()
+O='tlmycsbokafjewxrnuvpgh'; ord3=lambda s:''.join(q for q in O if q in s)[:3]
+for k in list(M):
+    d,n=M[k]; T=LOG[k].lower()
+    if k in MANO:
+        d=MANO[k]; n=d.replace('p','g')
+        if 'f' in M[k][1] and 'f' not in n and len(n)<3: n+='f'
+    elif k in GU:
+        st,co,ti2,solo=GU[k]; D=set(d);X=set(n)
+        def pon(z,quita=''):
+            for s in (D,X): s.update(z); s.difference_update(quita)
+        if st in ('nubes','gloria') : pon('w','vpg')
+        elif re.search(r'gloria de jehová|serafin|querubin|delante del trono|ante el trono|gran trono',T): pon('w')
+        elif re.search(r'\b(un|el|los|dos) ángel(es)?\b',T) and solo: pon('w')
+        if re.search(r'constru|reedific|edifica(n|ba)?\b (ciudad|torre|el muro|altar)|labran?\b(?!.*tierra)|herrer|carpinter|cantero|ladrill|artífices (termin|labr)|bezaleel|levanta(n)? el muro|\brepara',T) and not re.search('desech|sobre el único|solo reedific',T): pon('x')
+        if re.search(r'león|leones',T) and re.search(r'ruge|sansón|foso|mata al león|oso',T): pon('e')
+        if re.search(r'caballo|carros?\b|cabalga|jinete',T) and not re.search('confían en|confian|nuevo',T): pon('j')
+        if re.search(r'camello|en asnos|caravana',T): pon('j')
+        if re.search(r'pelea(n)?\b|combate|en la batalla|hiere|derrota|persigue|vence a|matan? a',T) and not re.search('antes de|para pelear|ofrece|cuidan|despide|hambre|herodes|contra eva',T): pon('b')
+        if co and 'lluvia' in co and not re.search(r'lluvia|llueve|truen|tormenta|diluvio|granizo',T): pon('a','lt')
+        if re.search(r'pozo|fuente|manantial|brota agua|lava los pies|agua de la peña|sale agua|cántaro',T): pon('a')
+        if re.search(r'tormenta|truen|relámpag',T): pon('lt','pg')
+        d,n=''.join(D),''.join(X)
+    M[k]=[ord3(d),ord3(n)]
+print('a mano',len(MANO),'sin existir',[k for k in MANO if k not in M])
 import collections
 print(len(M),collections.Counter(tuple(v) for v in M.values()).most_common(40)); 
 json.dump(M,open('sonmap.json','w'))
