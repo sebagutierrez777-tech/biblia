@@ -334,3 +334,47 @@ def danie3v1c(night=False):
     eo.hide_render=False; eo.hide_viewport=False; oro=simple('#e0a52e',.28,1.0); haze(oro)
     for i in range(len(eo.data.materials)): eo.data.materials[i]=oro
     box((4.4,40,-.35),(4.4,4,1.0),ashlar('#c9b08a',1.2,.5,.02,.4),.05); light('AREA',(-8,20,16),(4.4,40,4),4200 if not night else 3000,(1,.86,.55),6)
+def bestia(colores=('#a08a58','#5a4a30','#231b10'),mira=(.4,1.8),lleva=(0,7.2,-1.25),s=1.0,ojos='#ffb020'):
+    """la bestia de siete cabezas y diez cuernos (mismo armado que el dragón de Apocalipsis 12), saliendo del agua"""
+    import sc26 as _26,textwrap
+    L=open('/home/claude/b3/sc26.py',encoding='utf-8').read().split('\n'); i0=next(i for i,l in enumerate(L) if l.startswith("    m,t,n,l=nt('escamas')")); i1=next(i for i,l in enumerate(L) if i>i0 and l.startswith('    for a_ in (0,1):')); T_=[l for l in L[i0:i1] if "'cola'" not in l and "'cuerpo')" not in l]
+    cod=textwrap.dedent('\n'.join(T_)).replace('#c8281c',colores[0]).replace('#8a1410',colores[1]).replace('#2c0606',colores[2]).replace('#ffb020',ojos); a=set(bpy.data.objects); g=dict(vars(_26)); inv=(np.array([mira[0],mira[1],1.6])-np.array(lleva))/s; g.update(X=float(inv[0]),Y=float(inv[1]))
+    exec(cod+"\nboulder((3.2,3.9,.75),(1.5,1.1,1.15),m,4,0,6,.12)",g); M=Matrix.Translation(lleva)@Matrix.Scale(s,4)
+    for o in set(bpy.data.objects)-a: o.matrix_world=M@o.matrix_world
+def apoca13c(night=False):
+    monta(G['apoca13c'],night); bestia(lleva=(-.5,8.4,-1.5),s=1.12); light('AREA',(-6,2,7),(2.4,11,2.2),1500 if not night else 900,(1,.80,.62) if not night else (.7,.8,1),4)
+def apoca6v1c(night=False):
+    monta(G['apoca6v1c'],night)
+    for (x,y,c,cr,t) in ((-3.2,3.1,'#f2efe8','#d8d2c6','#fffdf4'),(-1.75,4.6,'#a8341e','#5a140c','#8a1f24'),(1.9,4.6,'#1c1a1c','#0c0a0c','#3a3436'),(3.3,3.1,'#b8b070','#8a8448','#7a7a5a')):
+        rz=52 if x<0 else -52; animal('caballo',x,y,.0,rz,1.0,c,.6 if x<0 else -.5,cr); who('jride',x-.02*(1 if x>0 else -1),y-.02,rz,.37,int(y*2),.97,tunic=t,haircol='#2a1a10',hd=.95)
+def hecho10v9c(night=False):
+    monta(G['hecho10v9c'],night); x0,y0,z0=1.55,4.1,.62; tl=fabric('#f4efe2')
+    f=lambda X,Y:z0+.62*(np.abs(X-x0)/1.55)**2.4+np.where(Y<y0,.14,.55)*(np.abs(Y-y0)/.85)**2.2+.02*np.sin(X*9+Y*5)
+    o=grid(x0-1.55,x0+1.55,y0-.85,y0+.85,90,50,f,tl); o.modifiers.new('s','SOLIDIFY').thickness=.03; cu=simple('#b89a68',.8)
+    for a in (-1,1):
+        for b in (-1,1): tubo_=__import__('sc17').tubo3; q=(x0+a*1.55,y0+b*.85,z0+(.75 if b<0 else 1.17)); tubo_([q,(x0+a*1.0,y0+b*.5,z0+3.4)],lambda t:.018,cu,8,'soga')
+    animal('buey',x0-.55,y0-.05,z0+.03,50,.42,'#8a5a3a',.1); fiera('ciervo',x0+.62,y0+.1,z0+.05,-58,.42,.2); fiera('leon',x0+.08,y0+.25,z0+.02,-40,.38,.2); rebano([(x0+.15,y0-.35,30,.45,0)],lambda X,Y:X*0+z0+.03); [paloma((x0-.9+.9*i,y0-.2,z0+1.15+.1*i),.30,(-1)**i*50,.4) for i in range(3)]
+    light('AREA',(x0-1,-1.5,4.6),(x0,y0,z0),180 if not night else 120,(1,.95,.84),1.4)
+def zacar5c(night=False):
+    monta(G['zacar5c'],night); pp=plaster('#ecdcb2'); tn=simple('#2a1c12',.8); M=Matrix.Translation((-2.5,5.6,1.95))@Matrix.Rotation(math.radians(9),4,'Y')@Matrix.Rotation(math.radians(8),4,'Z')
+    w,h=3.3,1.25; o=grid(-w/2,w/2,-h/2,h/2,120,20,lambda X,Y:.10*np.sin(X*2.1)+.0*Y,pp); R=Matrix.Rotation(math.radians(80),4,'X'); o.data.transform(M@R); o.modifiers.new('s','SOLIDIFY').thickness=.015
+    for a in (-1,1): q=lathe([(.001,-h/2-.16),(.05,-h/2-.15),(.05,-h/2),(.15,-h/2),(.15,h/2),(.05,h/2),(.05,h/2+.15),(.001,h/2+.16)],(0,0,0),pp,28); q.data.transform(M@Matrix.Translation((a*(w/2+.06),-.02,0)))
+    r=np.random.RandomState(5)
+    for c in range(5):
+        for l in range(9):
+            x=-w/2+.42+.60*c; L_=.46*r.uniform(.6,1); z=.46-.115*l; y=-.10*math.sin(0)-.022
+            yy=-(.10*math.sin((x)*2.1)); q=box((x,yy*-1*0-.03-.10*0,z),(L_,.006,.026),tn,0); q.data.transform(Matrix.Translation((0,-.10*math.sin(x*2.1)*math.sin(math.radians(80))*1.0,0))); q.data.transform(M)
+    light('AREA',(-2.4,-1.5,4.2),(-2.1,4.4,2.4),260 if not night else 190,(1,.93,.78),1.6)
+def job41c(night=False):
+    monta(G['job41c'],night)
+    from sc17 import tubo3
+    m,t,n,l=nt('leviatan'); p=P(n) if False else next(x for x in n if x.type=='BSDF_PRINCIPLED'); tc=n.new('ShaderNodeTexCoord').outputs['Object']; v=n.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=5; l.new(tc,v.inputs['Vector']); r_=ramp(n,l,v.outputs[0],[(.0,'#4f7a72'),(.45,'#24423f'),(.8,'#0a1615')]); l.new(r_.outputs[0],p.inputs['Base Color']); p.inputs['Roughness'].default_value=.28; b=bump(n,l,v.outputs[0],.9,.08); b.invert=True; l.new(b.outputs[0],p.inputs['Normal'])
+    y=13; hu=simple('#d8ccb0',.4)
+    for (cx,w,h,r) in ((-6.2,1.1,1.0,.42),(-3.4,1.4,1.7,.56),(.2,1.6,2.1,.66)):
+        a=[(cx-w*math.cos(t),y+.4*math.sin(t*.7),-1.2+(h+1.0)*math.sin(t)) for t in np.linspace(0,math.pi,17)]; tubo3(a,lambda t,r=r:r*(.75+.25*math.sin(t*3.14)),m,26,'anillo')
+        for q in range(3,14): z=a[q]; k=(q-8)*math.pi/16; c=lathe([(.10,0),(.05,.22),(.002,.42)],(0,0,0),m,7); c.data.transform(Matrix.Translation((z[0]+math.sin(k)*r*.9,z[1],z[2]+math.cos(k)*r*.9))@Matrix.Rotation(k,4,'Y'))
+    ne=[(3.6,y,-1.2),(3.3,y,.3),(3.5,y-.1,1.25),(4.1,y-.3,1.85),(4.8,y-.6,2.0)]; tubo3(ne,lambda t:.72-.26*t,m,28,'cuello'); hx,hy,hz=4.9,y-.7,2.0; M=Matrix.Translation((hx,hy,hz))@Matrix.Rotation(math.radians(-128),4,'Z')@Matrix.Rotation(math.radians(16),4,'Y')
+    for c,s_ in (((0,0,0),(.72,.50,.42)),((.75,0,-.04),(.72,.34,.22)),((.66,0,-.36),(.66,.28,.12))): q=boulder((0,0,0),s_,m,3,0,5,.08); q.data.transform(M@Matrix.Translation(c)@(Matrix.Rotation(.20,4,'Y') if c[2]<-.3 else Matrix()))
+    oj=simple('#ffd040',.2,0,'#ffb020',7); [(lambda q:q.data.transform(M@Matrix.Translation((.34,s*.36,.22))))(boulder((0,0,0),(.09,.06,.075),oj,1,0,3,.02)) for s in(-1,1)]
+    [(lambda q:q.data.transform(M@Matrix.Translation((.5+.13*j,s*.22,-.17))@Matrix.Rotation(3.14,4,'X')))(lathe([(.035,0),(.002,.16)],(0,0,0),hu,7)) for j in range(6) for s in(-1,1)]
+    light('AREA',(2,4,8),(1,y,1.2),2200 if not night else 1300,(.95,.95,1),5)

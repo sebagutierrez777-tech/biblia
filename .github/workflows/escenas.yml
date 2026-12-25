@@ -24,7 +24,7 @@ jobs:
           pip install -q "bpy==5.3.1" "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" "pillow" "scipy==1.18.1" scikit-image || pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/ "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" pillow "scipy==1.18.1" scikit-image
           sudo mkdir -p /home/claude/b3 && sudo chown -R $USER /home/claude
           cat parte.* | tar -xJ -C /home/claude/b3
-          cp fuentes/* /home/claude/b3/
+          cp -r fuentes/* /home/claude/b3/
           cp libnueva/*.blend /home/claude/b3/lib/
           cp libnueva/*.npz /home/claude/b3/mov/
           mkdir -p /home/claude/b3/anda /home/claude/b3/mov2; cp libanda/*.blend /home/claude/b3/lib/; cp libanda/anda*.npz /home/claude/b3/anda/; cp libmov2/*.npz /home/claude/b3/mov2/

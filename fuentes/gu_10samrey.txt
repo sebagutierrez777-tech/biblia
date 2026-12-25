@@ -49,7 +49,7 @@
 1reyes 18 | cerro | profeta:alza! hombre:postra rey:mira mujer:postra viejo:postra | altar@1.3,2.0 rayo@1.2,2.0 jarras@-1.3,1.1 | Cae fuego del cielo sobre el altar de Elías | ¡Jehová es el Dios! | Elías 18:37;El pueblo 18:39
 1reyes 21 | viña | profeta:habla! rey:llora@1.0,1.6 siervo:mira | gavilla@-1.2,1.0 cesta@1.9,1.1 | Elías enfrenta a Acab en la viña de Nabot | La viña de Nabot | Nabot 21:3;Elías 21:20
 1reyes 22 | puerta | profeta:habla! rey:mira@1.3,1.8 rey:mira@2.1,1.9 soldado hombre:mira | espadas@-1.3,1.0 oro@1.6,.9 | Micaías habla la verdad delante de dos reyes | Lo que Jehová me hablare, eso diré | Micaías 22:14;Micaías 22:17
-2reyes 2 | rio solo | profeta:alza! joven:mira joven:mira | rayo@0,2.0 ropa@.8,1.0 nube@0,0 carro@2.8,3.6 | Eliseo ve subir a Elías en el torbellino | Una doble porción de tu espíritu | Eliseo 2:9;Eliseo 2:12
+2reyes 2 | rio solo | profeta:trabaja! joven:mira@1.1,1.8 joven:mira@3.0,3.6 joven:mira@3.6,3.7 | ropa@-.7,1.0 rayo@-.6,1.8 | Elías golpea las aguas del Jordán con su manto y pasan en seco | No te dejaré | Eliseo 2:6;2 Reyes 2:8@
 2reyes 4 | casa | viuda:trabaja! niño:x joven:carga profeta:mira@-1.8,2.0 | jarras@1.0,1.0 jarra@.4,.8 mesa@2.0,2.2 | La viuda llena vasijas con el aceite que no se acaba | El aceite de la viuda | Eliseo 4:3;Eliseo 4:7
 2reyes 5 | rio | soldado:alza! siervo:mira niña:x hombre:mira | carro@-3.0,2.8 palma@3.6,4.0 rayo@0,1.7 | Naamán queda limpio en el Jordán | Lávate, y serás limpio | La muchacha 5:3;Naamán 5:15
 2reyes 7 | tiendas | enfermo:alza! enfermo:mira pobre:carga | mesa@1.4,1.7 pan@.8,.9 oro@-1.0,.9 tienda@-3.4,3.6 | Los leprosos hallan el campamento sirio vacío | Hoy es día de buena nueva | Eliseo 7:1;Los leprosos 7:9
