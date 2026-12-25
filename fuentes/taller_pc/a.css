@@ -1,0 +1,19 @@
+/* común a las dos vistas de PC */
+nav .nvi{width:28px;height:28px;flex:none}nav button[data-tab],nav .lat-b{display:flex;align-items:center;gap:14px}
+#vMore,#vFavs,#vSearch,#vMore[data-sec]{padding:34px max(48px,calc((100% - 1640px)/2)) 80px!important}
+#vMore>.sec,#vFavs>.sec,#vSearch>.sec{font-size:38px}
+.mas-gt{font-size:16px;margin-top:26px}.mas-grid{gap:18px;margin:12px 0 30px}
+.mas-it{display:grid!important;grid-template-columns:76px minmax(0,1fr);column-gap:20px;align-content:center;align-items:center;min-height:132px;padding:22px 24px!important;border-radius:22px!important}
+.mas-it .ic{grid-row:1/3;width:76px!important;height:76px!important;border-radius:22px!important}.mas-it .ic svg{width:40px;height:40px}.mas-it .ic img{width:54px!important;height:54px!important}
+.mas-it b{font-size:21px!important;line-height:1.2;align-self:end;margin:0!important}.mas-it small{font-size:16.5px!important;line-height:1.35;align-self:start;margin-top:4px!important}
+#vFavs .aviso b,#vFavs .alb-ct b{font-size:21px}#vFavs .aviso p,#vFavs .alb-ct em,#vFavs .aviso small,#vFavs .alb-ct small{font-size:17px}.vdd-t{font-size:27px!important;line-height:1.45}.vdd-h div,.devo-t{font-size:18px}.devo-p{font-size:19px!important}.vdd-btns button,.vdd-read{font-size:18px!important;min-height:56px!important}.mb-h{font-size:16px!important}.cont .nm{font-size:22px}.cont .cap{font-size:17px}
+#vSearch input{font-size:22px!important;min-height:64px}#vSearch button{font-size:18px}
+header .pill{font-size:19px;min-height:52px;padding:0 20px}header .icon{width:52px;height:52px}
+nav button[data-tab]{justify-content:center;min-height:84px!important;font-size:22px!important}
+.mas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#vRead{padding:34px max(48px,calc((100% - 1320px)/2)) 80px!important}
+#shEst .sheet-body{padding:30px max(40px,calc((100% - 1640px)/2)) 60px!important;font-size:1.14em}
+#shEst p{font-size:20px!important;line-height:1.6}
+#estBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:44px;align-content:start}#estBody>*{grid-column:1}#estBody>.es-s:has(>.es-img){grid-column:2;grid-row:1/span 40;position:sticky;top:0;align-self:start;border-top:0}#shEst .es-v{font-size:27px;line-height:1.5}#shEst .es-lab{font-size:15px!important}#shEst p:not(.es-lab):not(.es-v){font-size:20px;line-height:1.62}
+#vRead .verses,#vRead .verses .v{font-size:24px!important;line-height:1.6}#vRead .ch-ab,#vRead button{font-size:17px}#vSearch p,#vSearch .note{font-size:19px!important;max-width:80ch!important;line-height:1.55}#vSearch form>*,#vSearch .srch>*{min-height:64px}
+#shEst .es-ld{font-size:19px!important}#shEst .es-lt{font-size:22px!important}
