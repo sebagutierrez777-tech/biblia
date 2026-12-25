@@ -1,0 +1,76 @@
+# 42 tandas (33–74): escena propia para cada pasaje
+Kit: kit.py (escenarios ext/cal/inte/pal/desi/cost/patio_templo/campamento, P() personajes, coro() gente, utilería) · auto.py (capas+globos) · scNN.py + dNN.py (META, PAS, DLG) · tNN.py = "from auto import *; import dNN; TG={};TIT={}; S3,MAP=arma(dNN,N)" (N único: 400+16*(tanda-33)).
+Flujo: escribir sc41+n y d41+n → sed import en run.py/pases.py → bash pres.sh k:d … → ver v.png → nombres a cola.txt → esp.sh → publ.sh tNN "[...]" → pub.sh NNN.
+sc41=t33 · d41 · t56 | sc42=t34 · d42 · t57 | sc43=t35 · d43 · t58 | sc44=t36 · d44 · t59 | sc45=t37 · d45 · t60 | sc46=t38 · d46 · t61 (todas escritas y revisadas; en cola)
+Publicado: t56 (v416), t57+t58 (v417). publ.sh acepta "t59,t60". Escritas y en cola: sc48..sc53 (t63..t68, tandas 40-45). nubep.py = nubes suaves (bancos()).
+Lista de escenas compartidas: script en el historial (estudio/*.json per[].l.i menos PAS de los dNN).
+Publicado hasta t65 (v423). Escritas y en cola: hasta sc63/d63/t78 (tanda 55). Siguiente: sc64/d64/t79 N=768. Ojo con nombres repetidos: comprobar con grep antes (arresto3 ya existía → yosoyhuerto3). restantes.txt = lista de pasajes con títulos y diálogos.
+Escritas y en cola hasta sc78/d78/t93 (tanda 70). Siguiente sc79/d79/t94 N=1008. python3 quedan.py = qué falta.
+Tandas 71-76 escritas (sc79..sc84, t94..t99): YA NO QUEDAN PASAJES COMPARTIDOS. Solo falta render+integrar+publicar desde t66.
+Trabajadores nuevos: rend.sh (final+pases juntos, 18 muestras) y animq.sh (anima en paralelo). ~3 min por escena. pubt.sh 66,67 [ver] = integra y prueba tandas.
+Publicado hasta t67 (v424).
+Publicado hasta t69 (v425). GitHub Actions anima (rama taller, resultados en ramas salida-N; bash trae.sh los baja). Al terminar: borrar ramas taller y salida-*.
+Publicado hasta t73 (v426).
+Publicado hasta t77 (v427).
+Publicado hasta t81 (v428).
+Publicado hasta t85 (v429).
+Publicado hasta t93 (v430). tapa.py = quita llamas detrás de figuras.
+TERMINADO: las 42 tandas publicadas (v431, 621 pasajes con escena propia, 17 con foto). Ramas salida-* no se pueden borrar desde aquí (403): las borra Sebastián en GitHub. Rama taller = respaldo del taller 3D.
+PROPUESTAS (23 dic 20:30): 656 capítulos sin escena propia = 82 tandas nuevas (77-158). Prueba de juego 3D, sonidos y 3 inicios en propuestas/web; esperar que Sebastián elija A/B/C, juegos y sonidos antes de tocar la app. Las escenas sí están preaprobadas.
+APROBADO 23 dic 20:42: 82 tandas + juegos en 3D + sonidos. INICIO NO (no tocar). Orden: sonidos y David (v432), resto de juegos, tandas 77+.
+PEDIDO 23 dic 20:43: usar GitHub para render; arranque: se ve cuadrado y luego círculo → arreglar. PENDIENTE: mudar la app a servidor más privado/seguro sin su correo asociado.
+v432: sonidos (son.js + sonmap.py; correr sonmap.py tras cada integración) y arranque sin iniIntro.
+v433: gmCedro 3D (cedro.js), escenas partidas en site/esc/*.html (fuente b3/escenas.js, partir.py). P.l.c={cap:{i,t,dl}} = escena propia por capítulo (escCap). juego.py prueba juegos. FALTAN juegos: rebano,pesca,jonas,torre,muros,arpa + cartas.
+v434: 7 juegos de acción en 3D (juegos3d.py/jb.py ya aplicados; arte sprites.py, sprites2.py). FALTA: cartas/memorias/preguntas; tandas por capítulo con motor de guion corto.
+- MEMORIA: Sebastián pidió NO cambiar el diseño de las cartas (era espectacular); solo se admiten efectos nuevos.
+
+## v437 (24 dic): 656 escenas por capítulo integradas (guion.py nuevo reparto de figuras, sets sinai/cerro/marsolo/gloria, cofre, gigante, poses womda/womabraza/womalza); sw RENUEVA lista de escenas rehechas; dlCorta. PENDIENTE: servidor privado sin su correo; borrar ramas salida-*
+
+## v438 (24 dic): letras propias en /letra (sin Google Fonts; la caché mezclaba Literata con Figtree), pizza/autos/carretera 3D (autos.py), jx2.py, duelo probado con duelo.py (Firestore simulado, 9 modos). Curiosidades: recomendé sacarla, ESPERAR su OK.
+v439 (24 dic): CURIOSIDADES sacada del menú (OK del usuario): 17 datos como «¿Sabías que…?» al terminar juegos (función sabias, curiosidades.json), arqueología en Hallazgos (54). 
+ARRANQUE: la pantalla azul con cuadrado la dibuja Chrome con el icono MASKABLE (no el "any"; por eso v432 no sirvió). Ahora icon-carga-1024 (azul #1f2a7a, icono/splash.py) + icon-lanz-250 (blanco, lanzador). Tamaños: carga ideal 128dp, lanzador ideal 83dp. Se actualiza solo con app cerrada + cargando + wifi, o reinstalando. NO probado en teléfono real.
+v440: él pidió MANTENER el fondo blanco del logo en la carga → tarjeta blanca redondeada sobre azul (icono/splash2.py, icon-carga-b-1024.png). No volver a la versión sin fondo.
+v441 (24 dic): 34 escenas nuevas (gu_13repes.txt) para capítulos que repetían la del pasaje que cruza de capítulo. repes.py cuenta repetidas (ahora 0 en 3D). Quedan 5 FOTOS reales usadas en 19 lecturas; 5 capítulos solo con foto repetida (Mt 8, Lc 13, Jn 9, Hch 10, 1Co 1): preguntado al usuario, NO cambiar sin OK. Rol nuevo 'novia'. OJO: no correr prev.py mientras trae.sh baja (pisa out/*.png).
+v442 (24 dic): 14 escenas (gu_14fotos.txt) en los capítulos que repetían foto real; cada foto queda en un solo capítulo (barca Jn 6, Pilato Mt 27, Siloé Jn 9, Caifás Mt 26, Galión Hch 18). En l.c: f:'' apaga la foto y s={i,dl} muestra debajo la escena que ya había. Objetivo del usuario: cada capítulo, e incluso cada TEMA de versículos, con su imagen propia. Siguiente nivel = más de una escena por capítulo; el tope es el espacio (GitHub 1 GB) → servidor primero.
+v443 (24 dic): TANDA 1 de escenas por TEMA de versículos: Mateo (gu_15mateo.txt, 31). Línea "mateo 8:1-4 | …" → clave mateo8v1c → P.l.v=[[cap,desde,hasta,{i,t,dl}]] y escCap(P,c,v). Quedan pasajes largos del resto (89 menos los de Mateo). CLOUDFLARE: cuenta creada; el usuario crea repo privado biblia-escenas (yo no puedo) → add_repo push, subir img/esc, conectar Pages, apuntar jxSrc/video/esc/*.html a la dirección nueva.
+Repo privado biblia-escenas lleno (clon /home/claude/biblia-escenas, mismas rutas img/esc, _headers con CORS). Falta: usuario conecta Cloudflare Pages (sin build, salida /), luego apuntar la app.
+v445: vuelve #iniIntro (icono REDONDO + aureola dorada; le gusta, NO sacarla), icon-carga-c-1024 (círculo blanco sobre azul), premio espera al splash, tope 500 archivos de escenas en el teléfono (podaEsc en sw.js).
+TANDA 2 en curso: gu_16marluc.txt (59: Marcos y Lucas), claves /tmp/kv.
+v446: TANDA 2 publicada: 59 (16 Marcos, 43 Lucas). Correr siempre manual.py después de armac.py. SIGUE: Juan, Hechos, Génesis, Isaías, cartas (pasajes largos). Al terminar cada tanda: copiar img/esc nuevos a /home/claude/biblia-escenas y push. Tamaño 858 MB (tope 1000).
+PROPUESTAS (24 dic, artifact Km4m7y8rz3fWMtH9CM8Fdw, ESPERAR su elección): 1-2 Carretera con garaje de 5 autos originales (coches.py, coches/*.png; sin marcas reales), 3 ¿Quién soy? con escena que se aclara, 4 Sopa con colores, 5A menú Más con escenas / 5B lista. Recomendé 5A.
+CLOUDFLARE: va por Workers (no Pages): repo biblia-escenas con wrangler.jsonc y archivos en public/. Dirección *.workers.dev. Sin Range (206): el service worker ya responde por partes, pero hay que extender rangeResp al dominio nuevo.
+24 dic 14:04: Sebastián APROBÓ Carretera+garaje, ¿Quién soy? y Sopa (propuestas 1-4). Menú Más NO: lo pulirán después, no tocar.
+ESC_SRV ya preparado (vacío) en index.html y sw.js, probado en local (/home/claude/pcf/t.py): 1a visita directo al servidor, después por sw.js con copia guardada; si falla vuelve a GitHub. Falta poner la dirección workers.dev.
+DIRECCIÓN escenas: https://biblia-escenas.sebastian-a59.workers.dev (24 dic 14:07, puesta en ESC_SRV de index.html y sw.js)
+v447 PUBLICADA (24 dic): garaje+carretera, ¿Quién soy?, sopa nuevos; ESC_SRV con Cloudflare. qsmapa.py (escena por personaje/tema, corre en pub.sh), jnuevos.py y todos.py (pruebas). Autos: puntos ACUMULADOS (store caSum) 60 y 100.
+FALTA confirmar desde un teléfono que workers.dev responde (aquí la red no lo permite). img/esc sigue en el repo público como respaldo: NO borrar aún. Escenas nuevas: agregarlas TAMBIÉN a biblia-escenas/public/img/esc y push.
+SIGUIENTE: tandas por tema Juan, Hechos, Génesis, Isaías, cartas.
+workers.dev CONFIRMADO por el usuario desde el teléfono (24 dic 14:35)
+gu_17juahec.txt (57: 26-27 Juan, 30 Hechos) mandada a GitHub 24 dic ~14:55; al terminar: trae.sh → revisar → mmeta.py/armac (todos gu_*)/manual/partir/tapag/repes/app.sh → copiar a biblia-escenas → pub 448. qsmapa: Lidia=hecho16v13c
+24 dic ~14:58: PLAN DE ORACIÓN Y AYUNO: artifact XNdP7VgRYfyKH8iQQmbFpY (slug f5f7331f…, fuentes /home/claude/oyp/project, objetos 3D: b3/objetos_oyp.py → lámpara on/off y 4 piedras). ESPERAR su OK, no tocar la app. Idea: la escena redentor3 pasa de noche a día según el avance; memorial Eben-ezer; cadena 24 h. Usa lo que ya hay: colección /oracion (ok:1) y retos de grupo.
+Menú Más C y buscador: se agregan al artifact de propuestas 97eb8a14 (fuentes /home/claude/prop/project).
+v448: TANDA 3 (57: Juan y Hechos) publicada y copiada a biblia-escenas. Ortografía revisada en todos los textos propios (orto/saca.py, rev.mjs, gram.py): sin faltas; solo unificado «se rio» y «Nippur».
+gu_18gencar.txt (50: 22 Génesis, 8 Isaías, 20 cartas) escrita; previas en /tmp/pg.
+24 dic 15:35: mandadas 75 (48 de gu_18gencar + 27 rehechas con trompeta: salmo33c salmo47c salmo66c salmo68c salmo81c salmo89c salmo98c salmo150c isaia27c ezequ7c numer10c numer29c juece7c 2samu6c 1cron6c 1cron15c 1cron16c 1cron23c 1cron25c 2cron5c 2cron13c 2cron15c 2cron20c 2cron23c nehem4c nehem12c oseas5c  ). Al bajar: las 27 rehechas van a la lista RENUEVA de sw.js (ya guardadas en teléfonos) y hay que copiarlas a biblia-escenas. guion.py: pose trompa ahora lleva shofar y mira de lado.
+24 dic 15:33: Sebastián APROBÓ el PLAN DE ORACIÓN Y AYUNO tal como el artifact → hacerlo en la app (v449).
+PENDIENTE ÚLTIMO (pedido 24 dic 15:40): revisar TODA la app buscando errores raros e incongruencias de las escenas con su pasaje, de día y de noche.
+v449: Plan de oración y ayuno (plan.py genera el bloque PLANOR en index.html; prueba tplan.py dia|noche ancho). Para la revisión final: botones .btn casi invisibles de noche en Comunidad y grupos; texto dorado 'Dios respondió' con poco contraste de noche.
+v450: TANDA 4 (48: Génesis, Isaías, cartas) + 27 rehechas con cuerno, en RENUEVA. armac.py ya no vuelve a graduar lo que no cambió (tarda 30 s).
+REVISIÓN FINAL (anotado al mirar): 1) la prop «ropa» se ve roja, blanca y azul como bandera (gén 37:29, 39:7, 27:1, 2 tim 4:9): cambiar colores; 2) narrador «Moisés» dentro de escenas donde no está (gén 23, 24, 50…): evaluar quitar la cola del globo o el nombre; 3) globos cortados en mala parte («entre Dios y los…», 1 tim 2:5); 4) botones .btn de noche en Comunidad; 5) dorado con poco contraste de noche.
+v452: plan compartido del grupo (reto /x con d="Plan del grupo. …"; días de cada persona en a[id].q, ayunos en .y, respuesta en .ok/.te de quien lo creó); prueba tgr.py. Historial propio NAV en tab()/renderMore(): Atrás y ‹ vuelven a la pantalla anterior con la altura; prueba tnav.py. Textos hablan de días, no de lámparas (pedido suyo).
+CUENTA 24 dic 17:15: 621 pasajes y 1.189 capítulos con escena propia (1.520 escenas, 198 de tema). Tramos de 30+ versículos con una sola escena: 301 (Génesis–Ester 188, Job/Sal/Prov 41, profetas 43, NT 29) = 6 tandas de ~50. Sitio 902 MB de 1.000: caben ~2 tandas antes de tener que sacar img/esc del repo público.
+v453: buscador flotante PC (flb.py, prueba tfl.py); parseRef entiende abreviaturas.
+v454: TANDA 5 (81: Isaías a Daniel y NT, gu_19). chkv valida lugares. armac exige que el rango esté dentro de un pasaje y no pise otro tema. Corrida 21: gu_20 (Gén–Jue 59) y gu_21 (Sam–Prov 82) + 1cori14v6c (agregar a la tanda). El Mateo 5:41 decía «vecon». 
+v455: buscador flotante también en tablet (html.fl-on: ancho>=700 y lado menor de pantalla>=600).
+v456: TANDAS 6-7 (141: Génesis a Proverbios) SOLO EN CLOUDFLARE (.git/info/exclude del sitio las ignora; si se vuelve a clonar, copiar img/esc desde biblia-escenas). dlTxt arreglado (#n sin separador) y dlCorta no termina en palabras sueltas. PEDIDO 19:12: dividir estudios largos (1 Rey 15-16…), revisar ortografía y coherencia imagen-texto.
+v457: estudios cortos (es/libro.txt → es.py → P.e; app: estCorto/estPanorama; mkpas los mete al buscador). HECHOS: 1-2 Reyes, 1-2 Samuel, Génesis. SIGUE: Éxodo, Levítico, Números, Deuteronomio, Josué, Jueces, Crónicas, Esdras-Ester, Job, Salmos, Prov, profetas, NT (pasajes de más de 40 versículos).
+v458: sonido u (murmullo) y h (interior); ya ninguna escena queda sin sonido.
+v459: leo.py (recuerda versículo: biblia.leo), avescielo.py (aves solo en cielo; correr tras armac), sonidos c y s k o + variación por escena (tson.py), una sola escena por versículo, pie de imagen .es-cap. Estudios cortos: TODOS los pasajes de más de 40 v. hechos (1.399 estudios). Rehacer: soldados dorados en lucas23c/23v26c/juan19c (deben ser romanos), Jesús sin cruz en lucas23v26c, tela-bandera lucas23v50c.
+v460: estudios cortos completos; ortografía y puntuación revisadas en todos los textos (orto/), 46 erratas corregidas en rvr1960 (y Hch 7:43 que estaba vacío). citas.py compara cada cita con la RVR1960.
+SIGUE (revisión de imágenes, tarea #111): hoja por hoja, escena vs texto; rehacer las anotadas y ponerlas en RENUEVA. Ojo: 2 Crónicas parece venir de otra fuente (giros de 1909), comparar con una RVR1960 confiable.
+
+## v461 (25 dic 2026) — auditoría «espía»
+- 251 escenas nuevas (gu_22–25) + 96 rehechas; escenas principales de pasajes de varios capítulos puestas en su lugar con aplica.py (reub.json, globos2.txt, hogar.json). Orden: armac → manual.py → aplica.py ya → avescielo → pub.
+- Estudios divididos: esn1–3.txt con mete.py. Quedan 246 estudios de más de 30 versículos (el más largo Números 7:10-83, a propósito).
+- Escenas nuevas solo en Cloudflare (exclude del sitio). Sitio público 963,9 MB de 1000.
+- tapag/mmeta antes de armac. trae.sh «faltan» depende de cola.txt: revisar con ls out/.
