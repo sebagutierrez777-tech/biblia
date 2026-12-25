@@ -87,6 +87,13 @@ _w=dict(sex='female',veil={'len':.58,'w':.28},beard='none',hair='long',age='youn
 C['womda']={k:v for k,v in {**C['jreach'],**_w}.items() if k!='aba'}
 C['womabraza']={k:v for k,v in {**C['abrazo'],**_w}.items() if k!='aba'}
 C['womalza']={**C['raise'],**_w}
+_r={k:v for k,v in C['run'].items() if k!='pose'}
+_A=lambda q:(arm('L' if q else 'R',(.20,-.70,-.60),(-.05,-.80,.62)),arm('R' if q else 'L',(.26,.70,-.62),(.10,-.55,-.62)))
+_N=(arm('L',(.24,.10,-.95),(-.02,-1,.10)),arm('R',(.24,.10,-.95),(-.02,-1,.10)))
+def _pase(a,b): return dict(pose=pose(*_N,leg(a,(.06,.06,-1),(.02,.34,-1)),leg(b,(.07,-.62,-.78),(.02,.92,-.40)),bend=12,head=-8,curl=(45,45)),**_r)
+C['corre2']=_pase('L','R'); C['corre4']=_pase('R','L')
+C['corre3']=dict(pose=pose(*_A(0),leg('R',(.07,-.80,-.72),(.02,.30,-1)),leg('L',(.06,.45,-.95),(.02,1,-.42)),bend=13,head=-9,curl=(45,45)),**_r)
+C['correj']=dict(pose=pose(arm('L',(.45,-.75,.25),(.10,-.8,.62)),arm('R',(.55,.55,-.25),(.2,-.45,-.7)),leg('L',(.08,-1,-.12),(.02,-.55,-.85)),leg('R',(.10,.80,-.50),(.03,1,-.05)),bend=16,head=-12,curl=(45,45)),**_r)
 if __name__=='__main__':
     import time
     for n in sys.argv[1:]:

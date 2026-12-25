@@ -91,3 +91,14 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 - v469: ¿Qué escena es? (juegos.json escena, js en index), modo cine (cineAbre), gz = pantalla completa girada. v470: Leamos juntos (b3/js/leamos.*). OJO: Pages comparte las 20 máquinas con Escenas; comprobar siempre 'pages build … success' del commit (v468 y v469 quedaron en cola y no salieron). max-parallel 17.
 - v471: PC (≥1100 px con mouse) = opción B: js/pc.css, js/pc.js, js/pc.py (aplica entre marcas PCFIN/PCJSFIN). Sin pestaña Buscar ni micrófono suelto en PC, solo la barra. Fotos: pruebas/tpc.py ANCHOxALTO
 - v472: Carrera al templo y Sala de la iglesia (js/vivo.*, pruebas/tvivo.py). Usan un grupo pasajero (nm 'Carrera al templo'/'Sala de la iglesia', código 6, ?vivo=CODIGO, QR propio). Los 9 puntos aprobados el 25 dic quedaron hechos. Personajes: spr6.py → img/vivo. Falta probar con teléfonos reales.
+- v473: data-theme sigue al modo de la app (antes, con el teléfono en modo oscuro y la app en día, la prédica salía con cuadros oscuros). Prueba: /tmp/dk.py compara las dos. v474: corrida 29 integrada (594 con movimiento, 18 nuevas).
+- Corrida 30 enviada (338: lotes_30 primeras 330 + 8 que salieron vacías). DESPUÉS mandar lotes_30b.txt (292) = última tanda con movimiento.
+- v475: Noticias y Cadena aprobadas y publicadas (js/mejoras.py ya aplicado; no volver a correrlo).
+
+- v476-v477 (25 dic): memoria por turnos arreglada (duEsc), juegos de a dos en pantalla completa, Carrera y Sala dentro de Duelo en vivo, "Dos en un solo teléfono" en el menú Juegos. PROPUESTA enviada (espera elección): rehacer los 4 juegos de un teléfono + Trompetas de Jericó + Maná (/tmp/pr/p.py).
+
+- v478: los sonidos de juegos estaban MUDOS desde el 8 dic (var AC chocaba con el autocorrector). Ahora JAC + js/sonj.js (bus jBus, SFXJ), boton data-sj, musica en mas juegos. MP de memorizar -> MPR. Pruebas: tson.py (volumen), tsonj.py (cada juego), /tmp/ac/d.js (choques de nombres).
+
+- v479-v480 (25 dic, 18:05): juegos rehechos (js/duo.js, duoa.js, duo.css; aplicar con js/duo.py; sprites3.py + sprk3.py; prueba pruebas/tduo.py [red mana estadio primero] [tablet|pc]). Estudios con contexto propio: Efesios, Filipenses, Gálatas, Santiago, 1 Juan (ne_cartas1.txt).
+- PEDIDO DE SEBASTIÁN (17:22): alargar los ESTUDIOS muy cortos, NO los sermones. Orden: romanos, hebreos, colosenses, 1-2 tesalonicenses, 1-2 timoteo, tito, filemon, 1-2 pedro, 2-3 juan, judas, rut, jonas, abdias; luego joel, habacuc, cantares, 2corintios, malaquias, apocalipsis y AT. Mismo formato que ne_cartas1.txt; citas.py antes de publicar.
+- Escenas: corrida 30 (51826273883) casi lista; al terminar integrar /tmp/manda1.txt y mandar lotes_30b.txt.
