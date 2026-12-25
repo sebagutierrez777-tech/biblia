@@ -10,7 +10,7 @@ for b in sys.argv[1:]:
         if '|' not in l: continue
         a=[x.strip() for x in l.split('|')]; m=re.match(r'(\d+):(\d+)-(?:(\d+):)?(\d+)$',a[0]); c,v,c2,v2=int(m[1]),int(m[2]),int(m[3] or m[1]),int(m[4])
         R=' '+w(' '.join(B[x-1][y-1] for x in range(c,c2+1) for y in range(v if x==c else 1,(v2 if x==c2 else len(B[x-1]))+1)))+' '
-        for f in (1,2,3):
+        for f in range(1,min(6,len(a))):
             for q in re.findall('«([^»]+)»',a[f]):
                 for p in re.split('…',q):
                     p=w(p); 

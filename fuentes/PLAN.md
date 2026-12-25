@@ -74,3 +74,7 @@ SIGUE (revisión de imágenes, tarea #111): hoja por hoja, escena vs texto; reha
 - Estudios divididos: esn1–3.txt con mete.py. Quedan 246 estudios de más de 30 versículos (el más largo Números 7:10-83, a propósito).
 - Escenas nuevas solo en Cloudflare (exclude del sitio). Sitio público 963,9 MB de 1000.
 - tapag/mmeta antes de armac. trae.sh «faltan» depende de cola.txt: revisar con ls out/.
+v462 (25 dic): sonidos por escena, 435 estudios, 2 Crónicas. v463: contraste de noche (.btn, --sobre, .sv, .col-card) y tildes RVR.
+CAMINANTES Y GESTOS (25 dic): anda{H,M,J,V,N} + andar.py + pasea.py (camino hasta y=8.6 y suelo parejo) + gestos.py (mov2/). rp.py con PASEA=1. Tandas: /tmp/lote1 (gu_26 83 nuevas + 8 arregladas en /tmp/arreglos + 370 calles) corrida 27 = /tmp/pend1; hechas en r26 = /tmp/hechas1 (genes42v1c se rehace). /tmp/lote2 = 996 escenas restantes: mandarlas en 2 corridas de ~500 al terminar la 27. Copia de listas en lotes_*.txt
+AL INTEGRAR gu_26: tapag, mmeta, armac gu_26faltan.txt, manual, aplica ya, repes, sonmap; RENUEVA en sw.js para las ya existentes; escenas a biblia-escenas/public/img/esc.
+PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carrera al templo, 2 ¿Qué escena es?, 3 Sala de la iglesia, 4 Modo cine, 5 girar juegos, 6 cadena arriba, 7 Dios respondió aparte, 8 Leamos juntos. ESPERAR elección.

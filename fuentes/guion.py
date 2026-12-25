@@ -4,7 +4,7 @@ personaje: rol:pose[@x,y[,rz]][!]   ! = figura principal (luz)   utilería: cosa
 from sc84 import *
 import zlib
 ROL={'david':('V','t=blanco a=azul h=osc b=oro'),'davidv':('V','t=blanco a=azul h=cano b=oro'),'salmista':('V','t=blanco a=azul h=cano'),'asaf':('V','t=crema a=mora h=cano'),'core':('V','t=lino a=verde h=gcan'),'profeta':('V','t=tierra a=pardo h=cano'),'isaias':('V','t=blanco a=azul h=gcan'),'jeremias':('V','t=lino a=azul h=osc'),'ezequiel':('V','t=blanco a=ocre h=gcan'),'job':('V','t=gris h=gcan'),'moises':('V','t=blanco a=rojo h=cano'),'josue':('V','t=rub a=pardo h=osc'),'salomon':('V','t=blanco a=mora h=osc b=oro'),'rey':('V','t=mora a=rojo h=osc b=oro'),'reym':('V','t=negro a=vino h=osc b=oro'),'reina':('W','womA','t=mora v=blanco b=oro'),'jesus':('J',''),
-'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'pedro':('V','t=blanco a=azul h=gcan'),'pilato':('V','t=blanco a=rojo h=gcan'),'novia':('W','womA','t=blanco v=blanco b=oro'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'romano':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
+'hombre':('V','%'),'joven':('V','% h=osc'),'viejo':('V','% h=cano'),'enemigo':('V','t=negro a=vino h=osc'),'rico':('V','t=vino a=oro h=osc b=oro'),'pobre':('V','t=gris h=osc'),'levita':('S',''),'pastor':('V','t=tierra a=pardo h=osc'),'mujer':('W','womA','%w'),'eva':('W','womA','t=rub'),'adan':('V','t=tierra h=osc'),'madre':('W','womA','%w'),'viuda':('W','womA','t=viuda v=gris'),'pedro':('V','t=blanco a=azul h=gcan'),'pilato':('V','t=blanco a=rojo h=gcan'),'novia':('W','womA','t=blanco v=blanco b=oro'),'anciana':('W','womA','t=gris v=blanco'),'niño':('N','childA',''),'niña':('N','childB',''),'soldado':('G',''),'romano':('G',''),'gigante':('G',''),'siervo':('M','manB','%'),'angel':('A',''),'enfermo':('V','t=gris a=gris h=osc')}
 POS={'ora':'kneelpray','alza':'raise','habla':'orator','mira':'manC','llora':'publican','postra':'bow','lee':'jread','sienta':'sitspeak','toca':'sitharp','da':'jreach','bendice':'jbless','abre':'jopen','corre':'run','camina':'walk','abraza':'abrazo','baila':'dance','trabaja':'pull','siembra':'siembra','escribe':'sitwrite','suplica':'jpray','explica':'jspeak','carga':'manB','suelo':'sitblind','trompa':'trompa','piensa':'manB','trono':'sitspeak'}
 WPOS={'ora':'womkneel','suplica':'womkneel','postra':'womkneel','llora':'womkneel','alza':'womalza','baila':'dance','sienta':'womsit','abraza':'womabraza','siembra':'siembra','da':'womda'}
 BAJO=('kneelpray','womkneel','bow','sitblind','childsit')
@@ -163,7 +163,7 @@ def figura(tok,i,sd,z,night,slot,main):
     if len(pos or ())<3 and po in ('postra','ora') and not main and r.rand()<.0: rz+=180
     k=int(r.randint(0,12)); s=1.06 if main else 1.0; zz=z(x,y)
     if R0[0]=='G':
-        guerrero(x,y,zz,rz,1.03 if rol!='gigante' else 1.40,k,'#8a8f98' if sd%2 or rol=='romano' else '#b0843a',tun='#8a2a22' if rol=='romano' else ('#8a2a22','#3a4a6a','#6a4a2a')[sd%3],lanza=po=='lanza',escudo=po in('lanza','escudo'),grebas=True); return None
+        guerrero(x,y,zz,rz,1.03 if rol!='gigante' else 1.40,k,'#8a8f98' if rol!='gigante' else '#b0843a',tun='#8a2a22' if rol=='romano' else ('#8a2a22','#3a4a6a','#6a4a2a')[sd%3],lanza=po=='lanza',escudo=po in('lanza','escudo'),grebas=True); return None
     if R0[0]=='A':
         e=who(POS.get(po,'jbless'),x,y,rz,zz+.06,0,1.12,tunic='#fff6e4',aba='#f0dcae',belt='#ffd98a',haircol='#a87a40',tone='#dcae84',hd=.95); alas(e,'#fff8ec','#ffe2b0',.3,1.05,0); light('POINT',(x,y-.8,zz+2.2),None,70,(1,.90,.62),.4); mark('p%d'%i,(x,y-.05,zz+1.85)); return e
     col=R0[-1].replace('%w',CW[(sd+i*3)%8]).replace('%',CT[(sd+i*3)%10]+('' if 'h=' in R0[-1] else ' h='+('osc','cast','osc','gcan')[(sd+i)%4]))
@@ -176,6 +176,8 @@ def figura(tok,i,sd,z,night,slot,main):
     if po=='trono': dz=.44; x,y,rz=(.55,2.98,-8) if not GLO[0] else (.05,2.28,0)
     elif pz in ('sitspeak','sitharp','sitwrite','womsit') and pz!='sitwrite': (boulder((x,y+.30,zz+.12),(.55,.42,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.28,.8)); dz=.05
     elif pz=='sitwrite': (boulder((x,y+.30,zz+.12),(.5,.4,.34),rock('#7a6a58','#b8a48a',1.6,.3),4,1,5,.35) if z is not Z0 else banca(x,y+.30,.7))
+    if rol=='eva':
+        e=who(pz,x,y,rz,zz,k,s,tunic='#a8743c',haircol='#1f130c',hd=.9); [bpy.data.objects.remove(o) for o in list(bpy.data.collections[e['c']].objects) if o.name.split('.')[0].endswith('veil')]; mark(f'p{i}',(x,y-.05,1.75+zz)); return e
     d=P(f'p{i}={pre}{pz} {x:.2f} {y:.2f} {rz:.0f} {k} {col} s={s} z={dz}',z if z is not Z0 else None); e=d[f'p{i}']
     if rol in ('rey','reym','salomon') : crown(e)
     if rol=='reina': crown(e,s=.85)
@@ -378,3 +380,85 @@ def job41c(night=False):
     oj=simple('#ffd040',.2,0,'#ffb020',7); [(lambda q:q.data.transform(M@Matrix.Translation((.34,s*.36,.22))))(boulder((0,0,0),(.09,.06,.075),oj,1,0,3,.02)) for s in(-1,1)]
     [(lambda q:q.data.transform(M@Matrix.Translation((.5+.13*j,s*.22,-.17))@Matrix.Rotation(3.14,4,'X')))(lathe([(.035,0),(.002,.16)],(0,0,0),hu,7)) for j in range(6) for s in(-1,1)]
     light('AREA',(2,4,8),(1,y,1.2),2200 if not night else 1300,(.95,.95,1),5)
+
+# ---- las escenas del Calvario, una por cada momento (Juan 19 y Lucas 23) ----
+def _mk(l):
+    for i,p in enumerate(l): mark(f'p{i}',p)
+def _titulo(x,y,rz,z0,s=1.0):
+    """letrero en hebreo, griego y latín (Juan 19:20)"""
+    F=bpy.data.fonts.load('/home/claude/b3/letra.ttf',check_existing=True); M=Matrix.Translation((x,y,z0))@Matrix.Rotation(math.radians(rz),4,'Z'); o=box((0,-.03,0),(1.02*s,.045,.44*s),plaster('#d8c8a0'),.012); o.data.transform(M); tn=simple('#26160c',.9)
+    for tx,sz,dz in (('\u05d9\u05e9\u05d5\u05e2 \u05d4\u05e0\u05e6\u05e8\u05d9 \u05de\u05dc\u05da \u05d4\u05d9\u05d4\u05d5\u05d3\u05d9\u05dd'[::-1],.088,.125),('ΙΗΣΟΥΣ Ο ΝΑΖΩΡΑΙΟΣ Ο ΒΑΣΙΛΕΥΣ ΤΩΝ ΙΟΥΔΑΙΩΝ',.043,0),('IESVS NAZARENVS REX IVDAEORVM',.060,-.125)):
+        cu=bpy.data.curves.new('t','FONT'); cu.font=F; cu.body=tx; cu.size=sz*s; cu.align_x='CENTER'; cu.align_y='CENTER'; cu.extrude=.002; oo=bpy.data.objects.new('t',cu); S().collection.objects.link(oo); cu.materials.append(tn); oo.matrix_world=M@Matrix.Translation((0,-.057,dz*s))@Matrix.Rotation(math.pi/2,4,'X')
+def _tinieblas(night,a='#7a4a38',b='#3c3036',c='#1c1f28',d='#0b0d13'):
+    """hubo tinieblas sobre la tierra desde la hora sexta: cielo cubierto y oscuro a mediodía"""
+    if night: return
+    for o in [o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='SUN']: o.data.energy*=.35
+    skyday(elev=14,rot=-138,cloud=1.0,cs=.7,sun=1.5,scol=(1,.72,.5),grad=[(0,a),(.10,b),(.30,c),(1,d)],ccol='#3a363c',cdark='#0e1016',seed=4.6,cloudst=.9)
+def _luzcal(night,t,e=560): light('AREA',(-1.4,-4.0,7.0),t,e*(.85 if night else 1),(1,.86,.66) if not night else (.80,.88,1),1.6)
+def juan19v17c(night=False):
+    import sc58 as _5
+    z=_5.loma(night,4.4,am=1.0,cl=.8); _5.crucif(.75,3.1,-6,0,1.85,z,True); zc=z(.75,3.1)+1.85+1.30; _titulo(.75,3.08,-6,zc,1.35)
+    R=_5.P('pilato=V:manC -2.35 1.15 62 2 t=blanco a=rub h=gcan; sacer=S:orator -1.35 1.25 -70 4 t=blanco a=vino; griego=manB -.35 1.05 170 1 t=cel; mujer=womA 1.95 1.15 -168 3 t=ocre v=blanco; niño=childA 2.55 .85 -172 2; viejo=V:manC 3.15 1.35 -155 6 t=crema a=verde h=cano; g1=guerrero 3.75 2.1 -130 1',z)
+    _mk([(-2.35,1.1,z(-2.35,1.1)+1.8),(-1.35,1.2,z(-1.35,1.2)+1.8)]); mark('cruz',(.75,3.0,zc)); _luzcal(night,(.75,2.9,2.8)); llave((-1.6,-2.0,4.0),(-.4,1.2,1.2),120); (torchpole(-3.4,1.6,z(-3.4,1.6),1.9,110) if night else None); frente(night,190,150); camara(.35,8.7,2.42,.0,1.55)
+def juan19v23c(night=False):
+    import sc58 as _5
+    z=_5.loma(night,6.1,am=.9); _5.crucif(.45,3.6,-4,0,1.85,z,True)
+    R=_5.P('g3=guerrero 1.75 1.75 -40 3; g4=guerrero -2.05 1.85 48 2; madre=womA 2.95 2.5 -150 1 t=cel v=blanco; juan=manB 3.45 2.3 -150 3 t=crema a=verde h=cast; m2=womA -3.35 2.6 150 4 t=rosa v=blanco',z)
+    # la túnica sin costura, extendida en el suelo, y los dados
+    x0,y0=-.10,.95; tl=fabric('#e8ddc4'); f=lambda X,Y:.02+.035*(.5+.5*np.sin(X*17+Y*9))*np.clip(1-(np.abs(X)/.62)**4,0,1)
+    V=[];Fc=[];nx,ny=80,60
+    for j in range(ny):
+        for i in range(nx):
+            u=-1+2*i/(nx-1); v=-1+2*j/(ny-1); an=.27+.15*(1-(v+1)/2)+(.30*math.exp(-((v-.62)/.20)**2)); X=u*an*1.25; Y=v*.50; a=math.radians(74); X,Y=X*math.cos(a)-Y*math.sin(a),X*math.sin(a)+Y*math.cos(a); V.append((x0+X*1.5,y0+Y*1.1,z(x0+X*1.5,y0+Y*1.1)+float(f(X,Y))+.02))
+    Fc=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]; o=mesh('tunica',V,Fc,tl)
+    try: o.modifiers.new('s','SOLIDIFY').thickness=.02
+    except Exception: pass
+    hu=simple('#efe6cf',.4); [box((x0+dx,y0+dy,z(x0+dx,y0+dy)+.10),(.065,.065,.065),hu,.008) for dx,dy in ((.10,-.30),(.24,-.24))]
+    for n,x,y,rz,k in (('sitblind',-1.05,.95,62,1),('sitblind',.95,.95,-62,4)):
+        who(n,x,y,rz,z(x,y)+.02,k,1.03,tunic='#8a2a22',haircol='#1d130c',hd=.95)
+        zc=z(x,y)
+    casco=simple('#8a8f98',.3,.9); [lathe([(.15,0),(.15,.06),(.13,.14),(.08,.19),(.001,.21)],(x,y,z(x,y)+.01),casco,28) for x,y in ((-1.75,.75),(1.62,.72))]
+    _mk([(-1.05,.9,z(-1,.9)+1.0),(.95,.9,z(.9,.9)+1.0)]); _luzcal(night,(.3,2.6,2.0),520); llave((-1.4,-1.8,3.9),(0,1.0,.6),130); (fogata(-2.7,1.2,z(-2.7,1.2),.8,120) if night else None); frente(night,200,160); camara(0,8.2,1.74,.0,1.80)
+def juan19v28c(night=False):
+    import sc58 as _5
+    from sc17 import tubo3
+    z=_5.loma(night,8.8,am=.95,cl=1.0,lo='#5a4a52'); _5.crucif(.15,2.9,-4,0,1.75,z,True); zj=z(.15,2.9); _tinieblas(night,'#8a5a44','#4e4046','#2a2e3a','#12151d')
+    R=_5.P('g1=guerrero 1.55 2.0 -146 1; madre=womkneel -1.35 1.45 146 1 t=cel v=blanco; juan=manB -2.0 1.65 140 3 t=crema a=verde h=cast; magda=womkneel -.55 1.15 160 2 t=rojo v=crema; g2=guerrero 2.85 1.7 -140 2; m3=womA -3.05 1.7 136 4 t=gris v=gris',z)
+    q=mano(R['g1'],'R',(0,-.05,.0)); fin=Vector((.27,2.60,zj+2.44)); tubo3([(q[0]+(q[0]-fin.x)*.18,q[1]+(q[1]-fin.y)*.18,q[2]-(fin.z-q[2])*.18),tuple(fin)],lambda t:.013,rock('#5a4a2a','#8a7444',6,.2),10); boulder(tuple(fin),(.085,.075,.075),rock('#a88a50','#d0b070',9,.35),3,0,4,.35); jar(2.15,1.25,z(2.15,1.25),.62)
+    _mk([(.15,2.8,zj+2.6),(-1.35,1.4,z(-1.3,1.4)+1.05)]); _luzcal(night,(.15,2.7,2.6),500); llave((-1.6,-2.0,4.0),(-.8,1.3,1.1),100); (torchpole(3.5,2.2,z(3.5,2.2),2.0,110) if night else None); frente(night,170,150); camara(-.05,7.5,1.86,.0,1.62)
+def juan19v31c(night=False):
+    import sc58 as _5
+    from sc17 import tubo3
+    z=_5.loma(night,3.3,am=.95,cl=1.0,lo='#5a4a52'); _5.crucif(.35,2.9,8,0,1.75,z,True); _5.crucif(3.0,3.3,-14,3,1.65,z,tunic='#94826a',haircol='#15100c'); zj=z(.35,2.9)
+    R=_5.P('g1=guerrero -.95 1.95 128 1; juan=manB -2.45 1.35 128 3 t=crema a=verde h=cast; madre=womkneel -3.05 1.05 128 1 t=cel v=blanco; g2=guerrero 1.75 1.85 -150 2; g3=guerrero 2.75 1.75 -158 3; mujer=womA -3.75 1.65 124 4 t=rosa v=blanco',z)
+    q=mano(R['g1'],'R',(0,-.05,.0)); fin=Vector((.20,2.66,zj+2.02)); d=(Vector(q)-fin); tubo3([tuple(Vector(q)+d*.45),tuple(fin-(-d).normalized()*0+d.normalized()*.20)],lambda t:.017,rock('#5a3a22','#7a5634',6,.2),10); hj=lathe([(.001,.24),(.030,.10),(.016,.0),(.001,0)],(0,0,0),simple('#b8bcc2',.22,1),16); hj.data.transform(Matrix.Translation(fin+d.normalized()*.22)@(-d).to_track_quat('Z','Y').to_matrix().to_4x4())
+    _mk([(-2.45,1.3,z(-2.4,1.3)+1.8),(-.95,1.9,z(-.9,1.9)+1.8)]); mark('cruz',(.35,2.8,zj+2.4)); _luzcal(night,(.3,2.7,2.5),520); llave((-1.6,-2.0,4.0),(-1.2,1.3,1.2),105); (torchpole(-1.7,2.6,z(-1.7,2.6),2.0,110) if night else None); frente(night,180,150); camara(0,7.7,1.80,.0,1.62)
+def lucas23v32c(night=False):
+    """Jesús y el ladrón que cree, mirándose de cruz a cruz; el otro mira hacia otro lado"""
+    import sc58 as _5
+    z=_5.loma(night,7.7,am=1.0,cl=.75); _5.crucif(-.55,2.9,-20,0,1.75,z,True); _5.crucif(1.95,2.7,24,1,1.68,z,tunic='#a08e70',haircol='#1d130c'); _5.crucif(-3.15,3.5,-34,3,1.6,z,tunic='#94826a',haircol='#15100c')
+    R=_5.P('mujer=womkneel -1.55 1.15 158 1 t=cel v=blanco; m2=womA -2.35 1.05 150 4 t=rosa v=blanco; g1=guerrero .65 1.65 170 1; g2=guerrero 3.35 1.75 -140 2',z)
+    light('AREA',(1.2,-1.4,5.0),(1.95,2.7,2.6),150 if not night else 110,(1,.90,.70),.9)
+    _mk([(-.55,2.8,z(-.5,2.9)+2.75),(1.95,2.6,z(1.9,2.7)+2.65)]); _luzcal(night,(.5,2.7,2.6),560); llave((-1.6,-2.0,4.0),(-.8,1.2,1.1),85); (torchpole(-3.6,1.7,z(-3.6,1.7),2.0,110) if night else None); frente(night,190,150); camara(-.05,7.0,2.05,.0,1.72)
+def lucas23v44c(night=False):
+    import sc58 as _5
+    z=_5.loma(night,9.4,am=1.0,cl=1.0,lo='#3a3236',hi='#0c0e16'); _tinieblas(night); _5.crucif(.85,3.1,-10,0,1.85,z,True); _5.crucif(3.35,3.6,-20,1,1.7,z,tunic='#a08e70',haircol='#1d130c'); _5.crucif(-1.95,3.8,14,3,1.7,z,tunic='#94826a',haircol='#15100c')
+    guerrero(-.55,1.55,z(-.55,1.55),148,1.05,0,'#9a9ea6',tun='#8a2a22',cresta='#a02c28',lanza=False,escudo=False); R=_5.P('g2=guerrero 2.35 1.75 -150 2; m1=womkneel -1.75 1.15 146 1 t=cel v=blanco; m2=womA -2.65 1.25 142 4 t=gris v=gris; h=publican -3.45 1.45 138 5 t=tierra; m3=womkneel 1.45 1.05 -166 2 t=rojo v=crema',z)
+    _mk([(-.55,1.5,z(-.55,1.5)+1.85)]); mark('jesus',(.85,3.0,z(.8,3.1)+2.8)); light('AREA',(-.6,-1.5,7.2),(.85,3.0,2.7),330,(1,.88,.68) if not night else (.80,.88,1),.7); llave((-1.6,-2.0,4.0),(-.4,1.3,1.2),85); (torchpole(-1.15,2.7,z(-1.15,2.7),2.0,120) if night else None); frente(night,120,130); camara(.05,7.7,1.92,.0,1.62)
+
+def job41v12c(night=False):
+    a=G['job41c']; G['job41c']=dict(G['job41v12c'])
+    try: job41c(night)
+    finally: G['job41c']=a
+def juan3v9c(night=False):
+    """la serpiente de bronce en el asta, entre las tiendas (Números 21, Juan 3:14)"""
+    monta(G['juan3v9c'],night); from sc17 import serpiente,tubo3
+    x0,y0=1.05,4.3; wd=rock('#5a3d26','#8a6440',6,.2); tubo3([(x0,y0,-.2),(x0,y0,2.75)],lambda t:.055,wd,12); tubo3([(x0-.62,y0,2.36),(x0+.62,y0,2.36)],lambda t:.042,wd,10); br=simple('#c8812e',.24,1.0); Pt=[]
+    for i in range(90): t=i/89; a=t*6.283*2.6; Pt.append((x0+.15*math.cos(a),y0+.15*math.sin(a),1.02+1.22*t))
+    Pt+=[(x0+.05-.05*k,y0-.14-.05*k,2.30+.075*k-.010*k*k) for k in range(1,6)]; serpiente(Pt,br,.056); mark('serpiente',(x0,y0,1.9)); light('POINT',(x0-.4,y0-1.1,2.4),e=46,col=(1,.8,.45),size=.25)
+def mateo27v27c(night=False):
+    from sc62 import corona_
+    monta(G['mateo27v27c'],night); e=[q for n,q in INST if n=='manB' or n=='manC'][0]; corona_(e)
+    for x,y,rz,k in ((-.95,1.05,48,1),(1.05,.95,-50,4)): who('kneelpray',x,y,rz,0,k,1.04,tunic='#8a2a22',aba='#8a2a22',haircol='#1d130c',hd=.95); lathe([(.15,0),(.15,.06),(.13,.14),(.08,.19),(.001,.21)],(x+(.55 if x>0 else -.55),y-.25,.01),simple('#8a8f98',.3,.9),28)
+def lucas24v50c(night=False):
+    monta(G['lucas24v50c'],night); e=INST[0][1]; e.location.z+=.72; e.location.y+=1.6; e.location.x=.1; bpy.context.view_layer.update(); mark('jesus',(.1,4.7,e.location.z+1.7)); light('POINT',(.1,4.0,e.location.z+.2),None,60,(1,.90,.66),.5)

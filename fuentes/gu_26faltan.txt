@@ -1,4 +1,4 @@
-genesis 3:1-7 | flores solo | mujer:da@-.4,1.8! joven:mira@.75,1.8 | arbol@-2.3,3.4 cesta@.2,.95 | La serpiente engaña a la mujer junto al árbol | ¿Conque Dios os ha dicho? | La serpiente 3:1;Génesis 3:6@
+genesis 3:1-7 | flores solo | eva:da@-.4,1.8! adan:mira@.75,1.8 | arbol@-2.3,3.4 cesta@.2,.95 | La serpiente engaña a la mujer junto al árbol | ¿Conque Dios os ha dicho? | La serpiente 3:1;Génesis 3:6@
 genesis 3:8-19 | flores solo | joven:mira@.35,1.8! mujer:llora@1.2,1.9 | arbol@3.0,2.9 arbol@-3.6,4.2 rayo@-1.6,2.2 | Adán y su mujer se esconden de Jehová entre los árboles | ¿Dónde estás tú? | Jehová 3:9;Adán 3:10
 genesis 4:17-26 | tiendas solo | madre:mira! hombre:alza@.95,1.8 viejo:mira@-1.1,1.8 niño:x | rayo@-.1,1.9 cesta@.6,.9 flores@-.9,.95 | Adán y Eva reciben a Set, y empiezan a invocar el nombre de Jehová | Dios me ha sustituido otro hijo | Eva 4:25;Génesis 4:26@
 genesis 7:17-24 | marsolo solo | hombre:mira! | | El arca flota sobre las aguas del diluvio | Las aguas crecieron, y alzaron el arca | Génesis 7:17@;Génesis 7:18@

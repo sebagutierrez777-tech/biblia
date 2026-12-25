@@ -78,11 +78,19 @@ for k,h in E.items():
     M[k]=[f(d),f(n)]; LOG[k]=ti
 # ---- revisión a mano (escena por escena) y reglas finas para las del guion
 MANO={}
+PAS=('campo','flores','pasto','trigo','viña','desierto','tiendas','campamento','rio','calle','puerta','atrio','templo','ciudad','egipto','cerro','peña','monte')
+ROM=set()
+for g in glob.glob('gu_*.txt'):
+    for l in open(g):
+        a=[q.strip() for q in l.split('|')]
+        if len(a)==7 and re.search(r'\b(romano|soldado)\b',a[2]): b,c=a[0].split(); q=re.match(r'(\d+)(?::(\d+))?',c); ROM|={re.sub(r'\W','',b)[:5]+q[1]+(w or '')+'c' for w in ('','v'+(q[2] or '0'))}
+CAM=set()
+CALV=dict(piecruz3='yudv',ladroncruz3='yudv',calvario3='yudv',centurion3='dzyv',juan19v17c='uziv',juan19v23c='uzv',juan19v28c='yzdv',juan19v31c='yzdv',lucas23v32c='yudv',lucas23v44c='ydzv',lucas23v26c='ysuv',lucas23c='csz',marco15c='yudv',marco15v42c='yvp',mateo27v57c='yvp',lucas23v50c='yvp',juan19v38c='yvp',mateo27v3c='uzh',crucvacia3='vpi',juan19c='cz')
 for l in open('sonmano.txt',encoding='utf-8'):
     if ':' in l and l[0]!='#':
         c,_,ks=l.partition(':')
         for k in ks.split(): MANO[k]=c.strip()
-O='tlmycsbokafjewxrnuvpgh'; ord3=lambda s:''.join(q for q in O if q in s)[:3]
+O='tlmycsbokafjewxrnudzivpgh'; ord3=lambda s:''.join(q for q in O if q in s)[:4]
 for k in list(M):
     d,n=M[k]; T=LOG[k].lower()
     if k in MANO:
@@ -104,6 +112,16 @@ for k in list(M):
         if re.search(r'pozo|fuente|manantial|brota agua|lava los pies|agua de la peña|sale agua|cántaro',T): pon('a')
         if re.search(r'tormenta|truen|relámpag',T): pon('lt','pg')
         d,n=''.join(D),''.join(X)
+    # capas suaves para que ninguna escena quede solo con viento: pasos de la gente que camina, roce de armaduras y trueno lejano
+    if k in GU:
+        st,co,ti2,solo=GU[k]; z=set()
+        if not solo and st in PAS and not re.search(r'cruz|sepul|tumba|muer|entierr|llora|lament|féretro|getsemaní|batalla|ejército|huye|cautiv|visión|noche',T) and 's' not in d+n and 'j' not in d+n: z.add('i')
+        if k in ROM and 's' not in d+n and 'b' not in d+n: z.add('z')
+        d+=''.join(z); n+=''.join(z)
+    elif len(set(d))<3 and k in CAM: d+='i';n+='i'
+    if k in CALV: d=n=CALV[k]
+    if set(d)=={'v'}: d='vp'
+    if set(n)=={'v'}: n='vg'
     M[k]=[ord3(d),ord3(n)]
 print('a mano',len(MANO),'sin existir',[k for k in MANO if k not in M])
 import collections
