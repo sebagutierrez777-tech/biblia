@@ -1,0 +1,21 @@
+from t37 import *
+TG={}; S3={}
+x,y,_=pt('sumosac3','d','sumo'); a,b,_=pt('sumosac3','d','humo'); c,d,_=pt('sumosac3','d','arca')
+su=lambda s:halo('q2a',c,d,64)+rays('q2a',c,d,150,12,0,360,s,.028)+smoke('q2a',a,b,6,.8)+mo(211,'#ffe2a8',14)
+S3['sumosac3']=scene('sumosac3','q2a',su(4),su(5),'50% 60%',rgrad('q2ar',c,d,150,'#fff1c8',.26),alt='El sumo sacerdote con sus vestiduras santas delante del lugar santísimo',fh=1.0)
+x,y,_=pt('holocausto3','d','humo')
+S3['holocausto3']=scene('holocausto3','q2b',smoke('q2b',x,y,6,1.5)+smoke('q2b',x+8,y-18,5,1.9)+mo(212,'#ffb45a',10)+birds(22,.5,8),smoke('q2b',x,y,6,1.5)+smoke('q2b',x+8,y-18,5,1.9)+mo(212,'#ffb45a',14)+stars(20,0,600,3,50,5),'50% 58%',alt='El sacerdote ofrece el holocausto sobre el altar del tabernáculo',fh=.8)
+x,y,_=pt('templosal3','d','nube'); a,b,_=pt('templosal3','d','nube2')
+te=lambda s:halo('q2c',a,b,110)+rays('q2c',a,b,230,16,0,360,s,.034)+smoke('q2c',x,y,6,2.0)+smoke('q2c',a,b,6,2.4)+mo(213,'#fff1cf',14)
+S3['templosal3']=scene('templosal3','q2c',te(4)+birds(24,.5,8),te(5)+stars(14,0,600,3,40,5),'50% 56%',rgrad('q2cr',a,b,230,'#fff1c8',.30),alt='Salomón dedica el templo y la gloria de Jehová llena la casa',fh=1.0)
+x,y,_=pt('subida3','d','templo')
+sb=lambda s:halo('q2d',x,y,70)+rays('q2d',x,y,190,12,0,360,s,.03)+mo(214,'#fff1cf',12)
+S3['subida3']=scene('subida3','q2d',sb(4)+birds(24,.5,8),halo('q2d',x,y,60)+mo(214,'#ffcf86',12)+stars(24,0,600,3,60,5),'50% 58%',rgrad('q2dr',x,y,190,'#fff1c8',.26),alt='Los peregrinos suben cantando a Jerusalén',fh=1.0)
+al=lambda s:rays('q2e',300,-70,330,9,62,118,s,.045)+mo(215,'#fff1cf',16)
+S3['alabanza3']=scene('alabanza3','q2e',al(4)+birds(22,.5,8),mo(215,'#ffcf86',16)+stars(18,0,600,3,44,5),'50% 60%',rgrad('q2er',300,-70,330,'#ffedc4',.24),alt='Los levitas alaban a Jehová con arpas, címbalos y trompetas',fh=1.0)
+x,y,_=pt('davidarpa3','n','luna') if 'luna' in J('davidarpa3','n') else (470,40,0)
+S3['davidarpa3']=scene('davidarpa3','q2f',mo(216,'#f6e4c0',16)+birds(24,.5,8),halo('q2f',x,y,70)+mo(216,'#ffcf86',14)+stars(34,0,600,3,90,5),'46% 60%',alt='David toca el arpa y ora en la terraza de su casa',fh=1.0)
+ag=lambda s,c,n:shimmer(20,20,260,166,186,s,c,(10,36))+shimmer(12,300,580,154,168,s+1,c,(8,26))+mo(217,'#fff6dd' if not n else '#d7ff9a',14)
+S3['pastoraguas3']=scene('pastoraguas3','q2g',ag(4,'#f2fbff',0)+birds(24,.5,8),ag(5,'#cfe0ff',1)+stars(20,0,600,3,50,5),'48% 62%',alt='El joven David apacienta las ovejas junto a aguas de reposo',fh=1.0)
+POS={'sumosac3':('r',Rr(1,62,1)),'holocausto3':('l',L_(2,38,1)),'templosal3':('l',L_(2,44)),'subida3':('l',L_(2,54,1)),'alabanza3':('l',L_(2,60,1)),'davidarpa3':('l',L_(2,62,1)),'pastoraguas3':('l',L_(2,50,1))}
+MAP=MAPDE(list(S3)+['iglesiacasa3'],{**POS,'iglesiacasa3':('l',L_(10,80,1))})
