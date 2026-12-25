@@ -32,9 +32,11 @@ def camino(k,m):
         vis=(A[:,1]>D+.05)
         if mal or vis.mean()<.10: return None
         X=[v[1] for v,o in zip(V,vis) if o]; x1,x2=min(X),max(X); lib=max(1,int(vis.mean()*100)); return dict(y=float(y),q=np.atleast_1d(q).tolist(),x1=x1-1.0,x2=x2+1.0,xm=float(np.clip(0,x1,x2)),lib=lib)
-    for y in np.arange(max(y0,1.6),y0+16,.25):
+    for y in np.arange(max(y0,1.6),min(y0+16,8.6),.25):
         a=prueba(y)
         if not a: continue
+        zz=np.polyval(a['q'],np.linspace(a['x1'],a['x2'],24))
+        if np.ptp(zz)>.45 or abs(np.median(zz)-zb)>.4: continue
         for q_ in (.55,.2):
             b=prueba(y+q_)
             if b: a['x1']=min(a['x1'],b['x1']); a['x2']=max(a['x2'],b['x2']); a['dos']=q_>.4; return a
