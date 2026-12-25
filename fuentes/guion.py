@@ -277,6 +277,22 @@ def json_(k):
     import json; return json.load(open(f'/home/claude/b3/out/{k}_d.json'))
 
 # ---------------- escenas con decorado propio (la línea de gu_ da textos; aquí va el armado) ----------------
+def marco6v45c(night=False):
+    reset(); (skynight(moon=(-14,22),mst=1.3,low='#22406e',high='#050a1a',stars=1.2,cloud=.5) if night else skynight(moon=(-14,22),mst=1.6,low='#c08a78',high='#3a4a7a',stars=.35,cloud=.4)); HAZE[0]=HZ(night,'#a08a98' if not night else '#22304e',a=170,s=1.0); oleaje(night,.60,'#2a5a6c',13,70,-.62,.07,True); barca(-2.5,2.1,9,.62,night,-.05,False)
+    who('jopen',1.75,1.35,-24,-.12,0,1.08,**JES); mark('p0',(1.75,1.3,1.75)); mark('jesus',(1.75,1.3,1.6))
+    for n,x,y,rz,k,q in [('manC',-.85,1.95,62,3,dict(tunic='#efe8d8',aba='#3a62a8',haircol='#6a6055')),('jbless',-1.65,2.1,66,6,{}),('manB',-2.4,2.0,70,5,{}),('pull',-3.15,2.05,64,8,{}),('bowup',-3.85,2.05,60,2,{})]: who(n,x,y,rz,.62,k,**q)
+    light('AREA',(3.6,4.4,4.6),(1.7,1.3,1.1),340,(1,.90,.74) if not night else (.80,.88,1),1.2); light('POINT',(-1.7,1.0,2.4),None,90,(1,.7,.4),.3); llave((.4,-2.4,4.0),(1.4,1.3,1.1),150,.9,(1,.94,.86)); light('AREA',(-2.6,-2.6,4.4),(-2.2,1.8,1.4),110,(1,.86,.68),1.2); frente(night,130,95,(.95,.92,.96)); camara(-.35,7.6,1.14,.4,1.34)
+def lucas8v22c(night=False):
+    reset(); HAZE[0]=('#7f8b94' if not night else '#141f38',170,.8,.62 if not night else .5)
+    if night: skynight(moon=(24,-140),mst=.8,low='#1f3456',high='#050912',stars=.3,cloud=.8)
+    else: skyday(elev=20,rot=-150,cloud=.92,cs=.9,sun=2.6,scol=(.92,.94,1),grad=[(0,'#c4c8c6'),(.12,'#8f9aa2'),(.34,'#55616e'),(1,'#2c3642')],ccol='#9aa2a8',cdark='#38424e',seed=7.7,cloudst=.95)
+    mark('luna',(180,1000,150)); oleaje(night,1.0,'#1f4c58',5,70,-.3,.10,True)
+    barca(-.1,1.2,-9,.62,night,.05,False); zc=.05+.62*1.09
+    who('jopen',-1.35,.85,16,zc+.02,0,1.06,**JES); mark('p0',(-1.35,.85,zc+1.75)); mark('jesus',(-1.35,.85,2.4))
+    for n,x,y,rz,k,q in [('kneelpray',-.35,.7,-60,8,dict(tunic='#e8e0cc',aba='#3a5a8a',haircol='#6a6055')),('raise',.5,1.2,-44,4,{}),('sitblind',1.0,.6,-52,2,{}),('pull',1.75,1.1,-56,7,{}),('bowup',2.35,1.0,-50,5,{}),('manC',-2.25,1.25,40,9,{})]: who(n,x,y,rz,zc,k,**q)
+    if night: light('POINT',(-.2,-.1,zc+1.1),e=80,col=(1,.68,.34),size=.12)
+    light('AREA',(0,-7,3.8),(-.2,.6,1.4),250 if not night else 160,(.96,.95,.96) if not night else (.76,.86,1),3.4); light('AREA',(-3.8,4.6,5.2),(-1.3,.8,1.7),360 if not night else 190,(1,.90,.70) if not night else (.75,.86,1),1.2)
+    cam((-.05,-8.0,1.95),(-.05,0,1.52),41,8.4,6.3)
 def marco4c(night=False):
     reset(); HAZE[0]=('#a9b4bc' if not night else '#1b2c4e',200,.75,.62 if not night else .5)
     if night: w=skynight(moon=(24,-140),mst=1.0,low='#2a4877',high='#070e22',stars=1.0,cloud=.4); moon(w,(.18,1,.17),.99988,5); glow(w,(.18,1,.17),'#a9c4f2',300,.6)
