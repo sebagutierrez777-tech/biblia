@@ -1,0 +1,1 @@
+cd /home/claude/b3; for k in "$@"; do for m in d n; do [ -f pas/${k}_$m.npz ] && { [ -f pas/${k}_${m}_plato.png ] || [ $k = creacion ]; } && continue; flock /tmp/r3.lock python3 pases.py $k:$m 2>&1 | grep "PASE\|MAL\|Error" | grep -v CUEW; done; done; echo FIN
