@@ -78,3 +78,9 @@ v462 (25 dic): sonidos por escena, 435 estudios, 2 Crónicas. v463: contraste de
 CAMINANTES Y GESTOS (25 dic): anda{H,M,J,V,N} + andar.py + pasea.py (camino hasta y=8.6 y suelo parejo) + gestos.py (mov2/). rp.py con PASEA=1. Tandas: /tmp/lote1 (gu_26 83 nuevas + 8 arregladas en /tmp/arreglos + 370 calles) corrida 27 = /tmp/pend1; hechas en r26 = /tmp/hechas1 (genes42v1c se rehace). /tmp/lote2 = 996 escenas restantes: mandarlas en 2 corridas de ~500 al terminar la 27. Copia de listas en lotes_*.txt
 AL INTEGRAR gu_26: tapag, mmeta, armac gu_26faltan.txt, manual, aplica ya, repes, sonmap; RENUEVA en sw.js para las ya existentes; escenas a biblia-escenas/public/img/esc.
 PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carrera al templo, 2 ¿Qué escena es?, 3 Sala de la iglesia, 4 Modo cine, 5 girar juegos, 6 cadena arriba, 7 Dios respondió aparte, 8 Leamos juntos. ESPERAR elección.
+
+## 25-dic-2026 (v464–v466)
+- v464 sonidos nuevos (pasos i, armaduras z, trueno lejano d), medidos con tson2.py (simula parlante de celular). v465: se SACÓ el llanto (no le gustó, nunca reponer llanto sintético).
+- Estudios con contexto propio y referencias: Mateo, Marcos, Lucas, Juan y Hechos completos (ne_*.txt, ctx_1..4.txt). Falta el resto de la Biblia.
+- gu_27propias (174) y gu_28propias (10): una escena por estudio. Calvario: juan19v17/23/28/31c, lucas23v32/44c, marco15v21c en guion.py.
+- Videos: ligero.py (crf 32 y quita filo negro) después de trae.sh; tapamp4.py rehace portadas viejas. anim.py ya sale liviano.

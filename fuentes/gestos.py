@@ -45,7 +45,12 @@ class Gestos:
     def __init__(s,k,m,zc,env,act,tono,fase=0):
         z=np.load(f'{B}pas/{k}_{m}_ges.npz'); s.L={}
         for w in json.loads(str(z['j'])):
-            A=z[f"s{w['i']}"].astype(np.float32)/255; N=len(A); al=A[...,3:]; C=np.stack([tono(a[...,:3]) for a in A]); Q=np.concatenate([C*al,al],-1); h,wd=al.shape[1:3]; gy,gx=np.mgrid[0:h,0:wd].astype(np.float32); R=[]
+            A=z[f"s{w['i']}"].copy(); H_,W_=zc.shape; e_=6   # el recorte de Blender deja negro el filo que toca el borde del cuadro
+            if w['X0']<=1: A[:,:,:e_]=A[:,:,e_:e_+1]
+            if w['X0']+A.shape[2]>=W_-1: A[:,:,-e_:]=A[:,:,-e_-1:-e_]
+            if w['Y0']+A.shape[1]>=H_-1: A[:,-e_:]=A[:,-e_-1:-e_]
+            if w['Y0']<=1: A[:,:e_]=A[:,e_:e_+1]
+            A=A.astype(np.float32)/255; N=len(A); al=A[...,3:]; C=np.stack([tono(a[...,:3]) for a in A]); Q=np.concatenate([C*al,al],-1); h,wd=al.shape[1:3]; gy,gx=np.mgrid[0:h,0:wd].astype(np.float32); R=[]
             for t in range(N): R+=entre(Q[t],Q[(t+1)%N],4,gx,gy)
             s.L[w['i']]=dict(w,Q=[q.astype(np.float32) for q in R],h=h,w=wd)
     def listo(s,i,zi,zc,env):

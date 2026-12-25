@@ -462,3 +462,9 @@ def mateo27v27c(night=False):
     for x,y,rz,k in ((-.95,1.05,48,1),(1.05,.95,-50,4)): who('kneelpray',x,y,rz,0,k,1.04,tunic='#8a2a22',aba='#8a2a22',haircol='#1d130c',hd=.95); lathe([(.15,0),(.15,.06),(.13,.14),(.08,.19),(.001,.21)],(x+(.55 if x>0 else -.55),y-.25,.01),simple('#8a8f98',.3,.9),28)
 def lucas24v50c(night=False):
     monta(G['lucas24v50c'],night); e=INST[0][1]; e.location.z+=.72; e.location.y+=1.6; e.location.x=.1; bpy.context.view_layer.update(); mark('jesus',(.1,4.7,e.location.z+1.7)); light('POINT',(.1,4.0,e.location.z+.2),None,60,(1,.90,.66),.5)
+def marco15v21c(night=False):
+    """a la hora tercera, los sacerdotes y los que pasan se burlan"""
+    import sc58 as _5
+    z=_5.loma(night,2.7,am=1.0,cl=.35); _5.crucif(.0,3.0,0,0,1.85,z,True); _5.crucif(-2.55,3.4,20,1,1.7,z,tunic='#a08e70',haircol='#1d130c'); _5.crucif(2.6,3.4,-20,3,1.7,z,tunic='#94826a',haircol='#15100c')
+    R=_5.P('s1=S:orator -1.25 1.35 150 1 t=blanco a=vino; s2=S:manC -2.05 1.15 140 2 t=blanco a=azul; f=pharisee 1.05 1.25 -158 4 t=blanco a=negro h=osc; h=raise 1.95 1.15 -150 5 t=mostaza; simon=publican -3.35 1.5 118 6 t=gris a=pardo h=osc; g=guerrero 3.35 1.75 -140 2; m=womA .15 .75 178 3 t=cel v=blanco',z)
+    _mk([(-1.25,1.3,z(-1.25,1.3)+1.8)]); mark('cruz',(0,2.9,z(0,3)+2.7)); _luzcal(night,(0,2.8,2.7),560); llave((-1.6,-2.0,4.0),(-.2,1.2,1.2),110); (torchpole(-3.8,2.2,z(-3.8,2.2),2.0,110) if night else None); frente(night,210,150); camara(0,8.1,2.0,.0,1.66)

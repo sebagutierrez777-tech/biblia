@@ -85,7 +85,7 @@ for g in glob.glob('gu_*.txt'):
         a=[q.strip() for q in l.split('|')]
         if len(a)==7 and re.search(r'\b(romano|soldado)\b',a[2]): b,c=a[0].split(); q=re.match(r'(\d+)(?::(\d+))?',c); ROM|={re.sub(r'\W','',b)[:5]+q[1]+(w or '')+'c' for w in ('','v'+(q[2] or '0'))}
 CAM=set()
-CALV=dict(piecruz3='yudv',ladroncruz3='yudv',calvario3='yudv',centurion3='dzyv',juan19v17c='uziv',juan19v23c='uzv',juan19v28c='yzdv',juan19v31c='yzdv',lucas23v32c='yudv',lucas23v44c='ydzv',lucas23v26c='ysuv',lucas23c='csz',marco15c='yudv',marco15v42c='yvp',mateo27v57c='yvp',lucas23v50c='yvp',juan19v38c='yvp',mateo27v3c='uzh',crucvacia3='vpi',juan19c='cz')
+CALV=dict(marco15v21c='uzv',piecruz3='udv',ladroncruz3='udv',calvario3='udv',centurion3='uzdv',juan19v17c='uziv',juan19v23c='uzv',juan19v28c='uzdv',juan19v31c='uzdv',lucas23v32c='udv',lucas23v44c='uzdv',lucas23v26c='usv',lucas23c='csz',marco15c='udv',marco15v42c='vp',mateo27v57c='vp',lucas23v50c='vp',juan19v38c='vp',mateo27v3c='uzh',crucvacia3='vpi',juan19c='cz')
 for l in open('sonmano.txt',encoding='utf-8'):
     if ':' in l and l[0]!='#':
         c,_,ks=l.partition(':')
@@ -122,6 +122,8 @@ for k in list(M):
     if k in CALV: d=n=CALV[k]
     if set(d)=={'v'}: d='vp'
     if set(n)=={'v'}: n='vg'
+    if 'y' in d+n:   # el llanto sintético suena mal (lo pidió sacar el 25-dic): queda murmullo y trueno lejano muy suave
+        q=[c for c in d+n if c!='y']; d=''.join(c for c in d if c!='y')+'u'; n=''.join(c for c in n if c!='y')+'u'
     M[k]=[ord3(d),ord3(n)]
 print('a mano',len(MANO),'sin existir',[k for k in MANO if k not in M])
 import collections
