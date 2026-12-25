@@ -1,0 +1,1 @@
+import sys; src=open('/home/claude/b3/rp.py').read(); exec(src.replace('import pases as Z\nfrom pases import *','import pases as Z\nfrom pases import *\nimport guion as Z\n').replace("pases(k,m,False)","pases(k,m,False)"))
