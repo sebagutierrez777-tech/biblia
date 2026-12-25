@@ -6009,7 +6009,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function jgTop(){
     var R = store.get("reto", null), hecho = R && R.d === hoyStr() && R.res && R.res.length >= 5, n = prGanados().length, top = prTop(), rr = racha();
     var h = '<button type="button" class="rt-card' + (hecho ? " ok" : "") + '" data-mas="reto"><span class="rt-fire" aria-hidden="true">🔥<b>' + rr + '</b></span><span><b>Reto del día</b><small>' + (hecho ? "¡Listo por hoy! " + R.res.filter(Boolean).length + " de 5. Vuelve mañana." : "5 preguntas nuevas, las mismas para todos. Mantén tu racha.") + '</small></span><i aria-hidden="true">›</i></button>';
-    h += '<button type="button" class="du-card" data-mas="duelo"><span class="rt-fire" aria-hidden="true">⚡</span><span><b>Duelo en vivo</b><small>Carrera al templo, Sala de la iglesia y más juegos para dos o para todo el grupo.</small></span><i aria-hidden="true">›</i></button>';
+    h += '<button type="button" class="du-card" data-mas="duelo"><span class="rt-fire" aria-hidden="true">⚡</span><span><b>Duelo en vivo</b><small>Carrera al templo, Sala de la iglesia y más juegos para dos o para todo el grupo.</small></span><i aria-hidden="true">›</i></button><button type="button" class="du-card du-dos" data-mas="dos"><span class="rt-fire" aria-hidden="true">🤝</span><span><b>Dos en un solo teléfono</b><small>Cara a cara con quien tengas al lado. Sin internet.</small></span><i aria-hidden="true">›</i></button>';
     h += '<div class="jg-dos"><button type="button" class="jg-mini" data-mas="ranking"><span aria-hidden="true">📊</span><b>Ranking</b><small>' + (RKP ? rkSemPts() + " pts esta semana" : "Compite con otros") + '</small></button>';
     h += '<button type="button" class="jg-mini" data-mas="premios"><span aria-hidden="true">' + (PR_EMO[top] || "🏅") + '</span><b>Mis premios</b><small>' + (n ? n + (n === 1 ? " ganado" : " ganados") : "Gana tu primera medalla") + '</small></button></div>';
     return h;
@@ -6144,12 +6144,12 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var el = $("vMore"); el.dataset.sec = "juego"; el.style.setProperty("--sc", "#0f766e"); clearInterval(DOS.tm); clearTimeout(DOS.to);
     if (DOS.f === "p" || DOS.f === "pc") DOS = { f: "menu" };
     if (DOS.f === "menu" || !DOS.f){ DOS = { f: "menu" }; dosMenu(); return; }
-    if (DOS.f.indexOf("t") === 0 && !JUEGOS){ loadJuegos().then(function(){ if (masSub === "dos") renderDos(); }); el.innerHTML = masHead("Dos jugadores", "duelo") + '<p class="note">Cargando…</p>'; return; }
+    if (DOS.f.indexOf("t") === 0 && !JUEGOS){ loadJuegos().then(function(){ if (masSub === "dos") renderDos(); }); el.innerHTML = masHead("Dos en un solo teléfono", "juegos") + '<p class="note">Cargando…</p>'; return; }
     dosPaint();
   }
   function dosMenu(){
     var N = dosNom(), el = $("vMore");
-    el.innerHTML = masHead("Dos jugadores", "duelo") + '<p class="sv-in">Dos personas, un solo celular o tablet. Compitan cara a cara: no necesitan internet ni códigos.</p>'
+    el.innerHTML = masHead("Dos en un solo teléfono", "juegos") + '<p class="sv-in">Dos personas, un solo celular o tablet. Compitan cara a cara: no necesitan internet ni códigos.</p>'
       + '<div class="du-box"><label for="dosN1">Jugador 1</label><input id="dosN1" maxlength="12" autocomplete="off" value="' + esc(N[0]) + '"><label for="dosN2" style="margin-top:8px">Jugador 2</label><input id="dosN2" maxlength="12" autocomplete="off" value="' + esc(N[1]) + '"></div>'
       + '<div class="du-jg"><button type="button" class="du-j" data-dosg="pulso"><span aria-hidden="true">💪</span><b>Pulso de dedos</b><small>Tira de la cuerda tocando tu lado lo más rápido que puedas. Pon el celular en la mesa, uno a cada lado.</small></button>'
       + '<button type="button" class="du-j" data-dosg="trivia"><span aria-hidden="true">❓</span><b>Trivia cara a cara</b><small>5 preguntas para cada uno, por turnos. Se pasan el celular. Gana quien acierte más.</small></button>'
@@ -6158,11 +6158,11 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function dosGana(txt){ prStat("dos", 1); try{ colGanar(1, "Competencia en pareja"); }catch(e){} setTimeout(function(){ try{ prRevisar(); }catch(e){} }, 800); }
   function dosPaint(){
-    var el = $("vMore"), N = DOS.n || dosNom(), h = masHead("Dos jugadores", "duelo");
+    var el = $("vMore"), N = DOS.n || dosNom(), h = masHead("Dos en un solo teléfono", "juegos");
     if (DOS.f === "pc" && !GZ) gzAbre(el, "gz-v", function(){ if (masSub === "dos"){ clearInterval(DOS.tm); DOS = { f: "menu" }; dosMenu(); } });
     if (DOS.f === "pc"){ h += '<div class="dos-cnt"><small>' + esc(N[0]) + ' abajo · ' + esc(N[1]) + ' arriba</small><b id="dosC">3</b><p>¡Prepárense!</p></div>'; el.innerHTML = h; var c = 3; DOS.tm = setInterval(function(){ c--; var x = $("dosC"); if (c > 0){ if (x) x.textContent = c; try{ sfx("tick"); }catch(e){} } else { clearInterval(DOS.tm); if (masSub !== "dos"){ DOS = { f: "menu" }; return; } DOS.d = 0; if (DOS.g === "lluvia") dlStart(); else if (DOS.g === "culebra") csStart(); else { DOS.f = "p"; dosPaint(); } } }, 800); return; }
     if (DOS.f === "p"){
-      el.innerHTML = masHead("Dos jugadores", "duelo") + '<div class="dos-p" id="dosP"><button type="button" class="dos-s top" data-dp="2"><span>' + esc(N[1]) + '</span><small>¡Toca rápido!</small></button><div class="dos-mid"><i id="dosM"></i><b>👆 Llega al borde de tu lado</b></div><button type="button" class="dos-s bot" data-dp="1"><span>' + esc(N[0]) + '</span><small>¡Toca rápido!</small></button></div>'; dosPos(); return;
+      el.innerHTML = masHead("Dos en un solo teléfono", "juegos") + '<div class="dos-p" id="dosP"><button type="button" class="dos-s top" data-dp="2"><span>' + esc(N[1]) + '</span><small>¡Toca rápido!</small></button><div class="dos-mid"><i id="dosM"></i><b>👆 Llega al borde de tu lado</b></div><button type="button" class="dos-s bot" data-dp="1"><span>' + esc(N[0]) + '</span><small>¡Toca rápido!</small></button></div>'; dosPos(); return;
     }
     if (DOS.f === "rf"){
       h += '<div class="du-res ' + (DOS.emp ? "emp" : "win") + '"><div class="du-big" aria-hidden="true">' + (DOS.emp ? "🤝" : "🏆") + '</div><h3>' + esc(DOS.rt) + '</h3><p>' + esc(DOS.rp) + '</p></div><button type="button" class="btn du-share" data-dosg="' + DOS.g + '">🔁 Revancha</button><button type="button" class="btn du-share alt" data-dosmenu>Elegir otro juego</button>';
@@ -6187,7 +6187,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   /* Lluvia de estrellas: cada uno toca lo suyo en su mitad */
   function dlStart(){
     var el = $("vMore"), N = DOS.n || dosNom(); DOS.f = "lp"; DOS.ls = [0, 0]; DOS.t0 = Date.now();
-    el.innerHTML = masHead("Dos jugadores", "duelo") + '<div class="dl"><div class="dl-h top" id="dlH2"><div class="dl-sc"><b>' + esc(N[1]) + '</b><span id="dlS2">0</span></div></div><div class="dl-mid">⏱ <span id="dlT" style="margin-left:6px">30</span> s</div><div class="dl-h bot" id="dlH1"><div class="dl-sc"><b>' + esc(N[0]) + '</b><span id="dlS1">0</span></div></div></div>';
+    el.innerHTML = masHead("Dos en un solo teléfono", "juegos") + '<div class="dl"><div class="dl-h top" id="dlH2"><div class="dl-sc"><b>' + esc(N[1]) + '</b><span id="dlS2">0</span></div></div><div class="dl-mid">⏱ <span id="dlT" style="margin-left:6px">30</span> s</div><div class="dl-h bot" id="dlH1"><div class="dl-sc"><b>' + esc(N[0]) + '</b><span id="dlS1">0</span></div></div></div>';
     DOS.tm = setInterval(function(){
       if (masSub !== "dos" || DOS.f !== "lp"){ clearInterval(DOS.tm); return; }
       var rest = 30 - Math.floor((Date.now() - DOS.t0) / 1000), tt = $("dlT");
@@ -6205,7 +6205,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     DOS.f = "cp"; DOS.cs = { W: W, H: H, c: c, s: [[{ x: 3, y: H - 3 }, { x: 3, y: H - 2 }, { x: 3, y: H - 1 }], [{ x: W - 4, y: 2 }, { x: W - 4, y: 1 }, { x: W - 4, y: 0 }]], d: [0, 2], q: [[], []], ap: [0, 0], m: [] };
     for (var i = 0; i < 3; i++) csManz();
     function bar(k, cls){ return '<div class="cs-b ' + cls + '"><button type="button" data-cs="' + k + 'l" aria-label="Girar a la izquierda">◀</button><b id="csA' + k + '">' + (k ? "🟠 " : "🔵 ") + esc(N[k]) + ' 🍎0</b><button type="button" data-cs="' + k + 'r" aria-label="Girar a la derecha">▶</button></div>'; }
-    el.innerHTML = masHead("Dos jugadores", "duelo") + '<div class="cs">' + bar(1, "top") + '<canvas id="csC" width="' + (c * W) + '" height="' + (c * H) + '"></canvas>' + bar(0, "bot") + '</div>';
+    el.innerHTML = masHead("Dos en un solo teléfono", "juegos") + '<div class="cs">' + bar(1, "top") + '<canvas id="csC" width="' + (c * W) + '" height="' + (c * H) + '"></canvas>' + bar(0, "bot") + '</div>';
     csDib(); DOS.tm = setInterval(csTick, 200);
   }
   function csManz(){ var C = DOS.cs, p, ok, n = 0; do { p = { x: Math.floor(Math.random() * C.W), y: Math.floor(Math.random() * C.H) }; ok = !C.s[0].concat(C.s[1], C.m).some(function(q){ return q.x === p.x && q.y === p.y; }); } while (!ok && ++n < 60); if (ok) C.m.push(p); }
@@ -6479,8 +6479,8 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       var nm = duNombre();
       if (DU && DU.fase === "cancelado") h += '<p class="du-msg">El otro jugador canceló el duelo.</p>';
       DU = null;
-      h += '<p class="sv-in">Juega con otros: cada uno con su teléfono, o los dos en el mismo.</p>';
-      h += '<button type="button" class="du-card" data-mas="carrera"><span class="rt-fire" aria-hidden="true">🏃</span><span><b>Carrera al templo</b><small>De 2 a 4 personas. Contesta y tu personaje camina a Jerusalén.</small></span><i aria-hidden="true">›</i></button><button type="button" class="du-card" data-mas="sala"><span class="rt-fire" aria-hidden="true">🙌</span><span><b>Sala de la iglesia</b><small>La pregunta en la pantalla y hasta 30 contestando con su teléfono.</small></span><i aria-hidden="true">›</i></button><button type="button" class="du-card du-dos" data-mas="dos"><span class="rt-fire" aria-hidden="true">🤝</span><span><b>Dos en un solo teléfono</b><small>Cara a cara con quien tengas al lado. Sin internet.</small></span><i aria-hidden="true">›</i></button><h3 class="pv-h">Duelo de a dos, con código</h3>';
+      h += '<p class="sv-in">Juega con otros, cada uno desde su teléfono.</p>';
+      h += '<button type="button" class="du-card" data-mas="carrera"><span class="rt-fire" aria-hidden="true">🏃</span><span><b>Carrera al templo</b><small>De 2 a 4 personas. Contesta y tu personaje camina a Jerusalén.</small></span><i aria-hidden="true">›</i></button><button type="button" class="du-card" data-mas="sala"><span class="rt-fire" aria-hidden="true">🙌</span><span><b>Sala de la iglesia</b><small>La pregunta en la pantalla y hasta 30 contestando con su teléfono.</small></span><i aria-hidden="true">›</i></button><h3 class="pv-h">Duelo de a dos, con código</h3>';
       h += '<div class="du-box"><label for="duNom">Tu nombre en el duelo</label><input id="duNom" maxlength="16" autocomplete="off" value="' + esc(nm) + '" placeholder="María G."></div>';
       h += '<h3 class="pv-h">Crear un duelo</h3><div class="du-jg">';
       h += '<button type="button" class="du-j" data-ducrear="pista"><span aria-hidden="true">🕵️</span><b>¿Qué soy?</b><small>Uno elige un personaje en secreto y el otro lo adivina con pistas · se cambian los roles</small></button>';
