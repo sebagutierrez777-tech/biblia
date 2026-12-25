@@ -1,0 +1,30 @@
+salmos 2 | trono | rey:trono! enemigo:habla@-1.7,1.6,-30 enemigo:da@-2.6,1.8,-20 soldado levita:lee@1.8,1.7,-40 | oro@.0,.9 rayo@.55,3 | El Rey ungido en Sion mientras las naciones se amotinan | El Rey ungido en Sion | David 2:6;David 2:12
+salmos 4 | tiendas | davidv:toca! joven:suelo niño:sienta mujer:sienta | fogata@.9,.8 | David canta al anochecer y se acuesta en paz | En paz me acostaré | David 4:8;David 4:7
+salmos 5 | azotea | david:ora! | sol@4,0 altarfrio@2.2,2.4 | David ora de mañana y espera la respuesta de Dios | De mañana oirás mi voz | David 5:3;David 5:11
+salmos 6 | casa solo | david:llora@-.3,1.6! siervo:mira@1.6,2.0,-40 | lampara@-1.7,2.0 rayo@-.3,1.6 | David llora de noche y clama por misericordia | Me he consumido a fuerza de gemir | David 6:2;David 6:9
+salmos 7 | campo | david:habla! enemigo:mira hombre:mira viejo:suplica | balanza@.9,1.1 espadas@-1.3,.8 | David pide a Dios que juzgue con justicia | Dios es juez justo | David 7:11;David 7:17
+salmos 10 | calle | pobre:suelo@-.6,1.0! rico:camina@1.5,1.7,60 viuda:ora@.5,1.0 niño:x levita:llora | oro@1.9,.9 | El soberbio pasa de largo ante el pobre y el huérfano | Tú eres el amparo del huérfano | El salmista 10:14;El salmista 10:17
+salmos 11 | templo | david:habla! joven:mira enemigo:mira@2.6,1.7 | palomas@1.2,2.6 | David confía en Dios que está en su santo templo | Jehová está en su santo templo | David 11:4;David 11:1
+salmos 12 | palacio | david:explica! enemigo:da rico:abre levita:lee | horno@-1.8,2.3 mesarollo@1.6,2.2 | Las palabras de Jehová son limpias como plata refinada | Plata refinada siete veces | David 12:6;David 12:7
+salmos 13 | roca solo | david:suplica@-.2,1.6! | rayo@-.2,1.6 rocas@1.6,1.5 | David pregunta hasta cuándo y vuelve a confiar | ¿Hasta cuándo, Jehová? | David 13:1;David 13:5
+salmos 14 | puerta | david:habla! rico:mira enemigo:mira viuda:ora pobre:suelo | pan@.7,.8 | Dios mira desde los cielos si hay algún entendido | Dice el necio en su corazón | David 14:1;David 14:7
+salmos 16 | flores | david:alza! mujer:mira niño:x viejo:bendice | jarra@1.0,1.0 pan@-1.1,.85 | David se alegra: Jehová es su herencia y su copa | La senda de la vida | David 16:8;David 16:11
+salmos 17 | cueva | david:ora! soldado@2.6,2.5 joven:suelo | fogata@1.0,1.0 | David pide a Dios que lo guarde como a la niña de sus ojos | Guárdame como a la niña de tus ojos | David 17:8;David 17:15
+salmos 21 | palacio | david:alza! levita:bendice reina soldado | corona@.7,.9 oro@-1.0,.8 | El rey se alegra en el poder de Dios | Corona de oro fino | David 21:3;David 21:13
+salmos 25 | campo | david:suplica! joven:camina viejo:explica | rayo@0,1.8 | David pide a Dios que le muestre sus caminos | Muéstrame, oh Jehová, tus caminos | David 25:4;David 25:5
+salmos 26 | templo | david:alza! levita:da levita:toca | altar@1.7,2.7 | David anda alrededor del altar con voz de acción de gracias | He amado la habitación de tu casa | David 26:8;David 26:7
+salmos 28 | atrio | david:alza! levita:ora mujer:ora | rayo@0,1.8 | David alza sus manos hacia el santo templo | Jehová es mi fortaleza y mi escudo | David 28:7;David 28:9
+salmos 29 | tempestad | david:alza! joven:postra mujer:ora | rocas@2.4,1.6 | La voz de Jehová truena sobre las muchas aguas | Voz de Jehová sobre las aguas | David 29:3;David 29:11
+salmos 30 | casa | david:baila! mujer:baila levita:toca niño:x | ropa@-1.0,.7 lampara@2.5,2.4 | David cambia el luto por baile | Has cambiado mi lamento en baile | David 30:5;David 30:11
+salmos 31 | peña | david:ora! | rayo@0,1.7 espadas@1.0,.8 | David pone su vida en las manos de Dios | En tu mano encomiendo mi espíritu | David 31:5;David 31:24
+salmos 33 | calle | levita:toca! mujer:baila joven:alza levita:trompa | jarra@-1.8,1.8 | El pueblo canta cántico nuevo con arpa y salterio | Cantadle cántico nuevo | El salmista 33:3;El salmista 33:12
+salmos 34 | campo | david:explica! niño:sienta niña:x joven:suelo angel:bendice@1.7,2.7 | mesa@-1.7,2.3 | David enseña a los hijos a gustar que Jehová es bueno | Gustad, y ved que es bueno Jehová | David 34:7;David 34:8
+salmos 36 | rio | david:alza! niño:x mujer:da | sol@-4,0 jarra@.9,.9 | En Dios está el manantial de la vida | Contigo está el manantial de la vida | David 36:7;David 36:9
+salmos 37 | trigo | davidv:explica! joven:mira niño:x mujer:mira | gavillas@1.3,2.5 | David, ya viejo, cuenta que no vio justo desamparado | Encomienda a Jehová tu camino | David 37:5;David 37:25
+salmos 38 | casa solo | david:postra@-.2,1.5! siervo:llora@1.6,1.9,-40 anciana:mira@-1.8,1.9,50 | lampara@2.4,2.3 | David, enfermo y abatido, confiesa su pecado | No me desampares, oh Jehová | David 38:18;David 38:21
+salmos 39 | azotea | davidv:sienta! joven:mira | flores@1.4,1.6 | David medita en lo breve de la vida | Hazme saber, Jehová, mi fin | David 39:4;David 39:7
+salmos 41 | casa | david:da! enfermo:suelo@.8,1.2 mujer:ora siervo:mira | pan@-.7,.9 jarra@1.9,1.6 | Bienaventurado el que piensa en el pobre y el enfermo | Bienaventurado el que piensa en el pobre | David 41:1;David 41:13
+salmos 43 | monte | core:toca! joven:camina mujer:camina | sol@5,0 | La luz y la verdad guían al santo monte | Envía tu luz y tu verdad | Los hijos de Coré 43:3;Los hijos de Coré 43:5
+salmos 44 | ruinas | core:suplica! viejo:explica viuda:ora joven:llora | espadas@.9,.8 | El pueblo recuerda lo que Dios hizo y pide ayuda | Levántate para ayudarnos | Los hijos de Coré 44:1;Los hijos de Coré 44:26
+salmos 45 | palacio | rey:da@-.4,1.9! reina:mira@.6,1.9,-50 core:toca mujer:mira niña:x | flores@-1.9,2.2 oro@1.1,.8 | El cántico de las bodas del Rey | Eres el más hermoso | Los hijos de Coré 45:2;Los hijos de Coré 45:6
+salmos 46 | tempestad | core:abre! mujer:ora niño:x joven:mira | rocas@-2.2,1.7 rocas@2.4,1.9 | Aunque se turben sus aguas, Dios es nuestro amparo | Estad quietos | Los hijos de Coré 46:1;Dios 46:10
