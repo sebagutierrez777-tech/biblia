@@ -1,0 +1,2 @@
+# pases por etapas (para escenas que no caben en memoria): bash pasx.sh escena
+cd /home/claude/b3; k=$1; for m in d n; do [ -f fin/$k.$m.p ] && continue; for e in pos idx fin; do ETAPA=$e flock /tmp/r3.lock python3 pasesx.py $k:$m > /tmp/px.log 2>&1; echo "$k $m $e $?"; done; grep -q PASE /tmp/px.log && touch fin/$k.$m.p && rm -f fin/$k.$m.a; [ -f fin/$k.$m.p ] && flock /tmp/r3.lock python3 anim.py $k:$m && touch fin/$k.$m.a; done
