@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':800},service_workers='block',is_mobile=True,has_touch=True)
     exec(ini.replace('    c.add','c.add',1).strip())
-    g=c.new_page(); g.on('pageerror',lambda e:print('ERR',e)); g.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.pr-cel{display:none!important}';document.head.append(s)})")
+    g=c.new_page(); g.on('pageerror',lambda e:print('ERR',e)); g.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.reg,.reg,.pr-cel{display:none!important}';document.head.append(s)})")
     g.goto('http://localhost:8861/index.html'); g.wait_for_timeout(3500)
     st=lambda: g.evaluate("()=>[document.querySelector('.view.on').id,(document.querySelector('.view.on h2')||{}).textContent,Math.round(document.getElementById('main').scrollTop),document.getElementById('exitAsk').hidden?'':'SALIR']")
     baja=lambda y: (g.evaluate(f"document.getElementById('main').scrollTop={y}"),g.wait_for_timeout(120))

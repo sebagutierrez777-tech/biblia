@@ -5,7 +5,7 @@ with sync_playwright() as p:
     c=b.new_context(viewport={'width':390,'height':800},service_workers='block',is_mobile=True,has_touch=True)
     exec(ini.replace('    c.add','c.add',1).strip())
     def abre():
-        g=c.new_page(); g.on('pageerror',lambda e:print('ERR',e)); g.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.pr-cel,.intro-bg{display:none!important}';document.head.append(s)});if(!localStorage.getItem('biblia.pos'))localStorage.setItem('biblia.pos',JSON.stringify({v:'rvr1960',b:41,c:22}))")
+        g=c.new_page(); g.on('pageerror',lambda e:print('ERR',e)); g.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.pr-cel,.intro-bg,.reg-bg,.reg{display:none!important}';document.head.append(s)});if(!localStorage.getItem('biblia.pos'))localStorage.setItem('biblia.pos',JSON.stringify({v:'rvr1960',b:41,c:22}))")
         g.goto('http://localhost:8861/index.html'); g.wait_for_timeout(3500); return g
     st=lambda g: g.evaluate("()=>[document.querySelector('.view.on').id,document.getElementById('refLabel').textContent,Math.round(document.getElementById('main').scrollTop),localStorage.getItem('biblia.leo')]")
     nav=lambda t: (g.locator(f'nav button:has-text("{t}")').tap(),g.wait_for_timeout(1900))

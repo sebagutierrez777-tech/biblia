@@ -68,3 +68,9 @@ v458: sonido u (murmullo) y h (interior); ya ninguna escena queda sin sonido.
 v459: leo.py (recuerda versículo: biblia.leo), avescielo.py (aves solo en cielo; correr tras armac), sonidos c y s k o + variación por escena (tson.py), una sola escena por versículo, pie de imagen .es-cap. Estudios cortos: TODOS los pasajes de más de 40 v. hechos (1.399 estudios). Rehacer: soldados dorados en lucas23c/23v26c/juan19c (deben ser romanos), Jesús sin cruz en lucas23v26c, tela-bandera lucas23v50c.
 v460: estudios cortos completos; ortografía y puntuación revisadas en todos los textos (orto/), 46 erratas corregidas en rvr1960 (y Hch 7:43 que estaba vacío). citas.py compara cada cita con la RVR1960.
 SIGUE (revisión de imágenes, tarea #111): hoja por hoja, escena vs texto; rehacer las anotadas y ponerlas en RENUEVA. Ojo: 2 Crónicas parece venir de otra fuente (giros de 1909), comparar con una RVR1960 confiable.
+
+## v461 (25 dic 2026) — auditoría «espía»
+- 251 escenas nuevas (gu_22–25) + 96 rehechas; escenas principales de pasajes de varios capítulos puestas en su lugar con aplica.py (reub.json, globos2.txt, hogar.json). Orden: armac → manual.py → aplica.py ya → avescielo → pub.
+- Estudios divididos: esn1–3.txt con mete.py. Quedan 246 estudios de más de 30 versículos (el más largo Números 7:10-83, a propósito).
+- Escenas nuevas solo en Cloudflare (exclude del sitio). Sitio público 963,9 MB de 1000.
+- tapag/mmeta antes de armac. trae.sh «faltan» depende de cola.txt: revisar con ls out/.

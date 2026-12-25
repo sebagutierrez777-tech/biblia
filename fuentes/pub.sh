@@ -1,5 +1,5 @@
 # pub.sh NNN "mensaje"
-python3 /home/claude/b3/mkpas.py || exit 1
+python3 /home/claude/b3/qsmapa.py && python3 /home/claude/b3/mkpas.py && python3 /home/claude/b3/partir.py && python3 /home/claude/b3/jesc.py && python3 /home/claude/b3/sonmap.py | tail -1 || exit 1
 cd /home/claude/site; sed -i "s/biblia-shell-v[0-9]*/biblia-shell-v$1/" sw.js; for f in estudio/*.json; do python3 -m json.tool $f >/dev/null || { echo BAD $f; exit 1; }; done
 git add -A && git commit -qm "v$1: $2
 
