@@ -29,7 +29,7 @@ for b,c,k,a in L:
             if r2[2]<_p-5: sd,css,_p=r2; co=1
         CT.append((k,_p)); D_.append([w,m[1]+':'+m[2],sd,css]+([nt,en,1] if co else [nt,en] if en else [nt] if nt>1 else []))
     if k=='1samu17c': D_=[[q[0],q[1],q[2],'left:1%;top:1%;max-width:31%',1,0,1] for q in D_]
-    FJ={'genes2c':'left:43%;top:2%;max-width:52%','1pedr2c':'left:1%;top:2%;max-width:36%'}
+    FJ={'juan19v31c':'left:1%;top:1%;max-width:33%','juan3v9c':'left:1%;top:1%;max-width:40%','genes2c':'left:43%;top:2%;max-width:52%','1pedr2c':'left:1%;top:2%;max-width:36%'}
     if k in FJ: D_=[[q[0],q[1],'l',FJ[k]]+list(q[4:]) for q in D_]
     if ':' in a[0]:   # escena de un tema dentro del capítulo: l.v=[[cap,desde,hasta,{i,dl}]]
         r0,r1=[int(x) for x in a[0].split(':')[1].split('-')]; PV=[p for p in P if (p['d'][0],p['d'][1])<=(c,r0) and (c,r1)<=(p['d'][2],p['d'][3])]; assert PV,a[0]

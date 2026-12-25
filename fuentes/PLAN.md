@@ -84,3 +84,7 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 - Estudios con contexto propio y referencias: Mateo, Marcos, Lucas, Juan y Hechos completos (ne_*.txt, ctx_1..4.txt). Falta el resto de la Biblia.
 - gu_27propias (174) y gu_28propias (10): una escena por estudio. Calvario: juan19v17/23/28/31c, lucas23v32/44c, marco15v21c en guion.py.
 - Videos: ligero.py (crf 32 y quita filo negro) después de trae.sh; tapamp4.py rehace portadas viejas. anim.py ya sale liviano.
+- v467: «Todo el pasaje» vuelve abierto en cada estudio (se quejó de estudios cortos: Esdras 6). v468: 160 escenas nuevas (una por estudio), compartir Reto (historia, grupo, texto), cadena de 24 h de toda la iglesia (grupo general HRSZ24, campo a.cad), pestaña «Dios respondió». Pruebas con Firestore falso: pruebas/treto.py, tcom.py.
+- APROBÓ LAS 9 propuestas (25-dic 10:51). Hechas: 6, 7, 9. FALTAN: 1 Carrera al templo, 2 ¿Qué escena es?, 3 Sala de la iglesia, 4 Modo cine, 5 juegos girados, 8 Leamos juntos. Prototipos en /home/claude/prop2.
+- PC: artifact «Biblia Multiversión en PC» (slug 95cfeb00-7b60-491b-90be-65379342750b, fuente /home/claude/prop3, estilos en taller_pc/). ESPERAR que elija A o B antes de ponerlo en la app.
+- Estudios: falta contexto propio y texto más largo en AT, cartas y Apocalipsis (seguir formato ne_*.txt / ctx_*.txt).
