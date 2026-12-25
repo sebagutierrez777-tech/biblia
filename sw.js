@@ -1,9 +1,9 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v460";
+var SHELL = "biblia-shell-v461";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
-var RENUEVA = /\/img\/esc\/(1cron15c|1cron16c|1cron23c|1cron25c|1cron6c|2cron13c|2cron15c|2cron20c|2cron23c|2cron5c|2samu6c|ezequ7c|isaia27c|juece7c|nehem12c|nehem4c|numer10c|numer29c|oseas5c|salmo104c|salmo110c|salmo112c|salmo114c|salmo118c|salmo124c|salmo136c|salmo137c|salmo150c|salmo33c|salmo36c|salmo47c|salmo66c|salmo67c|salmo68c|salmo81c|salmo89c|salmo98c)-[dn]\./;
+var RENUEVA = /\/img\/esc\/(1cron15c|1cron16c|1cron23c|1cron25c|1cron6c|2cron13c|2cron15c|2cron20c|2cron23c|2cron5c|2samu6c|ezequ7c|isaia27c|juece7c|nehem12c|nehem4c|numer10c|numer29c|oseas5c|salmo104c|salmo110c|salmo112c|salmo114c|salmo118c|salmo124c|salmo136c|salmo137c|salmo150c|salmo33c|salmo36c|salmo47c|salmo66c|salmo67c|salmo68c|salmo81c|salmo89c|salmo98c|salmo30c|isaia58c|jerem13c|jerem38c|ezequ16c|job27c|job31c|exodo22c|exodo26c|exodo36c|exodo39c|levit13c|levit15c|numer14c|1samu15c|1samu19c|1samu24c|1samu30c|2samu3c|2samu4c|2samu17c|2samu21c|1reye11c|2reye2c|2cron22c|2cron28c|ester2c|ester4c|ecles7c|zacar3c|hecho23c|hecho26c|2cori11c|hecho22c|roman15c|2cori5c|2cori7c|2timo2c|santi5c|mateo8c|marco15c|lucas23c|juan18c|juan19c|hecho10c|mateo9v1c|mateo9v18c|mateo14v1c|mateo18v21c|mateo26v47c|mateo26v69c|mateo27v57c|marco14v53c|marco14v66c|lucas7v1c|lucas7v11c|lucas8v26c|lucas15v8c|lucas18v1c|lucas22v47c|lucas22v66c|lucas23v26c|lucas23v50c|juan5v10c|juan7v45c|juan19v38c|hecho2v37c|hecho5v12c|hecho5v33c|hecho6v8c|hecho9v32c|hecho10v1c|hecho10v9c|hecho10v23c|hecho12v20c|hecho13v6c|hecho16v13c|hecho16v16c|hecho17v5c|hecho18v1c|hecho19v23c|hecho23v12c|hecho28v7c|hecho28v11c|genes24v50c|genes27v1c|genes37v29c|genes39v7c|roman13v1c|2timo4v9c|ezequ16v1c|mateo5v38c|lucas3v7c|hecho26v24c|hecho27v1c|1cori14v6c)-[dn]\./;
 // Servidor de las escenas (Cloudflare). La copia guardada conserva la dirección de siempre, así no se pierde lo ya descargado.
 var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
 function pide(req) {
