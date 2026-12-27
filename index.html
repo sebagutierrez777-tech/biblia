@@ -1100,7 +1100,7 @@ nav button{transition:background-color .2s ease,color .2s ease}
 :root[data-modo="noche"] header #btnRef svg{color:#e0c07a}
 #btnModo .mo-luna{display:none}:root[data-modo="noche"] #btnModo .mo-sol{display:none}:root[data-modo="noche"] #btnModo .mo-luna{display:block}
 #btnModo svg{transition:transform .35s ease}#btnModo:active svg{transform:rotate(40deg) scale(.9)}
-.mo-seg{margin-top:6px}
+.mo-seg{margin-top:6px}.idi-seg button{min-height:44px}.ini-card .idi-seg{width:100%;margin:0 0 14px}.ini-card .idi-seg{background:#e4e1f5}.ini-card .idi-seg button{flex:1;color:#4a4870}.ini-card .idi-seg button[aria-pressed="true"]{background:#fff;color:#3a2fb0}
 html.mo-tr,html.mo-tr *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}
 @media (max-width:520px){header{gap:6px;padding-left:10px;padding-right:10px}header .icon{width:36px;height:36px}header .pill{padding:0 11px;gap:4px}header #btnVer svg{display:none}header .grow{flex:1 1 0;min-width:0}}
 
@@ -1721,6 +1721,59 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 .gz-v:has(.du-res) .gz-x{top:32px}.d2-c{display:block;width:100%;height:100%;touch-action:none}.pt{position:absolute;inset:0;display:flex;flex-direction:column;background:#141927}.pt-h{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 18px 54px;box-sizing:border-box;background:#f6f2e8;color:#1b2130}.pt-h.top{transform:rotate(180deg)}.pt-q{margin:0;font-size:clamp(18px,5.2vw,30px);line-height:1.25;font-weight:700;color:#1b2130!important;max-width:760px;align-self:center;width:100%}.pt-o{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:760px;align-self:center;width:100%}.pt-o button{min-height:58px;padding:8px 10px;border-radius:14px;border:2px solid #cbbf9f;background:#fff;color:#1b2130;font:inherit;font-size:16px;font-weight:700;line-height:1.2;touch-action:manipulation;transition:opacity .25s}.pt-o button:disabled{opacity:.28}.pt-o button.good:disabled{opacity:1;background:#1d7a4c;border-color:#1d7a4c;color:#fff}.pt-o button.bad:disabled{opacity:1;background:#fbe3dd;border-color:#b0382a;color:#8c2618}.pt-h.gana{background:#e3f3e8}.pt-m{position:absolute;left:130px;right:18px;bottom:15px;margin:0;font-size:14.5px;font-weight:600;color:#3d465a!important;text-align:right;line-height:1.2}.pt-n{position:absolute;left:14px;bottom:11px;padding:6px 13px;border-radius:12px;background:#2f5f9a;color:#fff;font-weight:700;font-size:15px}.pt-h.top .pt-n{background:#b0382a}.pt-n b{margin-left:5px;font-size:17px}.pt-b{position:relative;height:38px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}.pt-b i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#0f766e;transition:width .1s linear}.pt-b b{position:relative;font-size:15px}
 .dua-estrellas,.dua-simon{height:calc(100vh - 384px);height:calc(100dvh - 384px);min-height:290px;max-height:620px}.dua-estrellas canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.dua-estrellas .dua-tt{position:absolute;left:0;right:0;top:12px;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}.dua-simon{gap:0!important;justify-content:flex-start!important;background:#3a2c1a!important}.tj-m{position:relative;width:100%;flex:1;min-height:0;background:#cda972 center 40%/cover no-repeat;overflow:hidden}.tj-w{position:absolute;left:7%;right:7%;bottom:0;height:74%}.tj-w i{position:absolute;background-size:auto 112%;box-shadow:inset 0 0 0 1px rgba(70,44,16,.35),inset 0 -4px 6px rgba(70,44,16,.22);border-radius:3px}.tj-w i.cae{animation:tjCae .9s cubic-bezier(.5,0,.9,.6) forwards}.tj-w.tj-t{animation:tjTm .28s linear}@keyframes tjCae{to{transform:translate(var(--x),260px) rotate(var(--r));opacity:0}}@keyframes tjTm{25%{transform:translateX(-4px)}60%{transform:translateX(4px)}}.tj-m .dua-msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:7px 16px;border-radius:99px;background:rgba(20,14,6,.78);white-space:nowrap}.dua-simon .dua-pads{width:100%;gap:10px;padding:12px;box-sizing:border-box;background:#3a2c1a}.dua-simon .dua-pad{height:clamp(56px,9.5vh,84px);display:flex;align-items:center;justify-content:center;background:#6b5233;opacity:1}.dua-simon .dua-pad img{height:62%;width:auto;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.dua-simon .dua-pad.on{background:#ffd873;transform:scale(1.04)}@media(prefers-reduced-motion:reduce){.tj-w i.cae{animation:none;opacity:0}.tj-w.tj-t{animation:none}}/*DUOCSSFIN*/
 </style>
+<script>/*IDIJS*/
+/* Idioma de la interfaz: cambia los textos en pantalla usando un diccionario (i18n/xx.json). El español es el original. */
+(function(){
+  var L = ""; try{ L = localStorage.getItem("biblia.ui") || ""; }catch(e){}
+  var D = null, G = null, B = null, puesto = new WeakMap(), ATR = ["placeholder", "aria-label", "title", "alt"], NO = "script,style,noscript,textarea,[data-notr]", obs = null;
+  function limpia(s){ return s.replace(/\s+/g, " ").trim(); }
+  /* "Juan 3:16", "1 Corintios 9" → con el nombre del libro en el otro idioma */
+  function cita(s){
+    var m = /^([‹+] ?)?((?:[1-3] )?[A-ZÁÉÍÓÚ][a-záéíóúñ]+)( \d[\d:.,;\-– ]*(?: (?:y|al) \d+)?)?( ›)?$/.exec(s); if (!m || !B[m[2]]) return null;
+    return (m[1] || "") + B[m[2]] + (m[3] || "").replace(" y ", " and ").replace(" al ", " to ") + (m[4] || "");
+  }
+  function una(s){
+    if (!s || !/[a-záéíóúñ]/i.test(s)) return null;
+    if (Object.prototype.hasOwnProperty.call(D, s)) return D[s];
+    var c = cita(s); if (c) return c;
+    if (/\d/.test(s)){ var n = s.match(/\d+/g), g = G[s.replace(/\d+/g, "#")]; if (g){ var i = 0; return g.replace(/#/g, function(){ return n[i++]; }); } }
+    for (var k = 0; k < R.length; k++){ var m = R[k][0].exec(s); if (m) return R[k][1](m); }
+    return null;
+  }
+  var R = [];
+  function tr(s0){
+    var s = limpia(s0); if (!s || s.length > 900) return null;
+    var t = una(s);
+    if (t == null && s.indexOf(" · ") > 0){ var hay = 0, p = s.split(" · ").map(function(x){ var y = una(x); if (y != null) hay = 1; return y == null ? x : y; }); if (hay) t = p.join(" · "); }
+    if (t == null || t === s) return null;
+    return (/^\s/.test(s0) ? " " : "") + t + (/\s$/.test(s0) ? " " : "");
+  }
+  function texto(n){ if (puesto.get(n) === n.data) return; var p = n.parentElement; if (!p || p.closest(NO)) return; var t = tr(n.data); if (t != null){ puesto.set(n, t); n.data = t; } }
+  function atrib(e){ for (var i = 0; i < 4; i++){ var v = e.getAttribute(ATR[i]); if (v){ var t = tr(v); if (t != null) e.setAttribute(ATR[i], t); } } }
+  function arbol(e){
+    if (e.nodeType === 3) return texto(e); if (e.nodeType !== 1) return;
+    var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n, T = []; while ((n = w.nextNode())) T.push(n); T.forEach(texto);
+    atrib(e); e.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(atrib);
+  }
+  function mira(){
+    if (obs) return; obs = new MutationObserver(function(M){ M.forEach(function(m){ if (m.type === "characterData") texto(m.target); else if (m.type === "attributes") atrib(m.target); else m.addedNodes.forEach(arbol); }); });
+    obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATR });
+  }
+  function carga(){
+    return fetch("i18n/" + L + ".json").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      D = j.d; G = j.g; B = j.b; R = (j.r || []).map(function(x){ return [new RegExp(x[0]), function(m){ return x[1].replace(/\$(\d)(!?)/g, function(_, k, z){ var v = m[+k] || ""; return z ? (una(v) || v) : v; }); }]; });
+      document.documentElement.lang = L; arbol(document.body || document.documentElement); mira();
+    });
+  }
+  window.IDI = {
+    l: L || "es",
+    /* una cita escrita en el otro idioma, pasada al español para que la app la entienda */
+    cita: function(q){ if (!B) return q; var m = /^\s*((?:[1-3]\s*)?[^\d]+?)\s*(\d.*)?$/.exec(q); if (!m) return q; var n = m[1].toLowerCase().replace(/\.$/, "").replace(/^psalm$/, "psalms").replace(/^song of songs$/, "song of solomon"), k, x = ""; for (k in B){ var y = B[k].toLowerCase(); if (y === n) return k + (m[2] ? " " + m[2] : ""); if (!x && n.length > 2 && y.indexOf(n) === 0) x = k; } return x && m[2] ? x + " " + m[2] : q; },
+    pon: function(l){ try{ localStorage.setItem("biblia.ui", l); }catch(e){} if (l === (L || "es")) return Promise.resolve(); L = l; IDI.l = l; if (l === "es"){ location.reload(); return Promise.resolve(); } return carga(); }
+  };
+  if (L && L !== "es") carga().catch(function(){});
+})();
+/*IDIFIN*/</script>
 </head>
 <body>
 <div id="iniIntro" aria-hidden="true"><div class="ii-w"><div class="ii-g"></div><div class="ii-h"></div><div class="ii-h2"></div><img class="ii-i" src="icon-biblia-r-512.png" alt=""><div class="ii-p"></div></div></div>
@@ -1740,6 +1793,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 <div class="ini ini-bien" id="iniBien" role="dialog" aria-modal="true" aria-labelledby="iniBienT" hidden>
 <div class="ini-cab"><img src="logo-emblema-claro.png" alt=""><p>Iglesia de Dios de la Profecía</p></div>
 <div class="ini-card">
+<div class="seg idi-seg" role="group" aria-label="Idioma" data-notr><button type="button" data-idi="es">Español</button><button type="button" data-idi="en">English</button></div>
 <h2 id="iniBienT">¡Bienvenido!</h2>
 <p>Esta app es un regalo de nuestra iglesia para que tengas la Palabra siempre a mano, en tu casa, en el trabajo o en el culto. Puedes leer, buscar y comparar 12 versiones, incluso sin internet.</p>
 <div class="ini-verso"><p>“Lámpara es a mis pies tu palabra, y lumbrera a mi camino.”</p><b>Salmo 119:105</b></div>
@@ -1925,6 +1979,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   <div class="sheet" id="shSize" role="dialog" aria-label="Ajustes">
     <div class="sheet-head"><h2>Ajustes</h2><button class="icon" data-close aria-label="Cerrar">✕</button></div>
     <div class="sheet-body">
+      <h3 class="cfg-g">Idioma</h3>
+      <div class="seg idi-seg" role="group" aria-label="Idioma" data-notr><button type="button" data-idi="es">Español</button><button type="button" data-idi="en">English</button></div>
+      <p class="note" id="idiNota" hidden>Los menús y la Biblia (King James) están en inglés. Los estudios, devocionales, sermones y preguntas de los juegos siguen en español mientras los traducimos.</p>
       <h3 class="cfg-g">Lectura</h3>
       <div class="size-row"><button class="step" id="szMinus" aria-label="Letra más chica">A−</button><output id="szOut">En el principio</output><button class="step" id="szPlus" aria-label="Letra más grande">A+</button></div>
       <div class="grp" style="margin-top:26px">Tipo de letra</div>
@@ -2447,6 +2504,15 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     if (ccTerm) ccRun();
   });
 
+  /* ---------- Idioma ---------- */
+  function idiPinta(){ document.querySelectorAll("[data-idi]").forEach(function(b){ var on = b.dataset.idi === IDI.l; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); var n = $("idiNota"); if (n) n.hidden = IDI.l === "es"; }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-idi]"); if (!b || b.dataset.idi === IDI.l) return; var l = b.dataset.idi, v = { es: "rvr1960", en: "kjv" }[l];
+    if (v && ver(v) && (ver(cur.v).lang || "es") !== l){ cur.v = v; savePos(); }
+    IDI.pon(l).then(function(){ idiPinta(); if (l !== "es"){ leoQ = cur.b + "." + cur.c; renderRead(); } }, function(){ IDI.l = "es"; toast("No se pudo cargar el idioma. Revisa tu conexión."); });
+  });
+  idiPinta();
+
   function applyFs(){ document.documentElement.style.setProperty("--fs", fs + "px"); }
   $("btnSize").onclick = function(){ openSheet("shSize"); };
   $("promChk").checked = promOn;
@@ -2792,6 +2858,9 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   /* Abreviaturas de siempre: Jn 3 16, 1 Co 13, Sal. 23.4 */
   var BK_AB = {}; "gn ge|ex|lv lev|nm num|dt|jos|jue jc|rt|1s 1sa 1sm|2s 2sa 2sm|1r 1re|2r 2re|1cr|2cr|esd|neh ne|est|jb|sal sl|pr prov|ec ecl|cnt cant ct|is|jr jer|lm lam|ez|dn dan|os|jl|am|abd ab|jon|mi miq|nah na|hab|sof|hag|zac|mal ml|mt mat|mr mc|lc luc|jn|hch hech hc|ro rom rm|1co|2co|ga gal|ef|fil flp|col|1ts 1tes|2ts 2tes|1ti 1tim|2ti 2tim|tit|flm|he heb|stg sant st|1p 1pe 1pd|2p 2pe 2pd|1jn|2jn|3jn|jud jd|ap apoc".split("|").forEach(function(a, i){ a.split(" ").forEach(function(k){ BK_AB[k] = i; }); });
   function parseRef(q){
+    if (IDI.l !== "es"){ var qi = IDI.cita(q); if (qi !== q){ var pi = parseRef0(qi); if (pi) return pi; } } return parseRef0(q);
+  }
+  function parseRef0(q){
     q = q.replace(/^\s*([1-3])\s+(?=[^\d\s])/, "$1 ").replace(/([^\d\s.])\.\s*(?=\d)/, "$1 ").replace(/(\D\s+\d{1,3})\s+(\d{1,3})\s*$/, "$1:$2");
     var ab = /^\s*([1-3]?\s*[^\d\s]+)\s+(\d.*)$/.exec(q); if (ab){ var ai = BK_AB[norm(ab[1]).replace(/[\s.]+/g, "")]; if (ai != null) q = bname(ai) + " " + ab[2]; }
     var m = /^\s*(.+?)\s+(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?\s*$/.exec(q); if (!m) return null;
@@ -11242,7 +11311,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function renderFavs(){
     var el = $("vFavs");
-    if (!META){ el.innerHTML = '<p class="note">Cargando…</p>'; load(cur.v).then(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); }, function(){ el.innerHTML = '<p class="note">No se pudo cargar la versión.</p>'; }); return; }
+    if (!META){ el.innerHTML = '<p class="note">Cargando…</p>'; setTimeout(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); }, 120); return; }
     var vid = cur.v, r = vddRef();
     if (!ver(vid).books[r[0]] || (bookData(vid, r[0]) && !bookData(vid, r[0])[r[1]][r[2]])) vid = "rvr1960";
     var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Mi Biblia") + '</h2>' + albCard() + '<div id="ntHome"></div>' + avisosHtml() + osInvitaHtml() + respAvisoHtml(); seeAvisos(); setTimeout(ntHomePintar, 0);
