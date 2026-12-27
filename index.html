@@ -2040,7 +2040,9 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     return new Response(st).text().then(JSON.parse);
   }
   var TIT = {}, TIT_V = { bls: 1, rvc: 1, tla: 1 };
-  function titLoad(v){ if (!TIT_V[v] || TIT[v] !== undefined) return; TIT[v] = null; fetch("data/titulos/" + v + ".json").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ TIT[v] = j; if (cur.v === v && $("vRead").classList.contains("on")) renderReadKeep(); }, function(){ delete TIT[v]; }); }
+  /* Las versiones que no traen títulos de sección usan los de nuestros estudios */
+  function titK(v){ return TIT_V[v] ? v : ver(v) && ver(v).lang ? "" : "propios"; }
+  function titLoad(v0){ var v = titK(v0); if (!v || TIT[v] !== undefined) return; TIT[v] = null; fetch(TIT_V[v] ? "data/titulos/" + v + ".json" : "titulos.json").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ TIT[v] = j; if (titK(cur.v) === v && $("vRead").classList.contains("on")) renderReadKeep(); }, function(){ delete TIT[v]; }); }
   function load(id){
     if (DATA[id]) return Promise.resolve(DATA[id]);
     if (!PENDING[id]) PENDING[id] = (EMB(id) ? unpack(EMB(id).textContent) : fetch("data/" + id + ".json").then(function(r){
@@ -2158,7 +2160,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
     }
     if (pv) pvs = (bookData(pv, cur.b) || [])[cur.c] || [];
     var vs = bookData(cur.v, cur.b)[cur.c], html = "", any = false;
-    titLoad(cur.v); var TT = TIT[cur.v] || null;
+    titLoad(cur.v); var TT = TIT[titK(cur.v)] || null;
     addRecent(cur.b, cur.c);
     if (tts.on && (tts.b !== cur.b || tts.c !== cur.c)) ttsPause();
     for (var i=0;i<vs.length;i++){
