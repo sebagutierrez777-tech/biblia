@@ -15,6 +15,7 @@ def elige3(k,m,cuantos=7):
     for a,i,n,x in sorted(L,key=lambda z:-z[0]*(3 if z is o else 1)):
         f=f'{B}mov3/{n}.npz'
         if n in ESC and i!=o[1]: f=f"{B}mov3/{n}_{'L' if x<o[3] else 'R'}.npz"
+        if not os.path.exists(f): f=f'{B}mov2/{n}.npz'   # sin movimiento largo: el gesto corto de siempre
         if os.path.exists(f): R.append((i,n,f))
     return R[:cuantos]
 def elige(k,m,cuantos=2):
@@ -60,7 +61,7 @@ def gestos(k,m):
         px,py=14/W,10/H; v.append(max(v)+16/H)
         r.use_border=True; r.use_crop_to_border=True; r.border_min_x=max(0,min(u)-px); r.border_max_x=min(1,max(u)+px); r.border_min_y=max(0,min(v)-py); r.border_max_y=min(1,max(v)+py); A=[]
         t0=__import__('time').time()
-        for t in range(48): F.pon(t); [setattr(o,'matrix_world',X[t]) for o,_,X in AT]; f=f'/tmp/gs_{k}_{m}.png'; render(f); A.append(cv2.imread(f,cv2.IMREAD_UNCHANGED))
+        for t in range(48): F.pon(t); [setattr(o,'matrix_world',X[t%len(X)]) for o,_,X in AT]; f=f'/tmp/gs_{k}_{m}.png'; render(f); A.append(cv2.imread(f,cv2.IMREAD_UNCHANGED))
         print('  ges',n,round((__import__('time').time()-t0)/48,2),'s/cuadro',flush=True)
         [(setattr(o,'visible_camera',False),setattr(o,'hide_render',True) if o.type=='CURVES' else 0) for o in obs]; [(setattr(o,'visible_camera',False),setattr(o,'matrix_world',M0)) for o,M0,_ in AT]; D[f's{i}']=np.stack(A); J.append(dict(i=i,n=n,X0=int(round(r.border_min_x*W)),Y0=int(round((1-r.border_max_y)*H))))
     r.use_border=False; r.use_crop_to_border=False; [setattr(o,'visible_camera',v) for o,v in vis]; [setattr(o,'hide_render',False) for o in hid]
