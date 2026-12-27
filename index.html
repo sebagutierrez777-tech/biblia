@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f9fb">
-<meta name="description" content="12 versiones de la Biblia en español, para leer y comparar sin internet.">
+<meta name="description" content="15 versiones de la Biblia en 4 idiomas, para leer y comparar sin internet.">
 <link rel="manifest" href="manifest.json">
 <script>/* Escenas: con la app ya instalada las sirve sw.js (que las guarda para verlas sin internet); en la primera visita se piden directo al servidor de escenas. */
 var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
@@ -1783,7 +1783,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 <div class="ini-c">
 <span class="ini-logo"><img src="logo-iglesia.png" alt="Iglesia de Dios de la Profecía"></span>
 <span class="ini-rule" aria-hidden="true"></span>
-<div class="ini-tit"><h1>Biblia Multiversión</h1><p>12 versiones de la Santa Biblia<br>para leer, buscar y comparar</p></div>
+<div class="ini-tit"><h1>Biblia Multiversión</h1><p>15 versiones de la Santa Biblia<br>para leer, buscar y comparar</p></div>
 </div>
 <div class="ini-load" aria-hidden="true"><i></i></div>
 <script>(function(){try{if(localStorage.getItem("biblia.sonidoInicio")==="false")return;var a=new Audio("inicio.mp3");a.volume=0.35;var p=a.play();if(p&&p.then)p.then(function(){window.__sonoInicio=true;},function(){});}catch(e){}})();</script>
@@ -1795,7 +1795,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 <div class="ini-card">
 <div class="seg idi-seg" role="group" aria-label="Idioma" data-notr><button type="button" data-idi="es">Español</button><button type="button" data-idi="en">English</button></div>
 <h2 id="iniBienT">¡Bienvenido!</h2>
-<p>Esta app es un regalo de nuestra iglesia para que tengas la Palabra siempre a mano, en tu casa, en el trabajo o en el culto. Puedes leer, buscar y comparar 12 versiones, incluso sin internet.</p>
+<p>Esta app es un regalo de nuestra iglesia para que tengas la Palabra siempre a mano, en tu casa, en el trabajo o en el culto. Puedes leer, buscar y comparar 15 versiones en 4 idiomas, incluso sin internet.</p>
 <div class="ini-verso"><p>“Lámpara es a mis pies tu palabra, y lumbrera a mi camino.”</p><b>Salmo 119:105</b></div>
 </div>
 <div class="ini-pie">
@@ -2034,7 +2034,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
         <button type="button" class="share-main" id="btnShare"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir la app con un hermano</span></button>
         <button type="button" class="share-qr" id="btnQr"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg><span>Mostrar código QR</span></button>
       </div>
-      <p class="credit">Biblia Multiversión · Versión 2.9.1<br>Desarrollado por DIRCOM Chile · Iglesia de Dios de la Profecía</p>
+      <p class="credit">Biblia Multiversión · Versión 2.9.1<br>Desarrollado por Iglesia de Dios de la Profecía 2027</p>
     </div>
   </div>
   <div class="mic-veil" id="micVeil" hidden>
@@ -3330,8 +3330,8 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   window.__micAsk = micAsk; window.__spoken = spokenRef;
 
   /* ---------- Compartir ---------- */
-  var APP_URL = "https://sebagutierrez777-tech.github.io/biblia/";
-  var APP_TXT = "Hermano, te comparto la Biblia Multiversión: 12 versiones en español y 3 en otros idiomas para leer, buscar y comparar, y funciona sin internet. Ábrela en Chrome y toca ⋮ > Instalar app.";
+  var APP_URL = /^https:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname.replace(/[^\/]*$/, "") : "https://sebagutierrez777-tech.github.io/biblia/";
+  var APP_TXT = "Hermano, te comparto la Biblia Multiversión: 15 versiones en 4 idiomas (español, inglés, portugués y creole haitiano) para leer, buscar y comparar, y funciona sin internet. Ábrela en Chrome y toca ⋮ > Instalar app.";
   $("btnShare").onclick = function(){
     if (navigator.share){
       navigator.share({ title: "Biblia Multiversión", text: APP_TXT, url: APP_URL }).catch(function(){});
@@ -3852,7 +3852,6 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("[data-sj]"); if (!b) return; e.stopPropagation(); store.set("sonidoJ", !store.get("sonidoJ", true)); b.outerHTML = sjIc(); sfx("ok"); }, true);
   function jHead(t, b){ return masHead(t, b).replace(/<\/div>$/, sjIc() + "</div>"); }
   /*SONJFIN*/
-  document.addEventListener("pointerdown", function(e){ var b = e.target.closest && e.target.closest(".tv-b:not([disabled]), .du-j, .gm-et, .pz-c, .mm-c, .jg, .jg-mini, .du-card, .rt-card, .cs-b button, [data-ej], [data-rnext]"); if (b) sfx("tap"); else if (e.target.closest && e.target.closest("[data-gmgo]")) sfx("go"); }, true);
   function buzz(p){ try{ if (navigator.vibrate) navigator.vibrate(p); }catch(e){} }
   function burst(el, x, y, n, col){
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4251,7 +4250,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     setTimeout(function(){ if (msAct(run)) nueva(); }, 500);
   }
   $("vMore").addEventListener("click", function(e){ if (masSub !== "misiones") return; var b;
-    if ((b = e.target.closest("[data-ms]"))){ var k = +b.dataset.ms, S = msSt(); if (k > 0 && !(S[MS_M[k - 1].id] > 0)){ toast("Gana una estrella en la misión anterior"); sfx("no"); return; } sfx("flip"); msIntro(k); return; }
+    if ((b = e.target.closest("[data-ms]"))){ var k = +b.dataset.ms, S = msSt(); if (k > 0 && !(S[MS_M[k - 1].id] > 0)){ toast("Gana una estrella en la misión anterior"); sfx("no"); return; } msIntro(k); return; }
     if (e.target.closest("[data-msgo]")){ sfx("pop"); msStage(MS.cur); return; }
     if (e.target.closest("[data-msmap]")){ renderMisiones(); return; }
     if ((b = e.target.closest("[data-msnext]"))){ msIntro(+b.dataset.msnext); return; }
@@ -4639,7 +4638,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       if (c.w > prev.w){ sfx("win"); buzz([40, 50, 90]); }
       else if (c.b > prev.b){ sfx("no"); buzz(60); }
       else if (c.g > prev.g){ sfx("ok"); buzz(25); }
-      else if (c.s !== prev.s && c.s > 0){ sfx("flip"); buzz(8); }
+      else if (c.s !== prev.s && c.s > 0) buzz(8);
       prev = c; }
     mo = new MutationObserver(function(){ if (!tm) tm = setTimeout(rev, 30); });
     mo.observe($("vMore"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
@@ -4654,7 +4653,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     mo.observe($("vMore"), { childList: true });
   })();
   $("vMore").addEventListener("click", function(e){ var id = GMI[masSub] ? masSub : null; if (!id) return; var b;
-    if ((b = e.target.closest("[data-gmet]"))){ var mS = store.get("gmEtSel", {}); mS[id] = +b.dataset.gmet; store.set("gmEtSel", mS); sfx("flip"); gmIntro(id); return; }
+    if ((b = e.target.closest("[data-gmet]"))){ var mS = store.get("gmEtSel", {}); mS[id] = +b.dataset.gmet; store.set("gmEtSel", mS); gmIntro(id); return; }
     if ((b = e.target.closest("[data-gmgo]"))){ GM.et = gmEtSel(b.dataset.gmgo); ({ torre: gmTorre, jonas: gmJonas, muros: gmMuros, pesca: gmPesca, rebano: gmRebano, cedro: gmCedro, arpa: gmArpa })[b.dataset.gmgo](); return; }
     if (e.target.closest("[data-gmback]")){ GM.run++; renderMore("juegos"); } });
 
@@ -6507,7 +6506,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function duMsg(t, ok){ var m = $("duMsg"); if (m){ m.textContent = t; m.hidden = false; m.className = "du-msg" + (ok ? " ok" : ""); } }
   function duCompartir(){
-    var t = "⚡ Te reto a un duelo bíblico en vivo de " + DU_JN[DU.j] + ".\nCódigo: " + DU.c + "\n\nÁbrelo aquí y entra directo:\nhttps://sebagutierrez777-tech.github.io/biblia/?duelo=" + DU.c + "\n\nO en la app: Más → Juegos → Duelo en vivo → Unirme.";
+    var t = "⚡ Te reto a un duelo bíblico en vivo de " + DU_JN[DU.j] + ".\nCódigo: " + DU.c + "\n\nÁbrelo aquí y entra directo:\n" + APP_URL + "?duelo=" + DU.c + "\n\nO en la app: Más → Juegos → Duelo en vivo → Unirme.";
     if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Invitación copiada"); }); }catch(e){} }
   }
   function duMarcador(){
@@ -7061,11 +7060,14 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function rkLimpio(t){ return t.replace(/\s+/g, " ").trim(); }
   function rkValido(t, max){ return t.length >= 2 && t.length <= max && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ. ]+$/.test(t) && !rkMala(t); }
   function rkPost(u, b){ return fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw j; return j; }); }); }
+  var RKPD = null;
   function rkToken(){
     if (RKA && RKA.id && RKA.exp > Date.now() + 60000) return Promise.resolve(RKA);
+    if (RKPD) return RKPD; /* varias partes lo piden a la vez: un solo registro para todas */
     var p = RKA && RKA.rt ? fetch("https://securetoken.googleapis.com/v1/token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(RKA.rt) }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw j; return { uid: j.user_id, id: j.id_token, rt: j.refresh_token, exp: Date.now() + (+j.expires_in) * 1000 }; }); })
       : rkPost("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FB.key, { returnSecureToken: true }).then(function(j){ return { uid: j.localId, id: j.idToken, rt: j.refreshToken, exp: Date.now() + (+j.expiresIn) * 1000 }; });
-    return p.then(function(a){ RKA = a; store.set("rkAuth", a); return a; });
+    RKPD = p.then(function(a){ RKA = a; RKPD = null; store.set("rkAuth", a); return a; }, function(e){ setTimeout(function(){ RKPD = null; }, 4000); throw e; });
+    return RKPD;
   }
   function fsReq(m, path, body){ return rkToken().then(function(a){ return fetch(FS + path, { method: m, headers: { "Content-Type": "application/json", "Authorization": "Bearer " + a.id }, body: body ? JSON.stringify(body) : undefined }).then(function(r){ if (r.status === 404 && m === "GET") return null; return r.json().then(function(j){ if (!r.ok) throw j; return j; }); }); }); }
   function fsVal(v){ return typeof v === "number" ? { integerValue: String(Math.round(v)) } : Array.isArray(v) ? { arrayValue: v.length ? { values: v.map(fsVal) } : {} } : { stringValue: String(v) }; }
@@ -7925,7 +7927,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (e.target.closest("#grUnir")) { grBuscar(); return; }
     if ((b = e.target.closest("#grMas"))) { var n = +b.dataset.grn + 1; b.disabled = true; rkToken().then(function(a){ return fsUp("/grupos/" + b.dataset.grc + "/m/" + a.uid, { n: RKP.n, l: RKP.l || "", d: n, u: Date.now() }); }).then(function(){ toast(n >= +b.dataset.grt ? "¡Terminaste el libro! 🎉" : "¡Muy bien! Capítulo " + n + " leído"); grVer(b.dataset.grc); }, function(er){ b.disabled = false; pfError(er); }); return; }
     if ((b = e.target.closest("#grLeer"))) { go(+b.dataset.grb, +b.dataset.grcap, 0); return; }
-    if ((b = e.target.closest("#grComp"))) { var t = "Te invito al reto de lectura «" + b.dataset.grn + "» en Biblia Multiversión. Entra a Más → Retos de lectura en grupo → Unirme y escribe el código " + b.dataset.grc + ".\nhttps://sebagutierrez777-tech.github.io/biblia/"; if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Invitación copiada"); }); }catch(x){} } return; }
+    if ((b = e.target.closest("#grComp"))) { var t = "Te invito al reto de lectura «" + b.dataset.grn + "» en Biblia Multiversión. Entra a Más → Retos de lectura en grupo → Unirme y escribe el código " + b.dataset.grc + ".\n" + APP_URL; if (navigator.share) navigator.share({ text: t }).catch(function(){}); else { try{ navigator.clipboard.writeText(t).then(function(){ toast("Invitación copiada"); }); }catch(x){} } return; }
     if ((b = e.target.closest("#grQuitar"))) { var cq = b.dataset.grc; store.set("grupos", grMios().filter(function(g){ return g.c !== cq; })); renderMore("grupos"); return; }
     if ((b = e.target.closest("#grDel"))) {
       if (!confirm("¿Eliminar este grupo para todos? Se borran sus retos, encuestas y avances. No se puede deshacer.")) return;
@@ -9098,10 +9100,11 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     }, function(){ return (NT.me = null); });
   }
   function ntCargar(forzar){
-    if (!forzar && NT.L && Date.now() - NT.at < 120000) return Promise.resolve(NT.L);
+    var g = NT.L ? null : store.get("ntGuard", null); if (g && Array.isArray(g.L)){ NT.L = g.L.filter(function(d){ return !d.ex || d.ex > Date.now(); }); NT.at = g.at; }
+    if (NT.L && Date.now() - NT.at < (forzar && NT.me ? 0 : forzar ? 60000 : 9e5) && Date.now() >= NT.at) return Promise.resolve(NT.L);
     return rkToken().then(function(){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "noticias" }], orderBy: [{ field: { fieldPath: "c" }, direction: "DESCENDING" }], limit: 30 } }); }).then(function(res){
       var L = []; (res || []).forEach(function(r){ if (!r.document) return; var d = fsOut(r.document.fields); d.id = r.document.name.split("/").pop(); if (!d.t || (d.ex ? d.ex < Date.now() : d.c < Date.now() - 60 * 864e5)) return; L.push(d); });
-      NT.L = L; NT.at = Date.now(); return L;
+      NT.L = L; NT.at = Date.now(); try{ store.set("ntGuard", { at: NT.at, L: L }); }catch(e){} return L;
     });
   }
   function ntFecha(c){ return new Date(c).toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" }); }
@@ -9185,9 +9188,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function ntRxPintar(){ document.querySelectorAll("[data-qr]").forEach(function(el){ if (el.open) NT.qrAb = el.getAttribute("data-qr"); el.remove(); }); document.querySelectorAll("[data-rx]").forEach(function(el){ el.outerHTML = ntRxHtml(el.getAttribute("data-rx")); }); }
   function ntReac(){
+    var g = store.get("ntReacG", null); if (g && !NT.me && Date.now() - g.at < 6e5 && Date.now() >= g.at){ NT.R = g.R; ntRxPintar(); return Promise.resolve(g.R); }
     return rkToken().then(function(a){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "nreac" }], limit: 5000 } }).then(function(res){
       var R = {}, my = {}, N = {}; (res || []).forEach(function(r){ if (!r.document) return; var f = fsOut(r.document.fields), n = f.n, k = +f.r; if (!n || !(k >= 1 && k <= 4)) return; (N[n] = N[n] || []).push({ k: k, nm: f.nm || "" }); (R[n] = R[n] || {})[k] = (R[n][k] || 0) + 1; if (r.document.name.slice(-a.uid.length - 1) === "_" + a.uid) my[n] = k; });
-      NT.R = R; NT.N = N; var m0 = store.get("ntMy", {}) || {}, m1 = {}; Object.keys(my).forEach(function(n){ m1[n] = my[n]; }); store.set("ntMy", m1); ntRxPintar(); return R;
+      NT.R = R; NT.N = N; var m0 = store.get("ntMy", {}) || {}, m1 = {}; Object.keys(my).forEach(function(n){ m1[n] = my[n]; }); store.set("ntMy", m1); store.set("ntReacG", { at: Date.now(), R: R }); ntRxPintar(); return R;
     }); }).catch(function(){});
   }
   function ntReaccionar(id, k){
