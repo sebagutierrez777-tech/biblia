@@ -2422,11 +2422,13 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   function parOk(){ return esTablet() && par && par !== cur.v && META.versions.some(function(v){ return v.id === par; }); }
   function verLbl(){ var p = parOk(); $("verLabel").textContent = ver(cur.v).code + (p ? "+" + ver(par).code : ""); $("btnVer").classList.toggle("par", !!p); }
   function renderVers(){
-    var h = '<p class="vr-t">Versión principal</p>';
+    var h = '<p class="vr-t">Versión principal</p>', ln0 = "";
     META.versions.forEach(function(v){
+      if (v.ln && v.ln !== ln0){ if (!ln0) h += '<p class="vr-t" style="margin-top:18px">En otros idiomas</p>'; ln0 = v.ln; }
       var nb = v.books.reduce(function(a,x){ return a + x; }, 0);
-      h += '<button class="ver' + (v.id === cur.v ? " cur" : "") + '" data-v="' + v.id + '"><span class="c">' + esc(v.code) + '</span><span class="n">' + esc(v.name) + (nb < 66 ? '<small>Solo Nuevo Testamento</small>' : '') + '</span></button>';
+      h += '<button class="ver' + (v.id === cur.v ? " cur" : "") + '" data-v="' + v.id + '"><span class="c">' + esc(v.code) + '</span><span class="n">' + esc(v.name) + (nb < 66 ? '<small>Solo Nuevo Testamento</small>' : '') + (v.ln ? '<small>' + v.ln + '</small>' : '') + '</span></button>';
     });
+    h += '<p class="vr-s">La Bíblia Livre es de Diego Santos, Mario Sérgio y Marco Teles (licencia CC BY 4.0). BSB, KJV y Bib La son de dominio público.</p>';
     if (esTablet()) h += '<div class="vr-par"><p class="vr-t">Leer en paralelo con</p><p class="vr-s">Muestra el capítulo completo en dos versiones lado a lado. Solo en tablet.</p><div class="vr-chips"><button type="button" data-par=""' + (parOk() ? "" : ' aria-pressed="true"') + '>Ninguna</button>';
     if (esTablet()) META.versions.forEach(function(v){ if (v.id !== cur.v) h += '<button type="button" data-par="' + v.id + '"' + (parOk() && par === v.id ? ' aria-pressed="true"' : "") + '>' + esc(v.code) + '</button>'; });
     $("vrBody").innerHTML = h + (esTablet() ? '</div></div>' : '');
@@ -3258,7 +3260,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
 
   /* ---------- Compartir ---------- */
   var APP_URL = "https://sebagutierrez777-tech.github.io/biblia/";
-  var APP_TXT = "Hermano, te comparto la Biblia Multiversión: 12 versiones para leer, buscar y comparar, y funciona sin internet. Ábrela en Chrome y toca ⋮ > Instalar app.";
+  var APP_TXT = "Hermano, te comparto la Biblia Multiversión: 12 versiones en español y 4 en otros idiomas para leer, buscar y comparar, y funciona sin internet. Ábrela en Chrome y toca ⋮ > Instalar app.";
   $("btnShare").onclick = function(){
     if (navigator.share){
       navigator.share({ title: "Biblia Multiversión", text: APP_TXT, url: APP_URL }).catch(function(){});
@@ -3556,7 +3558,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return caches.match(new URL("data/" + v.id + ".json", location.href).href).then(function(r){ return !!r; }, function(){ return false; });
   }
   function renderSinRed(){
-    var el = $("vMore"), V = META.versions;
+    var el = $("vMore"), V = META.versions.filter(function(v){ return !v.lang || v.id === cur.v; });
     Promise.all(V.map(verGuardada)).then(function(ok){
       if (masSub !== "sinred") return;
       var n = ok.filter(Boolean).length, h = masHead("Usar sin internet");
@@ -10363,6 +10365,8 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   /* ---------- Escuchar ---------- */
   var TTS = window.speechSynthesis, tts = { on:false, b:0, c:0, i:0, rate:1, voice:null };
   function esVoices(){ return TTS ? TTS.getVoices().filter(function(v){ return /^es/i.test(v.lang); }) : []; }
+  /* Voz para leer una versión en otro idioma; el creole casi no tiene voces y se lee con la francesa */
+  function vozDe(l){ var V = TTS ? TTS.getVoices() : [], P = { en: ["en-US", "en-GB", "en"], pt: ["pt-BR", "pt"], ht: ["ht", "fr"] }[l] || [l]; for (var i = 0; i < P.length; i++) for (var k = 0; k < V.length; k++) if (V[k].lang.replace("_", "-").toLowerCase().indexOf(P[i].toLowerCase()) === 0) return V[k]; return null; }
   function pickVoice(){
     if (!TTS) return null;
     var vs = esVoices(), saved = store.get("voz", "");
@@ -10384,12 +10388,12 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     $("plPlay").innerHTML = tts.on ? '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
   }
   function ttsSpeak(){
-    if (tts.app){ appSpeak(); return; }
+    if (tts.app && !ver(cur.v).lang){ appSpeak(); return; }
     var vs = bookData(cur.v, tts.b)[tts.c];
     while (tts.i < vs.length && !vs[tts.i]) tts.i++;
     if (tts.i >= vs.length){ if (CI2){ cineVa(tts.i); return; } tts.on = false; ttsMark(); toast("Terminó " + refText(tts.b, tts.c)); return; }
     var u = new SpeechSynthesisUtterance(vs[tts.i].replace(/\n/g, " "));
-    u.lang = tts.voice ? tts.voice.lang : "es-ES"; try{ if (tts.voice) u.voice = tts.voice; }catch(e){} u.rate = tts.rate;
+    var lx = ver(cur.v).lang, vz = lx ? vozDe(lx) : tts.voice; u.lang = vz ? vz.lang : lx ? { en: "en-US", pt: "pt-BR", ht: "fr-FR" }[lx] : "es-ES"; try{ if (vz) u.voice = vz; }catch(e){} u.rate = tts.rate;
     var me = u;
     u.onend = function(){ if (!tts.on || tts.cur !== me) return; tts.i++; ttsSpeak(); };
     u.onerror = function(e){ if (e.error === "interrupted" || e.error === "canceled") return; tts.on = false; ttsMark(); toast("No se pudo leer en voz alta en este celular."); };
