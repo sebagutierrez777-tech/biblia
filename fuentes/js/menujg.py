@@ -1,0 +1,7 @@
+f='/home/claude/site/index.html'; s=open(f,encoding='utf-8').read(); import re
+css='''/*MJG*/#vMore .jg-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}#vMore[data-sec=juego] .jg{flex-direction:column;align-items:stretch;gap:0;padding:0 0 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden}#vMore[data-sec=juego] .jg:before{content:"";display:block;aspect-ratio:400/230;background:color-mix(in srgb,var(--c) 22%,var(--surface)) var(--im) center/cover}.jg-l .jg-i{position:relative;margin:-28px 0 0 11px;border:4px solid var(--surface);border-radius:18px;background:color-mix(in srgb,var(--c) 17%,var(--surface))}.jg-l .jg-t{flex:1;display:flex;flex-direction:column;padding:7px 13px 0}.jg-l .jg-t b{font-size:16.5px;line-height:1.2}.jg-l .jg-t small{font-size:14px;line-height:1.35;margin-top:4px}.jg-l .jg-t em{margin-top:auto;padding-top:9px;font-size:13px}.jg-l .jg-a{display:none}@media(max-width:345px){#vMore .jg-l{grid-template-columns:1fr}}/*MJGFIN*/'''
+if '/*MJG*/' in s: s=re.sub(r'/\*MJG\*/.*?/\*MJGFIN\*/',lambda m:css,s,flags=re.S)
+else:
+    i=s.index('/*DUOCSS*/'); s=s[:i]+css+'\n'+s[i:]
+    a='''style="--c:' + g[4] + '"><span class="jg-i">'''; assert s.count(a)==1; s=s.replace(a,'''style="--c:' + g[4] + ';--im:url(img/jg/m_' + g[0] + '.webp)"><span class="jg-i">''')
+open(f,'w',encoding='utf-8').write(s)

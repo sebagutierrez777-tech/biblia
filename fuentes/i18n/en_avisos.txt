@@ -1,0 +1,207 @@
+Actividad quitada ⇒ Activity removed
+Agregado a Memorizar ⇒ Added to Memorize
+Archivo cargado. Toca Revisar cómo lo entendí. ⇒ File loaded. Tap Review how I understood it.
+Aviso archivado ⇒ Notice archived
+Aviso eliminado ⇒ Notice deleted
+Avisos desactivados ⇒ Notifications turned off
+Avisos eliminados ⇒ Notices deleted
+Cambia el texto, por favor ⇒ Please change the text
+Cambia las opciones, por favor ⇒ Please change the options
+Cambios guardados ⇒ Changes saved
+Clave guardada ⇒ Password saved
+Con tres días a la semana basta ⇒ Three days a week is enough
+Copia creada ⇒ Copy created
+Copia creada. Ahora trabajas en la copia; el original sigue en Mis sermones. ⇒ Copy created. You are now working on the copy; the original is still in My sermons.
+Copiado para compartir ⇒ Copied to share
+Copiado, pégalo donde quieras ⇒ Copied, paste it wherever you like
+Copiado. Pégalo en WhatsApp. ⇒ Copied. Paste it in WhatsApp.
+Código copiado ⇒ Code copied
+Datos guardados ⇒ Data saved
+Dejaste tu hora libre ⇒ You freed up your hour
+Documento cargado. Toca Revisar cómo lo entendí. ⇒ Document loaded. Tap Review how I understood it.
+El archivo es muy grande ⇒ The file is too large
+El código tiene 14 letras y números ⇒ The code has 14 letters and numbers
+El código tiene 6 letras o números ⇒ The code has 6 letters or numbers
+El código tiene 4 letras o números, o 6 si es de una sala o una carrera. ⇒ The code has 4 letters or numbers, or 6 if it is for a room or a race.
+El enlace del video debe empezar con https:// ⇒ The video link must start with https://
+El sermón necesita al menos un punto ⇒ The sermon needs at least one point
+El servidor no aceptó este duelo (permiso). Avisa a Sebastián. ⇒ The server did not accept this duel (permission). Let Sebastián know.
+El video se mueve con los fondos Ambiente. Elige uno en Fondo. ⇒ The video moves with the Ambient backgrounds. Choose one under Background.
+Elige la fecha del evento ⇒ Choose the date of the event
+Elige otro nombre, por favor ⇒ Please choose another name
+Elige una clave distinta del código que te dieron ⇒ Choose a password different from the code you were given
+En un título no hay listas ni alineación. Solo negrita, cursiva y subrayado. ⇒ Titles have no lists or alignment. Only bold, italic and underline.
+Entra al ranking para dar me gusta ⇒ Join the ranking to give a like
+Entra con tu código ⇒ Sign in with your code
+Es el primer pasaje con prédica de este libro ⇒ This is the first passage with a sermon in this book
+Es el último pasaje con prédica de este libro ⇒ This is the last passage with a sermon in this book
+Escribe el nombre y el cargo ⇒ Type the name and the role
+Escribe el pasaje base, por ejemplo: Juan 3:16 ⇒ Type the main passage, for example: John 3:16
+Escribe el título y el mensaje ⇒ Type the title and the message
+Escribe la petición del grupo ⇒ Type the group's prayer request
+Escribe otra respuesta, por favor ⇒ Please write another answer
+Escribe tu código completo ⇒ Type your full code
+Escribe tu nombre primero ⇒ Type your name first
+Escribe tu nombre primero. ⇒ Type your name first.
+Escribe tu nombre, solo con letras ⇒ Type your name, letters only
+Escribe tu petición ⇒ Type your prayer request
+Escribe tu respuesta ⇒ Type your answer
+Escribe tu testimonio para compartirlo ⇒ Write your testimony to share it
+Escribe un poco más ⇒ Write a little more
+Ese archivo no es un respaldo de la app ⇒ That file is not an app backup
+Ese código no es válido o está desactivado ⇒ That code is not valid or has been turned off
+Ese es un grupo de oración privado. Usa el código completo, de 14 letras. ⇒ That is a private prayer group. Use the full 14-letter code.
+Esta casilla es una referencia o un nombre y no lleva formato. Úsalo en los títulos y en los cuadros grandes. ⇒ This box is a reference or a name and takes no formatting. Use it in the titles and the large boxes.
+Este celular no puede abrir .docx. Pega el texto del sermón. ⇒ This phone cannot open .docx files. Paste the text of the sermon.
+Este lugar todavía no está en el mapa ⇒ This place is not on the map yet
+Este navegador no puede crear videos ⇒ This browser cannot create videos
+Este navegador no puede leer en voz alta. ⇒ This browser cannot read aloud.
+Falta el título del sermón ⇒ The sermon needs a title
+Felicitación enviada ⇒ Congratulations sent
+Felicitación enviada 👏 ⇒ Congratulations sent 👏
+Fin del sermón ⇒ End of the sermon
+Foto guardada ⇒ Photo saved
+Foto quitada ⇒ Photo removed
+Gana una estrella en la misión anterior ⇒ Win a star in the previous mission
+Gracias por orar. 🙏 ⇒ Thank you for praying. 🙏
+Gracias. Si varias personas la reportan, se oculta sola. ⇒ Thank you. If several people report it, it is hidden automatically.
+Gracias. Si varias personas lo reportan, se oculta solo. ⇒ Thank you. If several people report it, it is hidden automatically.
+Grupo creado. Ahora invita a los tuyos. ⇒ Group created. Now invite your people.
+Grupo creado. Comparte el código. ⇒ Group created. Share the code.
+Grupo eliminado ⇒ Group deleted
+Guardado en Inicio › Favoritos ⇒ Saved in Home › Favorites
+Hay una versión nueva. Se aplicará cuando salgas del duelo. ⇒ There is a new version. It will be applied when you leave the duel.
+Herramientas de pastor o líder activadas ⇒ Pastor and leader tools turned on
+Herramientas de pastor o líder desactivadas ⇒ Pastor and leader tools turned off
+Imagen guardada ⇒ Image saved
+Imagen guardada en Descargas ⇒ Image saved in Downloads
+Imagen guardada en tu carpeta Descargas. Adjúntala en WhatsApp con el clip 📎 ⇒ Image saved in your Downloads folder. Attach it in WhatsApp with the paper clip 📎
+Imagen guardada en tu teléfono ⇒ Image saved on your phone
+Imagen guardada. Súbela a tu estado. ⇒ Image saved. Upload it to your status.
+Invitación copiada ⇒ Invitation copied
+La clave debe tener al menos 8 letras o números ⇒ The password must have at least 8 letters or numbers
+La presentación necesita al menos una diapositiva ⇒ The presentation needs at least one slide
+Las dos claves no coinciden ⇒ The two passwords don't match
+Listo, te llegarán los avisos ⇒ Done, you will receive the notices
+Listo, todas las versiones están guardadas ⇒ Done, all the versions are saved
+Listo. Está en tu carpeta Descargas. Adjúntalo en WhatsApp con el clip 📎 ⇒ Done. It is in your Downloads folder. Attach it in WhatsApp with the paper clip 📎
+Listo. Los mapas ya funcionan sin señal. ⇒ Done. The maps now work without a signal.
+Los .doc antiguos no se pueden leer. Guárdalo como .docx en Word y vuelve a cargarlo. ⇒ Old .doc files can't be read. Save it as .docx in Word and load it again.
+Mapa descargado ⇒ Map downloaded
+Marca al menos una ⇒ Tick at least one
+Mensaje copiado. Pégalo en WhatsApp. ⇒ Message copied. Paste it in WhatsApp.
+Modo día ⇒ Day mode
+Modo noche ⇒ Night mode
+Necesitas internet para descargar esta voz la primera vez. ⇒ You need internet to download this voice the first time.
+Necesitas internet para descargar los mapas la primera vez. ⇒ You need internet to download the maps the first time.
+Necesitas internet para ver las escenas ⇒ You need internet to see the scenes
+No encontramos ese grupo. Revisa el código. ⇒ We couldn't find that group. Check the code.
+No pude leer ese documento. Prueba pegando el texto. ⇒ I couldn't read that document. Try pasting the text.
+No se pudieron descargar. Intenta de nuevo con wifi. ⇒ They couldn't be downloaded. Try again on wifi.
+No se pudo abrir esa foto ⇒ That photo couldn't be opened
+No se pudo abrir ese sermón ⇒ That sermon couldn't be opened
+No se pudo abrir tu perfil. Revisa tu conexión. ⇒ Your profile couldn't be opened. Check your connection.
+No se pudo abrir. Revisa tu conexión. ⇒ It couldn't be opened. Check your connection.
+No se pudo cargar el idioma. Revisa tu conexión. ⇒ The language couldn't be loaded. Check your connection.
+No se pudo cargar el texto. ⇒ The text couldn't be loaded.
+No se pudo compartir aquí ⇒ It couldn't be shared here
+No se pudo copiar aquí ⇒ It couldn't be copied here
+No se pudo crear el PDF ⇒ The PDF couldn't be created
+No se pudo crear el duelo ⇒ The duel couldn't be created
+No se pudo crear el mapa ⇒ The map couldn't be created
+No se pudo crear el video en este teléfono ⇒ The video couldn't be created on this phone
+No se pudo crear la imagen ⇒ The image couldn't be created
+No se pudo crear. Revisa tu conexión. ⇒ It couldn't be created. Check your connection.
+No se pudo descargar la voz. Intenta con wifi. ⇒ The voice couldn't be downloaded. Try on wifi.
+No se pudo enviar tu jugada. Revisa tu conexión. ⇒ Your move couldn't be sent. Check your connection.
+No se pudo guardar la clave ⇒ The password couldn't be saved
+No se pudo guardar la foto ⇒ The photo couldn't be saved
+No se pudo guardar tu reacción. Intenta de nuevo. ⇒ Your reaction couldn't be saved. Try again.
+No se pudo leer el archivo ⇒ The file couldn't be read
+No se pudo leer en voz alta en este celular. ⇒ This phone couldn't read aloud.
+No se pudo leer esa imagen ⇒ That image couldn't be read
+No se pudo preparar el PDF. Revisa tu conexión e inténtalo otra vez. ⇒ The PDF couldn't be prepared. Check your connection and try again.
+No se pudo preparar el archivo ⇒ The file couldn't be prepared
+No se pudo respaldar. Revisa tu conexión. ⇒ The backup couldn't be made. Check your connection.
+No se pudo usar el micrófono. ⇒ The microphone couldn't be used.
+No se pudo usar esa imagen ⇒ That image couldn't be used
+No se pudo usar la voz de la app. Revisa tu conexión la primera vez. ⇒ The app's voice couldn't be used. Check your connection the first time.
+No se pudo. Revisa tu conexión e intenta de nuevo. ⇒ It didn't work. Check your connection and try again.
+No se pudo. Revisa tu conexión. ⇒ It didn't work. Check your connection.
+Nombre borrado ⇒ Name deleted
+Nombre cambiado ⇒ Name changed
+Nota borrada ⇒ Note deleted
+Nota guardada ⇒ Note saved
+Noticia archivada ⇒ News item archived
+Noticia borrada ⇒ News item deleted
+Noticia publicada ⇒ News item published
+Pega primero el texto del sermón ⇒ Paste the text of the sermon first
+Permite el micrófono para buscar por voz ⇒ Allow the microphone to search by voice
+Petición borrada ⇒ Prayer request deleted
+Petición publicada. La comunidad orará contigo. ⇒ Prayer request posted. The community will pray with you.
+Plan de lectura listo ⇒ Reading plan ready
+Plan iniciado. ¡Ánimo! ⇒ Plan started. Be strong!
+Pon al menos 2 opciones ⇒ Add at least 2 options
+Ponle un nombre al grupo ⇒ Give the group a name
+Ponle un título ⇒ Give it a title
+Por favor cuida las palabras ⇒ Please mind your words
+Por favor cuida las palabras. Esta es una comunidad de oración. ⇒ Please mind your words. This is a community of prayer.
+Preparando el PDF… ⇒ Preparing the PDF…
+Primero crea tu perfil en el ranking ⇒ First create your ranking profile
+Primero elige tu clave personal ⇒ First choose your personal password
+Primero elige un personaje ⇒ First choose a character
+Primero entra al ranking ⇒ First join the ranking
+Primero selecciona la palabra o frase ⇒ First select the word or phrase
+Primero toca dentro del texto ⇒ First tap inside the text
+Publicación quitada ⇒ Post removed
+Publicado en el grupo ⇒ Posted in the group
+Publicado en tu perfil ⇒ Posted on your profile
+Puedes activarlos cuando quieras en Ajustes ⇒ You can turn them on any time in Settings
+Quedó en espera. Dios sigue obrando. ⇒ It is still waiting. God is still at work.
+Quedó sin categoría ⇒ Left without a category
+Quitada de archivadas ⇒ Removed from archived
+Quitado de Favoritos ⇒ Removed from Favorites
+Quitados de Favoritos ⇒ Removed from Favorites
+Recordatorio activado ⇒ Reminder turned on
+Respaldo en la nube activado ⇒ Cloud backup turned on
+Respaldo guardado en la nube ⇒ Backup saved to the cloud
+Respaldo listo ⇒ Backup ready
+Respaldo recuperado ⇒ Backup recovered
+Revisa las palabras del mensaje ⇒ Check the words in the message
+Revisa tu conexión ⇒ Check your connection
+Récords copiados ⇒ Records copied
+Saliste del grupo ⇒ You left the group
+Saliste del ranking ⇒ You left the ranking
+Se perdió la conexión. Seguimos intentando. ⇒ The connection was lost. We keep trying.
+Sermón guardado en Mis sermones ⇒ Sermon saved in My sermons
+Tienes seis peticiones. Borra una antigua para sumar otra. ⇒ You have six requests. Delete an old one to add another.
+Toca otra vez la bandera para reportar este nombre ⇒ Tap the flag again to report this name
+Todavía no está habilitado en el servidor. Avísale a quien administra la app. ⇒ It is not enabled on the server yet. Let the app's administrator know.
+Todavía no tienes notas ni resaltados. ⇒ You don't have any notes or highlights yet.
+Tu elección se guardará cuando se actualicen las reglas ⇒ Your choice will be saved when the rules are updated
+Tu historia se actualizó ⇒ Your story was updated
+Tu sermón quedó guardado ⇒ Your sermon was saved
+Tu testimonio ya está en Comunidad ⇒ Your testimony is now in Community
+Tus cambios quedaron guardados ⇒ Your changes were saved
+Tus datos son muy grandes para la nube. Usa el respaldo en archivo. ⇒ Your data is too large for the cloud. Use the backup file.
+Versión completa activada ⇒ Full version turned on
+Versión sencilla activada ⇒ Simple version turned on
+Versículo copiado ⇒ Verse copied
+Versículos copiados ⇒ Verses copied
+Video guardado en tu teléfono ⇒ Video saved on your phone
+Volviste a la presentación original ⇒ You went back to the original presentation
+Volviste al sermón original ⇒ You went back to the original sermon
+Voz elegida ⇒ Voice chosen
+Ya compartiste tres peticiones hoy. Mañana puedes seguir. ⇒ You already shared three requests today. You can continue tomorrow.
+Ya está en tu lista para memorizar ⇒ It is already in your list to memorize
+Ya la felicitaste 👏 ⇒ You already congratulated them 👏
+Ya reportaste a esta persona ⇒ You already reported this person
+Ya reportaste esta petición ⇒ You already reported this request
+Ya usaste las tres pistas ⇒ You already used all three hints
+¡Datos recuperados! ⇒ Data recovered!
+¡Gloria a Dios! Quedó en «Dios respondió» ⇒ Glory to God! It is now in “God answered”
+¡Gloria a Dios! Versículo memorizado ⇒ Glory to God! Verse memorized
+¡Listo! La Biblia quedó instalada ⇒ Done! The Bible is installed
+¡Terminaste el libro! 🎉 ⇒ You finished the book! 🎉
+¡Ya estás en el ranking! ⇒ You are in the ranking!
+¡Ya tienes todas las estatuillas! ⇒ You already have all the statuettes!

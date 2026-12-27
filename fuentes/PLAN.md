@@ -102,3 +102,37 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 - v479-v480 (25 dic, 18:05): juegos rehechos (js/duo.js, duoa.js, duo.css; aplicar con js/duo.py; sprites3.py + sprk3.py; prueba pruebas/tduo.py [red mana estadio primero] [tablet|pc]). Estudios con contexto propio: Efesios, Filipenses, Gálatas, Santiago, 1 Juan (ne_cartas1.txt).
 - PEDIDO DE SEBASTIÁN (17:22): alargar los ESTUDIOS muy cortos, NO los sermones. Orden: romanos, hebreos, colosenses, 1-2 tesalonicenses, 1-2 timoteo, tito, filemon, 1-2 pedro, 2-3 juan, judas, rut, jonas, abdias; luego joel, habacuc, cantares, 2corintios, malaquias, apocalipsis y AT. Mismo formato que ne_cartas1.txt; citas.py antes de publicar.
 - Escenas: corrida 30 (51826273883) casi lista; al terminar integrar /tmp/manda1.txt y mandar lotes_30b.txt.
+
+- v481 (25 dic, 18:55): 337 escenas (corrida 30), estudios ne_cartas2.txt (Colosenses a Judas menos Timoteos), cinta de Noticias devuelta. gestos.py: arreglado un pixel de mas que dejaba escenas sin movimiento. Corrida 32 en curso (296, última tanda). PROPUESTA menú Juegos A/B/C enviada, espera elección (pruebas/propuesta_menu_juegos.py).
+
+- v482: menú de Juegos opción B aprobada y en vivo (js/menujg.py, tapasjg.py -> img/jg/m_*.webp). v483: estudios ne_cartas3.txt (Timoteos, Rut, Jonás, Abdías). SIGUEN: romanos y hebreos; luego joel, habacuc, cantares, 2corintios, malaquias, apocalipsis, miqueas, 1corintios, daniel, eclesiastes.
+
+- v484: Romanos y Hebreos (ne_romheb.txt). SIGUEN: 2corintios, apocalipsis, 1corintios, joel, habacuc, cantares, malaquias, miqueas, daniel, eclesiastes, lamentaciones, hageo, ester, genesis.
+
+- v485: 1-2 Corintios y Apocalipsis (ne_corapo.txt). NT completo con contexto propio. SIGUEN (AT): joel, habacuc, cantares, malaquias, miqueas, daniel, eclesiastes, lamentaciones, hageo, ester, genesis, amos, nahum, isaias.
+
+- v486: Joel, Habacuc, Cantares, Malaquias, Miqueas, Hageo, Nahum, Lamentaciones (ne_profetas.txt, 48 temas). SIGUEN: daniel, eclesiastes, ester, genesis, amos, oseas, sofonias, zacarias, isaias, resto AT.
+
+- v487: Daniel, Eclesiastes, Ester (ne_daniel.txt), Amos, Oseas, Sofonias, Zacarias (ne_menores.txt), 74 temas. Quedan 21 del AT; SIGUEN: genesis, exodo, esdras, nehemias, josue, jueces, samuel, reyes, job, proverbios, isaias, jeremias, ezequiel, salmos, levitico, numeros, deut, cronicas.
+- v488: cita de Oseas 9:1 corregida.
+
+- v489-v490: Genesis completo (ne_genesis1/2.txt, 89 temas). Quedan 20 del AT; SIGUEN: exodo, esdras, nehemias, josue, jueces, samuel, reyes, job, proverbios, isaias...
+- REGLA: no publicar si citas.py muestra *** NO.
+
+- v491 (27 dic): Sala de la iglesia: el que dirige puede probar solo o jugar tambien (V.yo/V.ya, data-slyo), reloj desajustado corregido, Reintentar; codigo de 6 letras aceptado en la casilla de Duelo en vivo. NUEVO grupo de oracion privado (js/orar.js/.css/.py, dentro de Comunidad > Grupos): cifrado en el telefono, codigo de 14 (6 grupo + 8 clave), enlace #orar=, sin tocar reglas de Firestore. Prueba: pruebas/torar.py.
+
+- v492 (27 dic): versiones en otros idiomas: BSB y KJV (inglés), BLIVRE (portugués, CC BY 4.0, crédito al pie de Versiones), Bib La (creole, dominio público). idiomas.py, idi_ui.py. PEDIDO DE SEBASTIÁN (27 dic, 16:55): TODA la app en inglés, portugués, mapudungun y creole. Orden: 1 biblias (hecho), 2 menús y botones (31 mil palabras), 3 devocionales, historias, juegos, 4 estudios (336 mil palabras por idioma). Mapudungun: NT de Wycliffe 2011, CC BY-NC-ND (no cambiar texto), falta que él adjunte arnNT_vpl.zip de ebible.org; la traducción de menús debe hacerla o revisarla un hablante. «Sacar biblia multiversion» = SIN ACLARAR, no tocar el nombre.
+
+- v493 (27 dic): títulos de sección en la lectura (titulos.json, sale de mkpas.py con los títulos de nuestros estudios) para las 9 versiones que no los traían; lo pidió una persona cercana por WhatsApp («le faltan los títulos»). Ella tiene otra idea para la búsqueda del versículo: ESPERAR que él la cuente.
+- ÍCONO CUADRADO al abrir: es la copia instalada antigua (ícono maskable blanco); el manifest actual ya trae el círculo. Se le explicó reinstalar (respaldo antes) o enchufado+wifi.
+- IDEA DE SEBASTIÁN (27 dic, 17:10): preguntar el idioma la primera vez que se abre. Hacerlo junto con los menús en inglés, para que la elección cambie menús y Biblia.
+
+- v494 (27 dic, 17:35): corrida 32 integrada (296, última tanda). BSB sacada, en inglés solo KJV (lo pidió). Quedan: 86 temas que comparten escena con otro (83 escenas repetidas) y 30 escenas por revisar sin marca de movimiento en fin/.
+- MOVIMIENTO (pidió mejorarlo, 27 dic 17:22): el visor Three.js solo muestra escenas dentro del chat, no sirve para los personajes de Blender. Hoy gestos.py mueve en 3D a 2 personas como máximo (cuantos=2) y el ciclo dura 4,8 s (96 cuadros a 20). PILOTO: cuantos=4, ciclo de 192 cuadros, escuchas con gesto propio y cabezas que giran al que habla; hacerlo en 2 o 3 escenas en local (bpy 5.3.1) y MOSTRARLE antes/después antes de mandar todas.
+
+- v495: Éxodo 1-18 (ne_exodo1.txt, 29 temas). SIGUE Éxodo 19-40.
+- PILOTO movimiento: gesto3.py (movimientos de 48 poses, mov3/), andar3/gestos3/anim3 (hasta 7 personas, turbantes incluidos), rp3b.py. Escenas de prueba hecho7v1c y josue24v24c (día); originales en /tmp/antes.
+- v496: Éxodo 19–40 (Éxodo completo, 67 estudios). andar3.tapa(): lo que va debajo de la ropa no asoma. anim3.destizna(): quita manchas negras del fondo sin gente (sirve también para las escenas ya publicadas: solo rehacer el video).
+- v497: app en inglés (menús). Motor js/idioma.js + js/idioma.py; textos i18n/en1.txt (índices de lote1.json), en_*.txt, en_patrones.lst, en_libros.lst → `python3 i18n/mk.py en`. junta_falta.py lista lo que falta. Selector en la bienvenida y en Ajustes. Corregido: Inicio se congelaba si se tocaba antes de cargar meta.json (pruebas/tlento.py).
+- Faltan en inglés: preguntas de juegos, avisos, «Acerca de» de los libros, diccionario, necesidades, creemos, historia, devocionales, estudios. Después pt y ht (mismo formato).
+- Piloto de movimiento LISTO y enviado (hecho7v1c, josue24v24c): esperar su decisión antes de rehacer.

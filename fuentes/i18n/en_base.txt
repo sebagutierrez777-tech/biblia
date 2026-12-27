@@ -1,0 +1,61 @@
+Buenos días ⇒ Good morning
+Buenas noches ⇒ Good evening
+Domingo ⇒ Sunday
+Lunes ⇒ Monday
+Martes ⇒ Tuesday
+Miércoles ⇒ Wednesday
+Jueves ⇒ Thursday
+Viernes ⇒ Friday
+Sábado ⇒ Saturday
+enero ⇒ January
+febrero ⇒ February
+marzo ⇒ March
+abril ⇒ April
+mayo ⇒ May
+junio ⇒ June
+julio ⇒ July
+agosto ⇒ August
+septiembre ⇒ September
+octubre ⇒ October
+noviembre ⇒ November
+diciembre ⇒ December
+capítulos ⇒ chapters
+libros ⇒ books
+Idioma ⇒ Language
+Vuelve a buscar ⇒ Search again
+Versión principal ⇒ Main version
+En otros idiomas ⇒ In other languages
+Inglés ⇒ English
+Portugués ⇒ Portuguese
+Creole haitiano ⇒ Haitian Creole
+Solo Nuevo Testamento ⇒ New Testament only
+0 de 20 estatuillas · ⇒ 0 of 20 statuettes ·
+0 de 6 ⇒ 0 of 6
+0 de 7 ⇒ 0 of 7
+0 de 12 ⇒ 0 of 12
+1 de 8 ⇒ 1 of 8
+0 de 8 porciones ⇒ 0 of 8 slices
+Pista (3) ⇒ Hint (3)
+Errores: 0 ⇒ Mistakes: 0
+Récord 0 ⇒ Record 0
+60 pts ⇒ 60 pts
+Lugar 1 de 8 ⇒ Place 1 of 8
+Vale 10 ⇒ Worth 10
+Vale 10 puntos ⇒ Worth 10 points
+Vale 3 puntos ⇒ Worth 3 points
+0 puntos · récord 0 ⇒ 0 points · record 0
+Jugadas: 0 ⇒ Moves: 0
+Nivel 1 de 5 · 4 parejas ⇒ Level 1 of 5 · 4 pairs
+Nivel 1 ⇒ Level 1
+Pregunta 1 de 5 ⇒ Question 1 of 5
+145 preguntas ⇒ 145 questions
+Trío 1 de 8 ⇒ Trio 1 of 8
+Oro en los 7 juegos. Llevas 0 de 7 oros. ⇒ Gold in all 7 games. You have 0 of 7 golds.
+Próxima: bronce con 8 de 16 ⇒ Next: bronze with 8 of 16
+Próxima: bronce con 30 puntos ⇒ Next: bronze with 30 points
+Próxima: plata con 30 puntos ⇒ Next: silver with 30 points
+Próxima: oro con 30 puntos ⇒ Next: gold with 30 points
+Velocidad 1.5x ⇒ Speed 1.5x
+Biblia Multiversión · Versión 2.9.1 ⇒ Biblia Multiversión · Version 2.9.1
+Versión 2.9.1 ⇒ Version 2.9.1
+Desarrollado por ⇒ Developed by

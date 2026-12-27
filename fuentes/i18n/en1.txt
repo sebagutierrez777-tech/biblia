@@ -1,0 +1,688 @@
+0|Church of God of Prophecy
+1|Welcome!
+2|This app is a gift from our church so you can always have the Word at hand: at home, at work or in church. You can read, search and compare Bible versions, even without internet.
+3|“Thy word is a lamp unto my feet, and a light unto my path.”
+4|Psalm 119:105
+5|What is your name?
+6|(optional, so we can greet you)
+7|How old are you?
+8|(optional)
+9|Would you like the simple version?
+10|Bigger text, bigger buttons and only what you need for reading. You can change it any time in Settings (the gear at the top).
+11|Yes, simple version
+12|No, the full version
+13|Don't show this welcome again
+14|Start reading
+17|Good afternoon
+18|What is your name? That way the app can greet you by name.
+19|Done
+20|New Testament
+21|Listen
+22|Pulpit
+23|Cinema
+24|About John
+25|It shows that Jesus is the Son of God through his signs and his “I am” sayings, so that the reader may believe and have life in his name.
+26|Author
+27|The apostle John
+28|Date
+29|About A.D. 85 to 95
+30|Chapters
+31|“But these are written, that ye might believe that Jesus is the Christ, the Son of God; and that believing ye might have life through his name.”
+32|Key verse · John 20:31
+33|People and places
+34|Moses
+35|Jesus
+36|Nicodemus
+37|Jordan
+38|Tap a verse to save it to
+39|Favorites
+40|, highlight it, write a note or make an image.
+41|Got it
+82|Previous
+83|‹ John 2
+84|Keep reading
+85|John 4 ›
+86|You can also swipe left or right to change chapters.
+87|Search
+88|Verses
+89|Count a word
+90|Whole Bible
+91|Old Testament
+92|This book
+93|Type what you remember, for example
+94|Joseph is sold
+95|Jesus walks on water
+96|, and I'll show you the story. It also searches for words in the version you have open. Accents and capital letters don't matter, and quotation marks find the exact phrase. If you type a reference such as
+97|Psalms 23
+98|John 3:16
+99|, it takes you straight there. With the microphone you can also say it out loud.
+100|Exact word
+101|Similar forms
+102|Related words
+103|By feeling or topic
+104|Joy
+105|Sadness
+106|Fear
+107|Peace
+108|Hope
+109|Love
+110|Anger
+111|Forgiveness
+112|Loneliness
+113|Gratitude
+114|Anxiety and worry
+115|Faith and trust
+116|Guilt and shame
+117|Humility
+118|Courage and strength
+119|Type a word and you'll see how many times it appears in the version you have open, how often in the Old and in the New Testament, and in which books. Tap a book to see its verses.
+120|📖 Study this verse
+121|🖼️ Share as an image
+122|♡ Favorite
+123|Note
+124|Image
+125|Copy
+126|Share
+127|Compare
+128|Memorize
+129|Choose a voice
+130|Speed 1x
+131|Home
+132|Read
+133|More
+135|At hand
+136|Daily challenge
+137|Games
+138|Community
+139|Maps
+140|Dictionary
+141|My sermons
+142|Books
+143|I couldn't find that book. Try another part of the name.
+205|Nahum
+243|Versions
+244|Note ·
+245|Your note
+246|Save note
+247|Delete
+248|Notes stay only on this phone.
+249|Verse image
+250|Background
+251|Background decoration
+252|Dove
+253|Cross
+254|Rays of light
+255|Church
+256|Heart
+257|Family
+258|Stars
+259|No decoration
+260|Format
+261|Post
+262|Story
+263|Share image
+264|Save
+265|Tap a voice to hear it and choose it. If you want more voices, on your phone go to
+266|Settings › Language › Text-to-speech
+267|and download other Google voices.
+268|QR code
+269|Ask your friend to open the
+270|camera
+271|on their phone and point it at this code.
+272|Biblia Multiversión will open. Then tap ⋮ and choose
+273|Install app
+274|Settings
+275|Reading
+277|In the beginning
+279|Font
+280|Classic
+281|Traditional
+282|Bold
+283|Elegant
+284|Modern
+285|Very readable
+286|Mode
+287|Day
+288|Night
+289|Follow the phone's mode
+290|Switches to night by itself when your phone is in dark mode.
+291|Change with the time of day
+292|Night from 20:00 to 07:00, in your time zone.
+293|Background tone
+294|Stone
+295|Paper
+296|Sky
+297|Graphite
+298|Night blue
+299|Forest
+300|The sun and moon button at the top switches between day and night. Each mode remembers its own tone.
+301|Color of the marked verse
+302|Automatic
+303|Blue
+304|Neutral
+305|Gold
+306|Green
+307|Pink
+308|“Automatic” chooses for you: blue on light backgrounds and soft white on dark ones. Your choice is saved by itself.
+309|Softly highlight the
+310|promises of Jesus
+311|in the New Testament
+312|Simple version
+313|Bigger text, bigger buttons and only what you need for reading.
+314|Your profile
+315|Your name or nickname
+316|Your photo
+317|It appears small next to your name and is saved on this phone. If you want others to see it, turn it on in your ranking profile.
+318|Choose photo
+319|Remove
+320|Notifications and sound
+321|Notifications
+322|Once a day, at 10:00, we invite you to read the devotional. You also receive notices from IDP Chile.
+323|Daily devotional reminder
+324|We remind you once a day to read your devotional.
+325|Game effects
+326|Soft sounds when you get it right, flip cards and win stars.
+327|Startup sound
+328|Soft bells when the app opens.
+329|Share the app
+330|Share the app with a friend
+331|Show QR code
+333|Developed by DIRCOM Chile · Church of God of Prophecy
+334|I'm listening…
+335|Say a passage, such as
+336|"Genesis chapter 3, verse 16"
+337|"Psalm 23"
+338|, or a word to search for.
+339|Cancel
+340|‹ Previous
+341|Next ›
+342|Are you sure you want to leave the app?
+343|Leave
+346|You won today's gold star!
+347|Open it in your gold album, on Home.
+348|Your age
+349|Choose book and chapter
+350|Choose version
+351|Voice search
+352|Switch to night mode
+353|Close
+354|Type of search
+355|Story, word or reference
+356|Search the Bible
+357|Suggestions
+358|Where to search
+359|A word, for example grace
+360|Word for the concordance
+361|Say the word out loud
+362|Compare versions
+363|Verse actions
+364|Highlight
+365|Highlight in yellow
+366|Highlight in green
+367|Highlight in light blue
+368|Highlight in pink
+369|Remove highlight
+370|Close player
+371|Previous verse
+372|Pause
+373|Next verse
+374|Sections
+375|Book and chapter
+376|Back to the books
+377|Search for a book…
+378|Search for a book
+379|Search for a book by voice
+380|Study
+381|What God told you through this verse…
+382|Image preview
+383|Background: Blue and purple
+384|Background: Terracotta
+385|Background: Night
+386|Background: Light
+387|Background: Sage green
+388|Background: Soft terracotta
+389|Background: Burgundy
+390|Background: Navy blue
+391|Background: Forest green
+392|Background: Royal violet
+393|Background: Sea turquoise
+394|Background: Antique gold
+395|Background: Sunset
+396|Background: Slate
+397|Background: Sand
+398|Background: Sky
+399|Background: Antique rose
+400|App QR code
+401|QR code to install Biblia Multiversión
+402|Smaller text
+403|Bigger text
+404|Pulpit mode
+405|Leave pulpit mode
+406|Go to John 2
+407|Continue with John 4
+408|Search with your voice
+409|Search the whole app
+410|Search for anything
+411|Results
+412|My Bible
+413|Christmas and New Year
+414|Gold album
+416|★ 1 star to open
+417|Tap the ✕ or swipe a notice to the right to archive it.
+426|Verse of the day
+428|“The LORD is my shepherd; I shall not want.”
+429|Psalms 23:1 · KJV
+430|Make an image
+431|Read all of Psalms 23
+432|Devotional of the day
+435|Where you left off last time
+436|Reading plans
+437|New Testament in 90 days
+438|90 days · about 3 chapters a day
+439|Whole Bible in one year
+440|365 days · Old and New Testament every day
+441|Psalms and Proverbs
+442|31 days · some psalms and one proverb a day
+443|The four Gospels
+444|30 days · the life of Jesus
+445|Old Testament in 6 months
+446|180 days · from Genesis to Malachi, about 5 chapters a day
+447|Wisdom books
+448|60 days · Job, Psalms, Proverbs, Ecclesiastes and Song of Solomon
+449|Acts and the letters
+450|60 days · the birth of the church and its teaching
+451|Promises of Jesus
+452|21 days · the promises highlighted in the app
+453|You haven't saved any verses yet. In
+454|, tap a verse and choose
+455|Highlights and notes
+456|Tap a verse in
+457|and choose a color to highlight it, or
+458|to write something of your own.
+459|Church notices
+460|Archive notice
+461|Study the Bible
+462|A Word for every need
+463|Verses and a prayer for your moment
+464|Plan of salvation
+465|How to begin a life with Jesus
+466|What we believe
+467|COGOP statement of faith and its history
+468|Bible summary
+469|A mini study of the 66 books
+470|History and archaeology
+471|Timeline, Judaism and discoveries
+472|Bible maps
+473|The places in the chapter you are reading
+474|Genealogies
+475|From Adam to Jesus
+476|Bible dictionary
+477|Key words of the faith
+478|Bibliology
+479|The Bible, the Hebrew Bible and the canon
+480|All the entries from A to Z
+481|Play
+482|Memorize, word search, trivia and more
+483|News
+484|Official notices from the church and IBDL
+485|Prayer requests, groups and challenges
+486|Pray together and strengthen your group
+487|My story
+488|Your points, awards and faithfulness on cards
+489|Tools
+490|Your sermons and your notes
+491|One verse in several translations
+492|Use without internet
+493|Save all the versions
+494|Backup
+495|Save your favorites and notes
+496|Appearance
+497|Light
+498|Dark
+499|Automatic by time
+500|Same as the phone
+501|Automatic: dark from 20:00 to 07:00 in your time zone.
+502|For pastors and leaders
+503|I am a pastor or leader
+504|Turns on tools to prepare and share material. It changes nothing else.
+505|Light or dark mode
+506|Search the ark
+507|Beginners
+510|Giraffe
+511|Fish
+512|Turtle
+513|Butterfly
+514|Elephant
+516|Back
+517|Mute the games
+518|Scene with hidden animals
+519|Build the pizza
+520|Points
+521|Record
+522|Tap the events from oldest to most recent
+524|God sends the manna
+525|Saul, first king of Israel
+526|Babylon destroys Jerusalem
+527|Israel crosses the Jordan
+528|God calls Abraham
+529|Jesus is crucified
+530|The Sermon on the Mount
+531|The rebuilding of the temple is finished
+532|Eight-slice pizza
+533|Race to the temple
+534|Answer right and your character walks toward Jerusalem. Answer quickly and the steps are longer. For 2 to 4 people.
+535|Your name
+536|Join with a code
+537|Join
+538|Start a race
+539|Create the race
+540|Practice against Peter
+541|Only people with the code can join. There is no chat.
+542|The road to Jerusalem
+543|Mary G.
+544|Code
+545|Three-lane road
+546|Choose your car
+548|Chariot of Fire
+549|Like the one Elisha saw · 2 Kings 2:11
+550|Speed
+551|Steering
+552|Strength
+555|They all have the same chances. Choose the one you like best.
+556|Hit the road
+557|Previous car
+558|Next car
+559|Cars
+560|Eagle
+561|Gazelle
+562|Lion of Judah, earned with 60 points
+563|Lightning, earned with 100 points
+564|Chronology
+565|Hezekiah and Sennacherib
+566|Jesus feeds the five thousand
+567|Esther saves her people
+568|Gideon and the 300
+569|Nehemiah rebuilds the walls
+570|Where is it?
+573|Where is
+574|Mediterranean Sea
+576|Hint (−3)
+577|Remove two (−3)
+579|Play sideways, full screen
+580|Two on one phone
+581|Put the phone on the table, one person on each side. No internet or codes needed.
+582|Player 1
+583|Player 2
+584|Pull the net
+585|Two boats and one net. Pull in rhythm: hurrying makes it slip.
+586|Luke 5:6
+587|Gather the manna
+588|Move your basket and fill it before the other player. Watch out for the manna that bred worms.
+589|Exodus 16:4
+590|Run in the stadium
+591|Jump the hurdles in time. The first one to the finish line wins.
+592|1 Corinthians 9:24
+593|First to tap
+594|The same question for both. The first right answer scores.
+595|Live duel
+596|Play with others, each on their own phone.
+597|Your name in the duel
+598|Did someone send you a code?
+599|Join
+600|Create a duel for two
+601|Trumpets of Jericho
+602|Repeat the trumpet call and bring down the wall.
+603|Joshua 6:20
+604|The same manna falls for both. Fill your basket the most.
+605|Who am I?
+606|One picks a character in secret and the other guesses it with hints.
+607|Put the books in order
+608|Three rounds. The fastest one without mistakes wins.
+609|Memory by turns
+610|Eight pairs on the same board.
+611|For the whole group
+612|For 2 to 4 people. Answer and your character walks to Jerusalem.
+613|Church room
+614|The question on the screen and up to 30 people answering on their phones.
+615|You can only play with people who have your code. There is no chat and you are never paired with strangers.
+616|Which scene is it?
+617|The fewer squares are uncovered, the more points you win. A mistake takes away 20.
+619|A hand writes on the wall
+620|Moses looks at the promised land
+621|Rebekah gives water at the well
+622|The sun stands still
+623|Scene to guess
+624|Complete the genealogy
+625|Each name is the father of the next one.
+626|🙏 Prayer
+627|👥 Groups
+628|Create a group around a book of the Bible, invite people with a code and see everyone's progress. The leader can add challenges, polls and tasks.
+629|To take part you need your ranking profile (your name and your church or place). You only do it once.
+630|Create my profile
+631|Private prayer
+632|Private prayer group
+633|What you write can only be read by the people you invite.
+634|Character and event
+635|Tap a character and then what they did
+636|Was converted on the road to Damascus
+637|Heard the voice of God as a child
+638|Asked for the body of Jesus and laid it in his own tomb
+639|Judged Israel under a palm tree
+640|Climbed a tree to see Jesus
+641|First choose a name on the left.
+642|Learners
+643|Experienced
+644|5 new questions, the same for everyone. Keep your streak.
+645|Race to the temple, Church room and more games for two or for the whole group.
+646|Face to face with whoever is beside you. No internet.
+647|Ranking
+648|Compete with others
+649|My awards
+650|Win your first medal
+651|Win medallions by playing
+652|My character collection
+653|0 of 30 · 0 of 4 medallions
+654|No Bible knowledge needed: just your memory, your eyes and your reflexes. Along the way you'll meet people and stories.
+655|Pizza wheel
+656|Spin the pizza: the slice that comes up brings your question
+657|No record yet
+658|Pairs with Jacob
+659|Flip the cards and find the matching pairs
+660|Find the animals hidden in the scene
+661|Missions
+662|An adventure trail with mini games and stars
+663|Tower of Babel
+664|Stack the floors as high as you can
+665|Jonah and the storm
+666|Sail between waves and rocks catching fish
+667|The walls of Jericho
+668|Bring down the wall with the stone and your paddle
+669|Miraculous catch
+670|Move the boat and catch fish without hitting logs
+671|Keep the flock
+672|Scare off the lion and the bear, and keep the sheep safe
+673|David's sling
+674|Move David and throw stones at the giant Goliath
+675|David's harp
+676|Tap the notes just as they reach the line
+677|When you play, you'll be able to share your records here.
+678|Level
+679|Tap the books in Bible order
+680|Memorize verses
+681|Keep the Word in your heart. Practice on four levels: each time more words are hidden.
+682|You don't have any verses yet. Tap one of these to begin, or while reading tap a verse and choose
+683|Suggested to begin with
+684|+ John 3:16
+685|+ Psalms 23:1
+686|+ Psalms 119:105
+687|+ Philippians 4:13
+688|+ Romans 8:28
+689|+ Proverbs 3:5
+690|+ Isaiah 40:31
+691|+ Matthew 6:33
+692|+ Acts 1:8
+693|+ Joshua 1:9
+694|Your story sums up your journey through the Bible: your points, awards and faithfulness. You can see it, and so can anyone who opens your ranking profile.
+695|You don't have any saved sermons yet. Open a passage with a sermon, tap
+696|Edit my sermon
+697|and it will stay here, saved on this computer.
+698|My notes
+699|You don't have any notes yet. Tap a verse and choose
+700|to write down what you think.
+701|An adventure trail through three lands. Each mission takes less than a minute, and each land is harder than the one before. Win stars to move forward.
+702|Desert · Level 1
+703|Desert manna
+704|The lost sheep
+705|Cross the Jordan
+706|The trumpets of Jericho
+707|Gideon's light
+708|Promised land · Level 2
+709|Manna: heavy rain
+710|The lost sheep II
+711|Cross the Jordan II
+712|Trumpets of Jericho II
+713|Miraculous catch II
+714|Gideon's light II
+715|Jerusalem · Level 3
+716|Manna: desert storm
+717|The lost sheep III
+718|Cross the Jordan III
+719|Trumpets of Jericho III
+720|Miraculous catch III
+721|Gideon's light III
+722|Mission map
+723|The news could not be loaded. Check your connection and try again.
+724|I am an authorized publisher
+725|Your personal code
+727|Prayer and fasting plan
+728|Pray for something for 3, 7, 21 or 40 days
+729|Memory
+730|Match each character with what they did
+732|Built the ark
+733|Prayed and fire fell from heaven
+734|Was inside a great fish
+735|Priscilla
+736|Made tents with her husband
+737|The walls of Jericho fell
+738|Shuffle again
+739|Card face down
+740|Pairs
+742|Chase
+743|Your patrol car is chasing a runaway car. Every right answer brings you closer; every mistake or timeout lets it get away. You have 10 seconds per question.
+744|Start
+745|Lives ❤️❤️❤️
+747|Poetry
+748|Prophets
+749|Gospels
+750|Letters
+751|Tap a slice to get its question. If it burns you can redo it, but you lose a life.
+752|Law slice
+753|History slice
+754|Poetry slice
+755|Prophets slice
+756|Gospels slice
+757|Acts slice
+758|Letters slice
+759|Revelation slice
+760|Pray for something
+761|What are you asking God for?
+762|For how many days?
+763|Would you like to add fasting?
+764|One meal
+765|You skip it and pray during that time
+766|Daniel's fast
+767|Vegetables, fruit and water
+768|From screens
+769|No social media or series
+770|Prayer only
+771|No fasting
+772|Start my plan
+773|For my mom's health
+774|Golden dove
+775|The highest award. You need both diamonds, a 100-day streak and 30 perfect challenges.
+776|💎 Learners
+777|💎 Experienced
+778|Learners diamond
+780|Trophies
+782|First step
+783|Finish your first game
+784|A faithful week
+785|Play 7 days in a row
+786|Three golds
+787|Win 3 gold medals in Learners
+788|Kept in the heart
+789|Memorize 5 verses
+790|Perfect challenge
+791|Answer all 5 daily challenge questions correctly
+792|Explorer
+793|Play the 7 Learners games
+794|First duel won
+795|Win a live duel
+796|Medals
+797|bronze, silver and gold in each game
+798|Object, character and fact
+801|Word search
+804|Who am I?
+806|Verse puzzle
+807|Bible trivia
+809|Your highest award appears next to your name in the ranking. So you don't lose your awards if you change phones, turn on the cloud backup in More → Backup.
+811|Tap the words in order…
+824|Start over
+825|Another verse
+829|Clear up the image and give another hint
+830|Add up the records from your games and compare yourself with other people who use the app. There is a weekly ranking, which starts again every Monday, and an all-time one.
+831|Join the ranking
+832|Your name and your church or city will be shown in the ranking. Use your first name and the initial of your last name, for example “Mary G.”.
+833|Name
+834|Church or city
+836|Cloud backup
+837|Save everything with a code and get it back on any phone.
+838|Includes favorites, highlights, notes, reading plan, records, awards, streak and settings.
+839|Turn on cloud backup
+840|Recover with a code
+841|If you changed phones, type your code and your data will come back to this computer.
+842|Recover
+843|Backup file
+844|You can also keep a copy as a file, on WhatsApp, email or Drive.
+845|Highlights
+846|Notes
+847|You haven't made a backup yet.
+848|Download backup
+849|Do you have a saved backup? Choose it and your data will come back to this computer. What you already have here is kept and added to.
+850|Recover from a file
+851|We'll remind you every month on Home.
+853|Backup code
+854|A mini study of each book: its theme, how it is arranged, where we see Christ and what it teaches us today. Choose a book.
+855|Law or Pentateuch
+856|Historical books
+857|Poetic books
+858|Major prophets
+859|Minor prophets
+860|Historical book
+861|Letters of Paul
+862|General letters
+863|Prophetic book
+864|day streak
+865|5 questions · the same for everyone
+867|Easy
+873|You only get one try a day. Think it over!
+874|Spin the pizza
+875|The question is shown on the computer, the tablet or the projector, and everyone answers on their phone with a color. Up to 30 people can play.
+876|Host a room
+877|What will you play about?
+878|The Pentateuch
+879|The letters
+880|Questions
+881|Seconds to answer
+882|Open the room
+883|Seconds
+884|You have
+886|versions saved on this computer. Save them all and read in peace even without a signal.
+888|Missing
+911|Save all the versions
+912|It's best to do it on wifi. Each version takes about 4 to 5 MB.
+914|2 points per trio
+915|Letter
+916|Who?
+917|Which fact?
+937|Play full screen

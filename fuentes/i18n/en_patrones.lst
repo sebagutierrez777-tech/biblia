@@ -1,0 +1,46 @@
+^(\d+) libros$ ⇒ $1 books
+^(\d+) capítulos?$ ⇒ $1 chapters
+^1 capítulo$ ⇒ 1 chapter
+^Buenos días, (.+)$ ⇒ Good morning, $1
+^Buen día, (.+)$ ⇒ Good morning, $1
+^Buenas tardes, (.+)$ ⇒ Good afternoon, $1
+^Buenas noches, (.+)$ ⇒ Good evening, $1
+^Trasnochando, (.+)\?$ ⇒ Up late, $1?
+^Qué bueno buscar a Dios a esta hora, (.+)$ ⇒ How good to seek God at this hour, $1
+^Una lectura antes de dormir, (.+)$ ⇒ A reading before bed, $1
+^Hola, (.+)\. Que tengas una linda mañana$ ⇒ Hello, $1. Have a lovely morning
+^Empezamos el día con la Palabra, (.+)$ ⇒ Starting the day with the Word, $1
+^Qué bueno tenerte de vuelta, (.+)$ ⇒ Good to have you back, $1
+^Hola de nuevo, (.+)$ ⇒ Hello again, $1
+^Una pausa con la Palabra, (.+)$ ⇒ A pause with the Word, $1
+^Para cerrar el día, (.+)$ ⇒ To close the day, $1
+^Bendecido domingo, (.+)$ ⇒ Have a blessed Sunday, $1
+^Feliz día del Señor, (.+)$ ⇒ Happy Lord's Day, $1
+^¿Seguimos en (.+)\?$ ⇒ Shall we continue in $1!?
+^Quedaste en (.+)\. ¿Continuamos\?$ ⇒ You stopped at $1!. Shall we continue?
+^Vamos de nuevo con la lectura: (.+)\.$ ⇒ Let's go back to the reading: $1!.
+^Tu lectura te espera en (.+)\.$ ⇒ Your reading is waiting in $1!.
+^Retomemos donde quedaste: (.+)\.$ ⇒ Let's pick up where you left off: $1!.
+^Hoy también hay una palabra para ti en (.+)\.$ ⇒ Today there is also a word for you in $1!.
+^Lámpara es a mis pies tu palabra\. Seguimos en (.+)\.$ ⇒ Thy word is a lamp unto my feet. We continue in $1!.
+^Acerca de (.+)$ ⇒ About $1!
+^Versículo clave · (.+)$ ⇒ Key verse · $1!
+^Leer (.+) completo$ ⇒ Read all of $1!
+^Leer (.+)$ ⇒ Read $1!
+^Ir a (.+)$ ⇒ Go to $1!
+^Seguir con (.+)$ ⇒ Continue with $1!
+^Porción (.+)$ ⇒ $1! slice
+^Aviso IDP Chile · (\d+) de (\S+)$ ⇒ IDP Chile notice · $2! $1
+^(\S+), (\d+) de (\S+)$ ⇒ $1!, $3! $2
+^Alrededor de (\d+) a (\d+) d\.C\.$ ⇒ About A.D. $1 to $2
+^Alrededor de (\d+) a (\d+) a\.C\.$ ⇒ About $1 to $2 B.C.
+^¿Dónde está (.+)\?$ ⇒ Where is $1!?
+^¡Hola, (.+)!$ ⇒ Hello, $1
+^Bienvenido, (.+)$ ⇒ Welcome, $1
+^Compartido en (.+)$ ⇒ Shared in $1!
+^Movido a (.+)$ ⇒ Moved to $1!
+^Abriendo (.+)$ ⇒ Opening $1!
+^Plan abierto en (.+)$ ⇒ Plan opened at $1!
+^Listo, (.+)$ ⇒ Done, $1
+^La Biblia de (.+)$ ⇒ $1's Bible
+^¿Qué personaje va con «(.+)»\?$ ⇒ Which character goes with “$1!”?
