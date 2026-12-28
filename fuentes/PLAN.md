@@ -181,3 +181,8 @@ v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 li
 v533 (28 dic 07:00): 8 arreglos de color (style#ajColor), casilla de marca de agua arriba en Devocional con imagen, sopa en Principiantes. Menús A/B/C: puede pedir MEZCLA, esperar.
 
 - 28 dic (5.ª tanda, v534): Josué, Jueces y 1 Samuel completos. Siguen: 2 Samuel, Job, Jeremías, Reyes, Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
+
+- 28 dic 07:17: Sebastián aprobó tandas de escenas también DE DÍA, cada día hasta ponerse al día (gh workflow run noche.yml --ref main). 256/1635 hechas. El cron de GitHub no partió la noche del 28; comprobar 2:40.
+  (usar SIEMPRE: gh workflow run noche.yml --ref main ; sin --ref da 403)
+
+- 28 dic (6.ª tanda, v535): 2 Samuel y Job completos (80). Faltan 461. Siguen: Jeremías (61), Reyes, Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores. /tmp/v.py <libro idx> c:v-v imprime versículos.
