@@ -23,3 +23,4 @@ hecho21v8c
 exodo8c
 exodo17v1c
 exodo30v22c
+exodo40v1c
