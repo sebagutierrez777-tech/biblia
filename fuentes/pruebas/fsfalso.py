@@ -1,9 +1,9 @@
 # fsfalso.py: Firestore de mentira en memoria para probar Comunidad, grupos y juegos en vivo sin red
-import json,re,urllib.parse as U
+import json,re,time,urllib.parse as U
 BASE='/databases/(default)/documents'
 class FS:
     def __init__(s): s.D={}; s.n=0; s.log=[]
-    def doc(s,p): return {'name':'projects/x'+BASE+p,'fields':s.D[p]}
+    def doc(s,p): return {'name':'projects/x'+BASE+p,'fields':s.D[p],'updateTime':time.strftime('%Y-%m-%dT%H:%M:%S.000Z',time.gmtime())}
     def pon(s,p,o): s.D[p]={k:s.v(x) for k,x in o.items()}
     def v(s,x): return {'integerValue':str(x)} if isinstance(x,int) else {'arrayValue':{'values':[s.v(y) for y in x]} if x else {}} if isinstance(x,list) else {'stringValue':x}
     def ruta(s,route):
@@ -16,7 +16,8 @@ class FS:
         if p.endswith(':runQuery'):
             pa=p[:-9]; col=b['structuredQuery']['from'][0]['collectionId']; w=b['structuredQuery'].get('where'); R=[]
             for k in s.D:
-                if re.fullmatch(re.escape(pa)+'/'+col+'/[^/]+',k): R.append({'document':s.doc(k)})
+                fw=(w or {}).get('fieldFilter',{}); ok=not(fw.get('op')=='GREATER_THAN' and 'integerValue' in fw['value']) or int(s.D[k].get(fw['field']['fieldPath'],{}).get('integerValue',0))>int(fw['value']['integerValue'])
+                if ok and re.fullmatch(re.escape(pa)+'/'+col+'/[^/]+',k): R.append({'document':s.doc(k)})
             return J(R or [{}])
         if p.endswith(':commit'):
             for w in b['writes']:

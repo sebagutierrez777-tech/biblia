@@ -1,6 +1,8 @@
-# nube.sh "gu_01salmos.txt gu_02salmos.txt" : manda esas escenas a GitHub (rama taller) y las encola
-cd /home/claude/b3; cat $1 | grep -v '^#' | awk 'NF{print $1,$2}' | python3 -c "
-import sys,re,os
-q=[re.sub(r'\W','',b)[:5]+c+'c' for b,c in (l.split() for l in sys.stdin)]; q=[k for k in q if not all(os.path.exists(f'fin/{k}.{m}.a') for m in 'dn')]
-[open(f'/tmp/taller/lotes/{i}.txt','w').write('\n'.join(q[i::19])+'\n') for i in range(19)]; print(len(q)); open('cola.txt','a').write('\n'.join(q)+'\n')"
-cp *.py gu_*.txt PLAN.md restantes.txt escenas.js /tmp/taller/fuentes/; cd /tmp/taller; date > lotes/hora; git add -A; git commit -qm "Lote $1"; git push -q origin HEAD:refs/heads/taller 2>&1 | tail -2; git log --oneline | head -1
+# nube.sh: deja en la rama «nube» la app liviana (sin las escenas, que ya están en Cloudflare) para que Cloudflare Pages la publique
+cd /home/claude/site || exit 1; export GIT_INDEX_FILE=/tmp/nube.idx; rm -f $GIT_INDEX_FILE
+git read-tree HEAD && git rm -rq --cached img/esc .github 2>/dev/null
+printf '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/img/*\n  Cache-Control: public, max-age=86400\n/data/*\n  Cache-Control: public, max-age=3600\n' > /tmp/_headers
+git update-index --add --cacheinfo 100644,$(git hash-object -w /tmp/_headers),_headers
+T=$(git write-tree); C=$(echo "App $(git log -1 --format=%s)" | git commit-tree $T); unset GIT_INDEX_FILE
+[ "$1" = local ] && { rm -rf /tmp/nube; mkdir /tmp/nube; git archive $C | tar -x -C /tmp/nube; find /tmp/nube -type f | wc -l; du -sh /tmp/nube; exit; }
+git push -qf origin $C:refs/heads/nube && echo "nube $C"
