@@ -3,3 +3,4 @@ genes24v1c
 genes31v1c
 genes41v25c
 genes49v22c
+juan6v60c
