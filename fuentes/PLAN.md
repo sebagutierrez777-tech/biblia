@@ -248,3 +248,9 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic 16:50 (v558): «Te escucho» quedaba detrás del buscador flotante: ahora encima y sin abrir teclado. «Lo que cree nuestra iglesia» en diccionario, buscador flotante y Buscar (js/voz_cree.py; campo i en diccionario.json apunta a doctrina_idp.json o CREE; prueba pruebas/tvozcree.py). PANEL LATERAL: aprobado solo para PC; en tablet mostrar propuesta y esperar.
 
 - 28 dic 17:00 (v559): PANEL LATERAL también en tablet horizontal (elegido por Sebastián 16:36; js/pc.css, >=1000 px táctil horizontal; prueba pruebas/tpanel.py). En vertical y celular sigue el menú abajo. Animación al abrir: DEJAR LA DE HOY. RV1909: preguntó por qué; no agregar sin su sí. SIN RESPUESTA: seguir leyendo al lado, planes en tarjetas, favoritos junto a resaltados (artifact a7e91443), menú Más A/B/C.
+
+## v560 (28 dic)
+- Reina-Valera 1909 (dominio público) agregada como versión 16 (13 en español); sale en Usar sin internet. Generador rv1909.py, prueba pruebas/trv09.py.
+- Inicio en tablet y computador: planes en tarjetas (2 columnas en vertical, 4 en horizontal y computador) y Favoritos junto a Resaltados (.fv-2/.fv-b).
+- Tablet horizontal y computador: Sigue leyendo, álbum y avisos al lado del versículo (.ld).
+- Tablet horizontal: Sebastián eligió el menú ABAJO; el panel al costado queda solo para computador. Juegos usa más ancho.
