@@ -2,12 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-RzgKwvcqTHPrBlg3wGJDSiBGdGk55BUx5cZABqJeyDw=' 'sha256-jrsZ2G6NY3Ly8dG9qlf8dmHxyfZPmOrLMusMoCDdwHY=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-y+yl4Fjp21+Wo8kHNGcH0jQzx5MozPvp77jkaEs3NQ0=' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-RzgKwvcqTHPrBlg3wGJDSiBGdGk55BUx5cZABqJeyDw=' 'sha256-LTgmyKTOwxdrxRQo5cz1ntN8j2zF/as+tR10esVMjV4=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f9fb">
 <meta name="description" content="15 versiones de la Biblia en 4 idiomas, para leer y comparar sin internet.">
 <link rel="manifest" href="manifest.json">
+<script>/* Dirección nueva: desde el 1 de enero de 2027 a las 10:30 (Chile), quien llega por primera vez al enlace antiguo pasa solo al nuevo; quien ya usaba la app ve en Inicio el botón para llevarse sus cosas. */
+var MU_N = "https://bibliamultiversion.pages.dev/", MU_YA = /\.github\.io$/.test(location.hostname) && Date.now() >= Date.UTC(2027, 0, 1, 13, 30);
+if (MU_YA && navigator.onLine){ try{ var muK = 0; for (var muI = 0; muI < localStorage.length; muI++) if (/^biblia\./.test(localStorage.key(muI))) muK++; if (!muK) location.replace(MU_N + location.search + location.hash); }catch(e){} }</script>
 <script>/* Escenas: con la app ya instalada las sirve sw.js (que las guarda para verlas sin internet); en la primera visita se piden directo al servidor de escenas. */
 var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
 var ESC_OK = false; if (ESC_SRV && !(navigator.serviceWorker && navigator.serviceWorker.controller)){ var escT = new Image(); escT.onload = function(){ ESC_OK = true; }; escT.src = ESC_SRV + "/img/esc/pesebre3-d.webp"; }
@@ -1717,6 +1720,19 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 @keyframes iiIn{from{opacity:0}to{opacity:1}}@keyframes iiPu{0%,100%{transform:scale(.96)}50%{transform:scale(1.05)}}
 @keyframes iiPl{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
 @keyframes iiOut{to{opacity:0}}
+/* En PC y tablet la pantalla de carga crece con la ventana */
+@media (min-width:700px) and (min-height:560px){
+.ini-splash{--u:min(1.6vw,1.7vh)}
+#iniIntro{--s:clamp(190px,26vmin,340px)}
+.ini-c{gap:calc(var(--u)*2)}
+.ini-splash img{width:clamp(380px,calc(var(--u)*40),1100px)}
+.ini-rule{width:calc(var(--u)*5);height:3px}
+.ini-tit{gap:calc(var(--u)*.9)}
+.ini-tit h1{font-size:clamp(40px,calc(var(--u)*4.3),120px)}
+.ini-tit p{font-size:clamp(19px,calc(var(--u)*1.75),46px)}
+.ini-load{width:calc(var(--u)*16);height:4px}
+.ini-pie2{font-size:clamp(15px,calc(var(--u)*1.15),30px);gap:6px}
+}
 .ini-hold,.ini-hold *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#iniIntro{display:none}.ini-hold,.ini-hold *{animation-play-state:running!important}}
 #dvCom,#dvGuard{font-weight:700}:root[data-modo="noche"] #dvCom{background:#d4202f!important;color:#fff!important;border-color:transparent!important;box-shadow:0 2px 10px rgba(212,32,47,.35)}:root[data-modo="noche"] #dvGuard{background:#fff!important;color:#1b2033!important;border-color:#fff!important}
@@ -3353,7 +3369,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   window.__micAsk = micAsk; window.__spoken = spokenRef;
 
   /* ---------- Compartir ---------- */
-  var APP_URL = /^https:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname.replace(/[^\/]*$/, "") : "https://sebagutierrez777-tech.github.io/biblia/";
+  var APP_URL = MU_YA ? MU_N : /^https:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname.replace(/[^\/]*$/, "") : "https://sebagutierrez777-tech.github.io/biblia/";
   var APP_TXT = "Hermano, te comparto la Biblia Multiversión: 15 versiones en 4 idiomas (español, inglés, portugués y creole haitiano) para leer, buscar y comparar, y funciona sin internet. Ábrela en Chrome y toca ⋮ > Instalar app.";
   $("btnShare").onclick = function(){
     if (navigator.share){
@@ -10391,9 +10407,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     });
   }
   /* ---------- Mudanza de dirección ----------
-     Con MU_A vacío no pasa nada. Al poner la dirección nueva, la app antigua ofrece llevarse favoritos, notas, premios y grupos.
+     Con MU_A vacío no pasa nada. Con la dirección nueva (ver MU_YA al comienzo), la app antigua ofrece llevarse favoritos, notas, premios y grupos.
      Los datos viajan después del # del enlace: no pasan por ningún servidor. */
-  var MU_A = "";
+  var MU_A = MU_YA ? MU_N : "";
+  if (MU_YA || location.href.indexOf(MU_N) === 0) document.querySelector("#shQr img").src = "qr-nueva.png";
   function muB64(u){ var s = ""; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function muDe64(t){ var s = atob(t.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function muPasa(u, S){ return new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
