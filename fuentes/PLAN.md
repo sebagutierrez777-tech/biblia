@@ -176,3 +176,5 @@ v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 li
 - 28 dic (2.ª tanda): Salmos completos (v529), Proverbios, Romanos a Filipenses (v530). Siguen: Colosenses a Judas, Apocalipsis, Génesis, Éxodo, profetas, históricos. Ortografía de se_*: `orto/rev_se.mjs` sobre /tmp/pal_se.json.
 
 - 28 dic (3.ª tanda, v531): Colosenses a Judas, Apocalipsis y Génesis completos: TODO el Nuevo Testamento tiene sermón por tema. Siguen: Éxodo, Levítico, Números, Deuteronomio, históricos, Job, Eclesiastés, Cantares, profetas.
+
+- 28 dic (4.ª tanda, v532): Éxodo, Rut, Jonás, Joel, Daniel, Nehemías, Ester e Isaías. Siguen: Josué, Jueces, 1-2 Samuel, Job, Jeremías, Reyes, etc.
