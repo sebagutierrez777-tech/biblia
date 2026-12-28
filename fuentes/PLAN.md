@@ -199,6 +199,8 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
   PENDIENTE rehacer: exodo4v27c, genes18v22c, mateo27v27c (salto leve): quitarlas de hechas-* cuando no haya una corrida en marcha.
   Ritmo: ~12-15 min por escena y 18 máquinas, ~350 por corrida. Faltan ~1.600: 5 corridas.
 
-- Reglas de la base: pendiente, ver /home/claude/SEGURIDAD_PRIVADO.md (no copiar al repositorio, es público).
+- Reglas de la base: nuevas publicadas el 28 dic 10:13 y probadas; detalle en /home/claude/SEGURIDAD_PRIVADO.md (no copiar al repositorio, es público).
 
 - 28 dic (9.ª tanda, v542): Levítico completo (35). Faltan 279. Siguen Números (48), Deuteronomio (35), Ezequiel...
+
+- 28 dic (10.ª tanda, v543): Números completo (48). Faltan 231. Siguen Deuteronomio (35), Ezequiel, Crónicas...
