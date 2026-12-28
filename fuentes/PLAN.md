@@ -222,3 +222,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - TEXTO BÍBLICO: 2 Crónicas de la RVR1960 (libro 13) viene de una fuente mala, mezcla giros y puntuación de 1909 (dos puntos por punto y coma, etc.). En v549 se corrigieron 55 erratas evidentes y 46 mayúsculas (orto/erratas_2cr.py). La redacción NO se tocó: hace falta el archivo confiable de 2 Crónicas para reemplazarlo entero. Dudoso: 10:16 «No herencia en el hijo de Isaí» (falta una palabra). Pedido a Sebastián el 28 dic.
 
 - 28 dic (15.ª tanda, v550): los últimos 69 sermones por tema: Esdras, Eclesiastés, Cantares, Lamentaciones, Oseas, Amós, Abdías, Miqueas, Nahum, Habacuc, Sofonías, Hageo, Zacarías y Malaquías. Textos difíciles tratados con cuidado (Esdras 10, Oseas 1-3 y 9, Malaquías 2 y 3).
+
+- 28 dic (v551): devocionales leídos completos (98), 5 palabras regionales cambiadas y 31 nuevos (30 sin fecha y Viernes Santo 26-mar-2027). La rotación sin fecha pasa de 31 a 61 días. tnoti.py arreglada (la CSP bloqueaba la prueba, no la app). tvivo, tpublica, tcine, tayuno y tleamos: bien.
