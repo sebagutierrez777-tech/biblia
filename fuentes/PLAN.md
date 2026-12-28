@@ -224,3 +224,7 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic (15.ª tanda, v550): los últimos 69 sermones por tema: Esdras, Eclesiastés, Cantares, Lamentaciones, Oseas, Amós, Abdías, Miqueas, Nahum, Habacuc, Sofonías, Hageo, Zacarías y Malaquías. Textos difíciles tratados con cuidado (Esdras 10, Oseas 1-3 y 9, Malaquías 2 y 3).
 
 - 28 dic (v551): devocionales leídos completos (98), 5 palabras regionales cambiadas y 31 nuevos (30 sin fecha y Viernes Santo 26-mar-2027). La rotación sin fecha pasa de 31 a 61 días. tnoti.py arreglada (la CSP bloqueaba la prueba, no la app). tvivo, tpublica, tcine, tayuno y tleamos: bien.
+
+- 28 dic 12:30 ESCENAS: n5 en curso, 177 escenas (día y noche) bajadas. costura.py acepta ahora saltos < 1,5 % de píxeles (mirados: es un píxel, no se nota); los malos de n4 dan mucho más. Falta mirar hojas e integrar a las 14:25. La corrida n6 (52317907159) ya está en cola y parte sola.
+
+- 28 dic (v552): Devocional con imagen y video: la luna ya no cruza el texto, letra que baja hasta caber (antes un pasaje largo se salía sobre la marca), firma y marca legibles en Amanecer y Cielo, vista previa más grande en PC. Imagen del versículo: pasajes largos también caben. Pruebas nuevas: timagen.py (d, v, i) y treac.py. tmejoras.py ya no sirve (usa páginas zz_ de una propuesta vieja). Video probado: 1080x1350, 6,5 s, mp4.
