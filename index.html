@@ -5005,9 +5005,21 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return getJSON("estudio/predica/" + PRED_LIB[b] + ".json").then(function(j){ return PRED[b] = j; }, function(){ return PRED[b] = null; });
   }
   function predDe(b, P){ var j = PRED[b]; return j && P ? (j.s || {})[P.d[0] + ":" + P.d[1]] || null : null; }
+  // Sermones de cada tema: el del pasaje completo y, si existe, el propio de cada estudio corto
+  function predKy(P){ return P.d[0] + ":" + P.d[1]; }
+  function predLis(b){
+    var D = EST.D[b], J = PRED[b]; if (!D || !J) return (D && D.per) || [];
+    if (D.pl && D.plJ === J) return D.pl;
+    var L = []; (D.per || []).forEach(function(p){ if (predDe(b, p)) L.push(p); (p.e || []).forEach(function(e){ if (e[0] + ":" + e[1] === predKy(p)) return; var o = estCorto(p, e[0] - 1, e[1] - 1); if (o !== p && predDe(b, o)) L.push(o); }); });
+    D.pl = L; D.plJ = J; return L;
+  }
+  function predTema(b, P){
+    if (!P) return P; var Q = P.P0 || P, k = P.P0 && predKy(P) !== predKy(Q) && predDe(b, P) ? predKy(P) : predKy(Q);
+    return predLis(b).filter(function(p){ return predKy(p) === k; })[0] || Q;
+  }
   function predRango(P){ return P.d[0] + ":" + P.d[1] + "-" + (P.d[2] !== P.d[0] ? P.d[2] + ":" : "") + P.d[3]; }
   function predBoton(b, P){
-    P = P && P.P0 || P; var s = predDe(b, P); if (!s) return "";
+    P = predTema(b, P); var s = predDe(b, P); if (!s) return "";
     return '<button type="button" class="pr-open" data-pred><span class="pr-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6"/><path d="M11 7l6 6-2.5 2.5-6-6z"/><path d="M8.5 9.5L3 15v3h3l5.5-5.5"/></svg></span><span class="pr-tx"><b>Prepara tu prédica</b><small>Sermón listo, clase y exégesis de ' + esc(META.books[b][0] + " " + predRango(P)) + '</small></span><i aria-hidden="true">›</i></button>';
   }
   function pf(t){ return esc(String(t == null ? "" : t)).replace(/\*\*([^*\n]+?)\*\*/g, "<b>$1</b>").replace(/__([^_\n]+?)__/g, "<u>$1</u>").replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<i>$2</i>"); }
@@ -5512,7 +5524,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return h;
   }
   function predAbrir(b0, P0, cp){
-    var b = b0 != null ? b0 : EST.b, P = P0 || estPer(EST.D[b], EST.c, EST.v), s = predDe(b, P); if (!s) return;
+    var b = b0 != null ? b0 : EST.b, P = P0 || predTema(b, estCorto(estPer(EST.D[b], EST.c, EST.v), EST.c, EST.v)), s = predDe(b, P); if (!s) return;
     PR.edit = false; PR.editT = false; if (b0 != null) PR.tab = "ser";
     PR.cp = cp || null; PR.b = b; PR.P = P; PR.s = s; PR.tab = PR.tab || "ser";
     var el = $("predSh");
@@ -5559,7 +5571,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function predPaso(d){
     predFlush();
-    var b = PR.b, per = (EST.D[b] && EST.D[b].per) || [], i = per.indexOf(PR.P), j = i + d;
+    var b = PR.b, per = predLis(b), i = per.indexOf(PR.P), j = i + d;
     while (j >= 0 && j < per.length && !predDe(b, per[j])) j += d;
     if (j < 0 || j >= per.length){ toast(d > 0 ? "Es el último pasaje con prédica de este libro" : "Es el primer pasaje con prédica de este libro"); return; }
     PR.P = per[j]; PR.s = predDe(b, per[j]);
@@ -5690,7 +5702,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     $("predRef").textContent = META.books[b][0] + " " + predRango(P);
     document.querySelectorAll("#predSh [data-ptab]").forEach(function(x){ x.setAttribute("aria-selected", String(x.dataset.ptab === PR.tab)); });
     var h = PR.tab === "ens" ? predEns(s) : PR.tab === "exe" ? predExe(b, P, s) : PR.edit ? predSerEdit(s) : predSer(s);
-    var per = (EST.D[b] && EST.D[b].per) || [], i = per.indexOf(P), ant = null, sig = null, k;
+    var per = predLis(b), i = per.indexOf(P), ant = null, sig = null, k;
     for (k = i - 1; k >= 0; k--) if (predDe(b, per[k])){ ant = per[k]; break; }
     for (k = i + 1; k < per.length; k++) if (predDe(b, per[k])){ sig = per[k]; break; }
     h += '<div class="chap-nav pr-nav"><button type="button" data-ppas="-1"' + (ant ? "" : " disabled") + '><small>Pasaje anterior</small>' + (ant ? "‹ " + esc(META.books[b][0] + " " + ant.d[0] + ":" + ant.d[1]) : "") + '</button><button type="button" data-ppas="1"' + (sig ? "" : " disabled") + '><small>Siguiente pasaje</small>' + (sig ? esc(META.books[b][0] + " " + sig.d[0] + ":" + sig.d[1]) + " ›" : "") + '</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de pasaje.</p>';
@@ -9670,7 +9682,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var a = k.split(":").map(Number), b = a[0];
     toast("Abriendo…");
     estCargar(b, 0).then(function(){ return predCargar(b); }).then(function(){
-      var D = EST.D[b], P = D && (D.per || []).filter(function(p){ return p.d[0] === a[1] && p.d[1] === a[2]; })[0];
+      var D = EST.D[b], P = D && predLis(b).concat(D.per || []).filter(function(p){ return p.d[0] === a[1] && p.d[1] === a[2]; })[0];
       var MI = (store.get("predMis", {}) || {})[k + (cp ? "#" + cp : "")];
       if (MI && MI.imp){
         if (!P) P = { d: [a[1], a[2], a[1], a[2]], t: MI.t || "", c: "" };
