@@ -11,7 +11,7 @@ with sync_playwright() as p:
     print(g.evaluate("document.querySelector('#vRead').innerText.slice(0,60)"))
     s=c.new_cdp_session(g); s.send('Emulation.setCPUThrottlingRate',{'rate':6}); s.send('Network.enable'); s.send('Network.emulateNetworkConditions',{'offline':False,'latency':120,'downloadThroughput':400000,'uploadThroughput':200000})
     for sel in (f'[data-v="{V}"]',f'[data-i="{V}"]'):
-        if g.locator('#vRead '+sel).count(): g.locator('#vRead '+sel).first.evaluate('e=>e.click()'); break
+        if g.locator('#vRead '+sel+':not(.intro-k)').count(): g.locator('#vRead '+sel+':not(.intro-k)').first.evaluate('e=>e.click()'); break
     g.wait_for_timeout(1500); print('panel',g.evaluate("document.getElementById('actRef').textContent")); g.screenshot(path='/tmp/panel.png'); red.clear()
     s.send('Profiler.enable'); s.send('Profiler.start'); t=g.evaluate("performance.now()")
     r=g.evaluate("""()=>new Promise(ok=>{const a=performance.now(),E=document.getElementById('estBody');document.getElementById('actEst').click();let n=0;(function f(){if(E.querySelector('.es-v'))return requestAnimationFrame(()=>requestAnimationFrame(()=>ok(Math.round(performance.now()-a))));if(performance.now()-a>30000)return ok('no');requestAnimationFrame(f)})()})"""); print('ms hasta verse',r)

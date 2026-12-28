@@ -160,3 +160,5 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 - 28 dic 1:52: Sebastián confirmó que el icono de inicio ya carga redondo.
 - v513 (28 dic): Proverbios listo, 45 estudios largos. SIGUE Isaías, luego Jeremías, Ezequiel, Levítico, Números, Deuteronomio, Salmos.
 - v514 (28 dic): Isaías listo, 73 estudios largos (6, 11, 12, 34, 35, 53, 54 y 55 ya divididos). SIGUE Jeremías, luego Ezequiel, Levítico, Números, Deuteronomio, Salmos. leer.py libro desde hasta (máx ~9 capítulos por vez).
+
+## v515–v520 (28 dic, noche): estudios largos de Jeremías (70), Ezequiel (61), Levítico (43), Números (60), Deuteronomio (45) y Salmos (176, con 1, 2, 8, 19, 20, 21 y 23 nuevos). Archivos ne_*.txt. Siguiente: Mateo, Marcos, Lucas, Juan y Hechos (todos cortos), y luego sermón propio por tema.
