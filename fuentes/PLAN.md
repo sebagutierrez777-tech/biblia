@@ -164,3 +164,4 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 ## v515–v520 (28 dic, noche): estudios largos de Jeremías (70), Ezequiel (61), Levítico (43), Números (60), Deuteronomio (45) y Salmos (176, con 1, 2, 8, 19, 20, 21 y 23 nuevos). Archivos ne_*.txt. Siguiente: Mateo, Marcos, Lucas, Juan y Hechos (todos cortos), y luego sermón propio por tema.
 v521 Mateo (94) + 16 erratas corregidas en RVR1960 y otras en 7 versiones (orto/erratas2.py y 3.py). v522 Marcos (63). Sigue: Lucas, Juan, Hechos.
 PROPUESTAS 28 dic 03:50 (secciones de Más): A portada con escena, B a todo color, C editorial (pruebas/propuesta_secciones.py). ESPERAR su elección. Auditoría de color: pruebas/colores.py (6 temas).
+v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 libros, 1.957 estudios, ninguno corto ni pasaje sin temas. Sigue: sermón propio por tema (estudio/predica/*.json).
