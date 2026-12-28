@@ -213,3 +213,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic (v545): bienvenida a dos columnas en tablet horizontal y PC, y más grande en tablet vertical (pruebas/ttablet.py saca hojas de contacto). Menú Más en tablet: NO tocado, espera su elección A/B/C.
 
 - 28 dic (11.ª tanda, v546): Deuteronomio completo (35). Con eso, TODO el Pentateuco. Faltan 196. Siguen Ezequiel (51), 1 Crónicas (41), 2 Crónicas (35), Esdras...
+
+- 28 dic (12.ª tanda, v547): Ezequiel completo (51). Faltan 145. Siguen 1 Crónicas (41), 2 Crónicas (35), Esdras (10), Eclesiastés (7), Cantares, Lamentaciones y profetas menores.
