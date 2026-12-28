@@ -1,7 +1,7 @@
 {
   "name": "Biblia Multiversión",
   "short_name": "Biblia",
-  "description": "15 versiones de la Biblia en 4 idiomas, para leer y comparar sin internet.",
+  "description": "16 versiones de la Biblia en 4 idiomas, para leer y comparar sin internet.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
