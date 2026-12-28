@@ -47,3 +47,5 @@ salmo61v1c
 salmo78v1c
 salmo94c
 salmo107v1c
+salmo119v1c
+salmo132c
