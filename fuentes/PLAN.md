@@ -158,3 +158,4 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 - v511 (28 dic): 2.487 preguntas para meditar pasadas de yo a tu (orto/tu.py, orto/mapa_tu.json). REGLA: en las tandas nuevas la pregunta va SIEMPRE de tu, directa y formal (padre, dinero, no 'recien', no 'de a poco').
 - v512 (28 dic): Job listo, 51 estudios largos (28 y 42 ya divididos). Siguen Proverbios, Isaías, Jeremías, Ezequiel, Levítico, Números, Deuteronomio, Salmos.
 - 28 dic 1:52: Sebastián confirmó que el icono de inicio ya carga redondo.
+- v513 (28 dic): Proverbios listo, 45 estudios largos. SIGUE Isaías, luego Jeremías, Ezequiel, Levítico, Números, Deuteronomio, Salmos.
