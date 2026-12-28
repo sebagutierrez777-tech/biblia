@@ -25,3 +25,4 @@ exodo16v1c
 exodo29v29c
 exodo39v32c
 josue5c
+josue17c
