@@ -49,3 +49,4 @@ salmo94c
 salmo107v1c
 salmo119v1c
 salmo132c
+salmo150c
