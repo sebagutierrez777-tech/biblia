@@ -20,3 +20,4 @@ marco13v1c
 hecho7v30c
 hecho15c
 hecho25v1c
+exodo10c
