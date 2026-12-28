@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-RzgKwvcqTHPrBlg3wGJDSiBGdGk55BUx5cZABqJeyDw=' 'sha256-eWIGoWH9C/MrxS/65fEgDZZ6OeeHOivbj/mN6xt2DMM=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-RzgKwvcqTHPrBlg3wGJDSiBGdGk55BUx5cZABqJeyDw=' 'sha256-jrsZ2G6NY3Ly8dG9qlf8dmHxyfZPmOrLMusMoCDdwHY=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f9fb">
@@ -9226,6 +9226,11 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var NT = { L: null, at: 0, me: undefined, P: null, nuevo: null }, NT_ADM = "6be22481fc16831b76c10c6da5cac1f01b20a4507f1279399f06f9d903bb8ded", NT_AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function ntNorm(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function ntSha(t){ var b = new TextEncoder().encode(t); return crypto.subtle.digest("SHA-256", b).then(function(d){ return Array.prototype.map.call(new Uint8Array(d), function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  /* El código se entrega a la base en una ficha que nadie puede leer; con ella las reglas saben quién puede publicar */
+  function ntSes(k){
+    k = k || ntNorm(store.get("ntCod", "")); if (!k) return Promise.resolve();
+    return ntSha(k).then(function(h){ return rkToken().then(function(a){ if (NT.ses === a.uid + h) return; return fsReq("PATCH", "/sesion/" + a.uid + "?updateMask.fieldPaths=k&updateMask.fieldPaths=h", { fields: { k: fsVal(k), h: fsVal(h) } }).then(function(){ NT.ses = a.uid + h; }); }); }).catch(function(){});
+  }
   function ntQuien(forzar){
     if (!forzar && NT.me !== undefined) return Promise.resolve(NT.me);
     var c = ntNorm(store.get("ntCod", "")); if (!c){ NT.me = null; return Promise.resolve(null); }
@@ -9482,7 +9487,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   document.addEventListener("touchstart", function(e){ ntX0 = e.target.closest && e.target.closest("#ntSl") ? e.touches[0].clientX : null; }, { passive: true });
   document.addEventListener("touchend", function(e){ if (ntX0 == null) return; var d = e.changedTouches[0].clientX - ntX0; ntX0 = null; if (Math.abs(d) > 40){ ntGo(NT.k + (d < 0 ? 1 : -1)); clearInterval(NT.tm); } });
   function ntPubs(){
-    return rkToken().then(function(){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "pub" }], limit: 50 } }); }).then(function(res){
+    return ntSes().then(function(){ return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "pub" }], limit: 50 } }); }).then(function(res){
       var L = []; (res || []).forEach(function(r){ if (!r.document) return; var d = fsOut(r.document.fields); d.id = r.document.name.split("/").pop(); L.push(d); }); NT.P = L; return L;
     });
   }
@@ -9500,7 +9505,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     Promise.all([ntQuien().catch(function(){ return null; }), Promise.race([ntCargar(true).catch(function(e){ return e; }), new Promise(function(ok){ setTimeout(function(){ ok({ lento: 1 }); }, 8000); })])]).then(function(r){
       var me = r[0], L = r[1], h2 = masHead("Noticias", ""), ntAd = "";
       if (masSub !== "noticias") return; store.set("ntVista", Date.now());
-      if (me && !me.adm && !me.u) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Elige tu clave personal</p><p class="note">El código que te entregaron es provisorio. Elige una clave que solo tú conozcas (mínimo 8 letras o números). Al guardarla, el código anterior deja de funcionar. Si la olvidas, el administrador te creará una nueva.</p><label class="ed-l">Tu nueva clave<input class="ed-i" id="ntK1" type="password" autocomplete="new-password"></label><label class="ed-l">Repite la clave<input class="ed-i" id="ntK2" type="password" autocomplete="new-password"></label><div class="pr-ac"><button type="button" data-nt="clave">Guardar mi clave</button></div></div>'; else if (me){ h2 += '<div class="nt-bar"><button type="button" class="btn" data-nt="irpub">Publicar una noticia</button></div>'; ntAd = '<h3 class="nt-h">Tu cuenta</h3><p class="note nt-sa">Entraste como <b>' + esc(me.n) + '</b>' + (me.adm ? "" : " (" + esc(me.k) + ")") + '. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p>' + ntEditor(); }
+      if (me && !me.adm && !me.u) h2 += '<p class="note">Entraste como <b>' + esc(me.n) + '</b>. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p><div class="pr-card"><p class="pr-lab">Elige tu clave personal</p><p class="note">El código que te entregaron es provisorio. Elige una clave que solo tú conozcas (mínimo 10 letras o números). Al guardarla, el código anterior deja de funcionar. Si la olvidas, el administrador te creará una nueva.</p><label class="ed-l">Tu nueva clave<input class="ed-i" id="ntK1" type="password" autocomplete="new-password"></label><label class="ed-l">Repite la clave<input class="ed-i" id="ntK2" type="password" autocomplete="new-password"></label><div class="pr-ac"><button type="button" data-nt="clave">Guardar mi clave</button></div></div>'; else if (me){ h2 += '<div class="nt-bar"><button type="button" class="btn" data-nt="irpub">Publicar una noticia</button></div>'; ntAd = '<h3 class="nt-h">Tu cuenta</h3><p class="note nt-sa">Entraste como <b>' + esc(me.n) + '</b>' + (me.adm ? "" : " (" + esc(me.k) + ")") + '. <button type="button" class="btn ghost" data-nt="salir">Salir</button></p>' + ntEditor(); }
       var ntEsp = me ? '<p class="note">Todavía no hay noticias publicadas. Toca «Publicar una noticia» para crear la primera.</p>' : '<p class="note">Todavía no hay noticias. Vuelve pronto.</p>';
       if (Array.isArray(L)) { NT.L = L; h2 += ntVista(L, ntEsp); }
       else h2 += '<p class="note">No se pudieron cargar las noticias. Revisa tu conexión e intenta de nuevo.</p>';
@@ -9513,15 +9518,15 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var b = e.target.closest && e.target.closest("[data-nt]"); if (!b || masSub !== "noticias") return; var a = b.getAttribute("data-nt"), id = b.getAttribute("data-id");
     if (a === "entrar"){ var c = ntNorm(($("ntC") || {}).value); if (c.length < 8){ toast("Escribe tu código completo"); return; } store.set("ntCod", c); NT.me = undefined; ntQuien(true).then(function(me){ if (!me){ store.set("ntCod", ""); toast("Ese código no es válido o está desactivado"); } else { toast("Bienvenido, " + me.n); } renderNoticias(); }); return; }
     if (a === "irpub"){ var ed = $("ntEd"); if (ed){ ed.open = true; ed.scrollIntoView({ block: "start", behavior: "smooth" }); } return; }
-    if (a === "salir"){ store.set("ntCod", ""); NT.me = null; NT.nuevo = null; renderNoticias(); return; }
+    if (a === "salir"){ store.set("ntCod", ""); NT.me = null; NT.nuevo = null; NT.ses = null; if (RKA) fsReq("DELETE", "/sesion/" + RKA.uid).catch(function(){}); renderNoticias(); return; }
     if (a === "clave"){
       var me0 = NT.me, k1 = ntNorm(($("ntK1") || {}).value), k2 = ntNorm(($("ntK2") || {}).value);
       if (!me0 || me0.adm) return;
-      if (k1.length < 8){ toast("La clave debe tener al menos 8 letras o números"); return; }
+      if (k1.length < 10){ toast("La clave debe tener al menos 10 letras o números"); return; }
       if (k1 !== k2){ toast("Las dos claves no coinciden"); return; }
       if (k1 === ntNorm(store.get("ntCod", ""))){ toast("Elige una clave distinta del código que te dieron"); return; }
       b.disabled = true;
-      ntSha(k1).then(function(h2n){ return fsReq("GET", "/pub/" + h2n).then(function(d){ if (d && d.fields){ throw new Error("Esa clave ya está en uso, elige otra"); } }, function(){}).then(function(){ return fsSet("/pub/" + h2n, { n: me0.n, k: me0.k, on: 1, u: 1 }, true); }).then(function(){ return fsReq("DELETE", "/pub/" + me0.h); }).then(function(){ store.set("ntCod", k1); NT.me = undefined; toast("Clave guardada"); renderNoticias(); }); }).catch(function(er){ b.disabled = false; toast(er && er.message ? er.message : "No se pudo guardar la clave"); });
+      ntSha(k1).then(function(h2n){ return fsReq("GET", "/pub/" + h2n).then(function(d){ if (d && d.fields){ throw new Error("Esa clave ya está en uso, elige otra"); } }, function(){}).then(function(){ return ntSes(); }).then(function(){ return fsSet("/pub/" + h2n, { n: me0.n, k: me0.k, on: 1, u: 1 }, true); }).then(function(){ return fsReq("DELETE", "/pub/" + me0.h); }).then(function(){ store.set("ntCod", k1); NT.me = undefined; NT.ses = null; toast("Clave guardada"); renderNoticias(); }); }).catch(function(er){ b.disabled = false; toast(er && er.message ? er.message : "No se pudo guardar la clave"); });
       return;
     }
     if (a === "pub"){
@@ -9534,10 +9539,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       if (NT.edId){
         var uid = NT.edId, cm = { t: t, x: x, s: ntEnc(NT.ed), im: ed.im || null, ev: (evs && evs !== "||") ? evs : null, vd: vd || null }; if (dd > 0) cm.ex = Date.now() + dd * 864e5;
         var ks = Object.keys(cm), qq = ks.map(function(k){ return "updateMask.fieldPaths=" + k; }).join("&") + "&currentDocument.exists=true", ff = {}; ks.forEach(function(k){ if (cm[k] != null) ff[k] = fsVal(cm[k]); });
-        fsReq("PATCH", "/noticias/" + uid + "?" + qq, { fields: ff }).then(function(){ NT.L = null; NT.ed = null; NT.edId = null; toast("Cambios guardados"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "💾 Guardar cambios"; pfError(er); });
+        ntSes().then(function(){ return fsReq("PATCH", "/noticias/" + uid + "?" + qq, { fields: ff }); }).then(function(){ NT.L = null; NT.ed = null; NT.edId = null; toast("Cambios guardados"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "💾 Guardar cambios"; pfError(er); });
         return;
       }
-      rkToken().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); var doc = { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h, s: ntEnc(NT.ed || { p: 4, t: 0, l: 0, c: 2, i: 0, e: 0, y: 0 }) }; if (ed.im) doc.im = ed.im; if (evs && evs !== "||") doc.ev = evs; if (vd) doc.vd = vd; return fsSet("/noticias/" + nid, doc, true); }).then(function(){ NT.L = null; NT.ed = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
+      ntSes().then(function(){ var nid = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); var doc = { t: t, x: x, c: Date.now(), ex: Date.now() + dd * 864e5, n: me.n, k: me.k, h: me.h, s: ntEnc(NT.ed || { p: 4, t: 0, l: 0, c: 2, i: 0, e: 0, y: 0 }) }; if (ed.im) doc.im = ed.im; if (evs && evs !== "||") doc.ev = evs; if (vd) doc.vd = vd; return fsSet("/noticias/" + nid, doc, true); }).then(function(){ NT.L = null; NT.ed = null; toast("Noticia publicada"); renderNoticias(); }, function(er){ b.disabled = false; b.textContent = "📣 Publicar"; pfError(er); });
       return;
     }
     if (a === "edit"){
@@ -9547,16 +9552,16 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       NT.edId = id; NT.abrirEd = 1; renderNoticias(); return;
     }
     if (a === "edcancel"){ NT.ed = null; NT.edId = null; renderNoticias(); return; }
-    if (a === "del"){ if (!confirm("¿Borrar esta noticia para todos?")) return; fsReq("DELETE", "/noticias/" + id).then(function(){ NT.L = null; toast("Noticia borrada"); renderNoticias(); }, pfError); return; }
+    if (a === "del"){ if (!confirm("¿Borrar esta noticia para todos?")) return; ntSes().then(function(){ return fsReq("DELETE", "/noticias/" + id); }).then(function(){ NT.L = null; toast("Noticia borrada"); renderNoticias(); }, pfError); return; }
     if (!NT.me || !NT.me.adm) return;
     if (a === "nuevo"){
       var n = (($("ntPn") || {}).value || "").trim(), k = (($("ntPk") || {}).value || "").trim(); if (n.length < 3 || k.length < 3){ toast("Escribe el nombre y el cargo"); return; }
       var r = crypto.getRandomValues(new Uint8Array(10)), c2 = ""; for (var i = 0; i < 10; i++) c2 += NT_AL[r[i] % NT_AL.length]; var cv = c2.slice(0, 5) + "-" + c2.slice(5);
-      ntSha(c2).then(function(h){ return fsSet("/pub/" + h, { n: n, k: k, on: 1 }, true); }).then(function(){ NT.nuevo = { n: n, c: cv }; renderNoticias(); }, pfError); return;
+      ntSes().then(function(){ return ntSha(c2); }).then(function(h){ return fsSet("/pub/" + h, { n: n, k: k, on: 1 }, true); }).then(function(){ NT.nuevo = { n: n, c: cv }; renderNoticias(); }, pfError); return;
     }
     if (a === "copiar"){ try{ navigator.clipboard.writeText(NT.nuevo.c).then(function(){ toast("Código copiado"); }); }catch(er){ toast(NT.nuevo.c); } return; }
-    if (a === "onoff"){ fsSet("/pub/" + id, { on: +f.getAttribute("data-on") }, false).then(function(){ renderNoticias(); }, pfError); return; }
-    if (a === "quitar"){ if (!confirm("¿Borrar este publicador? Su código dejará de funcionar.")) return; fsReq("DELETE", "/pub/" + id).then(function(){ renderNoticias(); }, pfError); }
+    if (a === "onoff"){ ntSes().then(function(){ return fsSet("/pub/" + id, { on: +f.getAttribute("data-on") }, false); }).then(function(){ renderNoticias(); }, pfError); return; }
+    if (a === "quitar"){ if (!confirm("¿Borrar este publicador? Su código dejará de funcionar.")) return; ntSes().then(function(){ return fsReq("DELETE", "/pub/" + id); }).then(function(){ renderNoticias(); }, pfError); }
   });
 
   /* ---------- Importar sermón (pastores y líderes) ---------- */
