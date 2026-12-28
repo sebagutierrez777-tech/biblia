@@ -29,3 +29,12 @@ for s in S:
     if nm(ck) not in nm(tx): bad+=1; print('REVISAR',t,r,ck,'→',tx[:110])
     E.append([b,c,v,t,k])
 json.dump({'p':P,'s':E},open(SITE+'pasajes.json','w'),ensure_ascii=False,separators=(',',':')); import os; print(len(P),len(E),'malos',bad,os.path.getsize(SITE+'pasajes.json'),sum(bool(p[7]) for p in P))
+
+# títulos de sección para la lectura (versiones que no los traen)
+TL={}; _b=None
+for x in open('/home/claude/b3/titulos_lectura.txt',encoding='utf-8'):   # títulos descriptivos propios: mandan sobre los del estudio
+    x=x.strip()
+    if x.startswith('@'): _b=int(x[1:])
+    elif x and x[0]!='#': cv,t=x.split(' ',1); c,v=map(int,cv.split(':')); TL[f'{_b}:{c-1}:{v-1}']=t
+_K={f'{p[0]}:{p[1]-1}:{p[2]-1}' for p in P}; print('títulos de lectura',len(TL),'sin pasaje',[k for k in TL if k not in _K],'libros a medias',[b for b in {int(k.split(':')[0]) for k in TL} if any(k.startswith(f'{b}:') and k not in TL for k in _K)])
+json.dump({f'{p[0]}:{p[1]-1}:{p[2]-1}':[TL.get(f'{p[0]}:{p[1]-1}:{p[2]-1}',p[5])] for p in P},open(SITE+'titulos.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
