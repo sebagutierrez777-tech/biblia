@@ -189,3 +189,5 @@ v533 (28 dic 07:00): 8 arreglos de color (style#ajColor), casilla de marca de ag
 v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones (srEst, SW estudio->DATA). Vista previa del devocional más baja.
 
 - 28 dic (7.ª tanda, v537): Jeremías completo (61). Faltan 400. Siguen: 1 Reyes (49), 2 Reyes (37), Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
+
+- 28 dic (8.ª tanda, v538): 1 y 2 Reyes completos (86). Faltan 314. Siguen: Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
