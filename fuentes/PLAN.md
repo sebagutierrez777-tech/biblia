@@ -198,3 +198,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
   Para integrar: git archive de salida-n5+ a una carpeta, pruebas/costura.py CARPETA (salto), mirar hojas (hojas_nuevas.py), copiar a site/img/esc y biblia-escenas/public/img/esc, sumar los nombres a RENUEVA en sw.js, publicar y hacer push de biblia-escenas.
   PENDIENTE rehacer: exodo4v27c, genes18v22c, mateo27v27c (salto leve): quitarlas de hechas-* cuando no haya una corrida en marcha.
   Ritmo: ~12-15 min por escena y 18 máquinas, ~350 por corrida. Faltan ~1.600: 5 corridas.
+
+- Reglas de la base: pendiente, ver /home/claude/SEGURIDAD_PRIVADO.md (no copiar al repositorio, es público).
