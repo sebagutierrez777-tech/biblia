@@ -50,3 +50,4 @@ salmo107v1c
 salmo119v1c
 salmo132c
 salmo150c
+1cori2v1c
