@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-RzgKwvcqTHPrBlg3wGJDSiBGdGk55BUx5cZABqJeyDw=' 'sha256-eWIGoWH9C/MrxS/65fEgDZZ6OeeHOivbj/mN6xt2DMM=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f9fb">
 <meta name="description" content="15 versiones de la Biblia en 4 idiomas, para leer y comparar sin internet.">
@@ -2643,7 +2645,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   $("cfgNombre").value = nombre;
   window.addEventListener("biblia-nombre", function(){ nombre = store.get("nombre", ""); $("cfgNombre").value = nombre; holaClosed = false; holaRef = null; holaTxt = null; if (META && DATA[cur.v]) renderReadKeep(); });
   /* Foto de perfil (solo en este teléfono) */
-  var foto = store.get("foto", "");
+  /* Una foto solo vale si es una imagen incrustada; cualquier otro texto se descarta */
+  function fotoOk(f){ return typeof f === "string" && f.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(f) ? f : ""; }
+  document.addEventListener("error", function(e){ var t = e.target; if (t && t.dataset && t.dataset.sin) (t.dataset.sin === "2" ? t.parentNode : t).remove(); }, true);
+  var foto = fotoOk(store.get("foto", ""));
   function fotoHtml(cls){ return foto ? '<img class="' + (cls || "ft-mini") + '" src="' + foto + '" alt="">' : ""; }
   function fotoPintar(){ var v = $("cfgFotoV"); v.innerHTML = foto ? '<img src="' + foto + '" alt="">' : (nombre ? esc(nombre.charAt(0).toUpperCase()) : "+"); $("cfgFotoX").style.display = foto ? "" : "none"; }
   $("cfgFoto").onchange = function(){ var f = this.files && this.files[0]; if (!f) return; var rd = new FileReader();
@@ -6201,9 +6206,11 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   /* ---------- Duelo en vivo (Firebase, sondeo cada 1,5 s) ---------- */
   var DU = null, DU_PEND = null, DU_N = { trivia: 7, quien: 5, libros: 3, memoria: 8, hecho: 6, crono: 6, trio: 6, estrellas: 3, simon: 3, pista: 6 }, DU_T = { trivia: 15, quien: 25, hecho: 15, crono: 12, trio: 15 }, DU_ACC = { estrellas: 1, simon: 1 };
   var DU_JN = { trivia: "Trivia", quien: "¿Quién soy?", pista: "¿Qué soy?", libros: "Ordena los libros", memoria: "Memoria por turnos", hecho: "Personaje y hecho", crono: "¿Qué pasó primero?", trio: "Objeto y personaje", estrellas: "Recoge el maná", simon: "Trompetas de Jericó" };
+  /* Azar del sistema para los códigos (grupos, duelos, respaldos): no se puede predecir */
+  function azarSeg(n){ var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
   var DU_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function duNombre(){ return RKP ? RKP.n : store.get("duNombre", "") || (nombre && rkValido(nombre, 16) ? nombre : ""); }
-  function duCodigo(){ var c = ""; for (var i = 0; i < 4; i++) c += DU_ABC[Math.floor(Math.random() * DU_ABC.length)]; return c; }
+  function duCodigo(){ var c = ""; for (var i = 0; i < 4; i++) c += DU_ABC[azarSeg(DU_ABC.length)]; return c; }
   function duShuffle(a, r){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var k = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
   function duPreguntas(cod, j){
     var r = seedRnd("duelo" + cod + j);
@@ -6976,7 +6983,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var VV = null, VV_PEND = null, VV_MSG = "", VV_CO = [["#b3262f", "▲"], ["#23468a", "◆"], ["#8a5f00", "●"], ["#2b7540", "■"]], VV_NM = { carrera: "Carrera al templo", sala: "Sala de la iglesia" };
   function vvAhora(){ return Date.now() + ((VV && VV.off) || 0); }
   function vvVivo(){ return VV && masSub === VV.t; }
-  function vvLee(d){ var o; try{ o = JSON.parse(d.a || "{}"); }catch(e){ o = {}; } return { n: rkMala(d.n || "") ? "Jugador" : d.n || "Jugador", a: o && typeof o === "object" ? o : {}, u: d.u || 0 }; }
+  function vvLee(d){ var o; try{ o = JSON.parse(d.a || "{}"); }catch(e){ o = {}; } if (!o || typeof o !== "object") o = {}; Object.keys(o).forEach(function(k){ var v = o[k]; if (typeof v === "string" ? !/^[\w .,|:-]*$/.test(v) : v && typeof v === "object" && !Array.isArray(v)) delete o[k]; }); return { n: rkMala(d.n || "") ? "Jugador" : d.n || "Jugador", a: o, u: d.u || 0 }; }
   function vvMio(o){
     var V = VV; V.a = Object.assign({}, V.a, o); V.M[V.uid] = { n: V.n, a: V.a, u: vvAhora() }; if (V.solo) return Promise.resolve();
     return fsUp("/grupos/" + V.c + "/m/" + V.uid, { n: V.n, l: "", d: 0, u: vvAhora(), a: JSON.stringify(V.a) }).then(function(r){ if (!r || !r.updateTime) return; var of = Date.parse(r.updateTime) - Date.now(), mal = V.off == null || Math.abs(of - V.off) > 2500; V.off = of; if (mal && !V.rl){ V.rl = 1; if (Math.abs(of) > 2500 && VV === V) return vvMio({}); } });
@@ -6984,7 +6991,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function vvNombre(){ var i = $("vvNom"), n = i ? rkLimpio(i.value) : duNombre(); if (!rkValido(n, 16)){ vvAviso("Escribe tu nombre, solo con letras."); if (i) i.focus(); return ""; } store.set("duNombre", n); return n; }
   function vvAviso(t){ var m = $("vvMsg"); if (m){ m.textContent = t; m.hidden = !t; } else if (t) toast(t); }
   function vvCrea(t, a0, bt){
-    var n = vvNombre(); if (!n) return; var c = ""; for (var i = 0; i < 6; i++) c += GR_ABC[Math.floor(Math.random() * GR_ABC.length)]; if (bt) bt.disabled = true;
+    var n = vvNombre(); if (!n) return; var c = ""; for (var i = 0; i < 6; i++) c += GR_ABC[azarSeg(GR_ABC.length)]; if (bt) bt.disabled = true;
     rkToken().then(function(a){ return fsSet("/grupos/" + c, { nm: VV_NM[t], bk: 0, o: a.uid, c: Date.now() }, true).then(function(){ VV = { c: c, t: t, h: 1, uid: a.uid, hu: a.uid, n: n, a: {}, M: {}, off: 0, u0: 0 }; return vvMio(a0); }); }).then(function(){ renderVivo(); }, function(er){ VV = null; if (bt) bt.disabled = false; pfError(er); });
   }
   function vvUne(t, cod, bt){
@@ -7193,7 +7200,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     RKPD = p.then(function(a){ RKA = a; RKPD = null; store.set("rkAuth", a); return a; }, function(e){ setTimeout(function(){ RKPD = null; }, 4000); throw e; });
     return RKPD;
   }
-  function fsReq(m, path, body){ return rkToken().then(function(a){ return fetch(FS + path, { method: m, headers: { "Content-Type": "application/json", "Authorization": "Bearer " + a.id }, body: body ? JSON.stringify(body) : undefined }).then(function(r){ if (r.status === 404 && m === "GET") return null; return r.json().then(function(j){ if (!r.ok) throw j; return j; }); }); }); }
+  /* Lo que llega de otras personas se revisa en un solo lugar: donde va un número solo pasa un número, y donde va una lista, una lista */
+  var FS_NUM = { jugadores: ["t", "s"], m: ["d", "u"], x: ["n", "c"], f: ["ts"], duelos: ["ph", "pg", "ih", "ig", "c"], oracion: ["c", "x", "ok"], noticias: ["c", "ex"], grupos: ["bk", "c"], nreac: ["r", "c"] }, FS_LIS = { jugadores: ["lk", "rep"], oracion: ["pr", "am", "gl", "rep"] };
+  function fsRevisa(j){ [].concat(j || []).forEach(function(r){ var d = r && (r.document || r); if (!d || !d.name || !d.fields) return; var c = String(d.name).split("/").slice(-2)[0], F = d.fields; (FS_NUM[c] || []).forEach(function(k){ if (F[k] && !isFinite(F[k].integerValue == null ? NaN : F[k].integerValue)) F[k] = { integerValue: "0" }; }); (FS_LIS[c] || []).forEach(function(k){ if (F[k] && !F[k].arrayValue) F[k] = { arrayValue: {} }; }); }); return j; }
+  function fsReq(m, path, body){ return rkToken().then(function(a){ return fetch(FS + path, { method: m, headers: { "Content-Type": "application/json", "Authorization": "Bearer " + a.id }, body: body ? JSON.stringify(body) : undefined }).then(function(r){ if (r.status === 404 && m === "GET") return null; return r.json().then(function(j){ if (!r.ok) throw j; return fsRevisa(j); }); }); }); }
   function fsVal(v){ return typeof v === "number" ? { integerValue: String(Math.round(v)) } : Array.isArray(v) ? { arrayValue: v.length ? { values: v.map(fsVal) } : {} } : { stringValue: String(v) }; }
   function fsOut(f){ var o = {}; Object.keys(f || {}).forEach(function(k){ var x = f[k]; o[k] = x.integerValue != null ? +x.integerValue : x.stringValue != null ? x.stringValue : x.arrayValue ? (x.arrayValue.values || []).map(function(y){ return y.stringValue; }) : null; }); return o; }
   function fsSet(path, data, crear){ var keys = Object.keys(data), q = keys.map(function(k){ return "updateMask.fieldPaths=" + k; }).join("&") + (crear ? "&currentDocument.exists=false" : "&currentDocument.exists=true"); var f = {}; keys.forEach(function(k){ f[k] = fsVal(data[k]); }); return fsReq("PATCH", path + "?" + q, { fields: f }); }
@@ -7214,11 +7224,11 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
 
   /* Perfiles: ver a otra persona desde el ranking y la historia propia */
   var PF_COL = ["#2f6f8f", "#7a4f9a", "#b0613a", "#3d7a4f", "#a04464", "#5b6aa8", "#8a7a2f"];
-  function pfAv(n, foto){ var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return '<div class="pf-av" style="background:' + PF_COL[h % PF_COL.length] + '">' + (foto ? '<img src="' + foto + '" alt="">' : esc(n.charAt(0).toUpperCase())) + '</div>'; }
+  function pfAv(n, foto){ foto = fotoOk(foto); var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return '<div class="pf-av" style="background:' + PF_COL[h % PF_COL.length] + '">' + (foto ? '<img src="' + foto + '" alt="">' : esc(n.charAt(0).toUpperCase())) + '</div>'; }
   function pfCerrar(){ var e = $("pfBg"); if (e) e.remove(); }
   /* Publicación del perfil: versículo o personaje favorito, foto opcional y me gusta */
   var PF_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.4 5 6.6 5c2 0 3.6 1.1 5.4 3.2C13.8 6.1 15.4 5 17.4 5c3.2 0 5.1 3 3.9 6.2-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>';
-  function pfFotoVisible(p){ return p.f && (p.rep || []).length < 2 ? p.f : ""; }
+  function pfFotoVisible(p){ return p.f && (p.rep || []).length < 2 ? fotoOk(p.f) : ""; }
   function pfThumb(){ return new Promise(function(ok){ var im = new Image(); im.onload = function(){ var c = document.createElement("canvas"); c.width = c.height = 96; c.getContext("2d").drawImage(im, 0, 0, 96, 96); try{ ok(c.toDataURL("image/jpeg", 0.72)); }catch(e){ ok(""); } }; im.onerror = function(){ ok(""); }; im.src = foto; }); }
   function pfSubir(){
     if (!RKP) return Promise.reject("rk");
@@ -7814,7 +7824,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function grNuevo(){
     var n = rkLimpio($("grN").value), b = +$("grB").value; if (n.length < 3){ toast("Ponle un nombre al grupo"); return; } if (rkMala(n)){ toast("Elige otro nombre, por favor"); return; }
-    var c = ""; for (var i = 0; i < 6; i++) c += GR_ABC[Math.floor(Math.random() * GR_ABC.length)];
+    var c = ""; for (var i = 0; i < 6; i++) c += GR_ABC[azarSeg(GR_ABC.length)];
     var t = $("grCrear"); t.disabled = true;
     rkToken().then(function(a){ return fsSet("/grupos/" + c, { nm: n, bk: b, o: a.uid, c: Date.now() }, true); }).then(function(){ return grUnirse(c, n, b); }).then(function(){ toast("Grupo creado. Comparte el código."); renderMore("grupos", c); }, function(er){ t.disabled = false; pfError(er); });
   }
@@ -7832,7 +7842,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var GRX = null;
   function grHoy(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function grDias(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
-  function grA(m){ try { var o = JSON.parse(m.a || "{}"); return o && typeof o === "object" ? o : {}; } catch (x) { return {}; } }
+  function grA(m){ try { var o = JSON.parse(m.a || "{}"); if (!o || typeof o !== "object") return {}; Object.keys(o).forEach(function(k){ var q = o[k]; if (!q || typeof q !== "object") return; ["n", "s", "h", "v", "m"].forEach(function(z){ if (q[z] != null && typeof q[z] !== "number"){ if (isFinite(q[z]) && q[z] !== "") q[z] = +q[z]; else delete q[z]; } }); if (q.l != null && !/^\d{4}-\d{2}-\d{2}$/.test(q.l)) delete q.l; }); return o; } catch (x) { return {}; } }
   var GR_K = { orar: ["🙏", "Orar"], ayuno: ["🕊️", "Ayuno"], memorizar: ["📖", "Memorizar"], otro: ["⭐", "Otro"] };
   function grAvisos(G){
     var hoy = grHoy(), A = [];
@@ -8425,8 +8435,8 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var JXR = 0;
   function jxK(ref){ var m = JUEGOS && JUEGOS.esc; return (ref && m && m[ref.join(".")]) || ""; }
   function jxSrc(k){ return escB() + k + (document.documentElement.getAttribute("data-modo") === "noche" ? "-n" : "-d") + ".webp"; }
-  function jxVelo(ref, on, id){ var k = jxK(ref); if (!k) return ""; return '<div class="jx-v' + (on ? " on" : "") + '" data-jx="' + esc(String(id)) + '" aria-hidden="true"><img src="' + jxSrc(k) + '" alt="" onerror="this.parentNode.remove()"><i>?</i></div>'; }
-  function jxMini(ref){ var k = jxK(ref); return k ? '<img class="jx-m" src="' + jxSrc(k) + '" alt="" loading="lazy" onerror="this.remove()">' : ""; }
+  function jxVelo(ref, on, id){ var k = jxK(ref); if (!k) return ""; return '<div class="jx-v' + (on ? " on" : "") + '" data-jx="' + esc(String(id)) + '" aria-hidden="true"><img src="' + jxSrc(k) + '" alt="" data-sin="2"><i>?</i></div>'; }
+  function jxMini(ref){ var k = jxK(ref); return k ? '<img class="jx-m" src="' + jxSrc(k) + '" alt="" loading="lazy" data-sin="1">' : ""; }
   function jxHecho(n){ var H = (JUEGOS && JUEGOS.hechos) || [], P = (JUEGOS && JUEGOS.parRef) || {}; if (P[n]) return P[n]; for (var i = 0; i < H.length; i++) if (H[i][0] === n) return H[i][2]; return null; }
   function jxQuieto(){ return matchMedia("(prefers-reduced-motion: reduce)").matches; }
   function jxConfeti(el){
@@ -8477,7 +8487,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var temas = Object.keys(JUEGOS.sopa).filter(function(t){ return (JUEGOS.sopaNivel[t] || "a") === (JLVL === "e" ? "e" : "a"); });
     if (!SOPA || temas.indexOf(SOPA.tema) < 0) sopaNueva(temas[0]);
     var S = SOPA, E = (JUEGOS.so || {})[S.tema], fin = Object.keys(S.found).length === S.words.length;
-    var h = gHead("Sopa de letras") + '<div class="so-e">' + (E ? '<img src="' + jxSrc(E[0]) + '" alt="" onerror="this.remove()">' : '') + '<b>' + esc(S.tema) + '</b><button type="button" data-sotema aria-expanded="' + !!S.abre + '">Otro tema</button></div>';
+    var h = gHead("Sopa de letras") + '<div class="so-e">' + (E ? '<img src="' + jxSrc(E[0]) + '" alt="" data-sin="1">' : '') + '<b>' + esc(S.tema) + '</b><button type="button" data-sotema aria-expanded="' + !!S.abre + '">Otro tema</button></div>';
     if (S.abre){ h += '<div class="so-temas">'; temas.forEach(function(t){ h += '<button type="button" class="chip" data-st="' + esc(t) + '" aria-pressed="' + (t === S.tema) + '">' + esc(t) + '</button>'; }); h += '</div>'; }
     h += '<div class="so-caja"><div class="so-g" id="soG" style="--n:' + S.N + '"><svg viewBox="0 0 ' + S.N * 10 + ' ' + S.N * 10 + '" aria-hidden="true"><g id="soF"></g><g id="soV"></g></svg>';
     for (var r = 0; r < S.N; r++) for (var c = 0; c < S.N; c++) h += '<button type="button" class="so-c" data-sc="' + (r * S.N + c) + '">' + S.G[r][c] + '</button>';
@@ -8570,7 +8580,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (!QS) qsNuevo();
     var Q = QS, k = (JUEGOS.qs || {})[Q.f.n], vale = Math.max(1, 4 - Q.n), ok = Q.res && Q.res === Q.f.n, nv = Q.res ? 0 : Math.max(1, 4 - Q.n), ant = Q.vb == null ? nv : Q.vb, mas = !Q.res && Q.n < Math.max(3, Q.pistas.length), R = JSCORE[JK("quien")] || 0;
     Q.vb = nv;
-    var h = gHead("¿Quién soy?") + '<div class="qs-e v' + ant + '" id="qsE" data-k="' + (k || "") + '">' + (k ? '<img src="' + jxSrc(k) + '" alt="" onerror="this.remove()">' : '') + (Q.res ? '' : '<i aria-hidden="true">?</i>') +
+    var h = gHead("¿Quién soy?") + '<div class="qs-e v' + ant + '" id="qsE" data-k="' + (k || "") + '">' + (k ? '<img src="' + jxSrc(k) + '" alt="" data-sin="1">' : '') + (Q.res ? '' : '<i aria-hidden="true">?</i>') +
       '<span class="qs-va">' + (Q.res ? (ok ? "+" + Q.gan + (Q.gan === 1 ? " punto" : " puntos") : "Sin puntos") : "Vale " + vale + (vale === 1 ? " punto" : " puntos")) + '</span><span class="qs-re">' + Q.pts + ' puntos · récord ' + Math.max(R, Q.pts) + '</span></div>';
     if (Q.res) h += '<div class="' + (ok ? "g-win" : "qs-mal") + '"><b>' + (ok ? "¡Correcto! " + (Q.rach > 1 ? Q.rach + " seguidas" : "Es " + esc(Q.f.n.split(",")[0])) : "Era " + esc(Q.f.n.split(",")[0])) + '</b><p>' + esc(Q.f.d) + '</p>' + (Q.f.r && Q.f.r.length ? refChips(Q.f.r.slice(0, 2)) : "") + '<button type="button" class="btn" data-qnew>Otro personaje</button></div>';
     else { h += '<ol class="qs-l">'; Q.pistas.slice(0, Q.n).forEach(function(p, i){ h += '<li' + (i && i === Q.n - 1 ? ' class="nue"' : '') + '><span>' + (i + 1) + '</span>' + esc(p) + '</li>'; }); h += '</ol>';
@@ -9826,7 +9836,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function loadLeaflet(){
     if (window.L) return Promise.resolve(window.L);
     if (loadLeaflet.p) return loadLeaflet.p;
-    var base = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+    var base = "lib/leaflet/";
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = base + "leaflet.css"; document.head.appendChild(css);
     return (loadLeaflet.p = new Promise(function(ok, ko){ var s = document.createElement("script"); s.src = base + "leaflet.js"; s.onload = function(){ ok(window.L); }; s.onerror = function(){ loadLeaflet.p = null; ko(); }; document.head.appendChild(s); }));
   }
@@ -10351,7 +10361,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
 
   /* Respaldo */
-  var RESP_FUERA = ["recordatorio", "remDia", "vozApp", "voz", "rkLast", "rkEx", "rkNoB2", "nubeHash", "nubeUlt", "gruposOr"];
+  var RESP_FUERA = ["recordatorio", "remDia", "vozApp", "voz", "rkLast", "rkEx", "rkNoB2", "nubeHash", "nubeUlt", "gruposOr", "ntCod"];
   function respDatos(){ var o = {}; for (var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if (k.indexOf("biblia.") !== 0) continue; var s = k.slice(7); if (RESP_FUERA.indexOf(s) >= 0) continue; o[s] = localStorage.getItem(k); } return o; }
   function respCuenta(){ return { f: favs.length, n: Object.keys(NOTES).length, h: Object.keys(HL).length }; }
   function respArchivo(ext){
@@ -10360,8 +10370,11 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return new File([txt], "biblia-respaldo-" + f + "." + ext, { type: ext === "txt" ? "text/plain" : "application/json" });
   }
   function respAplicar(D){
+    if (!D || typeof D !== "object") return;
     Object.keys(D).forEach(function(k){
       var v = D[k], mine = localStorage.getItem("biblia." + k);
+      if (typeof v !== "string" || !/^[\w.-]{1,60}$/.test(k) || k === "ntCod") return;
+      if (k === "foto"){ var fo = ""; try{ fo = fotoOk(JSON.parse(v)); }catch(e){} if (!fo) return; }
       try{
         if (mine != null && (k === "favs" || k === "recent" || k === "prVistos" || k === "rkRep")){ var a = JSON.parse(mine) || [], b = JSON.parse(v) || []; b.forEach(function(x){ if (a.indexOf(x) < 0) a.push(x); }); v = JSON.stringify(a); }
         else if (mine != null && (k === "hl" || k === "notes")){ v = JSON.stringify(Object.assign(JSON.parse(mine), JSON.parse(v))); }
@@ -10401,7 +10414,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return fsSet("/respaldos/" + c, { d: txt, c: Date.now(), v: 1 }, false).catch(function(){ return fsSet("/respaldos/" + c, { d: txt, c: Date.now(), v: 1 }, true); }).then(function(){ store.set("nubeHash", hs); store.set("nubeUlt", Date.now()); return true; });
   }
   function nubeCrear(){
-    var c = ""; for (var i = 0; i < 8; i++) c += DU_ABC[Math.floor(Math.random() * DU_ABC.length)];
+    var c = ""; for (var i = 0; i < 8; i++) c += DU_ABC[azarSeg(DU_ABC.length)];
     store.set("nubeCod", c);
     return nubeSubir(true).catch(function(e){ store.set("nubeCod", ""); throw e; });
   }
