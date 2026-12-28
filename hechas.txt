@@ -24,3 +24,4 @@ exodo14c
 exodo26v15c
 exodo37c
 danie11c
+josue15c
