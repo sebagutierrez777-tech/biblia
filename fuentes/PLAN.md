@@ -165,3 +165,10 @@ PROPUESTAS: artifact Tt2ZJkNVfQ3RfvUBQZmEYG (fuente /home/claude/prop2): 1 Carre
 v521 Mateo (94) + 16 erratas corregidas en RVR1960 y otras en 7 versiones (orto/erratas2.py y 3.py). v522 Marcos (63). Sigue: Lucas, Juan, Hechos.
 PROPUESTAS 28 dic 03:50 (secciones de Más): A portada con escena, B a todo color, C editorial (pruebas/propuesta_secciones.py). ESPERAR su elección. Auditoría de color: pruebas/colores.py (6 temas).
 v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 libros, 1.957 estudios, ninguno corto ni pasaje sin temas. Sigue: sermón propio por tema (estudio/predica/*.json).
+
+## Sermón por tema (28 dic, v525–v528)
+- HECHO: Mateo, Marcos, Lucas, Juan, Hechos (212) y Salmos 2–44 (33). Archivos se_*.txt, se insertan con `python3 serm.py se_x.txt` (debe dar problemas 0).
+- Faltan: ver `python3 falta.py`. Orden: resto de Salmos (109), Proverbios, Génesis, Éxodo, cartas, Apocalipsis, profetas, históricos.
+- Publicar: `bash publica.sh NNN "mensaje"` (compara fuente/publicado, todos.py, pub, nube y respaldo a taller).
+- Regla nueva: después de corregir es/*.txt hay que volver a correr es.py; `igual.py` lo comprueba (se encontraron 16 citas corregidas que no habían llegado a la app; arreglado en v525).
+- index.html: predKy/predLis/predTema eligen el sermón del tema; prueba `pruebas/tserm.py libro cap vers` (desde 0).
