@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v535";
+var SHELL = "biblia-shell-v536";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
@@ -118,6 +118,7 @@ self.addEventListener("fetch", function (e) {
   }
   if (url.origin !== self.location.origin) return;
   if (/\/data\/(rvr1960|rvg|rvc|bj|bl95|bls|dhh|lbla|nblh|ntv|pdt|tla)(\/|\.json)/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
+  if (/\/estudio\/(predica\/)?[^\/]+\.json$/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
   if (url.pathname.indexOf("/esc/") >= 0 && /\.html$/.test(url.pathname)) { e.respondWith(frescoDespues(req, DATA)); return; }
   if (url.pathname.indexOf("/img/") >= 0 || url.pathname.indexOf("/letra/") >= 0 || url.pathname.indexOf("/data/") >= 0) {
     e.respondWith(cacheFirst(req, DATA));
