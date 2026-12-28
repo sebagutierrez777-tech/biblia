@@ -238,3 +238,7 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic 14:48: OneSignal: Site URL ya es https://bibliamultiversion.pages.dev (guardado y comprobado). pages.dev sirve v554 en vivo y OneSignal carga ahí. Migración COMPLETA. Falta solo que alguien active avisos en un teléfono real desde la dirección nueva. 2 Crónicas: Sebastián pega los capítulos; no copiar el libro de sitios web.
 
 - 28 dic 14:55 (v555) 2 CRÓNICAS revisado entero SIN copiarlo de la web: cr2/cruza.py (cifras y largo contra RVG, LBLA, NBLH y RVC) y cr2/nombres.py (nombres y puntuación). Corregidos: 2:2 y 2:7 (texto que pegó Sebastián), 10:16 «No tenemos herencia», 11:19 Jeús y Semarías, 16:1-6 Ramá, 25:1 Joadán, 31:15 Miniamín (decía Benjamín). Todas las cifras calzan ya. Sebastián pidió sacarlo de una página: se le dijo que no. Lo que estas pruebas NO ven: una palabra cambiada por un sinónimo.
+
+- 28 dic 15:20: PRESENTACION OBISPO: artifact Slides 915def1d-8d02-4f81-97b6-af8eb44440fa (17 laminas, notas del orador), PDF /home/claude/salida/reunion-obispo-biblia-2027-01-05.pdf; propuestas UX e icono en artifact a7e91443-80e7-4490-beac-cc25c17e78b9 (ESPERA que elija A/B/C y si aplica las 5 mejoras). Cierre app antigua programado 2 ene 10:00; recordatorio reunion 5 ene 8:05.
+
+- 28 dic 15:35 (v556): 43 escenas integradas (3 que quedaban de n5, 40 de n6), miradas en hojas y sin salto. n5 termino con 282; su maquina 6 fallo. n6 (52317907159) sigue; lo que falta se trae comparando el hash de las ramas salida-n5/n6 con img/esc.
