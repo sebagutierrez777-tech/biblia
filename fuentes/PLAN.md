@@ -191,3 +191,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic (7.ª tanda, v537): Jeremías completo (61). Faltan 400. Siguen: 1 Reyes (49), 2 Reyes (37), Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
 
 - 28 dic (8.ª tanda, v538): 1 y 2 Reyes completos (86). Faltan 314. Siguen: Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
+
+- 28 dic SEGURIDAD (v539): política de contenido con huellas (csp.py corre dentro de pub.sh, SIEMPRE después de cualquier cambio a index.html; si se cambia index.html a mano y no se corre, la app queda en blanco). Nada de onclick/onerror dentro del HTML: usar data-sin o addEventListener. Todo dominio nuevo (fetch, iframe) se agrega en csp.py. fotoOk (fotos), fsRevisa (números y listas que llegan de Firestore), azarSeg (códigos), ntCod fuera del respaldo, Leaflet propio en lib/leaflet. Pruebas: tsegur.py (base hostil), tpolitica.py (recorre todo), seg_reglas.py (reglas reales, NO corre desde el taller: Google bloqueado).
