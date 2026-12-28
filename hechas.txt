@@ -12,3 +12,4 @@ lucas3v21c
 lucas8v43c
 lucas12v49c
 lucas19v11c
+lucas23v44c
