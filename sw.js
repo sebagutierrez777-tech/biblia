@@ -1,11 +1,13 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v498";
+var SHELL = "biblia-shell-v499";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
 var RENUEVA = /\/img\/esc\/(1cori10v1c|1cori11v2c|1cori14v6c|1cori15v1c|1cori15v20c|1cori1v18c|1cori2v1c|1cori4v1c|1cron10v1c|1cron11v10c|1cron13v1c|1cron17v1c|1cron21v18c|1reye11v1c|1reye12v1c|1reye13v11c|1reye15v1c|1reye15v25c|1reye15v9c|1reye16v15c|1reye17v17c|1reye17v1c|1reye17v8c|1reye18v1c|1reye18v41c|1reye19v19c|1reye19v1c|1reye1v11c|1reye1v28c|1reye1v41c|1reye20v23c|1reye20v35c|1reye21v1c|1reye22v29c|1reye22v41c|1reye2v1c|1reye2v28c|1reye3v1c|1reye4v20c|1reye5v1c|1reye7v13c|1reye9v15c|1reye9v1c|1samu14v24c|1samu15v10c|1samu15v1c|1samu16v14c|1samu16v1c|1samu18v17c|1samu18v1c|1samu1v19c|1samu20v1c|1samu21v1c|1samu25v1c|1samu25v23c|1samu28v1c|2cori11v1c|2cori1v12c|2cron10v1c|2cron18v18c|2cron1v1c|2cron21v1c|2cron33v1c|2cron6v12c|2cron8v1c|2cron9v1c|2reye11v1c|2reye14v1c|2reye14v23c|2reye15v32c|2reye17v24c|2reye18v1c|2reye20v12c|2reye21v19c|2reye22v14c|2reye25v22c|2reye2v15c|2reye4v18c|2reye4v32c|2reye4v8c|2reye5v15c|2reye6v1c|2reye8v16c|2reye9v1c|2samu11v14c|2samu11v1c|2samu12v13c|2samu13v1c|2samu14v25c|2samu18v1c|2samu19v16c|2samu19v31c|2samu1v17c|2samu1v1c|2samu20v1c|2samu23v1c|2samu24v1c|2samu5v17c|2samu6v1c|2samu7v18c|2samu8v1c|amos3v1c|apoca14v14c|apoca17v1c|canta1v1c|danie2v1c|deute28v15c|deute31v1c|deute31v9c|deute32v9c|deute5v22c|ecles9v1c|esdra10v1c|esdra7v1c|esdra8v21c|ester5v1c|ester8v1c|exodo10v21c|exodo11v1c|exodo12v29c|exodo13v1c|exodo14v15c|exodo17v1c|exodo20v18c|exodo23v1c|exodo25v23c|exodo28v31c|exodo29v38c|exodo30v22c|exodo32v15c|exodo32v30c|exodo34v1c|exodo34v27c|exodo35v30c|exodo36v20c|exodo4v18c|exodo4v27c|exodo9v22c|ezequ18v1c|ezequ25v1c|ezequ35v1c|ezequ3v16c|genes10v1c|genes11v10c|genes19v17c|genes1v14c|genes20v1c|genes21v22c|genes24v1c|genes24v32c|genes25v19c|genes25v1c|genes26v1c|genes29v15c|genes30v25c|genes31v1c|genes32v13c|genes35v16c|genes39v1c|genes46v28c|genes47v7c|genes49v22c|genes49v29c|genes6v13c|genes6v1c|genes9v18c|habac1v1c|hageo1v1c|hebre5v11c|hecho13v44c|hecho21v1c|hecho25v1c|hecho26v24c|hecho27v1c|hecho7v1c|hecho7v30c|isaia24v1c|isaia2v6c|isaia34v1c|isaia41v1c|isaia49v1c|isaia9v8c|jerem11v1c|jerem21v1c|jerem30v1c|job15v1c|job22v1c|job33v14c|job38v1c|job39v19c|job9v1c|joel2v18c|josue13v1c|josue24v24c|josue24v29c|juan11v1c|juan6v25c|juece13v1c|juece14v12c|juece16v4c|juece1v1c|juece6v11c|juece6v1c|juece6v25c|juece6v33c|juece7v1c|juece9v7c|lamen3v1c|lamen4v1c|levit19v9c|levit21v1c|levit23v33c|levit25v35c|levit8v1c|lucas10v38c|lucas12v4c|lucas19v11c|lucas20v27c|lucas20v9c|lucas23v44c|lucas5v17c|lucas8v22c|lucas9v18c|marco11v27c|marco2v23c|marco6v14c|marco6v45c|marco8v1c|marco9v2c|mateo17v14c|mateo17v24c|mateo24v36c|mateo26v57c|mateo28v1c|mateo2v13c|mateo4v12c|mateo7v1c|mique1v1c|mique4v1c|nehem1v1c|nehem7v1c|numer11v4c|numer14v11c|numer15v37c|numer20v14c|numer20v1c|numer21v10c|numer21v21c|numer22v1c|numer25v1c|numer5v5c|numer6v1c|oseas1v1c|prove11v1c|prove13v1c|prove14v19c|prove15v13c|prove16v10c|prove16v1c|prove19v1c|prove20v4c|prove24v30c|prove31v1c|prove3v13c|prove5v1c|prove8v12c|prove8v22c|roman11v1c|roman11v33c|roman9v1c|salmo101v1c|salmo104v10c|salmo105v25c|salmo107v1c|salmo107v33c|salmo119v161c|salmo119v1c|salmo119v33c|salmo119v65c|salmo119v97c|salmo120v1c|salmo140v1c|salmo18v1c|salmo27v1c|salmo35v1c|salmo37v23c|salmo50v1c|salmo52v1c|salmo61v1c|salmo69v1c|salmo78v12c|salmo78v1c|salmo89v38c|salmo90v1c|zacar12v1c|zacar1v1c)-[dn]\./;
 // Servidor de las escenas (Cloudflare). La copia guardada conserva la dirección de siempre, así no se pierde lo ya descargado.
 var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
+// Cloudflare quita el .html con una redirección, y el navegador no acepta una respuesta redirigida al abrir una página: se entrega como directa.
+function limpia(res) { return res && res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res; }
 function pide(req) {
   var u = typeof req === "string" ? req : req.url, i = u.indexOf("/img/esc/");
   if (!ESC_SRV || i < 0) return fetch(req);
@@ -16,7 +18,7 @@ function pide(req) {
 var SHELL_FILES = ["./", "index.html", "meta.json", "i18n/en.json", "manifest.json", "icon-192.png", "icon-512.png", "icon-biblia-r-192.png", "icon-biblia-r-512.png", "icon-mas-biblia-192.png", "icon-mas-biblia-512.png", "icon-mas-biblia-maskable-512.png", "icon-lanz-250.png", "apple-touch-icon.png", "logo-iglesia.png", "logo-emblema.png", "logo-emblema-claro.png", "logo-emblema-blanco.png", "logo-dev-blanco.png", "logo-dev-color.png", "logo-dev-simbolos.png", "logo-dev-v1.png", "logo-dev-v2.png", "logo-dev-v3.png", "logo-dev-v4.png", "logo-dev-v5.png", "qr-app.png", "intros.json", "fichas.json", "mapas.json", "mapabase.json", "mapas_tema.json", "mapas_detalle.json", "genealogias.json", "diccionario.json", "resumen.json", "curiosidades.json", "juegos.json", "historia.json", "necesidades.json", "intenciones.json", "inicio.mp3", "devocionales.json", "temas.json", "pasajes.json", "titulos.json"];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(SHELL_FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(SHELL).then(function (c) { return Promise.all(SHELL_FILES.map(function (f) { return fetch(f, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f); return c.put(f, limpia(r)); }); })); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
@@ -65,14 +67,14 @@ function fotoFirst(req) {
 function frescoDespues(req, name) {
   return caches.open(name).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
-      var red = fetch(req).then(function (res) { if (res && res.ok) c.put(req, res.clone()); return res; });
+      var red = fetch(req).then(limpia).then(function (res) { if (res && res.ok) c.put(req, res.clone()); return res; });
       return hit || red;
     });
   });
 }
 function networkFirst(req, name) {
   return caches.open(name).then(function (c) {
-    return fetch(req).then(function (res) {
+    return fetch(req).then(limpia).then(function (res) {
       if (res && res.ok) c.put(req, res.clone());
       return res;
     }).catch(function () {

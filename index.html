@@ -609,6 +609,7 @@ html[data-modo="noche"] .col-card .col-bar{background:#3b4a6b}.col-card i{color:
 .resp-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .resp-sum div{padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:center}
 .resp-sum b{display:block;font-size:22px}.resp-sum span{font-size:12px;color:var(--muted)}
+.mu-c{margin:0 0 16px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#1f3a8a,#4c1d95);color:#fff}.mu-c b{font-size:19px}.mu-c p{margin:6px 0 14px;line-height:1.45}.mu-c .btn{background:#fff;color:#1f2a7a;width:100%}
 .resp-av{display:flex;gap:10px;align-items:center;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px}
 .resp-av p{margin:0;flex:1;line-height:1.45}
 .resp-av button{font-weight:700;color:var(--rubric);padding:6px 4px}
@@ -1788,7 +1789,7 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 <div class="ini-load" aria-hidden="true"><i></i></div>
 <script>(function(){try{if(localStorage.getItem("biblia.sonidoInicio")==="false")return;var a=new Audio("inicio.mp3");a.volume=0.35;var p=a.play();if(p&&p.then)p.then(function(){window.__sonoInicio=true;},function(){});}catch(e){}})();</script>
 <script>(function(){try{var sp=document.getElementById("iniSplash"),cv=document.getElementById("iniCv");if(!cv||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var x=cv.getContext("2d"),d=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight,S=[],t0=performance.now(),i,n;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);function R(a,b){return a+Math.random()*(b-a)}n=Math.round(W*H/11500);for(i=0;i<n;i++){var z=Math.random()<.25?2:1;S.push({x:R(0,W),y:R(0,H),r:z==2?R(1,1.5):R(.45,.9),a:R(.2,.8),f:R(.4,1.3),p:R(0,6.28),v:z==2?R(4,7):R(1.5,3.5),z:z})}function f(t){if(!document.body.contains(sp))return;var s=(t-t0)/1000,fi=Math.min(1,s/.8);x.clearRect(0,0,W,H);S.forEach(function(o){var y=(o.y-o.v*s*.8)%H;if(y<0)y+=H;var w=.55+.45*Math.sin(s*o.f*2+o.p);x.globalAlpha=o.a*w*fi;x.fillStyle=o.z==2?"#fff7dc":"#fff";x.beginPath();x.arc(o.x,y,o.r,0,6.283);x.fill();if(o.z==2&&w>.9){x.globalAlpha=.22*w*fi;x.beginPath();x.arc(o.x,y,o.r*3,0,6.283);x.fill()}});requestAnimationFrame(f)}requestAnimationFrame(f)}catch(e){}})();</script>
-<div class="ini-pie2"><span>Versión 2.9.1</span><span>Desarrollado por <b>DIRCOM Chile</b></span></div>
+<div class="ini-pie2"><span>Versión 2.9.1</span><span style="text-align:center;line-height:1.5">Desarrollado por<br><b style="letter-spacing:.03em">Iglesia de Dios de la Profecía 2027</b></span></div>
 </div>
 <div class="ini ini-bien" id="iniBien" role="dialog" aria-modal="true" aria-labelledby="iniBienT" hidden>
 <div class="ini-cab"><img src="logo-emblema-claro.png" alt=""><p>Iglesia de Dios de la Profecía</p></div>
@@ -7051,9 +7052,12 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   var RK_MAX = 100000;
   function semId(d){ d = d ? new Date(d) : new Date(); var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + "-S" + ("0" + Math.ceil(((t - y0) / 864e5 + 1) / 7)).slice(-2); }
   function rkSem(){ var S = store.get("jSem", null), w = semId(); if (!S || S.w !== w){ S = { w: w, b: {} }; store.set("jSem", S); } return S; }
-  function rkTotal(){ var n = 0; Object.keys(JSCORE).forEach(function(k){ var v = +JSCORE[k]; if (v > 0) n += v; }); return Math.min(RK_MAX, Math.round(n)); }
+  /* Reiniciar el ranking = cambiar RK_T: todos parten de cero. Los récords, medallas y premios de cada uno no se tocan. */
+  var RK_T = "T2027";
+  function rkTemp(){ var S = store.get("jTemp", null); if (!S || S.w !== RK_T){ S = { w: RK_T, b: {} }; store.set("jTemp", S); } return S; }
+  function rkTotal(){ var S = rkTemp(), n = 0; Object.keys(S.b).forEach(function(k){ var v = +S.b[k]; if (v > 0) n += v; }); return Math.min(RK_MAX, Math.round(n)); }
   function rkSemPts(){ var S = rkSem(), n = 0; Object.keys(S.b).forEach(function(k){ n += +S.b[k] || 0; }); return Math.min(RK_MAX, Math.round(n)); }
-  function rkTouch(k, v){ v = +v; if (!(v >= 0)) return; var S = rkSem(); if (S.b[k] == null || v > S.b[k]){ S.b[k] = v; store.set("jSem", S); } if (RKP){ clearTimeout(rkTouch.t); rkTouch.t = setTimeout(function(){ rkPush().catch(function(){}); }, 3000); } }
+  function rkTouch(k, v){ v = +v; if (!(v >= 0)) return; var T = rkTemp(); if (T.b[k] == null || v > T.b[k]){ T.b[k] = v; store.set("jTemp", T); } var S = rkSem(); if (S.b[k] == null || v > S.b[k]){ S.b[k] = v; store.set("jSem", S); } if (RKP){ clearTimeout(rkTouch.t); rkTouch.t = setTimeout(function(){ rkPush().catch(function(){}); }, 3000); } }
   var RK_MALAS = ["puta","puto","putas","putos","mierda","weon","weona","hueon","huevon","culo","pico","pene","verga","concha","coño","joder","imbecil","idiota","estupido","estupida","zorra","perra","chucha","ctm","hdp","csm","sexo","porno","xxx","nazi","maraco","maricon","culiao","culiado","aweonao","ahueonao","conchetumare","conchatumadre","tontos","tonto","gil","gila","pajero","raja","caca","pichula","tula","cachar","marica","bastardo","malparido","cabron","pendejo","pendeja"];
   function rkNorm(t){ return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function rkMala(t){ var n = rkNorm(t), w = n.split(/[\s.]+/), j = n.replace(/[^a-zñ]/g, ""); return w.some(function(x){ return RK_MALAS.indexOf(x) >= 0; }) || RK_MALAS.some(function(m){ return m.length >= 6 && j.indexOf(m) >= 0; }); }
@@ -7079,13 +7083,13 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     return fsSet(path, data, false).then(ok, function(){ return crear().then(ok); }); }
   function rkPush(){
     if (!RKP) return Promise.resolve();
-    var t = rkTotal(), w = semId(), sp = rkSemPts(), last = store.get("rkLast", {});
+    var t = rkTotal(), w = semId(), sp = rkSemPts(), last = store.get("rkLast", {}); if (last.T !== RK_T) last = {};
     var bb = prTop(); if (last.t === t && last.w === w && last.s === sp && last.n === RKP.n && last.l === RKP.l && last.b === bb) return Promise.resolve();
     return rkToken().then(function(a){
       var conB = Date.now() > store.get("rkNoB2", 0);
       function g(path, d){ if (conB) d.b = bb; return rkGuardar(path, d).catch(function(e){ if (!conB) throw e; store.set("rkNoB2", Date.now() + 864e5); delete d.b; return rkGuardar(path, d); }); }
-      return g("/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, t: t }).then(function(){ return sp > 0 ? g("/semanas/" + w + "/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, s: sp }) : 0; });
-    }).then(function(){ store.set("rkLast", { t: t, w: w, s: sp, n: RKP.n, l: RKP.l, b: bb }); RKC = {}; });
+      return g("/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, t: t }).then(function(){ return sp > 0 ? g("/semanas/" + w + "/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, s: sp }) : 0; }).then(function(){ return t > 0 ? g("/semanas/" + RK_T + "/jugadores/" + a.uid, { n: RKP.n, l: RKP.l, s: t }) : 0; });
+    }).then(function(){ store.set("rkLast", { T: RK_T, t: t, w: w, s: sp, n: RKP.n, l: RKP.l, b: bb }); RKC = {}; });
   }
 
   /* Perfiles: ver a otra persona desde el ranking y la historia propia */
@@ -7179,7 +7183,8 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       else if (t.closest("#pfLk")) pfLike(p, pinta);
       else if (t.closest("#pfRep")){ var r = t.closest("#pfRep"); if (r.dataset.ok){ rkReportar(p.uid); r.disabled = true; r.textContent = "Reportado"; } else { r.dataset.ok = "1"; r.textContent = "Toca otra vez para reportar"; } } };
     if (p.uid){
-      fsReq("GET", "/jugadores/" + p.uid).then(function(r){ if (!r) return; var d = fsOut(r.fields); if (d.t != null) p.t = d.t; if (d.b) p.b = d.b; p.lk = d.lk || []; p.rep = d.rep || []; if (!yo){ p.f = d.f || ""; p.pk = d.pk || ""; p.pr = d.pr || ""; p.pt = d.pt || ""; } if (tab !== "sem" && p.s == null) p.s = 0; if ($("pfBg") === w) pinta(); }).catch(function(){ if (!yo) p.t = p.t != null ? p.t : "–"; if ($("pfBg") === w) pinta(); });
+      fsReq("GET", "/jugadores/" + p.uid).then(function(r){ if (!r) return; var d = fsOut(r.fields); if (d.b) p.b = d.b; p.lk = d.lk || []; p.rep = d.rep || []; if (!yo){ p.f = d.f || ""; p.pk = d.pk || ""; p.pr = d.pr || ""; p.pt = d.pt || ""; } if (tab !== "sem" && p.s == null) p.s = 0; if ($("pfBg") === w) pinta(); }).catch(function(){ if (!yo) p.t = p.t != null ? p.t : "–"; if ($("pfBg") === w) pinta(); });
+      if (!yo && tab === "tot" && p.p != null) p.t = p.p; else if (!yo) fsReq("GET", "/semanas/" + RK_T + "/jugadores/" + p.uid).then(function(r){ var d = r ? fsOut(r.fields) : {}; p.t = d.s != null ? d.s : 0; if ($("pfBg") === w) pinta(); }).catch(function(){ p.t = 0; if ($("pfBg") === w) pinta(); });
       if (!yo && tab !== "sem") fsReq("GET", "/semanas/" + semId() + "/jugadores/" + p.uid).then(function(r){ var d = fsOut(r.fields); p.s = d.s != null ? d.s : 0; if ($("pfBg") === w) pinta(); }).catch(function(){ p.s = 0; if ($("pfBg") === w) pinta(); });
     }
     if (yo){ p.t = rkTotal(); p.s = rkSemPts(); pinta(); }
@@ -7242,10 +7247,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ pfCerrar(); hisCerrar(); } else if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".rk-l li[data-rki]")){ e.preventDefault(); e.target.click(); } });
   function rkTop(tipo){
     var c = RKC[tipo]; if (c && Date.now() - c.at < 180000) return Promise.resolve(c);
-    var w = semId(), campo = tipo === "sem" ? "s" : "t", parent = tipo === "sem" ? "/semanas/" + w : "";
+    var w = semId(), campo = "s", parent = "/semanas/" + (tipo === "sem" ? w : RK_T);
     return fsReq("POST", parent + ":runQuery", { structuredQuery: { from: [{ collectionId: "jugadores" }], orderBy: [{ field: { fieldPath: campo }, direction: "DESCENDING" }], limit: 30 } }).then(function(res){
       var L = []; (res || []).forEach(function(r){ if (!r.document) return; var d = fsOut(r.document.fields); d.uid = r.document.name.split("/").pop(); d.p = d[campo] || 0; if ((d.rep || []).length >= 3 || !d.n) return; L.push(d); });
-      var out = { at: Date.now(), L: L.slice(0, 20), pos: null };
+      L.sort(function(x, y){ return y.p - x.p; }); var out = { at: Date.now(), L: L.slice(0, 20), pos: null };
       var mine = RKA && L.findIndex(function(x){ return x.uid === RKA.uid; });
       if (RKP && mine != null && mine >= 0 && mine < 20){ out.pos = mine + 1; RKC[tipo] = out; return out; }
       if (!RKP) { RKC[tipo] = out; return out; }
@@ -7258,7 +7263,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (hechos.indexOf(uid) >= 0){ toast("Ya reportaste a esta persona"); return; }
     rkToken().then(function(a){
       function tr(path){ return fsReq("POST", ":commit", { writes: [{ transform: { document: "projects/" + FB.pid + "/databases/(default)/documents" + path, fieldTransforms: [{ fieldPath: "rep", appendMissingElements: { values: [{ stringValue: a.uid }] } }] }, currentDocument: { exists: true } }] }); }
-      return tr("/jugadores/" + uid).catch(function(){}).then(function(){ return tr("/semanas/" + w + "/jugadores/" + uid).catch(function(){}); });
+      return tr("/jugadores/" + uid).catch(function(){}).then(function(){ return tr("/semanas/" + w + "/jugadores/" + uid).catch(function(){}); }).then(function(){ return tr("/semanas/" + RK_T + "/jugadores/" + uid).catch(function(){}); });
     }).then(function(){ hechos.push(uid); store.set("rkRep", hechos); RKC = {}; toast("Gracias. Si varias personas lo reportan, se oculta solo."); });
   }
 
@@ -8226,7 +8231,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   });
   $("actDev").onclick = function(){ if (!msel.length) return; var a = msel.slice().sort(function(x, y){ return x - y; }), o = { b: cur.b, c: cur.c, v1: a[0], v2: a[a.length - 1] }; setSel(null); tab("vMore"); renderMore("devoimg", o); };
   function rkSalir(){
-    rkToken().then(function(a){ return fsReq("DELETE", "/jugadores/" + a.uid).catch(function(){}).then(function(){ return fsReq("DELETE", "/semanas/" + semId() + "/jugadores/" + a.uid).catch(function(){}); }); }).then(function(){ RKP = null; store.set("rkPerfil", null); store.set("rkLast", {}); store.set("rkEx", {}); RKC = {}; toast("Saliste del ranking"); renderRanking(); }, function(){ toast("No se pudo. Revisa tu conexión."); });
+    rkToken().then(function(a){ return fsReq("DELETE", "/jugadores/" + a.uid).catch(function(){}).then(function(){ return fsReq("DELETE", "/semanas/" + semId() + "/jugadores/" + a.uid).catch(function(){}); }).then(function(){ return fsReq("DELETE", "/semanas/" + RK_T + "/jugadores/" + a.uid).catch(function(){}); }); }).then(function(){ RKP = null; store.set("rkPerfil", null); store.set("rkLast", {}); store.set("rkEx", {}); RKC = {}; toast("Saliste del ranking"); renderRanking(); }, function(){ toast("No se pudo. Revisa tu conexión."); });
   }
   function rkCard(){
     return '<button type="button" class="rk-card" data-mas="ranking"><span class="rk-cop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span><span><b>Ranking</b><small>' + (RKP ? "Tu puntaje: " + rkTotal() + " en total, " + rkSemPts() + " esta semana" : "Compite con otros hermanos de la app") + '</small></span><i aria-hidden="true">›</i></button>';
@@ -8262,7 +8267,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     h += '<div class="seg jg-niv hs-seg" role="group" aria-label="Ranking"><button type="button" data-rk="sem" aria-pressed="' + (RKTAB === "sem") + '">Esta semana</button><button type="button" data-rk="tot" aria-pressed="' + (RKTAB === "tot") + '">Total</button></div>';
     h += '<div class="rk-yo"><b>' + esc(RKP.n) + ' · ' + esc(RKP.l) + '</b><span id="rkYo">' + (RKTAB === "sem" ? rkSemPts() + " puntos esta semana" : rkTotal() + " puntos en total") + '</span></div>';
     h += '<div id="rkList"><p class="note">Cargando el ranking…</p></div>';
-    h += '<p class="note">' + (RKTAB === "sem" ? "Cuenta tu mejor puntaje de cada juego de esta semana. Vuelve a cero cada lunes." : "Suma tu récord de cada juego, en Aprendices y Experimentados.") + ' Toca un nombre para ver su perfil. Si ves algo inapropiado, toca la bandera para reportarlo.</p>';
+    h += '<p class="note">' + (RKTAB === "sem" ? "Cuenta tu mejor puntaje de cada juego de esta semana. Vuelve a cero cada lunes." : "Suma tu mejor puntaje de cada juego. Partió de cero el 27 de diciembre de 2026.") + ' Toca un nombre para ver su perfil. Si ves algo inapropiado, toca la bandera para reportarlo.</p>';
     h += '<div class="rk-acc"><button type="button" class="btn ghost" id="rkEdit">Cambiar mis datos</button><button type="button" class="btn ghost" id="rkOut">Salir del ranking</button></div>';
     el.innerHTML = h;
     $("rkEdit").onclick = function(){ renderRanking(true); };
@@ -10247,6 +10252,24 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       }catch(e){}
     });
   }
+  /* ---------- Mudanza de dirección ----------
+     Con MU_A vacío no pasa nada. Al poner la dirección nueva, la app antigua ofrece llevarse favoritos, notas, premios y grupos.
+     Los datos viajan después del # del enlace: no pasan por ningún servidor. */
+  var MU_A = "";
+  function muB64(u){ var s = ""; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function muDe64(t){ var s = atob(t.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function muPasa(u, S){ return new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+  function muAqui(){ return MU_A && location.href.indexOf(MU_A) !== 0; }
+  function muHtml(){ return muAqui() ? '<section class="mu-c"><b>La app se cambió de dirección</b><p>Llévate tus favoritos, notas, premios y grupos con un toque. Después instala la nueva y puedes borrar esta.</p><button type="button" class="btn" id="muIr">Ir a la app nueva con mis cosas</button></section>' : ""; }
+  function muLleva(){
+    var D = respDatos(), g = localStorage.getItem("biblia.gruposOr"); if (g) D.gruposOr = g; delete D.nubeHash;
+    return muPasa(new TextEncoder().encode(JSON.stringify(D)), new CompressionStream("deflate-raw")).then(function(u){ var t = muB64(u); if (t.length > 1500000) throw 0; return MU_A + "#trae=" + t; });
+  }
+  document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("#muIr"); if (!b) return; b.disabled = true;
+    muLleva().then(function(u){ location.href = u; }, function(){ b.disabled = false; toast("Son muchos datos para el enlace. Usa Más → Respaldo y recupéralos con tu código en la app nueva."); }); });
+  (function(){ var m = /^#trae=([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) return; history.replaceState(null, "", location.pathname);
+    muPasa(muDe64(m[1]), new DecompressionStream("deflate-raw")).then(function(u){ var D = JSON.parse(new TextDecoder().decode(u)); if (!D || typeof D !== "object" || !confirm("¿Traer a esta app tus favoritos, notas, premios y grupos de la app antigua?")) return; respAplicar(D); localStorage.setItem("biblia.bienvenidaVista", "1"); sessionStorage.setItem("muListo", "1"); location.reload(); }).catch(function(){ setTimeout(function(){ toast("No se pudieron traer tus datos. Vuelve a tocar el botón en la app antigua."); }, 3500); }); })();
+  if (sessionStorage.getItem("muListo")){ sessionStorage.removeItem("muListo"); setTimeout(function(){ toast("Listo. Tus cosas ya están aquí."); }, 3200); }
   /* Respaldo en la nube (Firebase) */
   function nubeFmt(c){ return c ? c.slice(0, 4) + "-" + c.slice(4) : ""; }
   function nubeHashTxt(t){ var h = 0; for (var i = 0; i < t.length; i++){ h = (h * 31 + t.charCodeAt(i)) | 0; } return String(h); }
@@ -10831,9 +10854,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
 
   /* ---------- Avisos de la iglesia (OneSignal) ---------- */
   var OS = null, OS_ID = "06abe668-2063-4c3d-a674-a213a5a5db2f";
+  var OS_RUTA = location.pathname.replace(/[^\/]*$/, "").slice(1) + "push/";
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(function(O){
-    return O.init({ appId: OS_ID, serviceWorkerPath: "biblia/push/OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/biblia/push/" }, notifyButton: { enable: false }, promptOptions: { autoPrompt: false } }).then(function(){
+    return O.init({ appId: OS_ID, serviceWorkerPath: OS_RUTA + "OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/" + OS_RUTA }, notifyButton: { enable: false }, promptOptions: { autoPrompt: false } }).then(function(){
       OS = O; osSync();
       O.User.PushSubscription.addEventListener("change", osSync);
       if ($("vFavs").classList.contains("on")) renderFavs();
@@ -11318,7 +11342,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (!META){ el.innerHTML = '<p class="note">Cargando…</p>'; setTimeout(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); }, 120); return; }
     var vid = cur.v, r = vddRef();
     if (!ver(vid).books[r[0]] || (bookData(vid, r[0]) && !bookData(vid, r[0])[r[1]][r[2]])) vid = "rvr1960";
-    var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Mi Biblia") + '</h2>' + albCard() + '<div id="ntHome"></div>' + avisosHtml() + osInvitaHtml() + respAvisoHtml(); seeAvisos(); setTimeout(ntHomePintar, 0);
+    var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Mi Biblia") + '</h2>' + muHtml() + albCard() + '<div id="ntHome"></div>' + avisosHtml() + osInvitaHtml() + respAvisoHtml(); seeAvisos(); setTimeout(ntHomePintar, 0);
     var vbk = bookData(vid, r[0]), vt = vbk ? vbk[r[1]][r[2]] : null;
     if (!vbk) loadBook(vid, r[0]).then(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); });
     h += '<section class="vdd" aria-label="Versículo del día"><div class="vdd-h"><img src="logo-emblema.png" alt=""><div><b>Versículo del día</b><span>' + esc(dateTxt()) + '</span></div></div>';
