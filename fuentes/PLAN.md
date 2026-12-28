@@ -174,3 +174,5 @@ v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 li
 - index.html: predKy/predLis/predTema eligen el sermón del tema; prueba `pruebas/tserm.py libro cap vers` (desde 0).
 
 - 28 dic (2.ª tanda): Salmos completos (v529), Proverbios, Romanos a Filipenses (v530). Siguen: Colosenses a Judas, Apocalipsis, Génesis, Éxodo, profetas, históricos. Ortografía de se_*: `orto/rev_se.mjs` sobre /tmp/pal_se.json.
+
+- 28 dic (3.ª tanda, v531): Colosenses a Judas, Apocalipsis y Génesis completos: TODO el Nuevo Testamento tiene sermón por tema. Siguen: Éxodo, Levítico, Números, Deuteronomio, históricos, Job, Eclesiastés, Cantares, profetas.
