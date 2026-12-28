@@ -44,3 +44,4 @@ salmo4c
 salmo28c
 salmo47c
 salmo66c
+salmo80c
