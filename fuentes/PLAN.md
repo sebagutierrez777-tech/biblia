@@ -178,3 +178,6 @@ v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 li
 - 28 dic (3.ª tanda, v531): Colosenses a Judas, Apocalipsis y Génesis completos: TODO el Nuevo Testamento tiene sermón por tema. Siguen: Éxodo, Levítico, Números, Deuteronomio, históricos, Job, Eclesiastés, Cantares, profetas.
 
 - 28 dic (4.ª tanda, v532): Éxodo, Rut, Jonás, Joel, Daniel, Nehemías, Ester e Isaías. Siguen: Josué, Jueces, 1-2 Samuel, Job, Jeremías, Reyes, etc.
+v533 (28 dic 07:00): 8 arreglos de color (style#ajColor), casilla de marca de agua arriba en Devocional con imagen, sopa en Principiantes. Menús A/B/C: puede pedir MEZCLA, esperar.
+
+- 28 dic (5.ª tanda, v534): Josué, Jueces y 1 Samuel completos. Siguen: 2 Samuel, Job, Jeremías, Reyes, Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
