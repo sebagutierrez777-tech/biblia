@@ -1,0 +1,54 @@
+name: Escenas de noche
+# Todas las noches a las 2:30 de Chile (5:30 UTC) rehace una tanda de escenas con el movimiento nuevo. No publica nada: deja los archivos para revisarlos.
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      minutos: { description: 'Minutos de trabajo por máquina', default: '285' }
+permissions:
+  contents: write
+concurrency: escenas-noche
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 18
+      fail-fast: false
+      matrix:
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: taller }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xz-utils libxkbcommon0 libsm6 libice6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libgomp1 >/dev/null
+          pip install -q "bpy==5.3.1" "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" "pillow" "scipy==1.18.1" scikit-image || pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/ "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" pillow "scipy==1.18.1" scikit-image
+          sudo mkdir -p /home/claude/b3 && sudo chown -R $USER /home/claude
+          B=/home/claude/b3; cat parte.* | tar -xJ -C $B
+          cp -r fuentes/* $B/; mkdir -p $B/anda $B/mov2 $B/mov3 $B/web/img/esc $B/pas $B/out
+          cp libnueva/*.blend libanda/*.blend $B/lib/; cp libnueva/*.npz $B/mov/; cp libanda/anda*.npz $B/anda/; cp libmov2/*.npz $B/mov2/; cp libmov3/*.npz $B/mov3/
+      - name: Animar
+        env: { N: '${{ matrix.n }}', MIN: "${{ github.event.inputs.minutos || '285' }}" }
+        run: |
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          mkdir -p /tmp/s /tmp/e; cd /tmp/e; git init -q; git config user.name escenas; git config user.email escenas@users.noreply.github.com
+          git fetch -q --depth 1 "$R" hechas-$N && git checkout -q -b estado FETCH_HEAD || git checkout -q --orphan estado; touch hechas.txt
+          cd /tmp/s; git init -q; git config user.name escenas; git config user.email escenas@users.noreply.github.com; git checkout -q --orphan salida
+          SAL=salida-n${{ github.run_number }}-$N
+          sube() { (cd /tmp/s && git add -A && git commit -qm "$1" && git push -qf "$R" HEAD:$SAL; cd /tmp/e && git add hechas.txt && git commit -qm "$1" && git push -qf "$R" HEAD:hechas-$N) || true; }
+          cd /home/claude/b3; FIN=$((SECONDS+MIN*60))
+          awk -v n=$N 'NR%18==n' cola.txt | while read -r k; do
+            [ $SECONDS -gt $FIN ] && break; grep -qx "$k" /tmp/e/hechas.txt && continue
+            t=$SECONDS; PASEA=1 timeout 3600 python rp3.py 26 $k:dn > /tmp/rp.log 2>&1 < /dev/null || true; grep "^PASE\|^GESTO\|^SIN\|^MAL\|Error" /tmp/rp.log || tail -5 /tmp/rp.log
+            if ! grep -q '^GESTO\|^SPR\|^PASEA' /tmp/rp.log; then echo "IGUAL $k"; echo $k >> /tmp/e/hechas.txt; rm -f pas/$k* out/$k*; continue; fi   # sin personas: se queda la que ya está
+            timeout 1200 python anim3.py $k:dn < /dev/null || true
+            if [ -f web/img/esc/$k-d.mp4 ] && [ -f web/img/esc/$k-n.mp4 ]; then for m in d n; do cp web/img/esc/$k-$m.* /tmp/s/; done; echo $k >> /tmp/e/hechas.txt; else echo "FALLA $k"; echo $k >> /tmp/s/fallas.txt; echo $k >> /tmp/e/hechas.txt; fi
+            sube "$k"
+            echo "TIEMPO $k $((SECONDS-t))"; rm -f pas/$k* out/$k* web/img/esc/$k*
+          done || true
+          sube "fin"
