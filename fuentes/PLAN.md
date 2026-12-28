@@ -186,3 +186,4 @@ v533 (28 dic 07:00): 8 arreglos de color (style#ajColor), casilla de marca de ag
   (usar SIEMPRE: gh workflow run noche.yml --ref main ; sin --ref da 403)
 
 - 28 dic (6.ª tanda, v535): 2 Samuel y Job completos (80). Faltan 461. Siguen: Jeremías (61), Reyes, Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores. /tmp/v.py <libro idx> c:v-v imprime versículos.
+v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones (srEst, SW estudio->DATA). Vista previa del devocional más baja.
