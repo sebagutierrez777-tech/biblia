@@ -35,3 +35,5 @@ rut4v13c
 1reye9v15c
 1reye16v15c
 1reye22v41c
+2samu11v14c
+2samu18v1c
