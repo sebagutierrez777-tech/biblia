@@ -1615,7 +1615,7 @@ body:has(.sheet.on) #flP,body:has(#actions.on) #flP,body:has(#vSearch.on) #flP,b
 @media (prefers-reduced-motion:reduce){.jx-v i,.jx-v.on img,.jx-r,.jx-m{animation:none}.jx-v.on img{filter:none;transform:none}.jx-v.on i{display:none}}
 /* PC: panel al costado y un solo buscador arriba */
 .nvi,.lat{display:none}
-@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+@media (min-width:1100px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (orientation:landscape) and (hover:none){
 html:not(.simple) #app{display:grid;grid-template-columns:276px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
 html:not(.simple) #app>*{grid-column:2}
 html:not(.simple) #app>nav{grid-column:1;grid-row:1/span 8;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border-top:0;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin}
@@ -1646,8 +1646,9 @@ html:not(.simple) #vMore:is([data-sub=oracion],[data-sub=grupos],[data-sub=mis])
 .gz #vMore{zoom:1!important}
 html:not(.simple) .act-r2{grid-template-columns:repeat(14,minmax(0,1fr))!important}html:not(.simple) .act-r2 button{grid-column:span 2!important;min-height:52px;font-size:16.5px!important}html:not(.simple) #actEst{grid-column:span 8!important}html:not(.simple) #actDev{grid-column:span 6!important}html:not(.simple) #actions,html:not(.simple) #player{padding:14px max(48px,calc((100% - 1180px)/2))}html:not(.simple) #actRef{font-size:18px}
 }
-@media (min-width:1100px) and (max-width:1240px) and (hover:hover) and (pointer:fine){html:not(.simple) #flP kbd{display:none}}
-@media (min-width:1100px) and (max-height:800px) and (hover:hover) and (pointer:fine){html:not(.simple) #app>nav{padding:14px 14px;gap:2px}html:not(.simple) #app>nav button{min-height:50px;font-size:19.5px}html:not(.simple) #app>nav .lat-b{min-height:43px;font-size:17px}.lat-m{padding-bottom:10px}.lat-m img{width:44px;height:44px}.lat-t{margin:12px 18px 2px}}
+@media (min-width:1100px) and (max-width:1240px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (orientation:landscape) and (hover:none){html:not(.simple) #flP kbd{display:none}}
+@media (min-width:1100px) and (max-height:800px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (orientation:landscape) and (hover:none) and (max-height:800px){html:not(.simple) #app>nav{padding:14px 14px;gap:2px}html:not(.simple) #app>nav button{min-height:50px;font-size:19.5px}html:not(.simple) #app>nav .lat-b{min-height:43px;font-size:17px}.lat-m{padding-bottom:10px}.lat-m img{width:44px;height:44px}.lat-t{margin:12px 18px 2px}}
+@media (min-width:1000px) and (max-width:1099px) and (orientation:landscape) and (hover:none){html:not(.simple).fl-on #flP{left:auto!important;right:152px!important;width:190px}html:not(.simple) #app{grid-template-columns:236px minmax(0,1fr)}}
 /*PCFIN*/
 </style>
 <style>
