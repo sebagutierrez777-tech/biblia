@@ -9,3 +9,4 @@ genes32v3c
 juan1v1c
 juan7v45c
 juan16v16c
+lucas1v39c
