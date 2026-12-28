@@ -1733,6 +1733,23 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
 .ini-load{width:calc(var(--u)*16);height:4px}
 .ini-pie2{font-size:clamp(15px,calc(var(--u)*1.15),30px);gap:6px}
 }
+/* Bienvenida: medidas para tablet y PC */
+/* Bienvenida en tablet vertical: más grande y sin hueco; en horizontal y PC, en dos columnas */
+@media (min-width:700px) and (orientation:portrait){
+.ini-cab{padding:calc(76px + env(safe-area-inset-top)) 28px 116px;gap:18px}.ini-cab img{height:158px}.ini-cab p{font-size:19px}
+.ini-card,.ini-pie{max-width:660px}.ini-card{margin-top:-72px;padding:38px 36px 34px;gap:22px}
+.ini-card h2{font-size:42px}.ini-card>p{font-size:21px}.ini-verso{padding:24px 26px}.ini-verso p{font-size:23px}.ini-verso b{font-size:17px}.ini-card .idi-seg button{font-size:17px;min-height:50px}
+.ini-pie{margin-top:14px;gap:20px;padding-left:12px;padding-right:12px}.ini-nm{font-size:19px}.ini-pie label{font-size:18px}.ini-pie button{height:64px;font-size:21px}
+}
+@media (min-width:900px) and (orientation:landscape){
+.ini-bien{display:grid;grid-template-columns:1fr minmax(0,560px) minmax(0,440px) 1fr;column-gap:44px;grid-template-rows:auto 1fr;align-items:start}
+.ini-cab{grid-column:1/-1;padding:calc(34px + env(safe-area-inset-top)) 28px 92px;gap:10px}.ini-cab img{height:112px}.ini-cab p{font-size:17px}
+.ini-card{grid-column:2;align-self:start;width:100%;max-width:none;margin:-58px 0 32px;padding:30px 32px}.ini-card h2{font-size:36px}.ini-card>p{font-size:18.5px}.ini-verso p{font-size:20px}
+.ini-pie{grid-column:3;align-self:start;max-width:none;margin:0;padding:34px 0 32px;gap:18px}.ini-nm{font-size:17px}.ini-pie label{font-size:16.5px}
+}
+@media (min-width:900px) and (orientation:landscape) and (max-height:720px){.ini-cab{padding:14px 28px 66px;gap:4px}.ini-cab img{height:78px}.ini-cab p{font-size:15px}.ini-card{padding:22px 28px;gap:14px;margin-bottom:20px}.ini-card h2{font-size:32px}.ini-pie{padding:22px 0;gap:14px}}
+@media (min-width:1600px) and (min-height:860px) and (orientation:landscape){.ini-bien{zoom:1.28}}
+@media (min-width:700px) and (max-height:1180px) and (orientation:portrait){.ini-cab{padding:30px 28px 92px;gap:10px}.ini-cab img{height:112px}.ini-card{margin-top:-64px;padding:28px 32px 26px;gap:16px}.ini-card h2{font-size:36px}.ini-card>p{font-size:19px}.ini-verso{padding:18px 22px}.ini-verso p{font-size:21px}.ini-pie{margin-top:4px;padding-top:18px;padding-bottom:20px;gap:14px}.ini-pie button{height:58px}}
 .ini-hold,.ini-hold *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#iniIntro{display:none}.ini-hold,.ini-hold *{animation-play-state:running!important}}
 #dvCom,#dvGuard{font-weight:700}:root[data-modo="noche"] #dvCom{background:#d4202f!important;color:#fff!important;border-color:transparent!important;box-shadow:0 2px 10px rgba(212,32,47,.35)}:root[data-modo="noche"] #dvGuard{background:#fff!important;color:#1b2033!important;border-color:#fff!important}
