@@ -258,3 +258,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 ## v561 (28 dic, tarde)
 - 128 escenas de la corrida n6. Terminadas 483 de 1.635. Para saber qué falta integrar, comparar con el repo biblia-escenas y no solo con el sitio (n5 está allá).
 - REHACER: exodo4v27c, genes18v22c, mateo27v27c; juece6v33c (el vellón debe ser una lana en el suelo, no una oveja viva), danie10c (quitar al hombre del río; los demás huyeron), 2samu4c (la nodriza debe huir con el niño en brazos). No pasan la costura: hecho10v1c, hecho13v44c, hecho19v23c, hecho22v1c, hecho5v12c, mateo16v21c.
+
+## v562 (28 dic): buscador de historias
+- pasajes.json p[9] = palabras que más se repiten en cada pasaje (mkpas.py), pesa 3,8. «Faraón carros» lleva a Éxodo 14. «pez» ya no se confunde con «pecado». Prueba: pruebas/tbusca.py (50+ búsquedas).

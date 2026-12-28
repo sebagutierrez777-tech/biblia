@@ -44,7 +44,7 @@ Las aguas se vuelven sangre: la primera plaga|exodo 7:20|sangre|Nilo río diez p
 La plaga de ranas|exodo 8:6|ranas|Egipto
 La plaga de langostas|exodo 10:13|langosta|
 La muerte de los primogénitos|exodo 12:29|primogénito|última plaga Pascua sangre puertas
-Israel cruza el mar Rojo|exodo 14:21|mar|abre las aguas separar dividir pasar Moisés seco
+Israel cruza el mar Rojo|exodo 14:21|mar|abre las aguas separar dividir pasar Moisés seco Faraón carros egipcios ejército caballos Israel
 Agua de la roca|exodo 17:6|peña|Moisés golpea sed Horeb
 El maná del cielo|exodo 16:15|pan|pan desierto comida codornices
 Los brazos levantados de Moisés: Amalec|exodo 17:12|manos|batalla Aarón Hur
@@ -147,7 +147,7 @@ Daniel en el foso de los leones|daniel 6:16|leones|fosa ángel Darío oración
 Oseas ama a su esposa infiel|oseas 3:1|mujer|Gomer
 Derramaré mi Espíritu sobre toda carne|joel 2:28|Espíritu|sueños visiones profetizarán
 Jonás huye en el barco|jonas 1:3|nave|Tarsis tempestad escapar
-Jonás en el gran pez|jonas 1:17|pez|ballena tragado vientre tres días
+Jonás en el gran pez|jonas 1:17|pez|ballena tragado vientre tres días grande
 Nínive se arrepiente|jonas 3:5|Nínive|cilicio ayuno Jonás predica
 De Belén saldrá el Señor en Israel|miqueas 5:2|Belén|profecía nacimiento Mesías
 Traed los diezmos al alfolí|malaquias 3:10|diezmos|ofrendas ventanas de los cielos
@@ -162,7 +162,7 @@ La matanza de los niños|mateo 2:16|niños|Herodes inocentes
 Simeón y Ana en el templo|lucas 2:28|brazos|presentación bebé Jesús
 Jesús a los doce años en el templo|lucas 2:46|templo|perdido niño doctores padres buscan
 Juan el Bautista predica en el desierto|mateo 3:4|langostas|miel camello arrepentíos
-El bautismo de Jesús|mateo 3:16|paloma|Jordán Juan Espíritu bautizado
+El bautismo de Jesús|mateo 3:16|paloma|Jordán río Juan Espíritu bautizado
 La tentación de Jesús en el desierto|mateo 4:1|diablo|Satanás cuarenta días ayuno piedras pan
 Jesús llama a los pescadores|mateo 4:19|pescadores|Pedro Andrés discípulos seguir red
 Las bodas de Caná: el agua hecha vino|juan 2:9|vino|matrimonio casamiento primer milagro tinajas convierte
@@ -213,7 +213,7 @@ Los diez leprosos|lucas 17:12|leprosos|agradecer gracias uno volvió
 La viuda y el juez injusto|lucas 18:5|viuda|insistir oración parábola
 El fariseo y el publicano|lucas 18:13|publicano|orar templo humilde pecador
 Bartimeo, el ciego, recibe la vista|marcos 10:46|Bartimeo|Jericó ver mendigo
-Zaqueo sube al árbol sicómoro|lucas 19:4|sicómoro|publicano pequeño bajo casa cobrador impuestos
+Zaqueo sube al árbol sicómoro|lucas 19:4|sicómoro|publicano pequeño bajo casa cobrador impuestos hombre subió
 La mujer adúltera: el que esté sin pecado|juan 8:7|piedra|apedrear pecadora sorprendida adulterio primera
 Yo soy el buen pastor|juan 10:11|pastor|ovejas vida
 Jesús sana al ciego de nacimiento|juan 9:7|Siloé|lodo saliva barro ojos
@@ -228,7 +228,7 @@ Dad a César lo que es de César|mateo 22:21|César|impuesto tributo moneda
 La ofrenda de la viuda|marcos 12:42|viuda|dos blancas monedas pobre
 Las diez vírgenes|mateo 25:1|vírgenes|lámparas aceite esposo prudentes insensatas
 La parábola de los talentos|mateo 25:15|talentos|dinero siervos enterró
-Las ovejas y los cabritos|mateo 25:32|ovejas|juicio final naciones
+Las ovejas y los cabritos|mateo 25:32|ovejas|juicio final naciones cabras
 Judas traiciona a Jesús por treinta piezas de plata|mateo 26:15|plata|vender monedas entrega traición Iscariote
 Jesús lava los pies a los discípulos|juan 13:5|pies|toalla lebrillo humildad servir
 La última cena|mateo 26:26|pan|santa cena copa cuerpo sangre Pascua comunión
@@ -237,7 +237,7 @@ Yo soy la vid|juan 15:5|vid|pámpanos fruto permanecer
 Jesús ora en Getsemaní|mateo 26:39|copa|huerto olivos sudor sangre angustia
 El beso de Judas y el arresto de Jesús|lucas 22:48|beso|traición prendimiento Getsemaní arrestan
 Pedro corta la oreja a Malco|juan 18:10|oreja|espada siervo
-Pedro niega a Jesús tres veces|lucas 22:61|gallo|negación canta llora
+Pedro niega a Jesús tres veces|lucas 22:61|gallo|negación canta llora gallo canta negó
 Judas se ahorca|mateo 27:5|ahorcó|suicidio muerte monedas
 Pilato se lava las manos|mateo 27:24|manos|juicio inocente
 Barrabás|mateo 27:21|Barrabás|suelta preso multitud

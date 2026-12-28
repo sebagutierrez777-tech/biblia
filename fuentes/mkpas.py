@@ -23,6 +23,7 @@ for b,n in enumerate(B):
 df=Counter(w for d in D for w in d)
 for p,d in zip(P,D):
     seen=set(re.findall(r'[a-z]{4,}',nm(p[5]+' '+p[6]))); top=sorted(((n*math.log(len(D)/df[w]),w) for w,n in d.items() if w not in seen and n>=1),reverse=True)[:16]; p[8]=(p[8]+' '+' '.join(w for _,w in top)).strip()
+    p.append(' '.join(w for _,w in sorted(((n*math.log(len(D)/df[w]),w) for w,n in d.items() if n>=3 and df[w]<len(D)*.12),reverse=True)[:8]))  # p[9]: palabras que más se repiten en el pasaje
 bad=0; E=[]
 for s in S:
     t,r,ck,k=s.split('|'); bk,cv=r.rsplit(' ',1); c,v=map(int,cv.split(':')); b=B.index(bk); tx=R[b][c-1][v-1]
