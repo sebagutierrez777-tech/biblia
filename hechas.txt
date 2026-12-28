@@ -22,3 +22,5 @@ hecho15c
 hecho25v1c
 exodo10c
 exodo22c
+exodo34c
+danie4v28c
