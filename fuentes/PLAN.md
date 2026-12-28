@@ -209,3 +209,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
   FALTA PARA EL CAMBIO (propuesto: 1 ene, después de las 10:00, cuando ya salió el aviso de Año Nuevo): MU_A con la dirección nueva, reemplazar qr-app.png por b3/qr-app-nuevo.png (ya apunta a la nueva), csp.py + publicar, Site URL de OneSignal, probar traspaso de datos y un aviso SOLO si él lo ordena. Enlace viejo queda vivo. Revisar que no aparezcan publicaciones «Vista previa» nuevas después de las 10:35.
 
 - 28 dic (v544): CAMBIO DE DIRECCIÓN PROGRAMADO dentro de la app (MU_N/MU_YA al comienzo de index.html): desde el 1 ene 10:30 Chile, en github.io, la persona nueva pasa sola a pages.dev y quien ya la usaba ve el botón de traspaso; QR y enlaces de compartir apuntan a la nueva. Prueba: pruebas/tcambio.py (adelanta la fecha). A mano ese día: Site URL de OneSignal. Para mover la fecha: editar MU_YA. Pantalla de carga grande en PC y tablet.
+
+- 28 dic (v545): bienvenida a dos columnas en tablet horizontal y PC, y más grande en tablet vertical (pruebas/ttablet.py saca hojas de contacto). Menú Más en tablet: NO tocado, espera su elección A/B/C.
