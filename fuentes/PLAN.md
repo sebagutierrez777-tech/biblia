@@ -172,3 +172,5 @@ v523 Lucas (82) y Juan (81); v524 Hechos (61). ESTUDIOS LARGOS TERMINADOS: 66 li
 - Publicar: `bash publica.sh NNN "mensaje"` (compara fuente/publicado, todos.py, pub, nube y respaldo a taller).
 - Regla nueva: después de corregir es/*.txt hay que volver a correr es.py; `igual.py` lo comprueba (se encontraron 16 citas corregidas que no habían llegado a la app; arreglado en v525).
 - index.html: predKy/predLis/predTema eligen el sermón del tema; prueba `pruebas/tserm.py libro cap vers` (desde 0).
+
+- 28 dic (2.ª tanda): Salmos completos (v529), Proverbios, Romanos a Filipenses (v530). Siguen: Colosenses a Judas, Apocalipsis, Génesis, Éxodo, profetas, históricos. Ortografía de se_*: `orto/rev_se.mjs` sobre /tmp/pal_se.json.
