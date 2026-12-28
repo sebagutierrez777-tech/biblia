@@ -215,3 +215,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic (11.ª tanda, v546): Deuteronomio completo (35). Con eso, TODO el Pentateuco. Faltan 196. Siguen Ezequiel (51), 1 Crónicas (41), 2 Crónicas (35), Esdras...
 
 - 28 dic (12.ª tanda, v547): Ezequiel completo (51). Faltan 145. Siguen 1 Crónicas (41), 2 Crónicas (35), Esdras (10), Eclesiastés (7), Cantares, Lamentaciones y profetas menores.
+
+- 28 dic (13.ª tanda, v548): 1 Crónicas completo (41). Faltan 104.
