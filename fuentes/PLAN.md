@@ -244,3 +244,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic 15:35 (v556): 43 escenas integradas (3 que quedaban de n5, 40 de n6), miradas en hojas y sin salto. n5 termino con 282; su maquina 6 fallo. n6 (52317907159) sigue; lo que falta se trae comparando el hash de las ramas salida-n5/n6 con img/esc.
 
 - 28 dic 16:40 (v557): Inicio nuevo (js/inicio2.py, prueba pruebas/tinicio.py): versiculo, devocional, seguir leyendo, album (solo hasta el 31 dic; Josue pasa al 31), avisos en una barra (nuevo = sin abrir y de los ultimos 30 dias: sube con borde dorado; leido: baja). Leer: Acerca de y Personajes como botones junto a Escuchar. Bienvenida sin edad. Titulo Inicio si no hay nombre. PENDIENTE elegir: seguir leyendo al lado en PC y tablet horizontal, icono A ligero.
+
+- 28 dic 16:50 (v558): «Te escucho» quedaba detrás del buscador flotante: ahora encima y sin abrir teclado. «Lo que cree nuestra iglesia» en diccionario, buscador flotante y Buscar (js/voz_cree.py; campo i en diccionario.json apunta a doctrina_idp.json o CREE; prueba pruebas/tvozcree.py). PANEL LATERAL: aprobado solo para PC; en tablet mostrar propuesta y esperar.
