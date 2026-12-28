@@ -1778,6 +1778,20 @@ body.pres-on{overflow:hidden}.pres{--pb:#0f1424;--pt:#f4f1e8;--pa:#f3c84b;--pk:r
   if (L && L !== "es") carga().catch(function(){});
 })();
 /*IDIFIN*/</script>
+<style id="ajColor">/* ajustes de contraste en los 6 temas (28 dic) */
+.dv-chk.dv-mk{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:6px 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700}.dv-mk input{flex:none;width:24px;height:24px;accent-color:#2e8b57}.dv-mk small{display:block;margin-top:2px;font-weight:400;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.gen summary .tn{background:color-mix(in srgb,var(--gc) 78%,#0b0f1a);color:#fff}
+html[data-modo="noche"] .vdd-read{color:#cfdcff}
+:root[data-tone="arena"]{--head2:#9a6526;--at-wash:#f8f1e2;--nt-wash:#f5eedf;--nt-soft:#e9e2cf}
+:root[data-tone="bosque"]{--at-wash:#13271d;--nt-wash:#10241a}
+:root[data-tone="grafito"]{--at-wash:#1a1a1c;--nt-wash:#171a21}
+.pv-t{opacity:1}.pv-t:not(.on){background:color-mix(in srgb,var(--surface) 70%,var(--paper));border-style:dashed}.pv-t:not(.on) span{filter:grayscale(.75);opacity:.75}.pv-t:not(.on) b{color:color-mix(in srgb,var(--ink) 82%,var(--surface))}
+.seg button:not([aria-pressed="true"]),.seg.es-seg button:not([aria-pressed="true"]){color:color-mix(in srgb,var(--muted) 55%,var(--ink))}
+html[data-modo="noche"] #vMore[data-sec=juego] .chip[data-qmas],html[data-modo="noche"] #vMore[data-sec=juego] .mp-btns .chip{color:color-mix(in srgb,var(--sc) 30%,#fff);border-color:color-mix(in srgb,var(--sc) 55%,#aab4cc)}
+.nv b{color:color-mix(in srgb,var(--sc,var(--rubric)) 78%,#000)}html[data-modo="noche"] .nv b{color:color-mix(in srgb,var(--sc,var(--rubric)) 38%,#fff)}
+.leer-b{margin-bottom:12px}
+@media (max-width:760px){#chFab button{width:26px;height:60px;min-width:0;padding:0;border-radius:0 14px 14px 0;box-shadow:0 1px 6px rgba(20,24,40,.16);position:relative}#chFab #fabNext{border-radius:14px 0 0 14px}#chFab{left:0!important;right:0!important;padding:0!important}#chFab svg{width:20px;height:20px}#chFab button::after{content:"";position:absolute;inset:-6px 0}#chFab #fabPrev::after{right:-14px}#chFab #fabNext::after{left:-14px}}
+</style>
 </head>
 <body>
 <div id="iniIntro" aria-hidden="true"><div class="ii-w"><div class="ii-g"></div><div class="ii-h"></div><div class="ii-h2"></div><img class="ii-i" src="icon-biblia-r-512.png" alt=""><div class="ii-p"></div></div></div>
@@ -8047,6 +8061,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var h = masHead("Devocional con imagen", "");
     h += '<p class="note">Elige un fondo o una foto de tu galería, el versículo y, si quieres, un comentario tuyo. Si usas una foto, se queda en tu ' + (aqui() === "este teléfono" ? "teléfono" : "computador") + ': no se sube a ningún lado.</p>';
     h += '<div class="dv-cv"><canvas id="dvCv" width="540" height="540"></canvas></div><div class="cm-f"><p class="note" style="margin:0 0 4px">Con el dedo puedes arrastrar el logo para moverlo. Toca dos veces el logo para devolverlo arriba.</p>';
+    h += '<label class="dv-chk dv-mk" id="dvMkL"><input type="checkbox" id="dvMk"' + (DV.mk ? " checked" : "") + '> <span>Mostrar la marca de agua<small>Si la desmarcas, la imagen y el video salen sin la franja «Biblia Multiversión».</small></span></label>';
     h += '<button type="button" class="btn" id="dvFoto">' + (DV.img ? "Cambiar la foto" : "Elegir una foto de mi galería") + '</button><input type="file" id="dvFile" accept="image/*" hidden>';
     h += '<div class="dv-seg" id="dvEst" role="group" aria-label="Estilo"><button type="button" data-e="1" aria-pressed="' + (DV.est === 1) + '">1 · Centrado</button><button type="button" data-e="2" aria-pressed="' + (DV.est === 2) + '">2 · Franja</button><button type="button" data-e="3" aria-pressed="' + (DV.est === 3) + '">3 · Tarjeta</button><button type="button" data-e="4" aria-pressed="' + (DV.est === 4) + '">4 · Autor</button></div><p class="note" style="margin:6px 0 2px">«4 · Autor» es para frases: la foto va a la derecha, el fondo es de color y abajo van el nombre y el cargo.</p>';
     h += '<p class="dv-lgt">Fondo</p><div class="dv-seg" id="dvFo" role="group" aria-label="Fondo"><button type="button" data-fo="amb" aria-pressed="' + (DV.fd === "amb") + '">Ambiente</button><button type="button" data-fo="foto" aria-pressed="' + (DV.fd === "foto") + '">Foto</button><button type="button" data-fo="liso" aria-pressed="' + (DV.fd === "liso") + '">Color liso</button><button type="button" data-fo="tex" aria-pressed="' + (DV.fd === "tex") + '">Con textura</button></div>';
@@ -8057,7 +8072,6 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     h += '<p class="dv-lgt">Logo o ícono de arriba</p><div class="dv-lg" id="dvLg" role="group" aria-label="Logo de la imagen">';
     DVLG.forEach(function(L){ h += '<button type="button" data-l="' + L[0] + '" aria-pressed="' + (DV.logo === L[0]) + '" aria-label="' + L[1] + '"><span class="dv-t' + (L[0] === "n" ? " no" : "") + '">' + (L[2] ? '<img src="' + L[2] + '" alt="" loading="lazy">' : "✕") + '</span><small>' + L[3] + '</small></button>'; });
     h += '</div>';
-    h += '<label class="dv-chk" id="dvMkL"><input type="checkbox" id="dvMk"' + (DV.mk ? " checked" : "") + '> Franja con el logo de la Biblia Multiversión</label>';
     h += '<div class="dv-seg" id="dvFmt" role="group" aria-label="Formato"><button type="button" data-f="sq" aria-pressed="' + (DV.fmt === "sq") + '">Publicación (4:5)</button><button type="button" data-f="st" aria-pressed="' + (DV.fmt === "st") + '">Historia (9:16)</button></div>';
     h += '<div class="dv-seg" id="dvMod" role="group" aria-label="Qué vas a compartir"><button type="button" data-m="v" aria-pressed="' + (!DV.fr) + '">Un versículo</button><button type="button" data-m="f" aria-pressed="' + (!!DV.fr) + '">Solo una frase</button></div><div id="dvVs"' + (DV.fr ? " hidden" : "") + '>';
     h += '<label class="ed-l">Libro<select id="dvB">' + META.books.map(function(b, i){ return '<option value="' + i + '"' + (i === DV.b ? " selected" : "") + '>' + esc(b[0]) + '</option>'; }).join("") + '</select></label>';
@@ -8439,7 +8453,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function soCol(i){ return SO_COL[SOPA.found[i] - 1]; }
   function renderSopa(){
     if (!gReady()) return gLoading("Sopa de letras", renderSopa);
-    var temas = Object.keys(JUEGOS.sopa).filter(function(t){ return (JUEGOS.sopaNivel[t] || "a") === JLVL; });
+    var temas = Object.keys(JUEGOS.sopa).filter(function(t){ return (JUEGOS.sopaNivel[t] || "a") === (JLVL === "e" ? "e" : "a"); });
     if (!SOPA || temas.indexOf(SOPA.tema) < 0) sopaNueva(temas[0]);
     var S = SOPA, E = (JUEGOS.so || {})[S.tema], fin = Object.keys(S.found).length === S.words.length;
     var h = gHead("Sopa de letras") + '<div class="so-e">' + (E ? '<img src="' + jxSrc(E[0]) + '" alt="" onerror="this.remove()">' : '') + '<b>' + esc(S.tema) + '</b><button type="button" data-sotema aria-expanded="' + !!S.abre + '">Otro tema</button></div>';
