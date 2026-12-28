@@ -254,3 +254,7 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - Inicio en tablet y computador: planes en tarjetas (2 columnas en vertical, 4 en horizontal y computador) y Favoritos junto a Resaltados (.fv-2/.fv-b).
 - Tablet horizontal y computador: Sigue leyendo, álbum y avisos al lado del versículo (.ld).
 - Tablet horizontal: Sebastián eligió el menú ABAJO; el panel al costado queda solo para computador. Juegos usa más ancho.
+
+## v561 (28 dic, tarde)
+- 128 escenas de la corrida n6. Terminadas 483 de 1.635. Para saber qué falta integrar, comparar con el repo biblia-escenas y no solo con el sitio (n5 está allá).
+- REHACER: exodo4v27c, genes18v22c, mateo27v27c; juece6v33c (el vellón debe ser una lana en el suelo, no una oveja viva), danie10c (quitar al hombre del río; los demás huyeron), 2samu4c (la nodriza debe huir con el niño en brazos). No pasan la costura: hecho10v1c, hecho13v44c, hecho19v23c, hecho22v1c, hecho5v12c, mateo16v21c.
