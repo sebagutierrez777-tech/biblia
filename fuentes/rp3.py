@@ -9,7 +9,7 @@ import re
 AFUERA={'calle','puerta','atrio','templo','ciudad','campamento','tiendas','egipto'}; LIBRE={'campo','cerro','flores','rio','mar','pasto','desierto'}
 def mueve(k,m):
     E=_G.G[k]; __import__('gestos3').gestos(k,m); n=len(E['per'].split()); t=E.get('alt','')+' '+E['cos']
-    if E['sol'] or re.search(r'cruz|sepul|tumba|muer|entierr|llora|lament|féretro|Getsemaní|batalla|ejército|huye|cautiv|visión|noche',t): return
+    if E['sol'] or re.search(r'persigue|cruz|sepul|tumba|muer|entierr|llora|lament|féretro|Getsemaní|batalla|ejército|huye|cautiv|visión|noche',t): return
     if E['set'] in AFUERA or (E['set'] in LIBRE and n>=4): __import__('pasea').sprites(k,m)
 os.makedirs('/home/claude/b3/pas',exist_ok=True)
 for a in sys.argv[2:]:

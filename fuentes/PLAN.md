@@ -261,3 +261,7 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v562 (28 dic): buscador de historias
 - pasajes.json p[9] = palabras que más se repiten en cada pasaje (mkpas.py), pesa 3,8. «Faraón carros» lleva a Éxodo 14. «pez» ya no se confunde con «pecado». Prueba: pruebas/tbusca.py (50+ búsquedas).
+
+## v563 (28 dic, noche)
+- exodo14c nueva (guion.py): Faraón y sus carros dorados alcanzan a Israel junto al mar. exodo14v15c usa la escena del mar abierto (copia de marrojo3). PENDIENTE: 14:23-31 muestra la misma del mar abierto; hacerle una propia (las aguas vuelven sobre los carros).
+- Para una escena propia: función en guion.py, rp3.py 26 k:dn con PASEA=1, anim3.py k:dn, touch fin/k.{d,n}.a, armac.py con su línea de gu_. NO borrar líneas de cola.txt (cambia el reparto entre máquinas).
