@@ -25,3 +25,4 @@ exodo21v12c
 exodo32v30c
 danie3v1c
 josue8v1c
+josue21c
