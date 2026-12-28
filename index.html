@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-abuW0t7Athiwf++3tzpU0oDS5vClxbq/BifBn6+r0Sk=' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-RzgKwvcqTHPrBlg3wGJDSiBGdGk55BUx5cZABqJeyDw=' 'sha256-WUgt1owspaN5GIb7UzlWqz7NceqV/vKhVVZysXkYeVU=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-abuW0t7Athiwf++3tzpU0oDS5vClxbq/BifBn6+r0Sk=' 'sha256-DckEKCbJpDaewLtS61QllPrnFVJaBT+va51lNIxefDQ=' 'sha256-gCu9XhuW4Wm/axRzuN/GQoLdh93Dwt7y14Em4IWXcyE=' 'sha256-XHzJf9FL5UVlH3iuBkobbLnBuMans3jkDaNyfIIQSi4=' 'sha256-zT7sUFLg4KL9xGA408KrL6dES6aq1+R4/KGhSYnHpF4=' 'sha256-TctYmYZMn8LJy3lU2Rwo8SpFJQoODHTIO81rSV+0P9g=' 'sha256-rtsG2ZMrQjPFrk8HQah/KKYXRo4O15xdDPlyDFsAmAc=' 'sha256-qsuQ579BrKoLSkiGqMjye8YiGnClhu9fGIC4JOWh6DU=' 'sha256-r5E1fpHVl6FBzmc4gAqVip8enpK7qyCax94CKFO3yfs=' 'sha256-wnMvMmkJWG5AzBOYOej/zA4ihhffd3zTzZZghADMlQk=' 'sha256-zlp5Ylq98vD7+btZieFNDs1oqOQTGciAzwqx/1yl2zE=' 'sha256-NR26rafjUuriOEyzNN7Z8mAIBvaGLfonQOSHHEMhLe0=' 'sha256-HwUcRmtIwIXwMigI3jDtZNA1G7jbmT+rQBvtvZUrKYk=' https://onesignal.com https://*.onesignal.com; style-src 'self' 'unsafe-inline' https://onesignal.com https://*.onesignal.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://biblia-escenas.sebastian-a59.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://onesignal.com https://*.onesignal.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob: https://onesignal.com https://*.onesignal.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f9fb">
@@ -343,6 +343,11 @@ nav button.dot::after{content:"";display:inline-block;width:8px;height:8px;borde
 .intro{margin:0 0 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .intro summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700;font-size:16px}
 .intro summary::-webkit-details-marker{display:none}
+.lee-ac{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.lee-ac>.listen{margin:0}
+.lee-ac>.intro{margin:0;border-radius:21px}.lee-ac>.intro:not([open])>summary{min-height:40px;padding:0 16px;font-size:14.5px;gap:8px}.lee-ac>.intro:not([open])>summary::after{font-size:18px;transform:rotate(90deg)}
+.lee-ac>.intro[open]{width:100%;border-radius:16px}.lee-ac>.intro[open]>summary::after{transform:rotate(-90deg)}
+.lee-ac>.fichas .cnt{min-width:22px;height:22px;font-size:12.5px}
+@media (max-width:480px){.lee-ac>.intro:not([open])>summary{padding:0 11px;font-size:14px;gap:5px}.lee-ac>.fichas:not([open])>summary::after{display:none}.lee-ac>.fichas .cnt{padding:0 5px}}
 .intro summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--muted);transition:transform .15s}
 .intro[open] summary::after{transform:rotate(90deg)}
 .intro-b{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
@@ -643,6 +648,10 @@ html[data-modo="noche"] .col-card .col-bar{background:#3b4a6b}.col-card i{color:
 .aviso.drag{transition:none}
 .av-del{position:absolute;top:8px;right:46px;width:34px;height:34px;border-radius:50%;color:#b91c1c;display:flex;align-items:center;justify-content:center}
 .av-vaciar{align-self:flex-start;min-height:36px;padding:4px 2px;font-size:14px;font-weight:700;color:#b91c1c}
+.av-caja{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}.av-caja.nuevo{border-color:#d4a72c;box-shadow:inset 5px 0 0 #d4a72c}
+.av-bar{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 16px;text-align:left;color:var(--ink)}.av-bar>svg{flex:none;color:var(--nt-bg)}.av-bar span{flex:1;min-width:0}.av-bar b{display:block;font-size:15px}.av-bar small{display:block;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-bar em{flex:none;font-style:normal;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#f0c64a;color:#3a2a00}.av-bar i{flex:none;font-style:normal;font-size:22px;color:var(--muted);transform:rotate(90deg)}.av-bar[aria-expanded=true] i{transform:rotate(-90deg)}
+html[data-modo="noche"] .av-bar>svg{color:#cfdcff}.av-caja .avisos{margin:0;padding:4px 12px 14px}
 .av-tip{font-size:13px;color:var(--muted);margin:-2px 0 0 2px}
 .sv-hero{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;margin:0 0 8px;color:#fff;background:linear-gradient(135deg,#1f2a7a 0%,#4a1d6e 55%,#7a1730 100%);border-bottom:3px solid #d4a72c}
 .sv-hero svg{flex:none;color:#f1cf6b}.sv-hero b{font-family:var(--read);font-size:21px;color:#f7e3a1}.sv-hero p{margin:4px 0 0;font-size:15px;line-height:1.5;color:#eef}
@@ -668,10 +677,6 @@ html[data-modo="noche"] .sv li b{color:color-mix(in srgb,var(--c) 42%,#fff)}
 .seg-fade > :not(.seg){animation:segIn .3s ease both}
 @keyframes segIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.seg .seg-ind{transition:none}.seg-fade > :not(.seg){animation:none}}
-#iniEdad{height:50px;width:140px;border:1px solid #c9c6e6;border-radius:12px;padding:0 14px;font:inherit;font-size:17px;background:#fff;color:#1b1840}
-.ini-simple{background:#fff;border-radius:18px;padding:18px;border:1px solid #c9c6e6;border-bottom:4px solid #d4a72c;display:flex;flex-direction:column;gap:10px}
-.ini-simple b{font-size:19px;color:#1b1840}.ini-simple p{margin:0;font-size:15.5px;line-height:1.5;color:#4a4870}
-.ini-pie .ini-simple .ini-no{background:#fff;color:#1b1840;border:1px solid #c9c6e6}
 html.simple .verses{font-size:max(var(--fs),25px);line-height:1.7}
 html.simple nav button{min-height:66px;font-size:19px}
 html.simple nav button[data-tab="vMore"],html.simple #btnMic,html.simple #btnPulpit,html.simple #btnCine,html.simple .intro,html.simple .fichas,html.simple #actDots,html.simple #actNote,html.simple #actImg,html.simple #actCmp,html.simple #actCopy,html.simple #actMemo,html.simple .seg{display:none!important}
@@ -1854,9 +1859,6 @@ html[data-modo="noche"] #vMore[data-sec=juego] .chip[data-qmas],html[data-modo="
 <div class="ini-pie">
 <label class="ini-nm" for="iniNombre">¿Cómo te llamas? <small>(opcional, para saludarte)</small></label>
 <input id="iniNombre" type="text" autocomplete="given-name" maxlength="30" placeholder="Tu nombre o apodo">
-<label class="ini-nm" for="iniEdad">¿Cuántos años tienes? <small>(opcional)</small></label>
-<input id="iniEdad" type="number" inputmode="numeric" min="5" max="120" placeholder="Tu edad">
-<div class="ini-simple" id="iniSimple" hidden><b>¿Quieres la versión sencilla?</b><p>Letra más grande, botones grandes y solo lo necesario para leer. Puedes cambiarlo cuando quieras en Ajustes (la rueda de arriba).</p><button type="button" id="iniSi">Sí, versión sencilla</button><button type="button" class="ini-no" id="iniNo">No, la versión completa</button></div>
 <label><input type="checkbox" id="iniNoMas" checked> No volver a mostrar este saludo</label>
 <button type="button" id="iniIr">Comenzar a leer</button>
 </div>
@@ -1876,19 +1878,13 @@ html[data-modo="noche"] #vMore[data-sec=juego] .chip[data-qmas],html[data-modo="
       document.getElementById("iniIr").focus();
     });
   }, window.__iniDelay || 2200);
-  function simple(v){ try{ localStorage.setItem("biblia.sencillo", v ? "true" : "false"); window.dispatchEvent(new Event("biblia-sencillo")); }catch(e){} quitar(bi, listo); }
-  document.getElementById("iniSi").addEventListener("click", function(){ simple(true); });
-  document.getElementById("iniNo").addEventListener("click", function(){ simple(false); });
   document.getElementById("iniIr").addEventListener("click", function(){
-    var ed = parseInt(document.getElementById("iniEdad").value, 10), box = document.getElementById("iniSimple");
-    try{ if (ed > 0 && ed < 121) localStorage.setItem("biblia.edad", String(ed)); }catch(e){}
     try{
       var nm = document.getElementById("iniNombre").value.trim();
       if (nm){ localStorage.setItem("biblia.nombre", JSON.stringify(nm)); window.dispatchEvent(new Event("biblia-nombre")); }
       if(document.getElementById("iniNoMas").checked) localStorage.setItem("biblia.bienvenidaVista","1");
       else localStorage.removeItem("biblia.bienvenidaVista");
     }catch(e){}
-    if (ed >= 60 && box.hidden){ box.hidden = false; this.hidden = true; box.scrollIntoView({ block: "center", behavior: "smooth" }); document.getElementById("iniSi").focus(); return; }
     quitar(bi, listo);
   });
 })();
@@ -2281,12 +2277,12 @@ html[data-modo="noche"] #vMore[data-sec=juego] .chip[data-qmas],html[data-modo="
     if (!any) html = '<p class="note"><b>' + esc(v.name) + '</b> no trae este pasaje' + (v.books[cur.b] ? "." : ": esta versión solo incluye el Nuevo Testamento.") + ' Cambia de versión con el botón de arriba.</p>';
     var first = cur.b === 0 && cur.c === 0, last = cur.b === 65 && cur.c === META.books[65][1].length - 1;
     var lst = (window.speechSynthesis ? '<button type="button" class="listen" id="btnListen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Escuchar</button>' : '') + '<button type="button" class="listen" id="btnPulpit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2"/><path d="M9 20h6"/><path d="M12 5v15"/></svg>Púlpito</button><button type="button" class="listen" id="btnCine"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Cine</button>';
-    var tip = store.get("tipVerso", false) ? "" : '<div class="tip" id="tipV"><span>Toca un versículo para guardarlo en <b>Favoritos</b>, resaltarlo con color, escribir una nota o crear una imagen.</span><button type="button" id="tipOk">Entendido</button></div>';
+    var tip = store.get("tipVerso", false) ? "" : '<div class="tip" id="tipV"><span>Toca un versículo para guardarlo, resaltarlo o estudiarlo.</span><button type="button" id="tipOk">Entendido</button></div>';
     if (remOn && store.get("remDia", "") !== today()) tip = '<div class="tip" id="remBan"><span>' + esc(remText()) + '</span><button type="button" id="remOk">Leer</button></div>' + tip;
     var hola = holaHtml(); if (hola) holaShown = true;
     if (!INTROS) loadIntros().then(function(){ if ($("vRead").classList.contains("on")) renderReadKeep(); }, function(){});
     if (!FICHAS) loadFichas().then(function(){ if ($("vRead").classList.contains("on")) renderReadKeep(); }, function(){});
-    el.innerHTML = (typeof volverA !== "undefined" && volverA ? volverHtml() : "") + hola + head + lst + introHtml() + fichasHtml() + tip + (pv ? '<div class="par-bar"><span class="par-a">' + esc(v.code) + '</span><span class="par-b">' + esc(ver(pv).code) + '</span><button type="button" id="parOff">Salir del paralelo</button></div>' : '') + '<div class="verses' + (pv ? ' par' : '') + '">' + (pv ? '<div class="vp-h a">' + esc(v.name) + '</div><div class="vp-h b">' + esc(ver(pv).name) + '</div>' : '') + html + '</div><div class="chap-nav"><button id="prevC"' + (first ? " disabled" : "") + '><small>Anterior</small>‹ ' + (first ? "" : esc(nbrTxt(-1))) + '</button><button id="nextC"' + (last ? " disabled" : "") + '><small>Seguir leyendo</small>' + (last ? "" : esc(nbrTxt(1))) + ' ›</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de capítulo.</p>';
+    el.innerHTML = (typeof volverA !== "undefined" && volverA ? volverHtml() : "") + hola + head + '<div class="lee-ac">' + lst + introHtml() + fichasHtml() + '</div>' + tip + (pv ? '<div class="par-bar"><span class="par-a">' + esc(v.code) + '</span><span class="par-b">' + esc(ver(pv).code) + '</span><button type="button" id="parOff">Salir del paralelo</button></div>' : '') + '<div class="verses' + (pv ? ' par' : '') + '">' + (pv ? '<div class="vp-h a">' + esc(v.name) + '</div><div class="vp-h b">' + esc(ver(pv).name) + '</div>' : '') + html + '</div><div class="chap-nav"><button id="prevC"' + (first ? " disabled" : "") + '><small>Anterior</small>‹ ' + (first ? "" : esc(nbrTxt(-1))) + '</button><button id="nextC"' + (last ? " disabled" : "") + '><small>Seguir leyendo</small>' + (last ? "" : esc(nbrTxt(1))) + ' ›</button></div><p class="ch-swipe">También puedes deslizar el dedo a los lados para cambiar de capítulo.</p>';
     $("prevC").onclick = function(){ step(-1); };
     el.classList.toggle("par-on", !!pv);
     if ($("parOff")) $("parOff").onclick = function(e){ e.stopPropagation(); setPar(null); };
@@ -2707,7 +2703,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   function introHtml(){
     if (!INTROS || !INTROS[cur.b]) return "";
     var x = INTROS[cur.b], n = META.books[cur.b][1].length, k = x.clave, kt = bookData(cur.v, cur.b)[k[0]-1] ? bookData(cur.v, cur.b)[k[0]-1][k[1]-1] : "";
-    var h = '<details class="intro"' + (cur.c === 0 && !store.get("introVisto." + cur.b, false) ? " open" : "") + ' data-b="' + cur.b + '"><summary>Acerca de ' + esc(bname(cur.b)) + '</summary><div class="intro-b">';
+    var h = '<details class="intro" data-b="' + cur.b + '"><summary>Acerca de ' + esc(bname(cur.b)) + '</summary><div class="intro-b">';
     h += '<p>' + esc(x.resumen) + '</p><dl class="intro-dl"><dt>Autor</dt><dd>' + esc(x.autor) + '</dd><dt>Época</dt><dd>' + esc(x.fecha) + '</dd><dt>Capítulos</dt><dd>' + n + '</dd></dl>';
     if (kt) h += '<button type="button" class="intro-k" data-c="' + (k[0]-1) + '" data-v="' + (k[1]-1) + '">“' + esc(kt.replace(/\n/g, " ")) + '”<small>Versículo clave · ' + esc(refText(cur.b, k[0]-1, k[1]-1)) + '</small></button>';
     h += (x.fuente ? '<p class="intro-note">Fuente: ' + esc(x.fuente) + '</p>' : '') + '</div></details>';
@@ -10971,8 +10967,10 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       AVISOS = (j && j.avisos) || []; markDot(); if ($("vFavs").classList.contains("on")) renderFavs();
     }, function(){});
   }
-  function markDot(){ var nuevos = AVISOS.some(function(a){ return vistos.indexOf(a.id) < 0; }); var b = document.querySelector('nav button[data-tab="vFavs"]'); if (b) b.classList.toggle("dot", nuevos); }
-  var avArch = store.get("avisosArch", []), avBorr = store.get("avisosBorrados", []), avVerArch = false;
+  /* nuevo = sin abrir y de los últimos 30 días */
+  function avEsNuevo(a){ return vistos.indexOf(a.id) < 0 && avBorr.indexOf(a.id) < 0 && avArch.indexOf(a.id) < 0 && Date.now() - new Date((a.fecha || "2000-01-01") + "T00:00:00").getTime() < 2592e6; }
+  function markDot(){ var nuevos = AVISOS.some(avEsNuevo); var b = document.querySelector('nav button[data-tab="vFavs"]'); if (b) b.classList.toggle("dot", nuevos); }
+  var avArch = store.get("avisosArch", []), avBorr = store.get("avisosBorrados", []), avVerArch = false, avAb = false;
   var ICO_TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
   function avisoArt(a, arch){
     var f = a.fecha ? new Date(a.fecha + "T12:00:00").toLocaleDateString("es-CL", {day:"numeric", month:"long"}) : "";
@@ -10994,14 +10992,17 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var vivos = AVISOS.filter(function(a){ return avBorr.indexOf(a.id) < 0; });
     if (!vivos.length) return "";
     var vis = vivos.filter(function(a){ return avArch.indexOf(a.id) < 0; }), ar = vivos.filter(function(a){ return avArch.indexOf(a.id) >= 0; });
-    var h = '<div class="avisos" aria-label="Avisos de la iglesia">';
+    var nv = vis.filter(avEsNuevo), u = nv[0] || vis[0];
+    var h = '<div class="av-caja' + (nv.length ? " nuevo" : "") + '"><button type="button" class="av-bar" data-act="avAbre" aria-expanded="' + avAb + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8"/><path d="M10 21h4"/></svg><span><b>Avisos IDP Chile</b><small>' + (u ? esc(u.titulo || "") : "Avisos archivados") + '</small></span>' + (nv.length ? '<em>Nuevo</em>' : '') + '<i aria-hidden="true">›</i></button>';
+    if (!avAb) return h + '</div>';
+    h += '<div class="avisos" aria-label="Avisos de la iglesia">';
     if (vis.length && !store.get("avTipVisto", false)) h += '<p class="av-tip">Toca la ✕ o desliza un aviso hacia la derecha para archivarlo.</p>';
     vis.slice(0, 5).forEach(function(a){ h += avisoArt(a, false); });
     if (ar.length){
       h += '<button type="button" class="av-ver" data-act="avVer">' + (avVerArch ? "Ocultar avisos archivados" : "Ver avisos archivados (" + ar.length + ")") + '</button>';
       if (avVerArch){ ar.forEach(function(a){ h += avisoArt(a, true); }); h += '<button type="button" class="av-vaciar" data-act="avVaciar">Eliminar todos los archivados</button>'; }
     }
-    return h + '</div>';
+    return h + '</div></div>';
   }
   function seeAvisos(){ var ch = false; AVISOS.forEach(function(a){ if (vistos.indexOf(a.id) < 0){ vistos.push(a.id); ch = true; } }); if (ch){ store.set("avisosVistos", vistos); setTimeout(markDot, 1500); } }
 
@@ -11139,7 +11140,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     { id: "estrella", n: "La estrella de Belén", g: "nav", r: [39, 2, 10], d: "Guió a los sabios hasta donde estaba el niño. «Al ver la estrella, se regocijaron con muy grande gozo».", obj: "estrella", esp: "12-24" },
     { id: "pesebre", n: "El pesebre", g: "nav", r: [41, 2, 7], d: "No había lugar en el mesón. El Rey de reyes nació en la humildad de un pesebre, para que todos pudieran llegar a él.", obj: "pesebre", esp: "12-25" },
     { id: "noe", n: "Noé", g: "an", r: [0, 8, 22], d: "Después del diluvio, Dios le dio un nuevo comienzo y una promesa: mientras la tierra permanezca, no cesarán las estaciones.", cab: "capucha", barba: 2, acc: "arca", esp: "12-31" },
-    { id: "josue", n: "Josué", g: "an", r: [5, 1, 9], d: "Ante una tierra nueva, Dios le dijo: «Esfuérzate y sé valiente, porque yo estaré contigo dondequiera que vayas».", cab: "casco", barba: 1, acc: "trompeta", esp: "01-01" },
+    { id: "josue", n: "Josué", g: "an", r: [5, 1, 9], d: "Ante una tierra nueva, Dios le dijo: «Esfuérzate y sé valiente, porque yo estaré contigo dondequiera que vayas».", cab: "casco", barba: 1, acc: "trompeta", esp: "12-31" },
     { id: "abraham", n: "Abraham", g: "an", r: [0, 15, 5], d: "Salió sin saber a dónde iba, confiando en Dios. «Mira ahora los cielos y cuenta las estrellas: así será tu descendencia».", cab: "turbante", barba: 2, acc: "estrellas" },
     { id: "moises", n: "Moisés", g: "an", r: [1, 14, 13], d: "Guió al pueblo en un nuevo camino: «No temáis; estad firmes, y ved la salvación que Jehová hará hoy con vosotros».", cab: "capucha", barba: 2, acc: "tablas" },
     { id: "rut", n: "Rut", g: "an", r: [7, 1, 16], d: "Dejó su tierra por amor y empezó de nuevo: «Tu pueblo será mi pueblo, y tu Dios mi Dios».", cab: "velo", acc: "espiga" },
@@ -11207,7 +11208,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     if (locked) h += '<text x="60" y="' + (o.obj ? 80 : 94) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#8d94a0">?</text>';
     return h + '</svg>';
   }
-  function albTemp(d){ d = d || new Date(); var m = d.getMonth() + 1, dd = d.getDate(); if (store.get("albDemo", 0)) return d.getFullYear(); if (m === 12 && dd >= 15) return d.getFullYear(); if (m === 1 && dd <= 6) return d.getFullYear() - 1; return 0; }
+  function albTemp(d){ d = d || new Date(); var m = d.getMonth() + 1, dd = d.getDate(); if (store.get("albDemo", 0)) return d.getFullYear(); if (m === 12 && dd >= 15) return d.getFullYear(); return 0; }
   function albMD(d){ d = d || new Date(); return ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function albSt(){ var A = store.get("album", null); if (!A || typeof A !== "object") A = {}; A.t = A.t || []; A.dias = A.dias || {}; A.est = A.est || 0; return A; }
   function albDia(){
@@ -11215,8 +11216,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var A = albSt(), h = hoyStr(), md = albMD();
     if (A.dias[h]) return;
     A.dias[h] = 1; A.est++; A.y = y;
-    var es = ALB.filter(function(o){ return o.esp === md && A.t.indexOf(o.id) < 0; })[0];
-    if (es){ A.t.push(es.id); A.nuevo = es.id; }
+    var es = null; ALB.forEach(function(o){ if (o.esp === md && A.t.indexOf(o.id) < 0){ A.t.push(o.id); if (!es){ es = o; A.nuevo = o.id; } } });
     store.set("album", A);
     if (es) prLogro({ k: "t", e: albSVG(es, false), t: "¡Regalo especial: " + es.n + "!", d: "Una estatuilla dorada que solo se entrega este día. Ya está en tu álbum.", go: albAbrir, gol: "Ver mi álbum" });
     else setTimeout(function(){ albToast(es); }, 1200);
@@ -11229,7 +11229,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
   }
   function albCard(){
     var A = albSt(), y = albTemp();
-    if (!y && !A.t.length) return "";
+    if (!y) return "";
     var n = A.t.length, mini = ALB.filter(function(o){ return A.t.indexOf(o.id) >= 0; }).slice(-4);
     while (mini.length < 4) mini.push(null);
     return '<button type="button" class="alb-card" data-albopen><span class="alb-mini">' + mini.map(function(o){ return o ? albSVG(o, false) : albSVG(ALB[0], true); }).join("") + '</span><span class="alb-ct"><small>Navidad y Año Nuevo</small><b>Álbum dorado</b><em>' + n + ' de ' + ALB.length + ' estatuillas' + (A.est ? ' · <span class="alb-bad">★ ' + A.est + (A.est === 1 ? ' estrella por abrir' : ' estrellas por abrir') + '</span>' : '') + '</em></span><i aria-hidden="true">›</i></button>';
@@ -11277,7 +11277,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       h += '<div class="alb-hero"><b>' + n + ' / ' + ALB.length + '</b><span>estatuillas doradas</span><div class="alb-bar"><i style="width:' + Math.round(n / ALB.length * 100) + '%"></i></div></div>';
       if (A.est) h += '<button type="button" class="btn alb-btn" data-alab><span class="alb-st">★</span> Abrir estrella dorada (' + A.est + ')</button>';
       else if (y) h += '<p class="alb-info">Ya recibiste tu estrella de hoy. Vuelve mañana: cada día que leas la Biblia ganas una estrella dorada.</p>';
-      else h += '<p class="alb-info">La temporada dorada va del <b>15 de diciembre al 6 de enero</b>. Cada día que leas la Biblia ganarás una estrella dorada, y cada estrella abre una estatuilla de un personaje bíblico.</p>';
+      else h += '<p class="alb-info">La temporada dorada va del <b>15 al 31 de diciembre</b>. Cada día que leas la Biblia ganarás una estrella dorada, y cada estrella abre una estatuilla de un personaje bíblico.</p>';
       if (n === ALB.length) h += '<p class="alb-full">🕊️ ¡Completaste el álbum dorado! Que el Dios de los nuevos comienzos te acompañe este año.</p>';
       [["nav", "Navidad"], ["an", "Año Nuevo · nuevos comienzos"]].forEach(function(g){
         h += '<p class="alb-sec">' + g[1] + '</p><div class="alb-grid">';
@@ -11285,7 +11285,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
           h += '<button type="button" class="alb-it' + (t ? "" : " lk") + '"' + (t ? ' data-ali="' + o.id + '"' : ' disabled') + '>' + albSVG(o, !t) + '<span>' + (t ? esc(o.n) : (o.esp ? "Especial del " + (+o.esp.slice(3)) + (o.esp.slice(0, 2) === "12" ? " dic" : " ene") : "Por descubrir")) + '</span></button>'; });
         h += '</div>';
       });
-      h += '<p class="alb-pie">Hay ' + ALB.length + ' estatuillas. Las de los días 24, 25 y 31 de diciembre y 1 de enero son regalos especiales de ese día.</p>';
+      h += '<p class="alb-pie">Hay ' + ALB.length + ' estatuillas. Las de los días 24, 25 y 31 de diciembre son regalos especiales de ese día.</p>';
     }
     el.innerHTML = h + '</div>';
   }
@@ -11515,12 +11515,14 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     }
     el.innerHTML = h + '</div>';
   }
+  var AVN = false; /* con un aviso nuevo la barra va arriba del versículo; ya leído, baja */
   function renderFavs(){
     var el = $("vFavs");
     if (!META){ el.innerHTML = '<p class="note">Cargando…</p>'; setTimeout(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); }, 120); return; }
     var vid = cur.v, r = vddRef();
     if (!ver(vid).books[r[0]] || (bookData(vid, r[0]) && !bookData(vid, r[0])[r[1]][r[2]])) vid = "rvr1960";
-    var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Mi Biblia") + '</h2>' + muHtml() + albCard() + '<div id="ntHome"></div>' + otInicio() + avisosHtml() + osInvitaHtml() + respAvisoHtml(); seeAvisos(); setTimeout(ntHomePintar, 0);
+    var h = '<h2 class="sec' + (foto ? " con-ft" : "") + '">' + fotoHtml("ft-sec") + (nombre ? "La Biblia de " + esc(nombre) : "Inicio") + '</h2>' + muHtml() + '<div id="ntHome"></div>' + otInicio(); setTimeout(ntHomePintar, 0);
+    var avH = avisosHtml(), avN = avH.indexOf("av-caja nuevo") > 0 || avAb && AVN; AVN = avN; if (avN) h += avH;
     var vbk = bookData(vid, r[0]), vt = vbk ? vbk[r[1]][r[2]] : null;
     if (!vbk) loadBook(vid, r[0]).then(function(){ if ($("vFavs").classList.contains("on")) renderFavs(); });
     h += '<section class="vdd" aria-label="Versículo del día"><div class="vdd-h"><img src="logo-emblema.png" alt=""><div><b>Versículo del día</b><span>' + esc(dateTxt()) + '</span></div></div>';
@@ -11532,6 +11534,7 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
     var last = RECENT[0] || [cur.b, cur.c];
     h += '<div class="mb-h">' + (nombre ? "Sigue leyendo, " + esc(nombre) : "Seguir leyendo") + '</div><button type="button" class="cont ' + (last[0] < 39 ? "at" : "nt") + '" data-b="' + last[0] + '" data-c="' + last[1] + '" data-leo="1"><span class="nm">' + esc(refText(last[0], last[1], leoDe(last[0], last[1]))) + '</span><span class="cap">Donde quedaste la última vez</span></button>';
     if (RECENT.length > 1){ h += '<div class="chips rec"><span>Recientes:</span>'; RECENT.slice(1, 6).forEach(function(x){ h += '<button type="button" class="chip" data-b="' + x[0] + '" data-c="' + x[1] + '" data-leo="1">' + esc(refText(x[0], x[1], leoDe(x[0], x[1]))) + '</button>'; }); h += '</div>'; }
+    h += albCard() + (avN ? "" : avH) + osInvitaHtml() + respAvisoHtml();
     // plan
     var p = planDef();
     if (p){
@@ -11578,7 +11581,8 @@ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "letra/ot
       else if (a === "devoRead"){ var dx = devoHoy(); go(dx.r[0], dx.r[1]-1, dx.r[2]-1); }
       else if (a === "vddShare") shareMenu();
       else if (a === "avArch") avArchivar(x.dataset.id);
-      else if (a === "avBorrar"){ avBorr.push(x.dataset.id); store.set("avisosBorrados", avBorr); toast("Aviso eliminado"); renderFavs(); }
+      else if (a === "avAbre"){ avAb = !avAb; renderFavs(); if (avAb) seeAvisos(); }
+    else if (a === "avBorrar"){ avBorr.push(x.dataset.id); store.set("avisosBorrados", avBorr); toast("Aviso eliminado"); renderFavs(); }
       else if (a === "avVaciar"){ if (confirm("¿Eliminar definitivamente todos los avisos archivados?")){ avArch.forEach(function(i){ if (avBorr.indexOf(i) < 0) avBorr.push(i); }); avArch = []; avVerArch = false; store.set("avisosBorrados", avBorr); store.set("avisosArch", avArch); toast("Avisos eliminados"); renderFavs(); } }
       else if (a === "avSacar"){ avArch = avArch.filter(function(i){ return i !== x.dataset.id; }); store.set("avisosArch", avArch); renderFavs(); }
       else if (a === "avVer"){ avVerArch = !avVerArch; renderFavs(); }
