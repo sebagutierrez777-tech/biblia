@@ -265,3 +265,8 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 ## v563 (28 dic, noche)
 - exodo14c nueva (guion.py): Faraón y sus carros dorados alcanzan a Israel junto al mar. exodo14v15c usa la escena del mar abierto (copia de marrojo3). PENDIENTE: 14:23-31 muestra la misma del mar abierto; hacerle una propia (las aguas vuelven sobre los carros).
 - Para una escena propia: función en guion.py, rp3.py 26 k:dn con PASEA=1, anim3.py k:dn, touch fin/k.{d,n}.a, armac.py con su línea de gu_. NO borrar líneas de cola.txt (cambia el reparto entre máquinas).
+
+## v564 (28 dic, noche)
+- 177 escenas de n6 y n7 (terminadas 674 de 1.635).
+- REHACER también: 1samu17c (David debe ser joven y llevar la honda), juece16v4c (Sansón salió anciano y canoso), 2samu6v1c (el arca va en carro con bueyes, sobra el caballo), 1samu19c (David baja por la ventana), juece9v42c (Abimelec debe caer junto a la torre).
+- corcel.py: caballo nuevo con pelaje, arneses y movimiento, y carro_real(). ex14.py + an14.py fabrican Éxodo 14 en capas con polvo. Pendiente: usar corcel en todas las escenas con caballos y mejorar asno y buey.

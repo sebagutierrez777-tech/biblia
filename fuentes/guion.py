@@ -469,31 +469,39 @@ def marco15v21c(night=False):
     R=_5.P('s1=S:orator -1.25 1.35 150 1 t=blanco a=vino; s2=S:manC -2.05 1.15 140 2 t=blanco a=azul; f=pharisee 1.05 1.25 -158 4 t=blanco a=negro h=osc; h=raise 1.95 1.15 -150 5 t=mostaza; simon=publican -3.35 1.5 118 6 t=gris a=pardo h=osc; g=guerrero 3.35 1.75 -140 2; m=womA .15 .75 178 3 t=cel v=blanco',z)
     _mk([(-1.25,1.3,z(-1.25,1.3)+1.8)]); mark('cruz',(0,2.9,z(0,3)+2.7)); _luzcal(night,(0,2.8,2.7),560); llave((-1.6,-2.0,4.0),(-.2,1.2,1.2),110); (torchpole(-3.8,2.2,z(-3.8,2.2),2.0,110) if night else None); frente(night,210,150); camara(0,8.1,2.0,.0,1.66)
 def exodo14c(night=False):
-    """Faraón alcanza a Israel junto al mar con sus carros dorados (Éxodo 14:5-14)"""
+    """Faraón alcanza a Israel junto al mar con sus carros dorados (Éxodo 14:5-14). La fabrica ex14.py (carros en capa propia con movimiento y polvo)"""
+    import corcel as Q; Q.CORCELES.clear(); Q.MS.clear(); Q.CC.clear()
     reset(); (skynight(moon=(24,26),mst=1.1,low='#33456e',high='#060b1f',stars=1.6,cloud=.4) if night else cielo(night,17,-128,.55,5.3,'#e6c89c',a=260,scol=(1,.84,.60))); HAZE[0]=HZ(night,'#dcc29a',a=230,s=.7)
-    f=lambda X,Y:(fbm(X*.22+2,Y*.22,14,6)-.5)*.34+(fbm(X*1.4,Y*1.4,7,5)-.5)*.10-1.7*np.clip((-4.3-X-.10*np.clip(Y,0,40))/3.0,0,1)
-    grid(-60,60,-9,90,620,440,f,earth('#8a6a4a','#c29e70','#6d6440',.03,.8)); z=seat(f); grid(-140,-3.6,-9,240,300,320,lambda X,Y:-.52+(fbm(X*.5,Y*.7,4,5)-.5)*.10,water('#14506a' if not night else '#0c2c4a',.06,1.6,.45,.07,(1,2,1))); montes(('#8a6a4a','#bc9468','#7a5f44'),.05,34,y0=95,z0=-4); rocks(120,(-3.4,9,-4,16),f,rock('#7a5a44','#a8825f',1.1,.2),(.03,.22),6)
-    oro=simple('#e2a62c',.20,1.0); o2=simple('#c98a20',.28,1.0); azul=simple('#1f4a8a',.35,.3)
-    def dor(x,y,rz,s,k,paso,far=False):
-        a=set(bpy.context.scene.objects); carro(x,y,z(x,y),rz,s,col=('#2a1c14','#3c2a1e') if k%2 else ('#e6dccb','#d8cbb4'),paso=paso,gente=True,k=k)
-        for o in set(bpy.context.scene.objects)-a:
-            b=o.name.split('.')[0]
-            if b=='caja': o.data.materials.clear(); o.data.materials.append(oro)
-            elif b=='ru': o.data.materials.clear(); o.data.materials.append(o2)
-        M=Matrix.Translation((x,y,z(x,y)))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4)
-        for sx in (-.36,.36):   # penachos y pretal
-            for c_,dx in ((azul,-.03),(simple('#b3282a',.6),0),(oro,.03)):
-                o=lathe([(.001,0),(.030,.05),(.040,.22),(.001,.36)],(0,0,0),c_,10); o.data.transform(M@Matrix.Translation((sx+dx,-2.52,1.92))@Matrix.Rotation(.25,4,'X'))
-        for sx in (-.42,.42): o=lathe([(.001,-.02),(.20,-.02),(.20,.02),(.001,.02)],(0,0,0),(oro,azul)[k%2],24); o.data.transform(M@Matrix.Translation((sx*.62,.05,.98))@Matrix.Rotation(1.5708,4,'X'))
-        [pillar(x+(2.0+1.1*j)*s,y+(.7+.5*j)*s,(.75+.35*j)*s,(.5+.2*j)*s,(1.0+.3*j)*s,'#dcbc90' if not night else '#8a7258',layers=3,alpha=.5,tw=1.1,z0=z(x,y)-.15) for j in range(2)]
-    dor(3.35,5.0,-58,1.08,1,.95)
-    for i,(x,y,rz,s) in enumerate(((8.0,6.6,-60,1.0),(2.6,9.4,-52,1.02),(5.6,11.2,-54,1.0),(10.6,10.8,-60,1.0),(-.2,14.0,-46,1.0),(9.8,16.0,-56,1.0),(4.2,17.5,-50,1.0),(14.5,18.5,-60,1.0),(.6,23,-44,1.0),(8.6,24,-52,1.0),(16,27,-58,1.0),(4.6,31,-48,1.0))): dor(x,y,rz,s,i+2,(.95,-.8,.7,-.95)[i%4])
-    r=np.random.RandomState(7)
-    for i in range(14): x,y=float(r.uniform(1,17)),float(r.uniform(24,42)); guerrero(x,y,z(x,y),float(r.uniform(-60,-36)),1.05,i,'#c98f2e',tun='#d8cbae',lo=True,escudo=i%2==0,grebas=False)
-    fa=[q for n,q in INST if n=='guerrero'][0]; crown(fa,'#e8b030')
+    CR=[(3.35,5.0,-58,1.08),(8.0,6.6,-60,1.0),(2.6,9.4,-52,1.02),(5.6,11.2,-54,1.0),(10.6,10.8,-60,1.0),(-.2,14.0,-46,1.0),(9.8,16.0,-56,1.0),(4.2,17.5,-50,1.0),(14.5,18.5,-60,1.0),(.6,23,-44,1.0),(8.6,24,-52,1.0),(16,27,-58,1.0),(4.6,31,-48,1.0)]
+    f0=lambda X,Y:(fbm(X*.22+2,Y*.22,14,6)-.5)*.34+(fbm(X*1.4,Y*1.4,7,5)-.5)*.10-1.7*np.clip((-4.3-X-.10*np.clip(Y,0,40))/3.0,0,1)
+    def huella(X,Y):
+        d=np.zeros_like(X); pis=fbm(X*3.1+9,Y*3.1,5,4)
+        for x,y,rz,s in CR[:6]:
+            a=math.radians(rz); u=np.array([-math.sin(a),math.cos(a)]); v=np.array([math.cos(a),math.sin(a)]); L=(X-x)*u[0]+(Y-y)*u[1]; T=(X-x)*v[0]+(Y-y)*v[1]; q=np.clip((L-.75)/.3,0,1)*np.clip((26-L)/8,0,1); T=T+.10*np.sin(L*.5+x)*np.clip(L/6,0,1)
+            for w in(-.74*s,.74*s): e=np.abs(T-w); d+=q*(-.055*np.exp(-(e/.055)**2)+.030*np.exp(-((e-.12)/.055)**2))
+            q2=np.clip((L+2.6)/.6,0,1)*np.clip((26-L)/8,0,1)*np.exp(-(T/.62)**4)
+            for w,ph in((-.52,0),(-.28,.5),(.28,.25),(.52,.75)): c=((L/.62+ph)%1-.5)*.62; e=np.hypot(c,T-w*s); d+=q2*(-.050*np.exp(-(e/.075)**2)+.022*np.exp(-((e-.13)/.045)**2))
+        return d
+    ond=lambda X,Y:.011*np.sin(X*9+Y*17+5*fbm(X*.7,Y*.7,3,4))*np.clip((fbm(X*.5+4,Y*.5,8,4)-.42)*5,0,1)
+    bo=lambda X,Y,m=.8:np.clip(np.minimum(np.minimum(X+6.5,15-X),np.minimum(Y+3.5,17-Y))/m,0,1)
+    f=lambda X,Y:f0(X,Y)+huella(X,Y)*bo(X,Y)
+    E_=earth('#8a6a4a','#c29e70','#6d6440',.03,.8); grid(-60,60,-9,90,620,440,lambda X,Y:f0(X,Y)-.16*bo(X,Y),E_); grid(-6.5,15,-3.5,17,900,860,lambda X,Y:f(X,Y)+ond(X,Y)*bo(X,Y)-.03*(1-bo(X,Y,.35)),E_); z=seat(f0)
+    grid(-140,-3.6,-9,240,300,320,lambda X,Y:-.52+(fbm(X*.5,Y*.7,4,5)-.5)*.10,water('#14506a' if not night else '#0c2c4a',.06,1.6,.45,.07,(1,2,1))); montes(('#8a6a4a','#bc9468','#7a5f44'),.05,34,y0=95,z0=-4)
+    rocks(150,(-3.4,9,-4,4),f,rock('#7a5a44','#a8825f',1.1,.2),(.02,.12),6); rocks(420,(-4,12,-4,14),f,rock('#8a6a4e','#b8946c',2.0,.1),(.008,.035),7)
     # Israel junto al mar
     R=P('moises=V:raise -1.55 1.35 26 0 t=blanco a=rojo h=cano; aaron=V:manC -2.35 1.75 66 3 t=crema a=azul h=cano; m1=womkneel -.75 .85 20 1 t=cel v=blanco; n1=childA -2.0 .85 70 2; m2=womA -.35 1.55 128 4 t=mostaza v=blanco; h1=run -3.35 1.25 -78 5 t=tierra a=pardo h=osc; v1=V:bow -2.85 .60 40 6 t=gris h=cano; h2=raise -1.0 2.35 140 7 t=arena a=ocre h=osc; m3=womA -3.0 2.35 -60 2 t=rosa v=blanco; h3=V:manB -.1 2.2 120 6 t=lino a=verde h=gcan',z); staff(R['moises'],'R',1.9)
     pillar(-3.2,44,30,1.7,2.8,'#ffffff' if not night else '#ff9a48',layers=5,alpha=.85,tw=1.2,z0=1.0,**(dict(em=('#ff6a14',.42)) if night else {}))
     _mk([(-1.55,1.3,z(-1.55,1.3)+1.8)]); mark('faraon',(3.4,5.4,z(3.4,5.4)+2.3)); llave((-2.6,-1.5,4.7),(-1.3,1.45,1.3),190); light('AREA',(4.5,3.0,6.0),(2.6,4.8,1.3),900 if not night else 620,(1,.86,.58) if not night else (.72,.84,1),2.2)
     if night: torchpole(-3.5,2.4,z(-3.5,2.4),2.1,140); light('AREA',(2,10,8),(3,14,1),1500,(.6,.75,1),6)
     frente(night,260,170); camara(.45,8.5,1.50,.0,2.30)
+    # ejército de Faraón: queda aparte en CARROS para dibujarlo en capas
+    antes=set(bpy.context.scene.objects); nI=len(INST); W=[]
+    import os; et=os.environ.get('E14','')
+    for i,(x,y,rz,s) in enumerate(CR):
+        if et=='pases' or (et=='capab' and i): W.append([]); continue
+        a=set(bpy.context.scene.objects); Q.carro_real(Matrix.Translation((x,y,z(x,y)))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4),(0,1,2,3)[i%4],i*11,i<5,True,i,i==0)
+        if i==0: crown([q for n,q in INST if n=='guerrero'][-1],'#f0b93a')
+        W.append([o for o in bpy.context.scene.objects if o not in a])
+    a=set(bpy.context.scene.objects); r=np.random.RandomState(7)
+    for i in range(0 if et in('pases','capab') else 14): x,y=float(r.uniform(1,17)),float(r.uniform(24,42)); guerrero(x,y,z(x,y),float(r.uniform(-60,-36)),1.05,i,'#c98f2e',tun='#d8cbae',lo=True,escudo=i%2==0,grebas=False)
+    W.append([o for o in bpy.context.scene.objects if o not in a]); G['exodo14c_w']=(W,nI,CR)
