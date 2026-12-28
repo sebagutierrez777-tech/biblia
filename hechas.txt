@@ -14,3 +14,4 @@ lucas22v24c
 mateo5v21c
 mateo10v26c
 mateo16v21c
+mateo24v32c
