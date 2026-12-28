@@ -187,3 +187,5 @@ v533 (28 dic 07:00): 8 arreglos de color (style#ajColor), casilla de marca de ag
 
 - 28 dic (6.ª tanda, v535): 2 Samuel y Job completos (80). Faltan 461. Siguen: Jeremías (61), Reyes, Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores. /tmp/v.py <libro idx> c:v-v imprime versículos.
 v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones (srEst, SW estudio->DATA). Vista previa del devocional más baja.
+
+- 28 dic (7.ª tanda, v537): Jeremías completo (61). Faltan 400. Siguen: 1 Reyes (49), 2 Reyes (37), Levítico, Números, Deuteronomio, Ezequiel, Crónicas, Esdras, Eclesiastés, Cantares, Lamentaciones, profetas menores.
