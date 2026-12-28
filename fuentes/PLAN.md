@@ -200,3 +200,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
   Ritmo: ~12-15 min por escena y 18 máquinas, ~350 por corrida. Faltan ~1.600: 5 corridas.
 
 - Reglas de la base: pendiente, ver /home/claude/SEGURIDAD_PRIVADO.md (no copiar al repositorio, es público).
+
+- 28 dic (9.ª tanda, v542): Levítico completo (35). Faltan 279. Siguen Números (48), Deuteronomio (35), Ezequiel...
