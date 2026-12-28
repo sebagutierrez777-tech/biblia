@@ -204,3 +204,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic (9.ª tanda, v542): Levítico completo (35). Faltan 279. Siguen Números (48), Deuteronomio (35), Ezequiel...
 
 - 28 dic (10.ª tanda, v543): Números completo (48). Faltan 231. Siguen Deuteronomio (35), Ezequiel, Crónicas...
+
+- 28 dic, 10:35: CLOUDFLARE PAGES LISTO. Proyecto bibliamultiversion (cuenta sebastian@emabel.cl), rama nube, Preview en Ninguno. https://bibliamultiversion.pages.dev/ abre v543; probado en su Chrome: encabezados, service worker, registro anónimo, lectura de la base, escena en video. Se actualiza solo con nube.sh.
+  FALTA PARA EL CAMBIO (propuesto: 1 ene, después de las 10:00, cuando ya salió el aviso de Año Nuevo): MU_A con la dirección nueva, reemplazar qr-app.png por b3/qr-app-nuevo.png (ya apunta a la nueva), csp.py + publicar, Site URL de OneSignal, probar traspaso de datos y un aviso SOLO si él lo ordena. Enlace viejo queda vivo. Revisar que no aparezcan publicaciones «Vista previa» nuevas después de las 10:35.
