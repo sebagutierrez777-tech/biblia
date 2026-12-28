@@ -92,6 +92,13 @@ def anima(k,m,tgt=None,out=None,frames=F,amp=1.0,base_fn=None,reps=1,post=None,c
         import pasea; PS=pasea.Paseo(k,m,d,zc,act,lambda q:grade.tono(q,g)); nr=int(round(PS.T/4.8)); frames,reps=96*nr,nr; 
         for z_,a_,q_,i_ in acts:
             if a_ is not None: a_['D']=np.tile(a_['D'],(nr,1,1))
+    if GS and GS.L:   # el gesto dura 192 cuadros: el video debe contener ciclos completos o salta al volver a empezar
+        if frames<192:
+            v=-(-192//frames)
+            for z_,a_,q_,i_ in acts:
+                if a_ is not None: a_['D']=np.tile(a_['D'],(v,1,1))
+            frames*=v; reps*=v
+        GS.paso=max(1,round(frames/192))*192/frames
     out=out or f'{B}web/img/esc/{k}-{m}.mp4'; pr=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slower','-tune','animation','-crf',str(crf),'-pix_fmt','yuv420p','-movflags','+faststart','-an',out],stdin=subprocess.PIPE)
     mx=0
     for t in range(frames):

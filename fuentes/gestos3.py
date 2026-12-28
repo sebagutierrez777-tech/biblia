@@ -75,6 +75,7 @@ def entre(A,B_,n,gx,gy):
         P=cv2.remap(A,gx-t*F1[...,0],gy-t*F1[...,1],1); Q=cv2.remap(B_,gx-(1-t)*F2[...,0],gy-(1-t)*F2[...,1],1); R.append(P*(1-t)+Q*t)
     return R
 class Gestos:
+    paso=1.
     def __init__(s,k,m,zc,env,act,tono,fase=0):
         z=np.load(f'{B}pas/{k}_{m}_ges3.npz'); s.L={}
         for w in json.loads(str(z['j'])):
@@ -97,4 +98,4 @@ class Gestos:
                 if dk.sum()<12: continue
                 dk=cv2.dilate(dk,np.ones((5,5),np.uint8))&E2.astype(np.uint8); g['Q'][n]=(q*(1-cv2.GaussianBlur(dk.astype(np.float32),(0,0),.8))[...,None]).astype(np.float16)
     def pinta(s,c,i,t):
-        g=s.L[i]; q=g['Q'][(t+i*31)%len(g['Q'])].astype(np.float32); y,x=g['Y0'],g['X0']; S_=slice(y,y+g['h']),slice(x,x+g['w']); a=q[...,3:]*g['v']; c[S_]=c[S_]*(1-a)+q[...,:3]*g['v']; return c
+        g=s.L[i]; Q=g['Q']; T=t*s.paso*len(Q)/192+i*31; j=int(np.floor(T+1e-6)); u=T-j; q=Q[j%len(Q)].astype(np.float32); q=q if u<.01 else q*(1-u)+Q[(j+1)%len(Q)].astype(np.float32)*u; y,x=g['Y0'],g['X0']; S_=slice(y,y+g['h']),slice(x,x+g['w']); a=q[...,3:]*g['v']; c[S_]=c[S_]*(1-a)+q[...,:3]*g['v']; return c
