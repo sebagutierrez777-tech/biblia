@@ -217,3 +217,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 28 dic (12.ª tanda, v547): Ezequiel completo (51). Faltan 145. Siguen 1 Crónicas (41), 2 Crónicas (35), Esdras (10), Eclesiastés (7), Cantares, Lamentaciones y profetas menores.
 
 - 28 dic (13.ª tanda, v548): 1 Crónicas completo (41). Faltan 104.
+
+- 28 dic (14.ª tanda, v549): 2 Crónicas completo (35). Faltan 69: Esdras (10), Eclesiastés (7), Cantares (4), Lamentaciones (4), Oseas (9), Amós (6), Abdías, Miqueas (6), Nahum (2), Habacuc (3), Sofonías (2), Hageo (2), Zacarías (8), Malaquías (5).
+- TEXTO BÍBLICO: 2 Crónicas de la RVR1960 (libro 13) viene de una fuente mala, mezcla giros y puntuación de 1909 (dos puntos por punto y coma, etc.). En v549 se corrigieron 55 erratas evidentes y 46 mayúsculas (orto/erratas_2cr.py). La redacción NO se tocó: hace falta el archivo confiable de 2 Crónicas para reemplazarlo entero. Dudoso: 10:16 «No herencia en el hijo de Isaí» (falta una palabra). Pedido a Sebastián el 28 dic.
