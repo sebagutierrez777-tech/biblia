@@ -90,3 +90,5 @@ numer18c
 numer30c
 oseas8c
 prove10v17c
+1samu17c#b1#a1
+prove23v19c
