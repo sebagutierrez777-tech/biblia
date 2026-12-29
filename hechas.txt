@@ -61,3 +61,4 @@ salmo150c
 canta4c
 deute11c
 deute29v1c
+ecles11c
