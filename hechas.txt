@@ -61,3 +61,4 @@ apoca17v1c
 amos5c
 deute4v44c
 deute23c
+ecles4c
