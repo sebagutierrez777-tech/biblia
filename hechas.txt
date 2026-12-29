@@ -48,3 +48,4 @@ salmo70c
 salmo87c
 salmo104c
 salmo115c
+salmo124c
