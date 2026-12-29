@@ -44,3 +44,4 @@ nehem7v61c
 salmo10c
 salmo34c
 salmo52v1c
+salmo69v1c
