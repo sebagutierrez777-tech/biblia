@@ -63,3 +63,4 @@ salmo149c
 2cron18v18c
 2cron32v24c
 canta2c
+deute10c
