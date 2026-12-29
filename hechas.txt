@@ -62,3 +62,4 @@ salmo148c
 2cron2c
 2cron18c
 2cron32c
+canta1v1c
