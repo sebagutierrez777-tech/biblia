@@ -59,3 +59,4 @@ salmo148c
 1cron9c
 1cron21v1c
 1tesa4v1c
+2cron2c
