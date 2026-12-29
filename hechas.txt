@@ -63,3 +63,4 @@ apoca11c
 2timo2c
 deute2c
 deute16c
+deute32v44c
