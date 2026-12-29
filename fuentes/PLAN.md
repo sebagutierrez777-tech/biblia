@@ -277,3 +277,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 ## v566 (28 dic, noche)
 - Éxodo 14:5-9: escena nueva al galope (galope14.py, clave exodo14v5c) con sonido «q» de carros al galope sincronizado.
 - Historia y arqueología: línea de tiempo nueva, una etapa por pantalla (HT en index.html). Avanza sola (11 s o más según el texto), se detiene al tocar, al escuchar y con el botón de pausa. Pestañas con iconos.
+
+## v567 (28 dic, noche)
+- Sala de la iglesia: aviso de quién contesta (slQuien), nombres con marca al contestar, «Jugar también / Solo dirigir» (en teléfono parte en «Jugar también»), y la escena también se ve en el teléfono de quien juega. Prueba: pruebas/tsala2.py.
