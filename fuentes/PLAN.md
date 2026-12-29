@@ -270,3 +270,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - 177 escenas de n6 y n7 (terminadas 674 de 1.635).
 - REHACER también: 1samu17c (David debe ser joven y llevar la honda), juece16v4c (Sansón salió anciano y canoso), 2samu6v1c (el arca va en carro con bueyes, sobra el caballo), 1samu19c (David baja por la ventana), juece9v42c (Abimelec debe caer junto a la torre).
 - corcel.py: caballo nuevo con pelaje, arneses y movimiento, y carro_real(). ex14.py + an14.py fabrican Éxodo 14 en capas con polvo. Pendiente: usar corcel en todas las escenas con caballos y mejorar asno y buey.
+
+## v565 (28 dic, noche)
+- Éxodo 14:1-14 renovado: caballos corcel.py, carros de oro labrado, huellas, polvo (ex14.py por etapas: final, pases, capab, capaa, capaf; an14.py arma el video). Ojo con la memoria: 8 GB, una etapa por proceso.

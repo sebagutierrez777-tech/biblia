@@ -13,15 +13,21 @@ if et=='final': go(f'{k}_{m}',26); print('DONE final',round(time.time()-t0),flus
 if et=='pases': Z.pases(k,m,False); print('pases',round(time.time()-t0),flush=True); sys.exit()
 from bpy_extras.object_utils import world_to_camera_view as wc
 im=s.render.image_settings; r=s.render
+if et!='capab':
+    for q in list(INST[:nI]): 
+        for o in list(bpy.data.collections[q[1]['c']].objects): bpy.data.objects.remove(o)
+    for o in list(s.objects):
+        if o not in car and o.name.split('.')[0] in('pil',): bpy.data.objects.remove(o)
+    bpy.ops.outliner.orphans_purge(do_recursive=True)
 for o in s.objects: o.visible_camera=False
 for o in s.objects:
     if o.type=='CURVES' and o not in car: o.hide_render=True
-im.file_format='PNG'; im.color_mode='RGBA'; im.color_depth='8'; r.film_transparent=True; s.cycles.samples=14; s.cycles.use_denoising=True; r.use_persistent_data=True; os.makedirs(f'/tmp/c14{m}',exist_ok=True)
-for cp,ws in{'capab':[('b',[0])],'capaa':[('a',list(range(1,len(W))))]}[et]:
+im.file_format='PNG'; im.color_mode='RGBA'; im.color_depth='8'; r.film_transparent=True; s.cycles.samples=14; s.cycles.use_denoising=True; r.use_persistent_data=et=='capab'; os.makedirs(f'/tmp/c14{m}',exist_ok=True)
+for cp,ws in{'capab':[('b',[0])],'capaa':[('a',[1,2,3,4])],'capaf':[('f',list(range(5,len(W))))]}[et]:
     for i,w in enumerate(W):
         for o in w: o.visible_camera=i in ws
     for t in range(Q.K):
-        if os.path.exists(f'/tmp/c14{m}/{cp}{t:02d}.png'): continue
+        if os.path.exists(f'/tmp/c14{m}/{cp}{t:02d}.png') or (cp=='f' and t%2): continue
         for c in Q.CORCELES: Q.pose(c,t)
         render(f'/tmp/c14{m}/{cp}{t:02d}.png')
     print('capa',cp,round(time.time()-t0),flush=True)

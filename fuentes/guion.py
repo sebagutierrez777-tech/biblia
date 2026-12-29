@@ -498,10 +498,10 @@ def exodo14c(night=False):
     antes=set(bpy.context.scene.objects); nI=len(INST); W=[]
     import os; et=os.environ.get('E14','')
     for i,(x,y,rz,s) in enumerate(CR):
-        if et=='pases' or (et=='capab' and i): W.append([]); continue
+        if et=='pases' or (et=='capab' and i) or (et=='capaa' and not 0<i<5) or (et=='capaf' and i<5): W.append([]); continue
         a=set(bpy.context.scene.objects); Q.carro_real(Matrix.Translation((x,y,z(x,y)))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4),(0,1,2,3)[i%4],i*11,i<5,True,i,i==0)
         if i==0: crown([q for n,q in INST if n=='guerrero'][-1],'#f0b93a')
         W.append([o for o in bpy.context.scene.objects if o not in a])
     a=set(bpy.context.scene.objects); r=np.random.RandomState(7)
-    for i in range(0 if et in('pases','capab') else 14): x,y=float(r.uniform(1,17)),float(r.uniform(24,42)); guerrero(x,y,z(x,y),float(r.uniform(-60,-36)),1.05,i,'#c98f2e',tun='#d8cbae',lo=True,escudo=i%2==0,grebas=False)
+    for i in range(0 if et in('pases','capab','capaa') else 14): x,y=float(r.uniform(1,17)),float(r.uniform(24,42)); guerrero(x,y,z(x,y),float(r.uniform(-60,-36)),1.05,i,'#c98f2e',tun='#d8cbae',lo=True,escudo=i%2==0,grebas=False)
     W.append([o for o in bpy.context.scene.objects if o not in a]); G['exodo14c_w']=(W,nI,CR)
