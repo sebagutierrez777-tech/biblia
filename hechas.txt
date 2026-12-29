@@ -55,3 +55,4 @@ salmo119v33c
 salmo133c
 apoca5c
 1cori3c
+1cori15v50c
