@@ -68,3 +68,4 @@ deute28v45c
 ecles10c
 ezequ3v16c
 ezequ18v19c
+ezequ30c
