@@ -300,3 +300,8 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - Ojo: escenas con animales viejos que no estaban en cola_anim.txt: nehem13v15c nehem2c 2reye10c 2reye17c 1reye22v29c 1reye18v1c esdra2c 2cron26v1c 1cron12c 1cron12v23c 1cron21v18c ezequ39c 2samu10c. Mejorar cuando termine la cola.
 - Por mejorar en contenido (se ven bien, pero falta detalle): 1reye12v25c (becerros de oro), 1samu17v12c (David más joven), 2cron6v12c (Salomón de rodillas), apoca6v1c (el ala tapa al jinete rojo).
 - Herramientas: /tmp/hojas9.py (hojas), /tmp/dif.py (compara con lo publicado).
+
+## v573 (29 dic, 10:30): escenas corregidas a mano
+- En línea: 2reye2c (carro y caballos de fuego, Elías sube; cosa «carrofuego») y 9 apartadas por el salto: genes18v22c mateo27v27c hecho10v1c hecho13v44c hecho19v23c hecho22v1c hecho5v12c, y mateo16v21c deute5v22c suavizadas con pruebas/lazo.py.
+- Guion corregido y probado en baja calidad; se fabrican en la nube (cola_anim.txt, marca #b1, corrida 52527293559, después de la de la mañana): 2samu6v1c 1cron13v1c (arca en carro de bueyes, «arcabueyes») 1samu17c (David joven con honda, pose «honda») juece16v4c 1samu19c («ventana») juece9v42c («torre», «molino») juece6v33c («vellon») danie10c 2samu4c exodo4v27c.
+- OJO al integrar esas 10: cambió el decorado, así que DESPUÉS de copiar los videos correr «python3 capa.py k k...» (rehace luces, llamas y globos con out/k_d.json y out/k_n.json, que ya están) y mirar con «python3 pruebas/capav.py salida.jpg k k...» antes de publicar.

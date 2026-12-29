@@ -191,7 +191,6 @@ def cosa(n,x,y,zz,night,sd):
         for o in set(bpy.data.objects)-antes:
             if o.type in('MESH','CURVES'):
                 for sl in o.material_slots: sl.material=m if o.type=='MESH' else hm
-        for q_ in [(sx*.4,yy,zh) for sx in(-1,1) for yy,zh in((-2.6,1.75),(-1.9,1.3),(-1.1,1.3),(-2.0,.1),(-1.0,.1))]+[(sx*.74,.84,zh) for sx in(-1,1) for zh in(.1,.95)]+[(0,1.2,.6),(-.4,1.35,1.0),(.4,1.35,1.0)]: c=M@Vector(q_); flame((c.x,c.y,c.z),.62,14)
         light('POINT',(x,y-.9,H+1.0),None,90 if night else 40,(1,.52,.18),.6); q=M@Vector((0,.70,.50)); e=who('raise',q.x,q.y,20,q.z,1,.98,tunic='#c9b48c',haircol='#c8c4bc',hd=.9); mark('p0',(q.x,q.y-.05,q.z+1.7))
     else: raise KeyError(n)
 CUERDA=[None]
@@ -326,6 +325,7 @@ def meta(k):
     if 'lluvia9' in j or E['set']=='tempestad': o['lluvia']=1; o['sinsol']=1; o['ys']=80
     if E['set']=='cueva': o['sinsol']=1; o['ys']=60
     if 'altar' in C.split('@')[0] or ' altar@' in ' '+C or 'horno' in C: o['humo']=1.0
+    if 'carrofuego' in C: o['brasas']=1; H=[]
     o['halo']=H; o['sx']=(110,240,330,480)[E['sd']%4]; return E['tp'],E['alt'],o
 def json_(k):
     import json; return json.load(open(f'/home/claude/b3/out/{k}_d.json'))
