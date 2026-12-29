@@ -81,3 +81,5 @@ jerem22v13c
 jerem32v36c
 jerem48v26c
 job6c
+job23c
+job39c
