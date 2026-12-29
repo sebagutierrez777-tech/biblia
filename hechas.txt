@@ -71,3 +71,5 @@ esdra10v1c
 ezequ16v1c
 ezequ27v25c
 ezequ42c
+hebre5c
+isaia10c
