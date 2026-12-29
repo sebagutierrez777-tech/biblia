@@ -43,3 +43,5 @@ ester2c
 nehem9v22c
 salmo13c
 salmo37c
+salmo55c
+salmo72c
