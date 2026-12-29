@@ -61,3 +61,4 @@ apoca13c
 2cron9v1c
 2cron24c
 2timo4v9c
+deute2v24c
