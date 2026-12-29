@@ -290,3 +290,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 ## Para 2027 (pedido de Sebastián, 29 dic)
 - Correo de soporte para consultas generales o peticiones: soporte@emabel.cl (decidido). Crearlo como alias gratis de sebastian@emabel.cl; ponerlo en la app solo cuando reciba correos.
 - Colección por niveles: nivel 1, más personajes; nivel 2, completar objetos preciosos; nivel 3, grandes milagros con efectos y mini video de cada uno (idea por conversar). Se desarrolla DESPUÉS de la presentación del 5 de enero; todo gratis.
+
+## v570 (29 dic)
+- Historia y arqueología: cada pestaña con su diseño. Judaísmo (años, grupos con rostro, lugares), Hallazgos (museo con pieza del día y salas), Cuadros (rostros en los cuadrantes), Evidencias (dato grande). Clases mz-, xa-, jd-, ev-, cq-. Prueba: pruebas/thist.py. Ojo: MU y muHtml ya existían en Inicio.
