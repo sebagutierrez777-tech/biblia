@@ -64,3 +64,4 @@ lucas17v5c#a1
 2cron28c
 amos6c
 deute5c
+deute24c
