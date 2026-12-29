@@ -36,3 +36,5 @@ ester8v1c
 1reye19v1c
 2samu5v17c
 2samu15v13c
+2samu23v1c
+2reye6v24c
