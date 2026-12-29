@@ -55,3 +55,4 @@ salmo119v17c
 salmo131c
 salmo149c
 1cori1v18c
+1cori15v20c
