@@ -74,3 +74,4 @@ isaia1v18c
 isaia16c
 isaia31c
 isaia45c
+isaia66c
