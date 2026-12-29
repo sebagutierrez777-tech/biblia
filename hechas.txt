@@ -52,3 +52,4 @@ salmo129c
 salmo147c
 apoca22c
 1cori14v6c
+1cron8c
