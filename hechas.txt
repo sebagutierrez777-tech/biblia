@@ -43,3 +43,4 @@ nehem6c
 salmo6c
 salmo30c
 salmo49c
+salmo68c
