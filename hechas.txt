@@ -76,3 +76,4 @@ isaia30v18c
 isaia43c
 isaia62c
 jerem13c
+jerem27c
