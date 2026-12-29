@@ -54,3 +54,4 @@ salmo106c
 salmo119v161c
 salmo130c
 salmo148c
+1cori1c
