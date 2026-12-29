@@ -62,3 +62,4 @@ apoca5c
 2cron5c
 2cron20c
 2cron34c
+canta5c
