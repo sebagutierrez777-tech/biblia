@@ -49,3 +49,5 @@ salmo87c
 salmo104c
 salmo115c
 salmo124c
+salmo142c
+apoca16c
