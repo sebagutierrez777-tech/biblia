@@ -67,3 +67,4 @@ amos8c
 deute7c
 deute26c
 ecles7v15c
+esdra10v1c
