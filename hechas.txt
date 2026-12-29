@@ -76,3 +76,5 @@ isaia35c
 isaia49v1c
 jerem4c
 jerem19c
+jerem31v15c
+jerem46c
