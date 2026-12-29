@@ -59,3 +59,4 @@ genes22v3c#a1
 lucas17v5c#a1
 1cron19c
 1pedr2c
+2cori11c
