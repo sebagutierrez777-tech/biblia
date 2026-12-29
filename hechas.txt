@@ -59,3 +59,4 @@ apoca16c
 2cron12c
 2cron26v1c
 amos4c
+deute4v32c
