@@ -60,3 +60,4 @@ apoca22c
 2cron31c
 amos9c
 deute8c
+deute28c
