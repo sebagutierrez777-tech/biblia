@@ -92,3 +92,5 @@ numer24c
 oseas1v1c
 prove5v1c
 prove17c
+roman8v26c
+zacar2c
