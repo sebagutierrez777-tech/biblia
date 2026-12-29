@@ -36,7 +36,7 @@ class Polvo:
 def velo(m):   # arena fina que corre a ras de suelo
     n=(nz((H,W*2),70,3)*.5+nz((H*3,W*2),26,4)[::3]*.32+nz((H*3,W*2),11,5)[::3]*.18); n=cv2.resize(n,(W*2,H)); n=np.minimum(n,1); f=np.linspace(0,1,W,dtype=np.float32); T=n[:,:W].copy(); T=n[:,:W]*f+n[:,W:]*(1-f); return np.concatenate([T,T],1).astype(np.float32)
 PRU=os.environ.get('PRU')
-for m in sys.argv[1:]:
+for m in (sys.argv[1:] if __name__=='__main__' else []):
     k='exodo14c'; P=np.load(f'pas/{k}_{m}_polvo.npy'); D=Polvo(P,m); V=velo(m); C={cp:[(lambda q:(q if q is not None else np.zeros((H,W,4),np.uint8)))(cv2.imread(f'/tmp/c14{m}/{cp}{t-t%2 if cp=="f" else t:02d}.png',cv2.IMREAD_UNCHANGED)) for t in range(48)] for cp in 'abf'}; T={}
     yy=np.arange(H,dtype=np.float32)[:,None]; xx=np.arange(W,dtype=np.float32)[None]; suelo=np.clip((yy-168)/60,0,1)*np.clip((xx-430)/260,0,1)*np.clip((470-yy)/90,.25,1); lej=(0,)
     def capa(c,cp,t,g):

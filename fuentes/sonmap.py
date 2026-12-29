@@ -77,7 +77,7 @@ for k,h in E.items():
     if k=='lucas23v26c': d={'y','s','v'};n={'y','s','v'}
     M[k]=[f(d),f(n)]; LOG[k]=ti
 # ---- revisión a mano (escena por escena) y reglas finas para las del guion
-MANO={}
+MANO={'exodo14v5c':'q','exodo14c':'mq','nahum2c':'q'}
 PAS=('campo','flores','pasto','trigo','viña','desierto','tiendas','campamento','rio','calle','puerta','atrio','templo','ciudad','egipto','cerro','peña','monte')
 ROM=set()
 for g in glob.glob('gu_*.txt'):
@@ -90,7 +90,7 @@ for l in open('sonmano.txt',encoding='utf-8'):
     if ':' in l and l[0]!='#':
         c,_,ks=l.partition(':')
         for k in ks.split(): MANO[k]=c.strip()
-O='tlmycsbokafjewxrnudzivpgh'; ord3=lambda s:''.join(q for q in O if q in s)[:4]
+O='qtlmycsbokafjewxrnudzivpgh'; ord3=lambda s:''.join(q for q in O if q in s)[:4]
 for k in list(M):
     d,n=M[k]; T=LOG[k].lower()
     if k in MANO:

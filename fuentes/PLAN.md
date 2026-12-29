@@ -273,3 +273,7 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v565 (28 dic, noche)
 - Éxodo 14:1-14 renovado: caballos corcel.py, carros de oro labrado, huellas, polvo (ex14.py por etapas: final, pases, capab, capaa, capaf; an14.py arma el video). Ojo con la memoria: 8 GB, una etapa por proceso.
+
+## v566 (28 dic, noche)
+- Éxodo 14:5-9: escena nueva al galope (galope14.py, clave exodo14v5c) con sonido «q» de carros al galope sincronizado.
+- Historia y arqueología: línea de tiempo nueva, una etapa por pantalla (HT en index.html). Avanza sola (11 s o más según el texto), se detiene al tocar, al escuchar y con el botón de pausa. Pestañas con iconos.

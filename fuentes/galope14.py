@@ -84,3 +84,35 @@ if et!='arma':
         if os.path.exists(f): continue
         cuadro(t); render(f)
     print('LISTO',et,round(time.time()-t0),flush=True)
+if et=='arma':
+    import cv2,grade,subprocess,json; from an14 import BO,bola; from anim3 import nz
+    W,H=1200,480; night=m=='n'; P=np.load(f'/home/claude/b3/pas/{k}_{m}_polvo.npy'); C=np.float32((.60,.76,.90) if not night else (.33,.45,.55)); r=np.random.RandomState(8); L=[]; GR=[]
+    for kk,(i,x,y,h,vx,vy,x7,y7) in enumerate(P):
+        if h<8: continue
+        rue=kk%6<2; n=(16 if rue else 7) if i==0 else (11 if rue else 4) if i<6 else 5
+        if i>=6 and not rue: continue
+        for j in range(n): L.append(dict(i=int(i),x=x+r.normal(0,.12)*h,y=y+r.normal(0,.04)*h,h=h,dx=(x7-x)/7,dy=(y7-y)/7,f=(j+r.rand())/n,v=int(r.choice((1,2,2))),b=int(r.randint(10)),up=r.uniform(.10,.75) if rue else r.uniform(.05,.35),r0=r.uniform(.10,.20),r1=r.uniform(.75,1.45) if rue else r.uniform(.4,.8),a=r.uniform(.40,.72) if rue else r.uniform(.35,.6),g=r.uniform(-60,60),q=r.uniform(.72,.92)))
+        if i<4:
+            for j in range(12 if i==0 else 5): GR.append(dict(i=int(i),x=x,y=y,h=h,dx=(x7-x)/7,dy=(y7-y)/7,f=r.rand(),up=r.uniform(.25,.95),q=r.uniform(.35,.8),r=r.uniform(.005,.013)*h))
+    def polvo(c,t,ids):
+        for p in L:
+            if p['i'] not in ids: continue
+            u=(t/K*p['v']+p['f'])%1.; d=u*(PER/p['v'])*p['q']; e=min(1.,.045*d); X=p['x']+p['dx']*d; Y=p['y']+p['dy']*d-p['up']*p['h']*u**.7; R=p['h']*(1-e*.35)*(p['r0']+(p['r1']-p['r0'])*u**.6); al=min(.93,p['a']*1.4)*min(1,u/.06)*(1-u)**1.3; Y-=R*.25
+            if al<.012 or X-R>W or X+R<0: continue
+            dd=int(2*R)+2; x0,y0=int(X-R),int(Y-R*.8); a,l=BO[p['b']]; a=cv2.warpAffine(a,cv2.getRotationMatrix2D((64,64),p['g']*u,1),(128,128)); a=cv2.resize(a,(dd,max(2,int(dd*.8))),interpolation=cv2.INTER_AREA)*al; l=cv2.resize(l,(a.shape[1],a.shape[0])); X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(W,x0+a.shape[1]),min(H,y0+a.shape[0])
+            if X1<=X0 or Y1<=Y0: continue
+            A=a[Y0-y0:Y1-y0,X0-x0:X1-x0,None]; c[Y0:Y1,X0:X1]=c[Y0:Y1,X0:X1]*(1-A)+C*l[Y0-y0:Y1-y0,X0-x0:X1-x0,None]*A
+        for p in GR:
+            if p['i'] not in ids: continue
+            u=((t/K*4+p['f'])%1.); X=p['x']+p['dx']*4.5*p['q']*u; Y=p['y']+p['dy']*4.5*p['q']*u-p['h']*p['up']*(u-u*u)*2.2; cv2.circle(c,(int(X*8),int(Y*8)),int(max(.55,p['r']*.8)*8),tuple(float(v)*.80 for v in C),-1,cv2.LINE_AA,3)
+        return c
+    pr=len(sys.argv)>3; ts=[int(q) for q in sys.argv[3:]] or range(K); g=None; FR=[]
+    for t in ts:
+        S_=cv2.imread(f'{D}/fondo{t:02d}.png').astype(np.float32)/255; ma=cv2.imread(f'{D}/faraon{t:02d}.png',cv2.IMREAD_UNCHANGED)[...,3:].astype(np.float32)/255
+        if g is None: g=grade.gam(S_,night,None)
+        S_=np.ascontiguousarray(grade.tono(S_,g).astype(np.float32)); c=polvo(S_.copy(),t,range(6,14)); c=polvo(c,t,range(1,6)); c=c*(1-ma)+S_*ma; c=polvo(np.ascontiguousarray(c),t,(0,)); FR.append((np.clip(c,0,1)*255+.5).astype(np.uint8))
+        if pr: cv2.imwrite(f'/tmp/ga_{m}{t}.png',FR[-1])
+    if pr: sys.exit()
+    o=f'web/img/esc/{k}-{m}'; p_=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1200x480','-r','20','-i','-','-c:v','libx264','-preset','slower','-tune','animation','-crf','29','-pix_fmt','yuv420p','-movflags','+faststart','-an',o+'.mp4'],stdin=subprocess.PIPE)
+    for t in range(192): p_.stdin.write(FR[t%K].tobytes())
+    p_.stdin.close(); p_.wait(); cv2.imwrite(o+'.webp',FR[0],[cv2.IMWRITE_WEBP_QUALITY,82]); print('ARMADO',m,os.path.getsize(o+'.mp4')//1024)
