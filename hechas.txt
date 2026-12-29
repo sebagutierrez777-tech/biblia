@@ -55,3 +55,4 @@ salmo134c
 apoca6v1c
 1cori3v10c
 1cron1v28c
+1cron11v10c
