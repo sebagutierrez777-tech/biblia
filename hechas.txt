@@ -62,3 +62,4 @@ apoca20c
 2samu10c#a1
 2cori13c
 2cron16c
+2cron30c
