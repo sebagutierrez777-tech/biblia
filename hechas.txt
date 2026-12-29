@@ -61,3 +61,4 @@ apoca10c
 deute1v9c
 deute15c
 deute32v19c
+esdra2v36c
