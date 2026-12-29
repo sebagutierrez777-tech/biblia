@@ -88,3 +88,4 @@ nahum3c
 numer11v31c
 numer20v1c
 numer32c
+oseas13c
