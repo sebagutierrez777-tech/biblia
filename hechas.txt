@@ -89,3 +89,4 @@ malaq2c
 numer5v11c
 numer15v22c
 numer25v1c
+oseas2c
