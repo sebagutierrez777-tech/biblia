@@ -319,3 +319,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 - v578: tablero de presentar: el texto largo se reparte en pantallas completas (presCortar; «parte 2 de 5»); antes el comienzo quedaba cortado arriba. PDF y PowerPoint también se reparten (presLargas). Un sermón importado ya no recibe contexto, propósito ni oración del estudio de la app; aplicación y conclusión van separadas. Prueba: pruebas/timpserm.py con Word reales.
 - v579: fondos del tablero renombrados pq-* (chocaban con .pt-* de un juego; el oscuro, claro, crema y negro salían desarmados).
+
+- v580: Resumen de la Biblia = estante (elegido por Sebastián, propuesta 1): rsSaca, .el-*; portada y escenas del bosquejo en resumen.json (e, ei). Genealogías: todos los nombres abren su descripción (genealogias.json «fichas», GENF; clave «5:Jacob» cuando es otra persona con el mismo nombre). Prueba: pruebas/testante.py.
+- PARA 2027 (idea de Sebastián, 29 dic; no antes de la reunión del 5 de enero): dos ventanas de trabajo dentro de la misma app en tablet y PC (ej.: Biblia a la izquierda y sermón, estudio o diccionario a la derecha), con divisor movible. Mostrar propuestas antes de desarrollar.
