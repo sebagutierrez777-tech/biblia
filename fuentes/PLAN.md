@@ -283,3 +283,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v568 (28 dic, noche)
 - Corregido: la sincronización de sermones (sermonSync) dibujaba «Mis sermones» encima de cualquier sección abierta. Ahora solo refresca si ya se está ahí. Prueba: pruebas/tsync.py.
+
+## v569 (28 dic, noche)
+- Genealogías: árbol con retratos (AG en index.html; rostros en img/gen, retratos.py). Una línea a la vez. Prueba: pruebas/tgen.py. Corregidas fichas de personas con el mismo nombre (Jacob y José de Mateo 1, Simeón hijo de Lea).
