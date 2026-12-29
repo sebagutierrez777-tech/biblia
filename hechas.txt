@@ -50,3 +50,5 @@ salmo108c
 genes46v28c#a1
 exodo13v1c#a1
 genes7c#a1
+salmo119v49c
+salmo134c
