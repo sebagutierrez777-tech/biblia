@@ -46,3 +46,4 @@ genes42v1c#a1
 mateo2v13c#a1
 nehem11v20c
 salmo18v1c
+salmo40c
