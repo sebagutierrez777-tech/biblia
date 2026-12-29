@@ -62,3 +62,4 @@ apoca6v1c
 2cron20v14c
 2cron34v1c
 canta7c
+deute12v1c
