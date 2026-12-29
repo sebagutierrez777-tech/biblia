@@ -56,3 +56,4 @@ salmo150c
 1cron23v24c
 1tesa5v12c
 2cron4c
+2cron19c
