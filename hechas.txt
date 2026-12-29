@@ -52,3 +52,4 @@ salmo132c
 salmo150c
 1cori2v1c
 1cori15v35c
+1cron10v1c
