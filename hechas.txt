@@ -61,3 +61,4 @@ apoca19c
 1pedr2v21c
 2cori11v1c
 2cron15c
+2cron29v20c
