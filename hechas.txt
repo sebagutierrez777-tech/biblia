@@ -66,3 +66,5 @@ amos6c
 deute5c
 deute24c
 ecles6c
+esdra8v21c
+ezequ15c
