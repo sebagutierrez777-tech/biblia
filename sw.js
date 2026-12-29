@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin internet.
-var SHELL = "biblia-shell-v576";
+var SHELL = "biblia-shell-v577";
 var DATA = "biblia-data-v1";
 var FOTOS = "biblia-fotos-v1";
 // Escenas rehechas: se borra la copia guardada para que baje la nueva.
@@ -8,12 +8,13 @@ var RENUEVA = /\/img\/esc\/(1cori10c|1cori10v1c|1cori11c|1cori11v2c|1cori12v12c|
 var ESC_SRV = "https://biblia-escenas.sebastian-a59.workers.dev";
 // Cloudflare quita el .html con una redirección, y el navegador no acepta una respuesta redirigida al abrir una página: se entrega como directa.
 function limpia(res) { return res && res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res; }
+// "no-cache": pregunta al servidor si la escena cambió; sin esto el navegador devolvía por 7 días la copia antigua de una escena corregida.
 function pide(req) {
   var u = typeof req === "string" ? req : req.url, i = u.indexOf("/img/esc/");
   if (!ESC_SRV || i < 0) return fetch(req);
-  return fetch(ESC_SRV + u.slice(i).split("?")[0], { mode: "cors", credentials: "omit" }).then(function (res) {
+  return fetch(ESC_SRV + u.slice(i).split("?")[0], { mode: "cors", credentials: "omit", cache: "no-cache" }).then(function (res) {
     if (!res || res.status !== 200) throw 0; return res;
-  }).catch(function () { return fetch(u); });
+  }).catch(function () { return fetch(u, { cache: "no-cache" }); });
 }
 var SHELL_FILES = ["./", "index.html", "meta.json", "i18n/en.json", "manifest.json", "icon-192.png", "icon-512.png", "icon-biblia-r-192.png", "icon-biblia-r-512.png", "icon-mas-biblia-192.png", "icon-mas-biblia-512.png", "icon-mas-biblia-maskable-512.png", "icon-inicio-d-250.png", "apple-touch-icon.png", "logo-iglesia.png", "logo-emblema.png", "logo-emblema-claro.png", "logo-emblema-blanco.png", "logo-dev-blanco.png", "logo-dev-color.png", "logo-dev-simbolos.png", "logo-dev-v1.png", "logo-dev-v2.png", "logo-dev-v3.png", "logo-dev-v4.png", "logo-dev-v5.png", "qr-app.png", "qr-nueva.png", "intros.json", "fichas.json", "mapas.json", "mapabase.json", "mapas_tema.json", "mapas_detalle.json", "genealogias.json", "diccionario.json", "resumen.json", "curiosidades.json", "juegos.json", "historia.json", "necesidades.json", "intenciones.json", "inicio.mp3", "devocionales.json", "temas.json", "pasajes.json", "titulos.json", "lib/leaflet/leaflet.js", "lib/leaflet/leaflet.css"];
 
