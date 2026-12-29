@@ -66,3 +66,4 @@ genes10v1c#a1
 juece19c#a1
 deute21c
 ecles2c
+esdra7v1c
