@@ -63,3 +63,4 @@ apoca19c
 2cron15c
 2cron29v20c
 amos7v10c
+deute5v22c
