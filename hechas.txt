@@ -89,3 +89,4 @@ levit27v26c
 numer4v21c
 numer15v1c
 numer24c
+oseas1v1c
