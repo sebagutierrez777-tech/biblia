@@ -66,3 +66,4 @@ apoca20c
 amos8c
 deute7c
 deute26c
+ecles7v15c
