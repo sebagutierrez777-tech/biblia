@@ -74,3 +74,4 @@ hebre6c
 isaia12c
 isaia29c
 isaia42c
+isaia59c
