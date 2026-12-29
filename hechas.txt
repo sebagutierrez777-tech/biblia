@@ -41,3 +41,4 @@ juece20v26c
 2reye20c
 nehem7v1c
 salmo7c
+salmo31c
