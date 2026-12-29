@@ -305,3 +305,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - En línea: 2reye2c (carro y caballos de fuego, Elías sube; cosa «carrofuego») y 9 apartadas por el salto: genes18v22c mateo27v27c hecho10v1c hecho13v44c hecho19v23c hecho22v1c hecho5v12c, y mateo16v21c deute5v22c suavizadas con pruebas/lazo.py.
 - Guion corregido y probado en baja calidad; se fabrican en la nube (cola_anim.txt, marca #b1, corrida 52527293559, después de la de la mañana): 2samu6v1c 1cron13v1c (arca en carro de bueyes, «arcabueyes») 1samu17c (David joven con honda, pose «honda») juece16v4c 1samu19c («ventana») juece9v42c («torre», «molino») juece6v33c («vellon») danie10c 2samu4c exodo4v27c.
 - OJO al integrar esas 10: cambió el decorado, así que DESPUÉS de copiar los videos correr «python3 capa.py k k...» (rehace luces, llamas y globos con out/k_d.json y out/k_n.json, que ya están) y mirar con «python3 pruebas/capav.py salida.jpg k k...» antes de publicar.
+
+## v574 (29 dic): noticias que no cargaban (Génesis)
+- Si la sesión anónima guardada ya no existe, rkToken crea otra (rkNueva); antes quedaba bloqueado para siempre. Noticias: muestra las últimas guardadas si falla, botón «Intentar de nuevo», dato del error y, si la señal es lenta, aparecen solas al llegar. Prueba: pruebas/tnoti.py.

@@ -185,12 +185,15 @@ def cosa(n,x,y,zz,night,sd):
         tb([(0,.2,.66),(0,-1.0,.98),(0,-2.55,1.52)],.045); tb([(-.92,-2.55,1.60),(-.46,-2.55,1.68),(0,-2.55,1.58),(.46,-2.55,1.68),(.92,-2.55,1.60)],.055)
         c=M@Vector((0,1.05,.79)); arkmodel(tuple(c),10,.92); mark('arca9',(c.x,c.y-.2,c.z+.85))
     elif n=='carrofuego':   # carro de fuego con caballos de fuego (2 Reyes 2:11)
-        import corcel as Q; antes=set(bpy.data.objects); s_=.98; H=.50; M=Matrix.Translation((x,y,H))@Matrix.Rotation(math.radians(62),4,'Z')@Matrix.Rotation(math.radians(-9),4,'X')@Matrix.Scale(s_,4); Q.MODO[0]='galope'; Q.carro_real(M,0,4,True,False,0,False,'bronce',('#c8541a','#d8701e'),False,(6,14)); Q.MODO[0]='piafa'
-        m,t,n_,l=nt('fuego'); p=P_BSDF(n_); tc=n_.new('ShaderNodeTexCoord').outputs['Object']; f=noise(n_,l,5.5,8,.7,tc,1.2).outputs[0]; c=ramp(n_,l,f,[(.32,'#7a0c00'),(.45,'#e23a00'),(.56,'#ff7a00'),(.70,'#ffc400')]); p.inputs['Base Color'].default_value=(.10,.012,.0,1); l.new(c.outputs[0],p.inputs['Emission Color']); e_=ramp(n_,l,f,[(.32,.22),(.52,.62),(.74,1.15)]); l.new(e_.outputs[0],p.inputs['Emission Strength']); p.inputs['Roughness'].default_value=.5
+        import corcel as Q,os; antes=set(bpy.data.objects); s_=.98; H=.50; M=Matrix.Translation((x,y,H))@Matrix.Rotation(math.radians(62),4,'Z')@Matrix.Rotation(math.radians(-9),4,'X')@Matrix.Scale(s_,4); MOV=os.environ.get('CARROFUEGO')
+        if MOV=='sin': light('POINT',(x,y-.9,H+1.0),None,90 if night else 40,(1,.52,.18),.6); return
+        Q.MODO[0]='galope'; Q.carro_real(M,0,4,True,False,0,False,'bronce',('#c8541a','#d8701e'),bool(MOV),(4,9)); Q.MODO[0]='galope' if MOV else 'piafa'
+        m,t,n_,l=nt('fuego'); p=P_BSDF(n_); tc=n_.new('ShaderNodeTexCoord').outputs['Object']; nz_=noise(n_,l,5.5,8,.7,tc,1.2); nz_.noise_dimensions='4D'; nz_.name='FUEGO4D'; mv=n_.new('ShaderNodeMapping'); mv.name='FUEGOMAP'; l.new(tc,mv.inputs[0]); l.new(mv.outputs[0],nz_.inputs['Vector']); f=nz_.outputs[0]; c=ramp(n_,l,f,[(.32,'#7a0c00'),(.45,'#e23a00'),(.56,'#ff7a00'),(.70,'#ffc400')]); p.inputs['Base Color'].default_value=(.10,.012,.0,1); l.new(c.outputs[0],p.inputs['Emission Color']); e_=ramp(n_,l,f,[(.32,.22),(.52,.62),(.74,1.15)]); l.new(e_.outputs[0],p.inputs['Emission Strength']); p.inputs['Roughness'].default_value=.5
         hm=simple('#5a1800',.6,0,'#ff8a00',.8)
         for o in set(bpy.data.objects)-antes:
             if o.type in('MESH','CURVES'):
                 for sl in o.material_slots: sl.material=m if o.type=='MESH' else hm
+        for c_ in Q.CORCELES: c_['mt']=m
         light('POINT',(x,y-.9,H+1.0),None,90 if night else 40,(1,.52,.18),.6); q=M@Vector((0,.70,.50)); e=who('raise',q.x,q.y,20,q.z,1,.98,tunic='#c9b48c',haircol='#c8c4bc',hd=.9); mark('p0',(q.x,q.y-.05,q.z+1.7))
     else: raise KeyError(n)
 CUERDA=[None]
