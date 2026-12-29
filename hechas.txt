@@ -50,3 +50,5 @@ salmo33c
 salmo51c
 salmo69v19c
 salmo85c
+salmo102c
+salmo113c
