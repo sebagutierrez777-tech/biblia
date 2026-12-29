@@ -152,7 +152,52 @@ def cosa(n,x,y,zz,night,sd):
     elif n=='barro': [jar(x+.3*i,y+.12*(i%2),zz,.5,('#b8784a','#a5633a','#c08a5a')[i]) for i in range(3)]; boulder((x-.35,y,zz+.12),(.22,.18,.16),plaster('#9a5a3a'),3,0,4,.4)
     elif n=='yugo': wd=rock('#5a3d26','#8a6440',6,.2); tubo3([(x-.7,y,zz+.1),(x-.3,y,zz+.2),(x,y,zz+.12),(x+.3,y,zz+.2),(x+.7,y,zz+.1)],lambda t:.06,wd,10); [aro((x+s*.35,y,zz+.08),.16,.02,wd,'y') for s in (-1,1)]
     elif n=='piedrarod': boulder((x,y,zz+.6),(.7,.35,.7),rock('#7a6a58','#b8a48a',1.4,.25),4,0,5,.15)
+    elif n=='molino':   # rueda de molino, apoyada en el suelo (Jueces 9:53)
+        o=lathe([(.10,-.09),(.46,-.09),(.50,-.05),(.50,.05),(.46,.09),(.10,.09),(.10,-.09)],(0,0,0),rock('#8a8076','#c0b6a6',3.2,.15),56); o.data.transform(Matrix.Translation((x,y,zz+.36))@Matrix.Rotation(.5,4,'Z')@Matrix.Rotation(1.02,4,'X'))
+    elif n=='vellon':   # lana recién cortada, extendida en el suelo (Jueces 6:37)
+        m=plaster('#efe6d2',.95,.3); [boulder((x+.62*math.sqrt(r.rand())*math.cos(b_:=r.uniform(0,6.283)),y+.36*math.sqrt(r.rand())*math.sin(b_),zz+.05+.05*r.rand()),(q_:=float(r.uniform(.07,.12)),q_,q_*.62),m,i%9,i,4,.7) for i in range(150)]
+    elif n=='torre':   # torre de Tebes, a lo lejos, con la mujer arriba (Jueces 9:51-53)
+        g_=.50; w_=ashlar('#c2a77a',.52,.27,.016,.5,var=.2); dk=simple('#1a120c',.9)
+        lathe([(1.75*g_,-.6),(1.62*g_,.5*g_),(1.55*g_,2.5*g_),(1.75*g_,2.6*g_),(1.75*g_,2.8*g_),(.01,2.8*g_)],(x,y,zz),w_,48,smooth=False); [box((x+1.62*g_*math.cos(b_),y+1.62*g_*math.sin(b_),zz+2.96*g_),(.34*g_,.5*g_,.36*g_),w_,.012,rz=b_) for b_ in np.linspace(0,6.283,13)[:-1]]
+        box((x+.1,y-1.60*g_,zz+.72*g_),(.70*g_,.16,1.44*g_),dk,.012); [box((x+q_*g_,y-1.56*g_,zz+1.95*g_),(.16*g_,.12,.5*g_),dk,.01) for q_ in(-.75,.95)]
+        who('womalza',x+.05,y-1.0*g_,4,zz+2.8*g_,3,1.12*g_,tunic='#b05a4a',veil='#efe6d2',hd=.9); mark('p7',(x+.05,y-.6,zz+4.4*g_))
+    elif n=='molino':   # rueda de molino, apoyada en el suelo (Jueces 9:53)
+        o=lathe([(.10,-.09),(.46,-.09),(.50,-.05),(.50,.05),(.46,.09),(.10,.09),(.10,-.09)],(0,0,0),rock('#8a8076','#c0b6a6',3.2,.15),56); o.data.transform(Matrix.Translation((x,y,zz+.36))@Matrix.Rotation(.5,4,'Z')@Matrix.Rotation(1.02,4,'X'))
+    elif n=='vellon':   # lana recién cortada, extendida en el suelo (Jueces 6:37)
+        m=plaster('#efe6d2',.95,.3); [boulder((x+.62*math.sqrt(r.rand())*math.cos(b_:=r.uniform(0,6.283)),y+.36*math.sqrt(r.rand())*math.sin(b_),zz+.05+.05*r.rand()),(q_:=float(r.uniform(.07,.12)),q_,q_*.62),m,i%9,i,4,.7) for i in range(150)]
+    elif n=='torre':
+        w_=ashlar('#c2a77a',.8,.42,.024,.5,var=.2); lathe([(1.75,-.6),(1.62,.5),(1.55,2.4),(1.72,2.5),(1.72,2.7),(.01,2.7)],(x,y,zz),w_,48,smooth=False); [box((x+1.60*math.cos(b_),y+1.60*math.sin(b_),zz+2.88),(.34,.5,.40),w_,.02,rz=b_) for b_ in np.linspace(0,6.283,13)[:-1]]
+        dk=simple('#1a120c',.9); box((x+.15,y-1.60,zz+.75),(.72,.16,1.5),dk,.02); [box((x+q_,y-1.56,zz+1.95),(.16,.12,.5),dk,.01) for q_ in(-.55,.65)]
+        e=who('womalza',x+.05,y-1.0,4,zz+2.72,3,1.05,tunic='#b05a4a',veil='#efe6d2',hd=.9); mark('p7',(x+.05,y-.9,zz+4.3))
+    elif n=='ventana':   # casa sobre el muro, con ventana alta: Mical arriba y la cuerda (1 Samuel 19:12)
+        pl=plaster('#d8c29a',.9,.5); st=ashlar('#b89a6e',.7,.36,.02,.5,var=.2); wx=x; [box(c_,s_,pl,.02) for c_,s_ in(((wx-1.75,y,2.2),(2.3,.4,4.4)),((wx+1.75,y,2.2),(2.3,.4,4.4)),((wx,y,.80),(1.3,.4,1.60)),((wx,y,3.78),(1.3,.4,1.5)))]
+        box((wx,y-.02,.30),(5.9,.52,.6),st,.03); box((wx,y-.10,1.62),(1.5,.56,.10),simple('#6a4a2c',.7),.01); [box((wx+s_*.68,y-.12,2.36),(.09,.28,1.5),simple('#6a4a2c',.7),.01) for s_ in(-1,1)]; box((wx,y+1.5,2.6),(3.4,.1,3.6),plaster('#c8ae86'),.01)
+        light('POINT',(wx+.35,y+.55,2.8),None,60 if night else 34,(1,.72,.40),.2); e=who('womda',wx+.16,y+.22,-6,0.80,5,.98,tunic='#b86a5a',veil='#f2e9d6',hd=.9); mark('p7',(wx+.16,y,2.45)); rp=rock('#8a6a3c','#c8a468',30,.1)
+        q=mano(CUERDA[0],'R',(0,-.03,.03)) if CUERDA[0] else Vector((wx-.4,y-.6,1.3)); p_=mano(CUERDA[0],'L',(0,-.03,.03)) if CUERDA[0] else q
+        a_,b_=(q,p_) if q.z>p_.z else (p_,q); tubo3([(wx-.12,y+.2,1.74),(wx-.18,y-.30,1.72),tuple((a_+Vector((wx-.18,y-.42,1.66)))/2),tuple(a_),tuple(b_),(b_.x+.02,b_.y+.05,.55),(b_.x+.10,b_.y,.06),(b_.x+.42,b_.y-.12,.03)],lambda t:.020,rp,10)
+    elif n=='arcabueyes':   # el arca sobre el carro nuevo de madera, tirado por dos bueyes (2 Samuel 6:3, 1 Crónicas 13:7)
+        s_=.92; M=Matrix.Translation((x,y,zz))@Matrix.Rotation(math.radians(-72),4,'Z')@Matrix.Scale(s_,4); wd=ashlar('#b98a52',2.2,.12,.008,.5,var=.25); w2=rock('#7a5530','#b08450',6,.2)
+        T=lambda o:(o.data.transform(M),o)[1]; tb=lambda P_,R_,m=w2:T(tubo3(P_,lambda t:R_,m,10))
+        for q_,c_ in((-.58,'#5a2f16'),(.58,'#7d5230')): c=M@Vector((q_,-1.75,0)); animal('buey',c.x+(.34 if q_<0 else 0),c.y,z_(x,y,c,zz),-72,s_*.96,c_,.35 if q_<0 else -.35)
+        T(box((0,1.05,.74),(1.30,2.3,.09),wd,.01)); [T(box((q_*.63,1.05,.90),(.06,2.3,.22),wd,.01)) for q_ in(-1,1)]; [T(box((0,1.05+q_*1.13,.88),(1.3,.05,.18),wd,.01)) for q_ in(-1,1)]; tb([(-.92,1.05,.52),(.92,1.05,.52)],.05); [T(box((q_*.42,1.05,.64),(.10,1.9,.12),w2,.01)) for q_ in(-1,1)]
+        for q_ in(-1,1):
+            X_=q_*.82; tb([(X_,1.05+.52*math.cos(6.2832*i/40),.52+.52*math.sin(6.2832*i/40)) for i in range(41)],.045); [tb([(X_,1.05,.52),(X_,1.05+.50*math.cos(b_),.52+.50*math.sin(b_))],.026) for b_ in np.linspace(0,6.2832,9)[:-1]]; o=lathe([(.001,-.11),(.08,-.11),(.10,0),(.08,.11),(.001,.11)],(0,0,0),w2,18); o.data.transform(Matrix.Translation((X_,1.05,.52))@Matrix.Rotation(1.5708,4,'Y')); T(o)
+        tb([(0,.2,.66),(0,-1.0,.98),(0,-2.55,1.52)],.045); tb([(-.92,-2.55,1.60),(-.46,-2.55,1.68),(0,-2.55,1.58),(.46,-2.55,1.68),(.92,-2.55,1.60)],.055)
+        c=M@Vector((0,1.05,.79)); arkmodel(tuple(c),10,.92); mark('arca9',(c.x,c.y-.2,c.z+.85))
+    elif n=='carrofuego':   # carro de fuego con caballos de fuego (2 Reyes 2:11)
+        import corcel as Q; antes=set(bpy.data.objects); s_=.98; H=.50; M=Matrix.Translation((x,y,H))@Matrix.Rotation(math.radians(62),4,'Z')@Matrix.Rotation(math.radians(-9),4,'X')@Matrix.Scale(s_,4); Q.MODO[0]='galope'; Q.carro_real(M,0,4,True,False,0,False,'bronce',('#c8541a','#d8701e'),False,(6,14)); Q.MODO[0]='piafa'
+        m,t,n_,l=nt('fuego'); p=P_BSDF(n_); tc=n_.new('ShaderNodeTexCoord').outputs['Object']; f=noise(n_,l,5.5,8,.7,tc,1.2).outputs[0]; c=ramp(n_,l,f,[(.32,'#7a0c00'),(.45,'#e23a00'),(.56,'#ff7a00'),(.70,'#ffc400')]); p.inputs['Base Color'].default_value=(.10,.012,.0,1); l.new(c.outputs[0],p.inputs['Emission Color']); e_=ramp(n_,l,f,[(.32,.22),(.52,.62),(.74,1.15)]); l.new(e_.outputs[0],p.inputs['Emission Strength']); p.inputs['Roughness'].default_value=.5
+        hm=simple('#5a1800',.6,0,'#ff8a00',.8)
+        for o in set(bpy.data.objects)-antes:
+            if o.type in('MESH','CURVES'):
+                for sl in o.material_slots: sl.material=m if o.type=='MESH' else hm
+        for q_ in [(sx*.4,yy,zh) for sx in(-1,1) for yy,zh in((-2.6,1.75),(-1.9,1.3),(-1.1,1.3),(-2.0,.1),(-1.0,.1))]+[(sx*.74,.84,zh) for sx in(-1,1) for zh in(.1,.95)]+[(0,1.2,.6),(-.4,1.35,1.0),(.4,1.35,1.0)]: c=M@Vector(q_); flame((c.x,c.y,c.z),.62,14)
+        light('POINT',(x,y-.9,H+1.0),None,90 if night else 40,(1,.52,.18),.6); q=M@Vector((0,.70,.50)); e=who('raise',q.x,q.y,20,q.z,1,.98,tunic='#c9b48c',haircol='#c8c4bc',hd=.9); mark('p0',(q.x,q.y-.05,q.z+1.7))
     else: raise KeyError(n)
+CUERDA=[None]
+def z_(x,y,c,zz): return ZF[0](c.x,c.y) if ZF[0] else zz
+ZF=[None]
+def P_BSDF(n): return next(q for q in n if q.type=='BSDF_PRINCIPLED')
 def pozo_(x,y,zz):
     st=ashlar('#a8987e',.34,.22,.02,.5,var=.2); [box((x+.62*math.cos(a),y+.52*math.sin(a),zz+.30),(.36,.24,.6),st,.03,rz=a+1.57) for a in np.linspace(0,6.283,13)[:-1]]; lathe([(.001,.34),(.55,.34)],(x,y,zz),simple('#1c2c34',.1),30)
 def figura(tok,i,sd,z,night,slot,main):
@@ -167,6 +212,9 @@ def figura(tok,i,sd,z,night,slot,main):
     if R0[0]=='A':
         e=who(POS.get(po,'jbless'),x,y,rz,zz+.06,0,1.12,tunic='#fff6e4',aba='#f0dcae',belt='#ffd98a',haircol='#a87a40',tone='#dcae84',hd=.95); alas(e,'#fff8ec','#ffe2b0',.3,1.05,0); light('POINT',(x,y-.8,zz+2.2),None,70,(1,.90,.62),.4); mark('p%d'%i,(x,y-.05,zz+1.85)); return e
     col=R0[-1].replace('%w',CW[(sd+i*3)%8]).replace('%',CT[(sd+i*3)%10]+('' if 'h=' in R0[-1] else ' h='+('osc','cast','osc','gcan')[(sd+i)%4]))
+    if po=='honda':   # David joven, sin barba, haciendo girar la honda
+        e=who('correj',x,y,rz,zz,k,s,tunic='#e8dcc0',haircol='#2a1a10',hd=.9); q=mano(e,'L',(0,-.04,.05)); cu=simple('#5a3a1e',.8); pegado(e,lambda:(tubo3([q+Vector((0,0,-.06)),q,q+Vector((.10,-.02,.22)),q+Vector((.34,.0,.42)),q+Vector((.66,.04,.50))],lambda t:.011,cu,8),tubo3([q,q+Vector((.13,-.04,.18)),q+Vector((.38,-.03,.36)),q+Vector((.66,.0,.46))],lambda t:.011,cu,8),boulder((q.x+.72,q.y+.02,q.z+.49),(.085,.065,.055),simple('#8a5a34',.8),2,0,4,.2),boulder((q.x+.72,q.y+.01,q.z+.53),(.05,.05,.045),simple('#b8b0a4',.6),2,0,4,.2)))
+        lathe([(.001,0),(.10,.02),(.13,.12),(.09,.22),(.04,.25)],(x+.34,y-.05,zz),fabric('#a8845a'),20); mark(f'p{i}',(x,y-.05,zz+1.7)); return e
     if R0[0]=='W': pz=WPOS.get(po,R0[1]); pre=''
     elif R0[0]=='N': pz={'sienta':'childsit'}.get(po,R0[1]); pre=''; col='t='+('crema','lino','blanco','tierra','arena')[(sd+i)%5]
     elif R0[0]=='M': pz=POS.get(po,'manB') if po!='mira' else 'manB'; pre=''
@@ -223,11 +271,14 @@ def monta(E,night):
                 if best is None or c>best[0]: best=(c,x_*(y+DD)/8.0,y,hol)
         return best or (None if extra else (0,-.2,ys[0],0))
     lug={}
+    ZF[0]=z; CUERDA[0]=None
     for i in m+[i for i in range(len(F)) if i not in m]:
         q=F[i]; po=pose_(q)
         if '@' in q or po=='trono': continue
         b=busca(po,i in m and i==m[0]); lug[i]=(b[1]+float(r.uniform(-.04,.04)),b[2]); pon(b[1],b[2],po)
-    for i,q in enumerate(F): figura(q,i,sd,zf,night,lug.get(i,(0,1.8)),i in m)
+    for i,q in enumerate(F):
+        e_=figura(q,i,sd,(lambda X,Y,g=zf,h_=E.get('alza',{}).get(i,0):g(X,Y)+h_) if E.get('alza') else zf,night,lug.get(i,(0,1.8)),i in m)
+        if i==0: CUERDA[0]=e_
     N=E.get('sol',0)
     if not N and E['set']!='santuario':
         n=max(0,min(4,8-len(F)-len(E['cos'].split())//3)); a=sd%len(RELL); ni='niñ' in E['per']; h=0
@@ -506,3 +557,6 @@ def exodo14c(night=False):
     a=set(bpy.context.scene.objects); r=np.random.RandomState(7)
     for i in range(0 if et in('pases','capab','capaa') else 14): x,y=float(r.uniform(1,17)),float(r.uniform(24,42)); guerrero(x,y,z(x,y),float(r.uniform(-60,-36)),1.05,i,'#c98f2e',tun='#d8cbae',lo=True,escudo=i%2==0,grebas=False)
     W.append([o for o in bpy.context.scene.objects if o not in a]); G['exodo14c_w']=(W,nI,CR)
+
+# ---- 29 dic: escenas corregidas (arca en carro de bueyes, carro de fuego, David por la ventana)
+G['1samu19c']['alza']={0:.22}
