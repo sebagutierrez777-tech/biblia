@@ -77,7 +77,7 @@ for k,h in E.items():
     if k=='lucas23v26c': d={'y','s','v'};n={'y','s','v'}
     M[k]=[f(d),f(n)]; LOG[k]=ti
 # ---- revisión a mano (escena por escena) y reglas finas para las del guion
-MANO={'exodo14v5c':'q','exodo14c':'mq','nahum2c':'q'}
+MANO={'2reye2c':'qfv','exodo14v5c':'q','exodo14c':'mq','nahum2c':'q'}
 PAS=('campo','flores','pasto','trigo','viña','desierto','tiendas','campamento','rio','calle','puerta','atrio','templo','ciudad','egipto','cerro','peña','monte')
 ROM=set()
 for g in glob.glob('gu_*.txt'):

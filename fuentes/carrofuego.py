@@ -28,7 +28,7 @@ else:
     import cv2,json,grade,importlib; import anim3; from anim3 import nz
     H,WW=480,1200; night=m=='n'; g=grade.gam(cv2.imread(f'out/{k}_{m}.png').astype(np.float32)/255,night,None); C=[]
     for t in range(K):
-        a=cv2.imread(f'{D}/c{t:02d}.png',cv2.IMREAD_UNCHANGED).astype(np.float32)/255; al=a[...,3:]; c=grade.tono(np.ascontiguousarray(a[...,:3]),g).astype(np.float32); mx=c.max(-1); mn=c.min(-1); fu=((mx-mn)/(mx+1e-3)>.55)&(c[...,2]>.35); C.append((c,al,cv2.GaussianBlur(fu.astype(np.float32)*al[...,0],(0,0),1.6)))
+        a=cv2.imread(f'{D}/c{t:02d}.png',cv2.IMREAD_UNCHANGED).astype(np.float32)/255; al=a[...,3:]; c=grade.tono(np.ascontiguousarray(a[...,:3]),g).astype(np.float32); mx=c.max(-1); mn=c.min(-1); fu=((mx-mn)/(mx+1e-3)>.55)&(c[...,2]>.35); fu[:140,530:662]=False; fu=cv2.morphologyEx(fu.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((15,15),np.uint8)); fu[:140,530:662]=0; C.append((c,al,cv2.GaussianBlur(fu.astype(np.float32)*al[...,0],(0,0),1.6)))
     # ruido que se repite en 256 px, para que el fuego fluya y vuelva al comienzo sin salto
     def ruido(s,seed):
         n=256//s; r=np.random.RandomState(seed).rand(n,n).astype(np.float32); r=np.pad(r,2,mode='wrap'); r=cv2.resize(r,((n+4)*s,)*2,interpolation=cv2.INTER_CUBIC); return r[2*s:2*s+256,2*s:2*s+256]
@@ -44,7 +44,7 @@ else:
         col=np.stack([np.interp(fl,(0,.35,.7,1),(.00,.02,.16,.62)),np.interp(fl,(0,.35,.7,1),(.05,.30,.66,.93)),np.interp(fl,(0,.35,.7,1),(.55,.95,1.,1.))],-1).astype(np.float32); A=np.clip(fl*1.7,0,1)[...,None]*.93
         gl=cv2.GaussianBlur(cv2.resize(F,(300,120)),(0,0),14); gl=cv2.resize(gl,(WW,H))[...,None]*(1+.10*np.sin(2*np.pi*3*u)+.06*np.sin(2*np.pi*5*u+1)); k_=(.34 if night else .16); c=c+gl*np.float32((.04,.36,.95))*k_*(1-c*.6)
         su=cv2.warpAffine(gl,np.float32([[1,0,-10],[0,.35,300]]),(WW,H))[...,None]; c=c+su*np.float32((.02,.30,.80))*(.30 if night else .12)*(1-c)
-        c=c*(1-A)+col*A; c=c*(1-al)+im*al; lam=A*.42*(F>.35)[...,None]; c=c*(1-lam)+col*lam; c=np.ascontiguousarray(c.astype(np.float32))
+        c=c*(1-A)+col*A; c=c*(1-al)+im*al; lam=A*.17*np.clip(F*1.6-.5,0,1)[...,None]; c=c*(1-lam)+col*lam; c=np.ascontiguousarray(c.astype(np.float32))
         for a,b,v,d,q in CH:
             z=(u*q+a)%1; x0=505+b*430+ox; y0=70+130*((a*7.3)%1)+oy; X=x0-z*150*v; Y=y0-z*70*v+10*np.sin(6.28*z+a*9)*d; b_=np.sin(np.pi*z)**.7*(.95 if night else .8); rr=.9+1.1*((b*5.1)%1); p=(int(X*8),int(Y*8))
             ov=c.copy(); cv2.circle(ov,p,int(rr*8),(.25,.72,1.),-1,cv2.LINE_AA,3); x1,y1=int(X)-5,int(Y)-5

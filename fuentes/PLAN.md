@@ -308,3 +308,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v574 (29 dic): noticias que no cargaban (Génesis)
 - Si la sesión anónima guardada ya no existe, rkToken crea otra (rkNueva); antes quedaba bloqueado para siempre. Noticias: muestra las últimas guardadas si falla, botón «Intentar de nuevo», dato del error y, si la señal es lenta, aparecen solas al llegar. Prueba: pruebas/tnoti.py.
+
+## v575 (29 dic): 2 Reyes 2 al galope
+- carrofuego.py: fondo con Eliseo (CARROFUEGO=sin rp3.py), 48 cuadros del carro con transparencia, llamas y chispas en el armado (post de anim3). Sonido «qfv». OJO: la nube también fabrica 2reye2c#b1 (versión quieta): NO integrarla.
