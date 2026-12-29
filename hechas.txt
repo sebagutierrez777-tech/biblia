@@ -65,3 +65,4 @@ apoca14v14c
 2cron25c
 amos2c
 deute3c
+deute19c
