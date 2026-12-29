@@ -86,3 +86,4 @@ levit14c
 levit25v23c
 nahum3c
 numer11v31c
+numer20v1c
