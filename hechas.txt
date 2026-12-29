@@ -55,3 +55,4 @@ salmo145c
 genes32v13c#a1
 lucas19v28c#a1
 apoca19c
+1cori12v12c
