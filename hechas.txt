@@ -77,3 +77,4 @@ jerem2v20c
 jerem16c
 jerem30v1c
 jerem44c
+jerem52c
