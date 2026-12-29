@@ -59,3 +59,4 @@ salmo150c
 2cron19c
 2cron33v1c
 canta4c
+deute11c
