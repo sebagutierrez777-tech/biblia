@@ -63,3 +63,4 @@ apoca20c
 2cori13c
 2cron16c
 2cron30c
+amos8c
