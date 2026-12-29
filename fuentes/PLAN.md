@@ -318,3 +318,4 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - v577: las escenas corregidas llegan de inmediato. sw.js pide las escenas con cache "no-cache"; antes el navegador devolvía hasta 7 días la copia antigua. Prueba: pruebas/tcache.py.
 
 - v578: tablero de presentar: el texto largo se reparte en pantallas completas (presCortar; «parte 2 de 5»); antes el comienzo quedaba cortado arriba. PDF y PowerPoint también se reparten (presLargas). Un sermón importado ya no recibe contexto, propósito ni oración del estudio de la app; aplicación y conclusión van separadas. Prueba: pruebas/timpserm.py con Word reales.
+- v579: fondos del tablero renombrados pq-* (chocaban con .pt-* de un juego; el oscuro, claro, crema y negro salían desarmados).

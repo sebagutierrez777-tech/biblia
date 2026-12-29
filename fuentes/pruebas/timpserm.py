@@ -1,13 +1,13 @@
 # Importa sermones Word reales, los presenta y comprueba que ninguna pantalla se corta y que no se pierde texto. args: docx...
 import sys,zipfile,io,re
 from playwright.sync_api import sync_playwright
-F=sys.argv[1:]
+F=sys.argv[1:]; import os; TM=os.environ.get('TM','o')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for n,f in enumerate(F):
       for (w,h,fs,ft) in [(393,800,38,'n'),(393,800,26,'d'),(1280,720,34,'s')]:
         c=b.new_context(viewport={'width':w,'height':h},has_touch=w<500,service_workers='block',accept_downloads=True)
-        c.add_init_script("localStorage.setItem('biblia.bienvenidaVista','1');localStorage.setItem('biblia.presFs','%d');localStorage.setItem('biblia.presFuente','\"%s\"');localStorage.setItem('biblia.presTema','\"a\"')"%(fs,ft))
+        c.add_init_script("localStorage.setItem('biblia.bienvenidaVista','1');localStorage.setItem('biblia.presFs','%d');localStorage.setItem('biblia.presFuente','\"%s\"');localStorage.setItem('biblia.presTema','\"%s\"')"%(fs,ft,TM))
         g=c.new_page(); g.on('pageerror',lambda e:print('ERR',str(e)[:200])); g.goto('http://localhost:8861/index.html'); g.wait_for_timeout(4500)
         g.evaluate("document.querySelector('nav [data-tab=vMore]').click()"); g.wait_for_timeout(500)
         g.evaluate("var x=document.createElement('button');x.dataset.mas='impserm';document.querySelector('#vMore').appendChild(x);x.click()"); g.wait_for_timeout(500)
