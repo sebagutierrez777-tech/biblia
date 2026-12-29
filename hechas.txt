@@ -65,3 +65,4 @@ deute2v24c
 deute18c
 deute32v9c
 esdra4c
+ezequ11c
