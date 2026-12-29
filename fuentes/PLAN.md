@@ -288,5 +288,5 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - Genealogías: árbol con retratos (AG en index.html; rostros en img/gen, retratos.py). Una línea a la vez. Prueba: pruebas/tgen.py. Corregidas fichas de personas con el mismo nombre (Jacob y José de Mateo 1, Simeón hijo de Lea).
 
 ## Para 2027 (pedido de Sebastián, 29 dic)
-- Correo de soporte para consultas generales o peticiones.
-- Colección por niveles: nivel 1, más personajes; nivel 2, completar objetos preciosos; nivel 3, por definir (su mensaje quedó cortado).
+- Correo de soporte para consultas generales o peticiones: soporte@emabel.cl (decidido). Crearlo como alias gratis de sebastian@emabel.cl; ponerlo en la app solo cuando reciba correos.
+- Colección por niveles: nivel 1, más personajes; nivel 2, completar objetos preciosos; nivel 3, grandes milagros con efectos y mini video de cada uno (idea por conversar). Se desarrolla DESPUÉS de la presentación del 5 de enero; todo gratis.
