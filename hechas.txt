@@ -61,3 +61,4 @@ apoca9c
 colos4c
 deute14c
 deute32c
+esdra2c
