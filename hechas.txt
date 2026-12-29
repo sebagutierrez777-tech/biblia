@@ -64,3 +64,4 @@ deute32v19c
 esdra2v36c
 ezequ9c
 1reye19v19c#a1
+exodo23v1c#a1
