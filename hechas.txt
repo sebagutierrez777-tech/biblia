@@ -58,3 +58,4 @@ apoca16c
 2cori9c
 2cron12c
 2cron26v1c
+amos4c
