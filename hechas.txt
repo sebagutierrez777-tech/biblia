@@ -67,3 +67,4 @@ deute32v44c
 esdra2v59c
 ezequ10c
 1reye22v29c#a1
+ezequ22c
