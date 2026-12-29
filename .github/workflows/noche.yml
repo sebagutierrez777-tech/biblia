@@ -42,13 +42,14 @@ jobs:
           SAL=salida-n${{ github.run_number }}-$N
           sube() { (cd /tmp/s && git add -A && git commit -qm "$1" && git push -qf "$R" HEAD:$SAL; cd /tmp/e && git add hechas.txt && git commit -qm "$1" && git push -qf "$R" HEAD:hechas-$N) || true; }
           cd /home/claude/b3; FIN=$((SECONDS+MIN*60))
-          awk -v n=$N 'NR%18==n' cola.txt | while read -r k; do
-            [ $SECONDS -gt $FIN ] && break; grep -qx "$k" /tmp/e/hechas.txt && continue
+          # primero las que hay que rehacer (cola_anim.txt, marca k#a1), después la cola normal
+          { awk -v n=$N 'NR%18==n {print $1"#a1"}' cola_anim.txt 2>/dev/null; awk -v n=$N 'NR%18==n' cola.txt; } | while read -r K; do
+            k=${K%%#*}; [ $SECONDS -gt $FIN ] && break; grep -qx "$K" /tmp/e/hechas.txt && continue
             t=$SECONDS; PASEA=1 timeout 3600 python rp3.py 26 $k:dn > /tmp/rp.log 2>&1 < /dev/null || true; grep "^PASE\|^GESTO\|^SIN\|^MAL\|Error" /tmp/rp.log || tail -5 /tmp/rp.log
-            if ! grep -q '^GESTO\|^SPR\|^PASEA' /tmp/rp.log; then echo "IGUAL $k"; echo $k >> /tmp/e/hechas.txt; rm -f pas/$k* out/$k*; continue; fi   # sin personas: se queda la que ya está
+            if ! grep -q '^GESTO\|^SPR\|^PASEA' /tmp/rp.log; then echo "IGUAL $k"; echo $K >> /tmp/e/hechas.txt; rm -f pas/$k* out/$k*; continue; fi   # sin personas: se queda la que ya está
             timeout 1200 python anim3.py $k:dn < /dev/null || true
-            if [ -f web/img/esc/$k-d.mp4 ] && [ -f web/img/esc/$k-n.mp4 ]; then for m in d n; do cp web/img/esc/$k-$m.* /tmp/s/; done; echo $k >> /tmp/e/hechas.txt; else echo "FALLA $k"; echo $k >> /tmp/s/fallas.txt; echo $k >> /tmp/e/hechas.txt; fi
-            sube "$k"
+            if [ -f web/img/esc/$k-d.mp4 ] && [ -f web/img/esc/$k-n.mp4 ]; then for m in d n; do cp web/img/esc/$k-$m.* /tmp/s/; done; echo $K >> /tmp/e/hechas.txt; else echo "FALLA $k"; echo $k >> /tmp/s/fallas.txt; echo $K >> /tmp/e/hechas.txt; fi
+            sube "$K"
             echo "TIEMPO $k $((SECONDS-t))"; rm -f pas/$k* out/$k* web/img/esc/$k*
           done || true
           sube "fin"
