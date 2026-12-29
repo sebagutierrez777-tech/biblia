@@ -65,3 +65,5 @@ ecles11c
 genes46c#a1
 danie4v28c#a1
 genes44v1c#a1
+salmo104v10c#a1
+ezequ4v1c
