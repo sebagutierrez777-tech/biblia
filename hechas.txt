@@ -68,3 +68,4 @@ deute25c
 ecles7c
 esdra10c
 ezequ16c
+ezequ27c
