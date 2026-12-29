@@ -1,0 +1,35 @@
+name: Imágenes en alta calidad
+# Fabrica en 2400x960 las imágenes fijas de Historia. No publica: deja cada par (día y noche) en una rama salida-hd-<escena>.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: escenas-hd
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ['abramcamino3', 'marrojo3', 'jerico3', 'juece7c', 'dedicacion3', '1reye18v17c', 'jerusalenarde3', 'salmo137c', 'nehemias3', 'herodes3', 'pesebre3', 'pentecostes3', 'escribasrey3']
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: taller }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xz-utils libxkbcommon0 libsm6 libice6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libgomp1 >/dev/null
+          pip install -q "bpy==5.3.1" "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" "pillow" "scipy==1.18.1" scikit-image || pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/ "numpy==2.5.3" "opencv-python-headless==5.0.0.93" "OpenEXR==3.5.5" pillow "scipy==1.18.1" scikit-image
+          sudo mkdir -p /home/claude/b3 && sudo chown -R $USER /home/claude
+          B=/home/claude/b3; cat parte.* | tar -xJ -C $B
+          cp -r fuentes/* $B/; mkdir -p $B/anda $B/mov2 $B/mov3 $B/web/img/esc $B/pas $B/out
+          cp libnueva/*.blend libanda/*.blend $B/lib/; cp libnueva/*.npz $B/mov/; cp libanda/anda*.npz $B/anda/; cp libmov2/*.npz $B/mov2/; cp libmov3/*.npz $B/mov3/
+      - name: Fabricar
+        run: |
+          cd /home/claude/b3; SPP=48 python hd.py ${{ matrix.k }}:d ${{ matrix.k }}:n 2>&1 | grep "^LISTO\|^MAL\|Error" || true
+          ls -la hd; cd hd; git init -q; git config user.name escenas; git config user.email escenas@users.noreply.github.com
+          git checkout -q --orphan s; git add -A; git commit -qm "hd ${{ matrix.k }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:salida-hd-${{ matrix.k }}
