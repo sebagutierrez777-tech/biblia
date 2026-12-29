@@ -45,3 +45,4 @@ salmo26c
 salmo45c
 salmo63c
 salmo78v56c
+salmo96c
