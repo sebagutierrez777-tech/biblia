@@ -293,3 +293,10 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v570 (29 dic)
 - Historia y arqueología: cada pestaña con su diseño. Judaísmo (años, grupos con rostro, lugares), Hallazgos (museo con pieza del día y salas), Cuadros (rostros en los cuadrantes), Evidencias (dato grande). Clases mz-, xa-, jd-, ev-, cq-. Prueba: pruebas/thist.py. Ojo: MU y muHtml ya existían en Inicio.
+
+## v572 (29 dic, mañana)
+- 540 escenas integradas de las corridas n5 a n8 (544 revisadas en hojas de día y de noche, y comparadas con la versión publicada). Terminadas 1.202 de 1.635 de la cola; ya rehechas también las 66 con animales nuevos.
+- No integradas: deute5v22c (salta al repetir), 2samu6v1c y 1cron13v1c (el arca debe ir sobre el carro nuevo tirado por bueyes, sin caballo), 2reye2c (perdió el carro de fuego y los caballos: rehacer con corcel).
+- Ojo: escenas con animales viejos que no estaban en cola_anim.txt: nehem13v15c nehem2c 2reye10c 2reye17c 1reye22v29c 1reye18v1c esdra2c 2cron26v1c 1cron12c 1cron12v23c 1cron21v18c ezequ39c 2samu10c. Mejorar cuando termine la cola.
+- Por mejorar en contenido (se ven bien, pero falta detalle): 1reye12v25c (becerros de oro), 1samu17v12c (David más joven), 2cron6v12c (Salomón de rodillas), apoca6v1c (el ala tapa al jinete rojo).
+- Herramientas: /tmp/hojas9.py (hojas), /tmp/dif.py (compara con lo publicado).
