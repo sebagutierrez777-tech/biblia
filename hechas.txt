@@ -60,3 +60,4 @@ apoca9c
 2cron36c
 colos4c
 deute14c
+deute32c
