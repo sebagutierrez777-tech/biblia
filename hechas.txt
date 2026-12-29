@@ -65,3 +65,4 @@ salmo149c
 canta2c
 deute10c
 deute28v45c
+ecles10c
