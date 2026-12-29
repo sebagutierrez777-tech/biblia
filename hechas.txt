@@ -72,3 +72,4 @@ ezequ30c
 ezequ44v1c
 hebre11v23c
 isaia14c
+isaia30c
