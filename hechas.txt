@@ -49,3 +49,4 @@ nehem11v1c#a1
 salmo41c
 salmo60c
 salmo78v12c
+salmo92c
