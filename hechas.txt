@@ -74,3 +74,5 @@ isaia3v16c
 isaia20c
 isaia36v1c
 isaia50c
+jerem4v19c
+jerem20c
