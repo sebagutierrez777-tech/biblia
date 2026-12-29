@@ -55,3 +55,4 @@ apoca17v1c
 1cron6v31c
 1cron18c
 1juan2c
+2cori10v1c
