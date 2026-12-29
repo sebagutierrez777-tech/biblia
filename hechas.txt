@@ -65,3 +65,4 @@ esdra2c
 salmo76c#a1
 exodo21v1c#a1
 josue15c#a1
+ezequ8c
