@@ -52,3 +52,4 @@ genes47v13c#a1
 salmo129c#a1
 salmo107v33c
 salmo119v33c
+salmo133c
