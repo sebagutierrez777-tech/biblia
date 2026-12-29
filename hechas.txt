@@ -58,3 +58,4 @@ apoca22c
 2cron1v1c
 2cron17v1c
 2cron31c
+amos9c
