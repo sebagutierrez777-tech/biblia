@@ -53,3 +53,4 @@ salmo111v1c
 salmo120v1c
 salmo138c
 apoca11c
+1cori7v17c
