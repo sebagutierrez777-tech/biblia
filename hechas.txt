@@ -64,3 +64,4 @@ deute4v32c
 1samu15v1c#a1
 genes10v1c#a1
 juece19c#a1
+deute21c
