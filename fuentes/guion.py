@@ -199,6 +199,7 @@ LEJOS=('campo','flores','desierto','ruinas','peña','monte','tiendas','campament
 GLO=[0]
 def monta(E,night):
     GLO[0]=E['set']=='gloria'
+    import bes; bes.ORO_CARRO[0]=E['set']=='egipto' or 'José' in E.get('alt','')
     sd=E['sd']; z,_=SET(E['set'],night,sd); zf=z or Z0; F=[q for q in E['per'].split() if q]; m=[i for i,q in enumerate(F) if q.endswith('!')] or ([0] if F else []); r=np.random.RandomState(sd); esp=-1 if sd%2 else 1; DD=6.6; O=[]
     BJ=('suelo','ora','suplica','postra','x','sienta','toca','escribe'); px=lambda x,y:x/(y+DD)*8.0
     def pose_(q): t=q.rstrip('!').split('@')[0].partition(':'); return t[2] or ('x' if t[0][:2]=='ni' else 'mira')

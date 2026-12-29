@@ -26,6 +26,18 @@ def bestia(kind='caballo',paso=0,h=.022):
         return d
     V,F=ac.mc(f,(-.52,-1.62,-.02),(.52,1.30,2.2),h); BC[k]=(V,F); return V,F
 def animal(kind,x,y,z,rz=0,s=1,col='#5a3a24',paso=0,crin='#1a120c'):
+    """caballo y asno con músculos, pelaje, crin y cola (corcel.py); el buey conserva su forma y gana pelaje"""
+    import corcel as Q; M=Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4)
+    if kind=='buey':
+        antes=set(bpy.data.objects); animal_viejo(kind,x,y,z,rz,s,col,paso,crin); m=Q.pelaje(col,'#%02x%02x%02x'%tuple(int(int(col[i:i+2],16)*.45) for i in(1,3,5)))
+        for o in set(bpy.data.objects)-antes:
+            if o.name.split('.')[0]=='ov':
+                o.data.materials.clear(); o.data.materials.append(m); n_=len(o.data.vertices); v=np.zeros(n_*3,np.float32); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); I=np.array(M.inverted()); v=v@I[:3,:3].T+I[:3,3]; c=np.zeros((n_,4),np.float32); c[:,3]=1
+                c[:,0]=np.clip(np.maximum(np.clip((.58-v[:,2])/.40,0,1)*.7,np.clip((-1.33-v[:,1])/.06,0,1)*.9),0,1); c[:,1]=v[:,2]<.075; a_=o.data.attributes.new('C','FLOAT_COLOR','POINT'); a_.data.foreach_set('color',c.ravel())
+        return M
+    Q.MODO[0]='asno' if kind=='asno' else 'piafa'; t=0 if abs(paso)<.35 else 2 if abs(paso)<.6 else 4; t=t+12 if paso<0 and t else t
+    Q.corcel(M,0,t,True,False,'#6a4a2c','simple',col,crin if kind!='asno' else '#2e2620'); Q.MODO[0]='piafa'; return M
+def animal_viejo(kind,x,y,z,rz=0,s=1,col='#5a3a24',paso=0,crin='#1a120c'):
     V,F=bestia(kind,paso); m=plaster(col,.8,.55); p=P(m.node_tree.nodes); p.inputs['Sheen Weight'].default_value=.06; o=mesh('ov',V,F,m); M=Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4); o.data.transform(M); L=[o]; dk=simple(crin,.6)
     if kind!='buey':
         r=np.random.RandomState(3); n=900 if kind=='caballo' else 260; t=r.rand(n); B=np.stack([r.normal(0,.012,n),-.62-.40*t+.13,1.44+.46*t],1); le=.20 if kind=='caballo' else .05; S_=np.zeros((n,5,3)); sd=np.where(r.rand(n)<.85,1,-1)
@@ -44,7 +56,7 @@ def rueda(M,r,mt,rays_=6):
     F=[(i*k+j,((i+1)%n)*k+j,((i+1)%n)*k+(j+1)%k,i*k+(j+1)%k) for i in range(n) for j in range(k)]; o=mesh('ru',V,F,mt); o.data.transform(M)
     for i in range(rays_//2): o=lathe([(.016,-r),(.016,r)],(0,0,0),mt,8); o.data.transform(M@Matrix.Rotation(math.pi*i/(rays_//2),4,'X'))
     o=lathe([(.001,-.09),(.05,-.09),(.05,.09),(.001,.09)],(0,0,0),mt,14); o.data.transform(M@Matrix.Rotation(1.5708,4,'Y'))
-def carro(x,y,z,rz,s=1,col=('#4a2f20','#6b4630'),paso=.9,gente=True,k=0):
+def carro_viejo(x,y,z,rz,s=1,col=('#4a2f20','#6b4630'),paso=.9,gente=True,k=0):
     for i,sx in enumerate((-.36,.36)): 
         q=Matrix.Rotation(math.radians(rz),4,'Z')@Vector((sx*s,-1.5*s,0)); animal('caballo',x+q.x,y+q.y,z,rz,s,col[i%2],paso if i else -paso)
     M=Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4); wd=ashlar('#6a4426',2,.12,.01,.5); br=simple('#b07a34',.35,.9)
@@ -57,6 +69,11 @@ def carro(x,y,z,rz,s=1,col=('#4a2f20','#6b4630'),paso=.9,gente=True,k=0):
     o=lathe([(.03,0),(.03,2.4)],(0,0,0),wd,10); o.data.transform(M@Matrix.Translation((0,.4,.55))@Matrix.Rotation(1.5708+.18,4,'X')); o=box((0,-1.55,1.18),(1.1,.07,.07),wd,.01); o.data.transform(M)
     if gente:
         q=M@Vector((0,.72,.52)); guerrero(q.x,q.y,q.z,rz,s*.95,k,met='#8a6a3a',lanza=False,lo=True)
+def carro(x,y,z,rz,s=1,col=('#4a2f20','#6b4630'),paso=.9,gente=True,k=0):
+    import corcel as Q; Q.MODO[0]='piafa'; M=Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4); eg=ORO_CARRO[0]
+    if s>2.5: return carro_viejo(x,y,z,rz,s,col,paso,gente,k)
+    Q.carro_real(M,0,0,s<1.3,gente,k,False,'oro' if eg else 'bronce',col,False,(4,16) if gente or abs(paso)>.95 else (0,2))
+ORO_CARRO=[False]
 CASCO='#b98237'
 def coraza(e,mt,z0,z1,off=.014,solo=None,name='cor'):
     c=bpy.data.collections[e['c']]; bo=next(o for o in c.objects if '_body' in o.name); return bo
