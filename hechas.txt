@@ -54,3 +54,4 @@ apoca9c
 1cron2v18c
 1cron12v23c
 1cron25v9c
+2cori1v12c
