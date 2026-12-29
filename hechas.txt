@@ -68,3 +68,4 @@ deute28v15c
 ecles9v1c
 ezequ3c
 ezequ17c
+ezequ29c
