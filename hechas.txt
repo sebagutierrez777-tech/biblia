@@ -69,3 +69,4 @@ ecles8c
 ezequ2c
 ezequ16v44c
 ezequ28c
+ezequ43c
