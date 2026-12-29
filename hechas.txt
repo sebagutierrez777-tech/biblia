@@ -46,3 +46,4 @@ salmo44c
 salmo62c
 salmo78v40c
 salmo95c
+genes46v1c#a1
