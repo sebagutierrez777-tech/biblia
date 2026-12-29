@@ -43,3 +43,4 @@ rut4v13c
 nehem7v61c
 salmo10c
 salmo34c
+salmo52v1c
