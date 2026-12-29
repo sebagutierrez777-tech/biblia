@@ -54,3 +54,4 @@ apoca18c
 1cori11v2c
 1cron6v54c
 2reye18v13c#a1
+1samu6c#a1
