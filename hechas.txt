@@ -60,3 +60,4 @@ apoca10c
 2cron36v1c
 deute1v9c
 deute15c
+deute32v19c
