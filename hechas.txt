@@ -72,3 +72,4 @@ ezequ33v21c
 ezequ48c
 isaia1v2c
 isaia17c
+isaia32c
