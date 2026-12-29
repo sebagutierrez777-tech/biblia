@@ -280,3 +280,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v567 (28 dic, noche)
 - Sala de la iglesia: aviso de quién contesta (slQuien), nombres con marca al contestar, «Jugar también / Solo dirigir» (en teléfono parte en «Jugar también»), y la escena también se ve en el teléfono de quien juega. Prueba: pruebas/tsala2.py.
+
+## v568 (28 dic, noche)
+- Corregido: la sincronización de sermones (sermonSync) dibujaba «Mis sermones» encima de cualquier sección abierta. Ahora solo refresca si ya se está ahí. Prueba: pruebas/tsync.py.
