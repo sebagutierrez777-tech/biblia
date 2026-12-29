@@ -47,3 +47,5 @@ salmo64c
 salmo79c
 salmo97c
 salmo109c
+salmo119v65c
+salmo135v1c
