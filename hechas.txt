@@ -61,3 +61,4 @@ apoca16c
 amos4c
 deute4v32c
 1reye20v1c#a1
+1samu15v1c#a1
