@@ -55,3 +55,4 @@ salmo139c
 apoca13c
 1cori7v25c
 1cron4v11c
+1cron15c
