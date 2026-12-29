@@ -48,3 +48,4 @@ salmo78v40c
 salmo95c
 genes46v1c#a1
 exodo12v37c#a1
+genes47v13c#a1
