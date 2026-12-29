@@ -91,3 +91,4 @@ numer20v14c
 numer31v48c
 oseas12c
 prove12c
+prove24v30c
