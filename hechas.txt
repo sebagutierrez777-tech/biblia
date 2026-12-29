@@ -49,3 +49,4 @@ salmo96c
 salmo108c
 genes46v28c#a1
 exodo13v1c#a1
+genes7c#a1
