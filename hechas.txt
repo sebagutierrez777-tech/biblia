@@ -68,3 +68,4 @@ deute21c
 ecles2c
 esdra7v1c
 ezequ14c
+ezequ24c
