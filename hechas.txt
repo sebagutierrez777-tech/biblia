@@ -89,3 +89,4 @@ mique3c
 numer7v10c
 numer16v41c
 numer27v12c
+oseas6c
