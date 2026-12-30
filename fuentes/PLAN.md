@@ -332,3 +332,9 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - v582: saludo de avisos en español (welcomeNotification en O.init; antes salía «Thanks for subscribing!»). Historia: abramcamino3 en alta calidad; ya están las 13.
 - ELEGIDO por Sebastián (29 dic, 22:33): panel izquierdo propuesta 1 (por grupos) para PC y propuesta 2 (barra angosta, a la izquierda) para TABLET horizontal, las dos con accesos editables (máx. 8, orden, volver a los de siempre; guardar y respaldar). Esto reemplaza la regla «en tablet el menú va abajo». Hacer el domingo 3 de enero después de las 16:00 (recarga), publicar antes del martes 5. Modelo: propuestas29/panel.html.
 - Dos ventanas: le encantó; APROBADO para 2027, después de la reunión. Modelo: propuestas29/mock.html y film.py.
+- PEDIDO (29 dic, 23:03), hacer el domingo 3 junto con el panel: teclado en PC. Flechas para mover dentro de los juegos (Jonás, Carretera, Carrera y los demás que se muevan; en los de tarjetas u opciones, moverse y Enter para elegir), Esc = atrás en juegos y en toda la app (cierra primero ventana u hoja abierta), flechas para avanzar y retroceder capítulo o pantalla. Que no actúe mientras se escribe ni mueva la página durante el juego. Probar juego por juego.
+
+## v583 (30 dic): 406 escenas nuevas
+- Integradas las corridas n9 y n11 (incluye 9 de las 10 corregidas a mano: arca en carro de bueyes, ventana de Mical, vellón, piedra de molino, etc.; capa.py y capav.py hechos). OJO: al listar ramas, salida-n11 queda antes que n2; usar sort -V.
+- Falta: 1samu17c (David con honda; falló en la nube porque no tenía lib/correj.blend; ya subido a libnueva y encolada como #c1), 1cron24c (salto leve al repetir: suavizar con pruebas/lazo.py), 2reye2c NO (la buena es la publicada).
+- Por mejorar después del domingo: numer7v1c dice bueyes y salen caballos.
