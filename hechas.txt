@@ -94,3 +94,4 @@ prove10v17c
 prove23v19c
 roman13v1c
 zacar10c
+1samu17c#c1#a1
