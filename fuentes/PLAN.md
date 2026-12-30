@@ -338,3 +338,7 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - Integradas las corridas n9 y n11 (incluye 9 de las 10 corregidas a mano: arca en carro de bueyes, ventana de Mical, vellón, piedra de molino, etc.; capa.py y capav.py hechos). OJO: al listar ramas, salida-n11 queda antes que n2; usar sort -V.
 - Falta: 1samu17c (David con honda; falló en la nube porque no tenía lib/correj.blend; ya subido a libnueva y encolada como #c1), 1cron24c (salto leve al repetir: suavizar con pruebas/lazo.py), 2reye2c NO (la buena es la publicada).
 - Por mejorar después del domingo: numer7v1c dice bueyes y salen caballos.
+- 35 escenas de una persona orando o leyendo (salmo55c, job23c, etc.) la nube las marca IGUAL porque la pose es quieta: miradas el 30 dic, se ven bien y ya tienen ambiente en movimiento; se quedan como están.
+
+## v584 (30 dic, mediodía): 20 escenas más
+- Incluye 1samu17c (David con la honda) y 1cron24c suavizada. Quedan por fabricar o revisar el domingo: numer35c, prove30v18c, sofon2c (ver salida-n14-1).
