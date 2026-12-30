@@ -342,3 +342,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v584 (30 dic, mediodía): 20 escenas más
 - Incluye 1samu17c (David con la honda) y 1cron24c suavizada. Quedan por fabricar o revisar el domingo: numer35c, prove30v18c, sofon2c (ver salida-n14-1).
+
+## v585 (30 dic, tarde): últimas 6 escenas. Cola de 1.635 terminada.
+- Por mejorar después del 5 de enero: prove30v18c nombra hormigas y conejos y no se ven; numer7v1c dice bueyes y salen caballos.
