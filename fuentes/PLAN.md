@@ -324,3 +324,11 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 - PARA 2027 (idea de Sebastián, 29 dic; no antes de la reunión del 5 de enero): dos ventanas de trabajo dentro de la misma app en tablet y PC (ej.: Biblia a la izquierda y sermón, estudio o diccionario a la derecha), con divisor movible. Mostrar propuestas antes de desarrollar.
 
 - v581: Historia en alta calidad (img/ht/*.webp 2400x960, hd.py + workflow hd.yml; hdPon cambia la liviana por la grande). Retrato en las fichas de personaje (#fiC, fichaCara). Noticias: un corte de conexión ya no pide el código otra vez (ntYo, NT.err). Pruebas: tcodigo.py, tcara.py. FALTA: img/ht/abramcamino3 (rama salida-hd-abramcamino3); mientras tanto usa la normal.
+
+## 29 dic noche: propuestas enviadas (esperan su elección, NO desarrollar antes)
+- Dos ventanas: video de muestra enviado (propuestas29/film.py). Idea para 2027.
+- Panel izquierdo PC y tablet: 1 por grupos, 2 barra angosta, 3 panel con imagen (en tablet el menú sigue abajo). Las tres con accesos editables (máx. 8, orden, volver a los de siempre). Fuente: propuestas29/panel.html.
+
+- v582: saludo de avisos en español (welcomeNotification en O.init; antes salía «Thanks for subscribing!»). Historia: abramcamino3 en alta calidad; ya están las 13.
+- ELEGIDO por Sebastián (29 dic, 22:33): panel izquierdo propuesta 1 (por grupos) para PC y propuesta 2 (barra angosta, a la izquierda) para TABLET horizontal, las dos con accesos editables (máx. 8, orden, volver a los de siempre; guardar y respaldar). Esto reemplaza la regla «en tablet el menú va abajo». Hacer el domingo 3 de enero después de las 16:00 (recarga), publicar antes del martes 5. Modelo: propuestas29/panel.html.
+- Dos ventanas: le encantó; APROBADO para 2027, después de la reunión. Modelo: propuestas29/mock.html y film.py.
