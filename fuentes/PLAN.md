@@ -345,3 +345,8 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v585 (30 dic, tarde): últimas 6 escenas. Cola de 1.635 terminada.
 - Por mejorar después del 5 de enero: prove30v18c nombra hormigas y conejos y no se ven; numer7v1c dice bueyes y salen caballos.
+- PENDIENTE (Sebastián, 30 dic 19:06): 1samu17c, David y Goliat, «se ve muy burda, hay que pulir demasiado». Rehacer por completo, para después (no antes de la reunión salvo que lo pida): postura natural de David al correr, honda creíble girando, Goliat de estatura mucho mayor (1 S 17:4) con lanza y armadura detallada, cuerpos y rostros mejor hechos, valle de Ela con los dos ejércitos, luz de cine. Mostrarle una muestra antes de publicar.
+- 31 dic: Sebastián confirma: Jorge Pacheco de acuerdo en aparecer (lámina 12); la voz del video le gusta (4K hecho con voz masculina, reenviado); Génesis ya ve las Noticias.
+
+## v586 (31 dic, noche)
+- Noticias: los enlaces cortos de Facebook (share/, fb.watch) ya no muestran «Video no disponible»: botón «Ver el video en Facebook». Etiquetas legibles en modo noche.
