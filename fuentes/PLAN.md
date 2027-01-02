@@ -350,3 +350,6 @@ v536: Usar sin internet: otros idiomas (KJV, Livre, Bib La) y estudios/sermones 
 
 ## v586 (31 dic, noche)
 - Noticias: los enlaces cortos de Facebook (share/, fb.watch) ya no muestran «Video no disponible»: botón «Ver el video en Facebook». Etiquetas legibles en modo noche.
+
+## v587 (2 ene): app antigua cerrada
+- github.io redirige siempre a pages.dev; con datos, los lleva solos la primera vez (marca muIdo); `github.io/biblia/?traer` repite el traspaso. Prueba: pruebas/tcierre.py. NO borrar el repo.
