@@ -1,0 +1,38 @@
+{
+  "name": "Biblia Multiversión",
+  "short_name": "Biblia",
+  "description": "16 versiones de la Biblia en 4 idiomas, para leer y comparar sin internet.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f2a7a",
+  "theme_color": "#f8f9fb",
+  "icons": [
+    {
+      "src": "icon-biblia-r-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-biblia-r-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-inicio-d-250.png",
+      "sizes": "250x250",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-carga-c-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
